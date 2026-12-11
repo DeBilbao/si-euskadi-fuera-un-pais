@@ -134,11 +134,14 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
   },
   "serie_puesto": [ { "anio": 2015, "universo": "mundo", "puesto": 6, "total": 189 } ],
   "advertencias": [ "texto en es/eu" ],
+  "contrastes": [],
   "fuentes": [ { "nombre": "Eurostat demo_r_mlifexp", "url": "https://...", "consultado": "2027-01-05" } ]
 }
 ```
 
 (Los valores del ejemplo son ilustrativos, no datos reales.)
+
+`contrastes` (opcional) recoge valores de otras fuentes oficiales para el mismo indicador y año, con su enlace. Son informativos: no se usan en el cálculo ni en el ranking. Cada entrada tiene `fuente`, `anio`, `valor`, `puesto` (opcional), `publicado`, `consultado`, `url` y `nota` en `es`/`eu`.
 
 ## 6. Arquitectura técnica
 

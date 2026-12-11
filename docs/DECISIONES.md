@@ -3,6 +3,14 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Contraste del IDH con Eustat
+
+- **Decisión**: se mantiene **Global Data Lab (SHDI)** como fuente principal del `idh`. Se añade un contraste informativo con **Eustat**: **0,948** para Euskadi en 2023 (**puesto 12**), frente al **0,947** del SHDI. El dato se guarda en `config/indicadores.yaml` (`contrastes`) con enlace a la nota del 27/05/2025 y se exportará en el JSON del indicador; no entra en el cálculo ni en el ranking.
+- **Comprobado**: España 2023 = **0,918**, confirmado con el informe del PNUD. Nota de Eustat: https://es.eustat.eus/elementos/ele0024400/la-ca/not0024470_c.html
+- **Motivo**: ofrecer a la web una referencia oficial vasca con la misma metodología, sin cambiar la fuente que garantiza la comparabilidad con los países.
+- **Nota**: es un valor externo citado, no calculado por el pipeline; por eso queda documentado aquí y en el YAML con su URL y fecha de consulta.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Euskadi en la tabla larga: código `ES21`
 
 - **Decisión**: en la tabla larga de `transformar.py`, Euskadi se identifica con `ES21` (NUTS 2) en la columna `geo_iso3`, porque no tiene ISO3 propio y usar `ESP` la confundiría con España. La columna `fuente` distingue la serie regional de la mundial cuando España aparece dos veces.

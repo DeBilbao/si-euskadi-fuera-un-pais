@@ -39,8 +39,23 @@ indicadores:
     fase: 1
     verificado: true
     advertencias:
-      es: "El IDH regional se calcula con el mismo método que el oficial del PNUD para los países."
-      eu: "PENDIENTE DE TRADUCCIÓN"
+      es:
+        - "El IDH regional se calcula con el mismo método que el oficial del PNUD para los países."
+        - "Eustat estima un IDH de 0,948 para Euskadi en 2023 (puesto 12), frente al 0,947 de Global Data Lab. Se mantiene Global Data Lab como fuente principal; el contraste es informativo."
+      eu:
+        - "PENDIENTE DE TRADUCCIÓN"
+        - "PENDIENTE DE TRADUCCIÓN"
+    contrastes:
+      - fuente: "Eustat"
+        anio: 2023
+        valor: 0.948
+        puesto: 12
+        publicado: "2025-05-27"
+        consultado: "2026-12-11"
+        url: "https://es.eustat.eus/elementos/ele0024400/la-ca/not0024470_c.html"
+        nota:
+          es: "IDH calculado por Eustat con la metodología del PNUD (datos de 2023). Se publica como contraste y no se usa en el cálculo ni en el ranking."
+          eu: "PENDIENTE DE TRADUCCIÓN"
 
   - id: pib_pc_ppa
     nombre: { es: "PIB por habitante (paridad de poder adquisitivo)", eu: "BPG biztanleko (erosahalmen-parekotasuna)" }
