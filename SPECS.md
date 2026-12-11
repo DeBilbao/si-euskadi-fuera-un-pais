@@ -120,7 +120,7 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
   "metodo_ajuste": "ninguno",
   "actualizado": "2027-01-05",
   "euskadi": { "anio": 2023, "valor": 84.1, "valor_original": 84.1, "fuente": "eurostat:demo_r_mlifexp" },
-  "control_coherencia": { "espana_fuente_regional": 83.8, "espana_fuente_mundial": 83.7, "diferencia_pct": 0.1, "estado": "ok" },
+  "control_coherencia": { "espana_fuente_regional": 83.8, "espana_fuente_mundial": 83.7, "diferencia_pct": 0.1, "estado": "ok", "bloquea": false, "detalle": null },
   "universos": {
     "mundo": {
       "anio": 2023,
@@ -129,11 +129,11 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
       "anterior": { "iso3": "CHE", "valor": 84.2 },
       "siguiente": { "iso3": "ESP", "valor": 83.7 },
       "empatados": [ { "iso3": "FRA", "valor": 84.1 } ],
-      "paises": [ { "iso3": "JPN", "valor": 84.7, "anio": 2023, "anio_sustituto": false } ]
+      "paises": [ { "iso3": "JPN", "valor": 84.7, "anio": 2023, "anio_sustituto": false, "es_euskadi": false } ]
     }
   },
   "serie_puesto": [ { "anio": 2015, "universo": "mundo", "puesto": 6, "total": 189 } ],
-  "advertencias": [ "texto en es/eu" ],
+  "advertencias": [ { "es": "texto", "eu": "testua" } ],
   "contrastes": [],
   "fuentes": [ { "nombre": "Eurostat demo_r_mlifexp", "url": "https://...", "consultado": "2027-01-05" } ]
 }
@@ -141,7 +141,7 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
 
 (Los valores del ejemplo son ilustrativos, no datos reales.)
 
-`contrastes` (opcional) recoge valores de otras fuentes oficiales para el mismo indicador y año, con su enlace. Son informativos: no se usan en el cálculo ni en el ranking. Cada entrada tiene `fuente`, `anio`, `valor`, `puesto` (opcional), `publicado`, `consultado`, `url` y `nota` en `es`/`eu`.
+`advertencias` es una lista de pares `es`/`eu`. `contrastes` (opcional) recoge valores de otras fuentes oficiales para el mismo indicador y año, con su enlace. Son informativos: no se usan en el cálculo ni en el ranking. Cada entrada tiene `fuente`, `anio`, `valor`, `puesto` (opcional), `publicado`, `consultado`, `url` y `nota` en `es`/`eu`.
 
 ## 6. Arquitectura técnica
 

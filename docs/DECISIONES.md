@@ -3,6 +3,18 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Formato de los ficheros públicos
+
+- **Decisión**:
+  - `advertencias` se exporta como lista de pares `{es, eu}`.
+  - Cada entrada de `paises` incluye `es_euskadi` para que la web destaque a Euskadi sin depender del código.
+  - El CSV de cada indicador es una tabla larga por universo y país, con columnas `universo, iso3, valor, anio, anio_sustituto, puesto, es_euskadi`.
+  - `manifest.json` incluye `version_metodo`, `actualizado` y, por indicador, `id`, `nombre`, `unidad`, `sentido`, `universos`, `archivo` y `csv`.
+  - Las fuentes citan URL y fecha de consulta; la fecha sale de `data/raw/manifest.json` y, para el SHDI manual, de la fecha de ejecución.
+- **Motivo**: SPECS §5.5 no fijaba la forma de las advertencias ni del CSV; el manifiesto necesita rutas explícitas para que la web cargue cada indicador.
+- **Afecta a**: `exportar.py`, SPECS §5.5 y la web (fase 3).
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Serie histórica sobre el universo completo
 
 - **Decisión**: `serie_puesto` se calcula para cada universo admitido y para todos los años comparables (Euskadi, España regional y España mundial), sobre el universo completo. El filtro de tamaño parecido no altera la serie histórica; es una vista del ranking actual.
