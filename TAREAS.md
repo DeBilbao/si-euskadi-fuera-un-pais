@@ -16,7 +16,7 @@
 
 - [x] Módulo `geo.py`: conversión Eurostat (2 letras, con `EL` para Grecia) ↔ ISO3, y lista de economías del Banco Mundial excluyendo agregados.
 - [x] Cliente Eurostat (`fuentes/eurostat.py`) con lector JSON-stat 2.0 y caché en `data/raw/`.
-- [ ] Cliente Banco Mundial (`fuentes/worldbank.py`) con paginación y caché.
+- [x] Cliente Banco Mundial (`fuentes/worldbank.py`) con paginación y caché.
 - [ ] Lector Global Data Lab SHDI (`fuentes/gdl.py`). Si la descarga requiere registro o aceptación de condiciones, **parar y pedirlo a la persona**.
 - [ ] Comando `sieuskadi verificar`: para cada indicador de fase 1, comprueba dataset, filtros y existencia de dato para `ES21` y `ES` (o `ESP`), e informa del último año disponible en cada fuente.
 - [ ] Corregir en `config/indicadores.yaml` los códigos o filtros que no funcionen y marcar `verificado: true`. Anotar cada cambio en DECISIONES.
