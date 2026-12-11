@@ -125,8 +125,14 @@ export interface Contraste {
   nota: Texto;
 }
 
+export interface Tema {
+  id: string;
+  nombre: Texto;
+}
+
 export interface Indicador {
   id: string;
+  tema: Tema | null;
   nombre: Texto;
   unidad: Texto;
   unidad_frase: Texto;
@@ -188,6 +194,7 @@ export interface ResumenUniverso {
 
 export interface ResumenIndicador {
   id: string;
+  tema: Tema | null;
   nombre: Texto;
   unidad: Texto;
   unidad_original: Texto;

@@ -4,6 +4,13 @@
   "indicadores": [
     {
       "id": "idh",
+      "tema": {
+        "id": "bienestar",
+        "nombre": {
+          "es": "Bienestar",
+          "eu": "Ongizatea"
+        }
+      },
       "nombre": {
         "es": "Índice de Desarrollo Humano",
         "eu": "Giza Garapenaren Indizea"
@@ -174,7 +181,89 @@
       }
     },
     {
+      "id": "riesgo_pobreza",
+      "tema": {
+        "id": "bienestar",
+        "nombre": {
+          "es": "Bienestar",
+          "eu": "Ongizatea"
+        }
+      },
+      "nombre": {
+        "es": "Población en riesgo de pobreza o exclusión social (AROPE)",
+        "eu": "Pobrezia edo gizarte-bazterketa arriskuan dauden biztanleak (AROPE)"
+      },
+      "unidad": {
+        "es": "% de la población",
+        "eu": "biztanleriaren %"
+      },
+      "unidad_original": {
+        "es": "% de la población",
+        "eu": "biztanleriaren %"
+      },
+      "sentido": "menos_es_mejor",
+      "decimales": 1,
+      "metodo_ajuste": "ninguno",
+      "valor_original": 14.7,
+      "universos": {
+        "ue27": {
+          "completo": {
+            "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
+            "valor": 14.7,
+            "puesto": 2,
+            "total": 28,
+            "espana": {
+              "valor": 25.7,
+              "puesto": 24
+            },
+            "anterior": {
+              "iso3": "CZE",
+              "valor": 11.5
+            },
+            "siguiente": {
+              "iso3": "POL",
+              "valor": 15.0
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 96,
+            "posicion_pct": 96.3,
+            "posicion_espana_pct": 14.81
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
+            "valor": 14.7,
+            "puesto": 1,
+            "total": 15,
+            "espana": {
+              "valor": 25.7,
+              "puesto": 13
+            },
+            "anterior": null,
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 15.5
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 100,
+            "posicion_pct": 100.0,
+            "posicion_espana_pct": 14.29
+          }
+        }
+      }
+    },
+    {
       "id": "pib_pc_ppa",
+      "tema": {
+        "id": "economia",
+        "nombre": {
+          "es": "Economía e innovación",
+          "eu": "Ekonomia eta berrikuntza"
+        }
+      },
       "nombre": {
         "es": "PIB por habitante (paridad de poder adquisitivo)",
         "eu": "BPG biztanleko (erosahalmen-parekotasuna)"
@@ -345,337 +434,14 @@
       }
     },
     {
-      "id": "esperanza_vida",
-      "nombre": {
-        "es": "Esperanza de vida al nacer",
-        "eu": "Jaiotzean bizi-itxaropena"
-      },
-      "unidad": {
-        "es": "años",
-        "eu": "urte"
-      },
-      "unidad_original": {
-        "es": "años",
-        "eu": "urte"
-      },
-      "sentido": "mas_es_mejor",
-      "decimales": 1,
-      "metodo_ajuste": "ninguno",
-      "valor_original": 84.7,
-      "universos": {
-        "mundo": {
-          "completo": {
-            "anio": 2024,
-            "anio_paises": 2024,
-            "sustitutos_paises": 0,
-            "valor": 84.7,
-            "puesto": 4,
-            "total": 218,
-            "espana": {
-              "valor": 83.9,
-              "puesto": 13
-            },
-            "anterior": {
-              "iso3": "HKG",
-              "valor": 85.4
-            },
-            "siguiente": {
-              "iso3": "KWT",
-              "valor": 84.6
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 99,
-            "posicion_pct": 98.62,
-            "posicion_espana_pct": 94.47
-          },
-          "tamano_parecido": {
-            "anio": 2024,
-            "anio_paises": 2024,
-            "sustitutos_paises": 0,
-            "valor": 84.7,
-            "puesto": 2,
-            "total": 67,
-            "espana": {
-              "valor": 83.9,
-              "puesto": 5
-            },
-            "anterior": {
-              "iso3": "HKG",
-              "valor": 85.4
-            },
-            "siguiente": {
-              "iso3": "KWT",
-              "valor": 84.6
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 98,
-            "posicion_pct": 98.48,
-            "posicion_espana_pct": 93.94
-          }
-        },
-        "ue27": {
-          "completo": {
-            "anio": 2024,
-            "anio_paises": 2024,
-            "sustitutos_paises": 0,
-            "valor": 84.7,
-            "puesto": 1,
-            "total": 28,
-            "espana": {
-              "valor": 83.9,
-              "puesto": 4
-            },
-            "anterior": null,
-            "siguiente": {
-              "iso3": "SWE",
-              "valor": 84.1
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 100,
-            "posicion_pct": 100.0,
-            "posicion_espana_pct": 88.89
-          },
-          "tamano_parecido": {
-            "anio": 2024,
-            "anio_paises": 2024,
-            "sustitutos_paises": 0,
-            "valor": 84.7,
-            "puesto": 1,
-            "total": 15,
-            "espana": {
-              "valor": 83.9,
-              "puesto": 2
-            },
-            "anterior": null,
-            "siguiente": {
-              "iso3": "ESP",
-              "valor": 83.9
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 100,
-            "posicion_pct": 100.0,
-            "posicion_espana_pct": 92.86
-          }
-        },
-        "ocde": {
-          "completo": {
-            "anio": 2024,
-            "anio_paises": 2024,
-            "sustitutos_paises": 0,
-            "valor": 84.7,
-            "puesto": 1,
-            "total": 39,
-            "espana": {
-              "valor": 83.9,
-              "puesto": 6
-            },
-            "anterior": null,
-            "siguiente": {
-              "iso3": "CHE",
-              "valor": 84.4
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 100,
-            "posicion_pct": 100.0,
-            "posicion_espana_pct": 86.84
-          },
-          "tamano_parecido": {
-            "anio": 2024,
-            "anio_paises": 2024,
-            "sustitutos_paises": 0,
-            "valor": 84.7,
-            "puesto": 1,
-            "total": 16,
-            "espana": {
-              "valor": 83.9,
-              "puesto": 3
-            },
-            "anterior": null,
-            "siguiente": {
-              "iso3": "CHE",
-              "valor": 84.4
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 100,
-            "posicion_pct": 100.0,
-            "posicion_espana_pct": 86.67
-          }
-        }
-      }
-    },
-    {
-      "id": "tasa_paro",
-      "nombre": {
-        "es": "Tasa de paro",
-        "eu": "Langabezia-tasa"
-      },
-      "unidad": {
-        "es": "% de la población activa",
-        "eu": "biztanle aktiboaren %"
-      },
-      "unidad_original": {
-        "es": "% de la población activa",
-        "eu": "biztanle aktiboaren %"
-      },
-      "sentido": "menos_es_mejor",
-      "decimales": 1,
-      "metodo_ajuste": "diferencia",
-      "valor_original": 7.3,
-      "universos": {
-        "mundo": {
-          "completo": {
-            "anio": 2025,
-            "anio_paises": 2025,
-            "sustitutos_paises": 2,
-            "valor": 7.2,
-            "puesto": 129,
-            "total": 185,
-            "espana": {
-              "valor": 10.4,
-              "puesto": 150
-            },
-            "anterior": {
-              "iso3": "ARG",
-              "valor": 7.1
-            },
-            "siguiente": {
-              "iso3": "FRA",
-              "valor": 7.5
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 30,
-            "posicion_pct": 30.43,
-            "posicion_espana_pct": 19.02
-          },
-          "tamano_parecido": {
-            "anio": 2025,
-            "anio_paises": 2025,
-            "sustitutos_paises": 1,
-            "valor": 7.2,
-            "puesto": 44,
-            "total": 65,
-            "espana": {
-              "valor": 10.4,
-              "puesto": 51
-            },
-            "anterior": {
-              "iso3": "SRB",
-              "valor": 7.1
-            },
-            "siguiente": {
-              "iso3": "URY",
-              "valor": 7.5
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 33,
-            "posicion_pct": 32.81,
-            "posicion_espana_pct": 21.88
-          }
-        },
-        "ue27": {
-          "completo": {
-            "anio": 2025,
-            "anio_paises": 2025,
-            "sustitutos_paises": 0,
-            "valor": 7.2,
-            "puesto": 22,
-            "total": 28,
-            "espana": {
-              "valor": 10.4,
-              "puesto": 28
-            },
-            "anterior": {
-              "iso3": "LTU",
-              "valor": 6.7
-            },
-            "siguiente": {
-              "iso3": "FRA",
-              "valor": 7.5
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 22,
-            "posicion_pct": 22.22,
-            "posicion_espana_pct": 0.0
-          },
-          "tamano_parecido": {
-            "anio": 2025,
-            "anio_paises": 2025,
-            "sustitutos_paises": 0,
-            "valor": 7.2,
-            "puesto": 12,
-            "total": 15,
-            "espana": {
-              "valor": 10.4,
-              "puesto": 15
-            },
-            "anterior": {
-              "iso3": "LTU",
-              "valor": 6.7
-            },
-            "siguiente": {
-              "iso3": "EST",
-              "valor": 8.3
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 21,
-            "posicion_pct": 21.43,
-            "posicion_espana_pct": 0.0
-          }
-        },
-        "ocde": {
-          "completo": {
-            "anio": 2025,
-            "anio_paises": 2025,
-            "sustitutos_paises": 0,
-            "valor": 7.2,
-            "puesto": 30,
-            "total": 39,
-            "espana": {
-              "valor": 10.4,
-              "puesto": 39
-            },
-            "anterior": {
-              "iso3": "CAN",
-              "valor": 6.9
-            },
-            "siguiente": {
-              "iso3": "FRA",
-              "valor": 7.5
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 24,
-            "posicion_pct": 23.68,
-            "posicion_espana_pct": 0.0
-          },
-          "tamano_parecido": {
-            "anio": 2025,
-            "anio_paises": 2025,
-            "sustitutos_paises": 0,
-            "valor": 7.2,
-            "puesto": 13,
-            "total": 16,
-            "espana": {
-              "valor": 10.4,
-              "puesto": 16
-            },
-            "anterior": {
-              "iso3": "CRI",
-              "valor": 6.8
-            },
-            "siguiente": {
-              "iso3": "EST",
-              "valor": 8.3
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 20,
-            "posicion_pct": 20.0,
-            "posicion_espana_pct": 0.0
-          }
-        }
-      }
-    },
-    {
       "id": "gasto_id",
+      "tema": {
+        "id": "economia",
+        "nombre": {
+          "es": "Economía e innovación",
+          "eu": "Ekonomia eta berrikuntza"
+        }
+      },
       "nombre": {
         "es": "Gasto en I+D sobre el PIB",
         "eu": "I+G gastua BPGaren gainean"
@@ -846,7 +612,436 @@
       }
     },
     {
+      "id": "tasa_empleo",
+      "tema": {
+        "id": "trabajo",
+        "nombre": {
+          "es": "Trabajo",
+          "eu": "Lana"
+        }
+      },
+      "nombre": {
+        "es": "Tasa de empleo (20 a 64 años)",
+        "eu": "Enplegu-tasa (20-64 urte)"
+      },
+      "unidad": {
+        "es": "%",
+        "eu": "%"
+      },
+      "unidad_original": {
+        "es": "%",
+        "eu": "%"
+      },
+      "sentido": "mas_es_mejor",
+      "decimales": 1,
+      "metodo_ajuste": "ninguno",
+      "valor_original": 74.7,
+      "universos": {
+        "ue27": {
+          "completo": {
+            "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
+            "valor": 74.7,
+            "puesto": 21,
+            "total": 28,
+            "espana": {
+              "valor": 72.4,
+              "puesto": 25
+            },
+            "anterior": {
+              "iso3": "FRA",
+              "valor": 75.4
+            },
+            "siguiente": {
+              "iso3": "HRV",
+              "valor": 74.4
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 26,
+            "posicion_pct": 25.93,
+            "posicion_espana_pct": 11.11
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
+            "valor": 74.7,
+            "puesto": 13,
+            "total": 15,
+            "espana": {
+              "valor": 72.4,
+              "puesto": 15
+            },
+            "anterior": {
+              "iso3": "FIN",
+              "valor": 76.3
+            },
+            "siguiente": {
+              "iso3": "HRV",
+              "valor": 74.4
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 14,
+            "posicion_pct": 14.29,
+            "posicion_espana_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "tasa_paro",
+      "tema": {
+        "id": "trabajo",
+        "nombre": {
+          "es": "Trabajo",
+          "eu": "Lana"
+        }
+      },
+      "nombre": {
+        "es": "Tasa de paro",
+        "eu": "Langabezia-tasa"
+      },
+      "unidad": {
+        "es": "% de la población activa",
+        "eu": "biztanle aktiboaren %"
+      },
+      "unidad_original": {
+        "es": "% de la población activa",
+        "eu": "biztanle aktiboaren %"
+      },
+      "sentido": "menos_es_mejor",
+      "decimales": 1,
+      "metodo_ajuste": "diferencia",
+      "valor_original": 7.3,
+      "universos": {
+        "mundo": {
+          "completo": {
+            "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 2,
+            "valor": 7.2,
+            "puesto": 129,
+            "total": 185,
+            "espana": {
+              "valor": 10.4,
+              "puesto": 150
+            },
+            "anterior": {
+              "iso3": "ARG",
+              "valor": 7.1
+            },
+            "siguiente": {
+              "iso3": "FRA",
+              "valor": 7.5
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 30,
+            "posicion_pct": 30.43,
+            "posicion_espana_pct": 19.02
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 1,
+            "valor": 7.2,
+            "puesto": 44,
+            "total": 65,
+            "espana": {
+              "valor": 10.4,
+              "puesto": 51
+            },
+            "anterior": {
+              "iso3": "SRB",
+              "valor": 7.1
+            },
+            "siguiente": {
+              "iso3": "URY",
+              "valor": 7.5
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 33,
+            "posicion_pct": 32.81,
+            "posicion_espana_pct": 21.88
+          }
+        },
+        "ue27": {
+          "completo": {
+            "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
+            "valor": 7.2,
+            "puesto": 22,
+            "total": 28,
+            "espana": {
+              "valor": 10.4,
+              "puesto": 28
+            },
+            "anterior": {
+              "iso3": "LTU",
+              "valor": 6.7
+            },
+            "siguiente": {
+              "iso3": "FRA",
+              "valor": 7.5
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 22,
+            "posicion_pct": 22.22,
+            "posicion_espana_pct": 0.0
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
+            "valor": 7.2,
+            "puesto": 12,
+            "total": 15,
+            "espana": {
+              "valor": 10.4,
+              "puesto": 15
+            },
+            "anterior": {
+              "iso3": "LTU",
+              "valor": 6.7
+            },
+            "siguiente": {
+              "iso3": "EST",
+              "valor": 8.3
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 21,
+            "posicion_pct": 21.43,
+            "posicion_espana_pct": 0.0
+          }
+        },
+        "ocde": {
+          "completo": {
+            "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
+            "valor": 7.2,
+            "puesto": 30,
+            "total": 39,
+            "espana": {
+              "valor": 10.4,
+              "puesto": 39
+            },
+            "anterior": {
+              "iso3": "CAN",
+              "valor": 6.9
+            },
+            "siguiente": {
+              "iso3": "FRA",
+              "valor": 7.5
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 24,
+            "posicion_pct": 23.68,
+            "posicion_espana_pct": 0.0
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
+            "valor": 7.2,
+            "puesto": 13,
+            "total": 16,
+            "espana": {
+              "valor": 10.4,
+              "puesto": 16
+            },
+            "anterior": {
+              "iso3": "CRI",
+              "valor": 6.8
+            },
+            "siguiente": {
+              "iso3": "EST",
+              "valor": 8.3
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 20,
+            "posicion_pct": 20.0,
+            "posicion_espana_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "esperanza_vida",
+      "tema": {
+        "id": "salud_educacion",
+        "nombre": {
+          "es": "Salud y educación",
+          "eu": "Osasuna eta hezkuntza"
+        }
+      },
+      "nombre": {
+        "es": "Esperanza de vida al nacer",
+        "eu": "Jaiotzean bizi-itxaropena"
+      },
+      "unidad": {
+        "es": "años",
+        "eu": "urte"
+      },
+      "unidad_original": {
+        "es": "años",
+        "eu": "urte"
+      },
+      "sentido": "mas_es_mejor",
+      "decimales": 1,
+      "metodo_ajuste": "ninguno",
+      "valor_original": 84.7,
+      "universos": {
+        "mundo": {
+          "completo": {
+            "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
+            "valor": 84.7,
+            "puesto": 4,
+            "total": 218,
+            "espana": {
+              "valor": 83.9,
+              "puesto": 13
+            },
+            "anterior": {
+              "iso3": "HKG",
+              "valor": 85.4
+            },
+            "siguiente": {
+              "iso3": "KWT",
+              "valor": 84.6
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 99,
+            "posicion_pct": 98.62,
+            "posicion_espana_pct": 94.47
+          },
+          "tamano_parecido": {
+            "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
+            "valor": 84.7,
+            "puesto": 2,
+            "total": 67,
+            "espana": {
+              "valor": 83.9,
+              "puesto": 5
+            },
+            "anterior": {
+              "iso3": "HKG",
+              "valor": 85.4
+            },
+            "siguiente": {
+              "iso3": "KWT",
+              "valor": 84.6
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 98,
+            "posicion_pct": 98.48,
+            "posicion_espana_pct": 93.94
+          }
+        },
+        "ue27": {
+          "completo": {
+            "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
+            "valor": 84.7,
+            "puesto": 1,
+            "total": 28,
+            "espana": {
+              "valor": 83.9,
+              "puesto": 4
+            },
+            "anterior": null,
+            "siguiente": {
+              "iso3": "SWE",
+              "valor": 84.1
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 100,
+            "posicion_pct": 100.0,
+            "posicion_espana_pct": 88.89
+          },
+          "tamano_parecido": {
+            "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
+            "valor": 84.7,
+            "puesto": 1,
+            "total": 15,
+            "espana": {
+              "valor": 83.9,
+              "puesto": 2
+            },
+            "anterior": null,
+            "siguiente": {
+              "iso3": "ESP",
+              "valor": 83.9
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 100,
+            "posicion_pct": 100.0,
+            "posicion_espana_pct": 92.86
+          }
+        },
+        "ocde": {
+          "completo": {
+            "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
+            "valor": 84.7,
+            "puesto": 1,
+            "total": 39,
+            "espana": {
+              "valor": 83.9,
+              "puesto": 6
+            },
+            "anterior": null,
+            "siguiente": {
+              "iso3": "CHE",
+              "valor": 84.4
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 100,
+            "posicion_pct": 100.0,
+            "posicion_espana_pct": 86.84
+          },
+          "tamano_parecido": {
+            "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
+            "valor": 84.7,
+            "puesto": 1,
+            "total": 16,
+            "espana": {
+              "valor": 83.9,
+              "puesto": 3
+            },
+            "anterior": null,
+            "siguiente": {
+              "iso3": "CHE",
+              "valor": 84.4
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 100,
+            "posicion_pct": 100.0,
+            "posicion_espana_pct": 86.67
+          }
+        }
+      }
+    },
+    {
       "id": "estudios_superiores",
+      "tema": {
+        "id": "salud_educacion",
+        "nombre": {
+          "es": "Salud y educación",
+          "eu": "Osasuna eta hezkuntza"
+        }
+      },
       "nombre": {
         "es": "Población de 25 a 64 años con estudios superiores",
         "eu": "Goi-mailako ikasketak dituzten 25-64 urteko biztanleak"
@@ -917,75 +1112,192 @@
       }
     },
     {
-      "id": "riesgo_pobreza",
+      "id": "poblacion",
+      "tema": {
+        "id": "poblacion",
+        "nombre": {
+          "es": "Población",
+          "eu": "Biztanleria"
+        }
+      },
       "nombre": {
-        "es": "Población en riesgo de pobreza o exclusión social (AROPE)",
-        "eu": "Pobrezia edo gizarte-bazterketa arriskuan dauden biztanleak (AROPE)"
+        "es": "Población",
+        "eu": "Biztanleria"
       },
       "unidad": {
-        "es": "% de la población",
-        "eu": "biztanleriaren %"
+        "es": "habitantes",
+        "eu": "biztanle"
       },
       "unidad_original": {
-        "es": "% de la población",
-        "eu": "biztanleriaren %"
+        "es": "habitantes",
+        "eu": "biztanle"
       },
-      "sentido": "menos_es_mejor",
-      "decimales": 1,
+      "sentido": "neutral",
+      "decimales": 0,
       "metodo_ajuste": "ninguno",
-      "valor_original": 14.7,
+      "valor_original": 2242343.0,
       "universos": {
-        "ue27": {
+        "mundo": {
           "completo": {
             "anio": 2025,
             "anio_paises": 2025,
             "sustitutos_paises": 0,
-            "valor": 14.7,
-            "puesto": 2,
-            "total": 28,
+            "valor": 2242343.0,
+            "puesto": 148,
+            "total": 218,
             "espana": {
-              "valor": 25.7,
-              "puesto": 24
+              "valor": 49355143.0,
+              "puesto": 32
             },
             "anterior": {
-              "iso3": "CZE",
-              "valor": 11.5
+              "iso3": "GNB",
+              "valor": 2249515.0
             },
             "siguiente": {
-              "iso3": "POL",
-              "valor": 15.0
+              "iso3": "SVN",
+              "valor": 2130986.0
             },
             "empatados": [],
-            "porcentaje_por_detras": 96,
-            "posicion_pct": 96.3,
-            "posicion_espana_pct": 14.81
+            "porcentaje_por_detras": 32,
+            "posicion_pct": 32.26,
+            "posicion_espana_pct": 85.71
           },
           "tamano_parecido": {
             "anio": 2025,
             "anio_paises": 2025,
             "sustitutos_paises": 0,
-            "valor": 14.7,
-            "puesto": 1,
-            "total": 15,
+            "valor": 2242343.0,
+            "puesto": 54,
+            "total": 67,
             "espana": {
-              "valor": 25.7,
-              "puesto": 13
+              "valor": 49355143.0,
+              "puesto": 1
             },
-            "anterior": null,
+            "anterior": {
+              "iso3": "GNB",
+              "valor": 2249515.0
+            },
             "siguiente": {
               "iso3": "SVN",
-              "valor": 15.5
+              "valor": 2130986.0
             },
             "empatados": [],
-            "porcentaje_por_detras": 100,
-            "posicion_pct": 100.0,
-            "posicion_espana_pct": 14.29
+            "porcentaje_por_detras": 20,
+            "posicion_pct": 19.7,
+            "posicion_espana_pct": 100.0
+          }
+        },
+        "ue27": {
+          "completo": {
+            "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
+            "valor": 2242343.0,
+            "puesto": 22,
+            "total": 28,
+            "espana": {
+              "valor": 49355143.0,
+              "puesto": 4
+            },
+            "anterior": {
+              "iso3": "LTU",
+              "valor": 2888774.0
+            },
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 2130986.0
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 22,
+            "posicion_pct": 22.22,
+            "posicion_espana_pct": 88.89
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
+            "valor": 2242343.0,
+            "puesto": 11,
+            "total": 15,
+            "espana": {
+              "valor": 49355143.0,
+              "puesto": 1
+            },
+            "anterior": {
+              "iso3": "LTU",
+              "valor": 2888774.0
+            },
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 2130986.0
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 29,
+            "posicion_pct": 28.57,
+            "posicion_espana_pct": 100.0
+          }
+        },
+        "ocde": {
+          "completo": {
+            "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
+            "valor": 2242343.0,
+            "puesto": 34,
+            "total": 39,
+            "espana": {
+              "valor": 49355143.0,
+              "puesto": 11
+            },
+            "anterior": {
+              "iso3": "LTU",
+              "valor": 2888774.0
+            },
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 2130986.0
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 13,
+            "posicion_pct": 13.16,
+            "posicion_espana_pct": 73.68
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
+            "valor": 2242343.0,
+            "puesto": 13,
+            "total": 16,
+            "espana": {
+              "valor": 49355143.0,
+              "puesto": 1
+            },
+            "anterior": {
+              "iso3": "LTU",
+              "valor": 2888774.0
+            },
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 2130986.0
+            },
+            "empatados": [],
+            "porcentaje_por_detras": 20,
+            "posicion_pct": 20.0,
+            "posicion_espana_pct": 100.0
           }
         }
       }
     },
     {
       "id": "fecundidad",
+      "tema": {
+        "id": "poblacion",
+        "nombre": {
+          "es": "Población",
+          "eu": "Biztanleria"
+        }
+      },
       "nombre": {
         "es": "Hijos por mujer",
         "eu": "Seme-alabak emakumeko"
@@ -1222,248 +1534,6 @@
             ],
             "porcentaje_por_detras": 0,
             "posicion_pct": 0.0,
-            "posicion_espana_pct": 0.0
-          }
-        }
-      }
-    },
-    {
-      "id": "poblacion",
-      "nombre": {
-        "es": "Población",
-        "eu": "Biztanleria"
-      },
-      "unidad": {
-        "es": "habitantes",
-        "eu": "biztanle"
-      },
-      "unidad_original": {
-        "es": "habitantes",
-        "eu": "biztanle"
-      },
-      "sentido": "neutral",
-      "decimales": 0,
-      "metodo_ajuste": "ninguno",
-      "valor_original": 2242343.0,
-      "universos": {
-        "mundo": {
-          "completo": {
-            "anio": 2025,
-            "anio_paises": 2025,
-            "sustitutos_paises": 0,
-            "valor": 2242343.0,
-            "puesto": 148,
-            "total": 218,
-            "espana": {
-              "valor": 49355143.0,
-              "puesto": 32
-            },
-            "anterior": {
-              "iso3": "GNB",
-              "valor": 2249515.0
-            },
-            "siguiente": {
-              "iso3": "SVN",
-              "valor": 2130986.0
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 32,
-            "posicion_pct": 32.26,
-            "posicion_espana_pct": 85.71
-          },
-          "tamano_parecido": {
-            "anio": 2025,
-            "anio_paises": 2025,
-            "sustitutos_paises": 0,
-            "valor": 2242343.0,
-            "puesto": 54,
-            "total": 67,
-            "espana": {
-              "valor": 49355143.0,
-              "puesto": 1
-            },
-            "anterior": {
-              "iso3": "GNB",
-              "valor": 2249515.0
-            },
-            "siguiente": {
-              "iso3": "SVN",
-              "valor": 2130986.0
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 20,
-            "posicion_pct": 19.7,
-            "posicion_espana_pct": 100.0
-          }
-        },
-        "ue27": {
-          "completo": {
-            "anio": 2025,
-            "anio_paises": 2025,
-            "sustitutos_paises": 0,
-            "valor": 2242343.0,
-            "puesto": 22,
-            "total": 28,
-            "espana": {
-              "valor": 49355143.0,
-              "puesto": 4
-            },
-            "anterior": {
-              "iso3": "LTU",
-              "valor": 2888774.0
-            },
-            "siguiente": {
-              "iso3": "SVN",
-              "valor": 2130986.0
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 22,
-            "posicion_pct": 22.22,
-            "posicion_espana_pct": 88.89
-          },
-          "tamano_parecido": {
-            "anio": 2025,
-            "anio_paises": 2025,
-            "sustitutos_paises": 0,
-            "valor": 2242343.0,
-            "puesto": 11,
-            "total": 15,
-            "espana": {
-              "valor": 49355143.0,
-              "puesto": 1
-            },
-            "anterior": {
-              "iso3": "LTU",
-              "valor": 2888774.0
-            },
-            "siguiente": {
-              "iso3": "SVN",
-              "valor": 2130986.0
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 29,
-            "posicion_pct": 28.57,
-            "posicion_espana_pct": 100.0
-          }
-        },
-        "ocde": {
-          "completo": {
-            "anio": 2025,
-            "anio_paises": 2025,
-            "sustitutos_paises": 0,
-            "valor": 2242343.0,
-            "puesto": 34,
-            "total": 39,
-            "espana": {
-              "valor": 49355143.0,
-              "puesto": 11
-            },
-            "anterior": {
-              "iso3": "LTU",
-              "valor": 2888774.0
-            },
-            "siguiente": {
-              "iso3": "SVN",
-              "valor": 2130986.0
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 13,
-            "posicion_pct": 13.16,
-            "posicion_espana_pct": 73.68
-          },
-          "tamano_parecido": {
-            "anio": 2025,
-            "anio_paises": 2025,
-            "sustitutos_paises": 0,
-            "valor": 2242343.0,
-            "puesto": 13,
-            "total": 16,
-            "espana": {
-              "valor": 49355143.0,
-              "puesto": 1
-            },
-            "anterior": {
-              "iso3": "LTU",
-              "valor": 2888774.0
-            },
-            "siguiente": {
-              "iso3": "SVN",
-              "valor": 2130986.0
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 20,
-            "posicion_pct": 20.0,
-            "posicion_espana_pct": 100.0
-          }
-        }
-      }
-    },
-    {
-      "id": "tasa_empleo",
-      "nombre": {
-        "es": "Tasa de empleo (20 a 64 años)",
-        "eu": "Enplegu-tasa (20-64 urte)"
-      },
-      "unidad": {
-        "es": "%",
-        "eu": "%"
-      },
-      "unidad_original": {
-        "es": "%",
-        "eu": "%"
-      },
-      "sentido": "mas_es_mejor",
-      "decimales": 1,
-      "metodo_ajuste": "ninguno",
-      "valor_original": 74.7,
-      "universos": {
-        "ue27": {
-          "completo": {
-            "anio": 2025,
-            "anio_paises": 2025,
-            "sustitutos_paises": 0,
-            "valor": 74.7,
-            "puesto": 21,
-            "total": 28,
-            "espana": {
-              "valor": 72.4,
-              "puesto": 25
-            },
-            "anterior": {
-              "iso3": "FRA",
-              "valor": 75.4
-            },
-            "siguiente": {
-              "iso3": "HRV",
-              "valor": 74.4
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 26,
-            "posicion_pct": 25.93,
-            "posicion_espana_pct": 11.11
-          },
-          "tamano_parecido": {
-            "anio": 2025,
-            "anio_paises": 2025,
-            "sustitutos_paises": 0,
-            "valor": 74.7,
-            "puesto": 13,
-            "total": 15,
-            "espana": {
-              "valor": 72.4,
-              "puesto": 15
-            },
-            "anterior": {
-              "iso3": "FIN",
-              "valor": 76.3
-            },
-            "siguiente": {
-              "iso3": "HRV",
-              "valor": 74.4
-            },
-            "empatados": [],
-            "porcentaje_por_detras": 14,
-            "posicion_pct": 14.29,
             "posicion_espana_pct": 0.0
           }
         }

@@ -9,6 +9,7 @@
 #
 # Campos:
 #   id               identificador estable (se usa en URLs y nombres de fichero)
+#   tema             grupo de la portada: id y nombre es/eu
 #   nombre, unidad   textos es/eu (el euskera debe revisarlo una persona)
 #   nombre_valor     cómo nombrar el valor en la frase ("un IDH", "una tasa de paro")
 #   unidad_frase     unidad que aparece en la frase; vacía si el nombre ya la incluye
@@ -26,6 +27,9 @@ version: 1
 indicadores:
 
   - id: idh
+    tema:
+      id: bienestar
+      nombre: { es: "Bienestar", eu: "Ongizatea" }
     nombre: { es: "Índice de Desarrollo Humano", eu: "Giza Garapenaren Indizea" }
     unidad: { es: "índice (0–1)", eu: "indizea (0–1)" }
     nombre_valor: { es: "un IDH", eu: "GGE bat" }
@@ -61,7 +65,33 @@ indicadores:
           es: "IDH calculado por Eustat con la metodología del PNUD (datos de 2023). Se publica como contraste y no se usa en el cálculo ni en el ranking."
           eu: "PENDIENTE DE TRADUCCIÓN"
 
+  - id: riesgo_pobreza
+    tema:
+      id: bienestar
+      nombre: { es: "Bienestar", eu: "Ongizatea" }
+    nombre: { es: "Población en riesgo de pobreza o exclusión social (AROPE)", eu: "Pobrezia edo gizarte-bazterketa arriskuan dauden biztanleak (AROPE)" }
+    unidad: { es: "% de la población", eu: "biztanleriaren %" }
+    nombre_valor: { es: "una tasa de riesgo de pobreza o exclusión social", eu: "pobrezia edo gizarte-bazterketa arriskuan dagoen biztanle-tasa bat" }
+    sentido: menos_es_mejor
+    decimales: 1
+    regional:
+      fuente: eurostat
+      dataset: ilc_peps11n
+      filtros: { unit: PC }
+    mundial:
+      fuente: eurostat
+      dataset: ilc_peps01n
+      filtros: { unit: PC, age: TOTAL, sex: T }
+      nota: "Indicador europeo: solo universo UE."
+    ajuste: ninguno
+    universos: [ue27]
+    fase: 1
+    verificado: true
+
   - id: pib_pc_ppa
+    tema:
+      id: economia
+      nombre: { es: "Economía e innovación", eu: "Ekonomia eta berrikuntza" }
     nombre: { es: "PIB por habitante (paridad de poder adquisitivo)", eu: "BPG biztanleko (erosahalmen-parekotasuna)" }
     unidad: { es: "dólares internacionales PPA", eu: "nazioarteko dolarrak (EAP)" }
     nombre_valor: { es: "un PIB por habitante", eu: "biztanleko BPG bat" }
@@ -84,25 +114,59 @@ indicadores:
       es: "Valor de Euskadi estimado con el método de ancla nacional: su distancia con España en Eurostat aplicada al dato de España del Banco Mundial."
       eu: "PENDIENTE DE TRADUCCIÓN"
 
-  - id: esperanza_vida
-    nombre: { es: "Esperanza de vida al nacer", eu: "Jaiotzean bizi-itxaropena" }
-    unidad: { es: "años", eu: "urte" }
-    nombre_valor: { es: "una esperanza de vida", eu: "bizi-itxaropen bat" }
+  - id: gasto_id
+    tema:
+      id: economia
+      nombre: { es: "Economía e innovación", eu: "Ekonomia eta berrikuntza" }
+    nombre: { es: "Gasto en I+D sobre el PIB", eu: "I+G gastua BPGaren gainean" }
+    unidad: { es: "% del PIB", eu: "BPGaren %" }
+    nombre_valor: { es: "un gasto en I+D", eu: "I+G gastu bat" }
     sentido: mas_es_mejor
-    decimales: 1
+    decimales: 2
     regional:
       fuente: eurostat
-      dataset: demo_r_mlifexp
-      filtros: { sex: T, age: Y_LT1, unit: YR }
+      dataset: rd_e_gerdreg
+      filtros: { sectperf: TOTAL, unit: PC_GDP }
     mundial:
       fuente: worldbank
-      indicador: SP.DYN.LE00.IN
+      indicador: GB.XPD.RSDV.GD.ZS
     ajuste: ninguno
     universos: [mundo, ue27, ocde]
     fase: 1
     verificado: true
+    advertencias:
+      es: "El año de referencia es 2024, el último con dato de Euskadi. La serie mundial de España termina en 2023: los países usan años sustitutos y el control de coherencia se calcula en 2023, último año común a las dos fuentes."
+      eu: "PENDIENTE DE TRADUCCIÓN"
+
+  - id: tasa_empleo
+    tema:
+      id: trabajo
+      nombre: { es: "Trabajo", eu: "Lana" }
+    nombre: { es: "Tasa de empleo (20 a 64 años)", eu: "Enplegu-tasa (20-64 urte)" }
+    unidad: { es: "%", eu: "%" }
+    nombre_valor: { es: "una tasa de empleo", eu: "enplegu-tasa bat" }
+    sentido: mas_es_mejor
+    decimales: 1
+    regional:
+      fuente: eurostat
+      dataset: lfst_r_lfe2emprt
+      filtros: { sex: T, age: Y20-64, unit: PC }
+    mundial:
+      fuente: eurostat
+      dataset: lfsi_emp_a
+      filtros: { sex: T, age: Y20-64, indic_em: EMP_LFS, unit: PC_POP }
+      nota: "Definición europea (objetivo UE 2030): solo universo UE."
+    ajuste: ninguno
+    universos: [ue27]
+    fase: 1
+    verificado: true
+
+  # ---------- Fase 2 (no implementar en la v1) ----------
 
   - id: tasa_paro
+    tema:
+      id: trabajo
+      nombre: { es: "Trabajo", eu: "Lana" }
     nombre: { es: "Tasa de paro", eu: "Langabezia-tasa" }
     unidad: { es: "% de la población activa", eu: "biztanle aktiboaren %" }
     nombre_valor: { es: "una tasa de paro", eu: "langabezia-tasa bat" }
@@ -125,28 +189,31 @@ indicadores:
       es: "Eurostat mide la población de 15 a 74 años y el Banco Mundial usa una estimación modelizada de la OIT para 15 años o más. El ajuste por diferencia corrige el nivel, pero no la diferencia de población de referencia."
       eu: "PENDIENTE DE TRADUCCIÓN"
 
-  - id: gasto_id
-    nombre: { es: "Gasto en I+D sobre el PIB", eu: "I+G gastua BPGaren gainean" }
-    unidad: { es: "% del PIB", eu: "BPGaren %" }
-    nombre_valor: { es: "un gasto en I+D", eu: "I+G gastu bat" }
+  - id: esperanza_vida
+    tema:
+      id: salud_educacion
+      nombre: { es: "Salud y educación", eu: "Osasuna eta hezkuntza" }
+    nombre: { es: "Esperanza de vida al nacer", eu: "Jaiotzean bizi-itxaropena" }
+    unidad: { es: "años", eu: "urte" }
+    nombre_valor: { es: "una esperanza de vida", eu: "bizi-itxaropen bat" }
     sentido: mas_es_mejor
-    decimales: 2
+    decimales: 1
     regional:
       fuente: eurostat
-      dataset: rd_e_gerdreg
-      filtros: { sectperf: TOTAL, unit: PC_GDP }
+      dataset: demo_r_mlifexp
+      filtros: { sex: T, age: Y_LT1, unit: YR }
     mundial:
       fuente: worldbank
-      indicador: GB.XPD.RSDV.GD.ZS
+      indicador: SP.DYN.LE00.IN
     ajuste: ninguno
     universos: [mundo, ue27, ocde]
     fase: 1
     verificado: true
-    advertencias:
-      es: "El año de referencia es 2024, el último con dato de Euskadi. La serie mundial de España termina en 2023: los países usan años sustitutos y el control de coherencia se calcula en 2023, último año común a las dos fuentes."
-      eu: "PENDIENTE DE TRADUCCIÓN"
 
   - id: estudios_superiores
+    tema:
+      id: salud_educacion
+      nombre: { es: "Salud y educación", eu: "Osasuna eta hezkuntza" }
     nombre: { es: "Población de 25 a 64 años con estudios superiores", eu: "Goi-mailako ikasketak dituzten 25-64 urteko biztanleak" }
     unidad: { es: "%", eu: "%" }
     nombre_valor: { es: "una proporción de población con estudios superiores", eu: "goi-mailako ikasketak dituen biztanle-proportzio bat" }
@@ -166,46 +233,10 @@ indicadores:
     fase: 1
     verificado: true
 
-  - id: riesgo_pobreza
-    nombre: { es: "Población en riesgo de pobreza o exclusión social (AROPE)", eu: "Pobrezia edo gizarte-bazterketa arriskuan dauden biztanleak (AROPE)" }
-    unidad: { es: "% de la población", eu: "biztanleriaren %" }
-    nombre_valor: { es: "una tasa de riesgo de pobreza o exclusión social", eu: "pobrezia edo gizarte-bazterketa arriskuan dagoen biztanle-tasa bat" }
-    sentido: menos_es_mejor
-    decimales: 1
-    regional:
-      fuente: eurostat
-      dataset: ilc_peps11n
-      filtros: { unit: PC }
-    mundial:
-      fuente: eurostat
-      dataset: ilc_peps01n
-      filtros: { unit: PC, age: TOTAL, sex: T }
-      nota: "Indicador europeo: solo universo UE."
-    ajuste: ninguno
-    universos: [ue27]
-    fase: 1
-    verificado: true
-
-  - id: fecundidad
-    nombre: { es: "Hijos por mujer", eu: "Seme-alabak emakumeko" }
-    unidad: { es: "hijos por mujer", eu: "seme-alaba emakumeko" }
-    nombre_valor: { es: "una fecundidad", eu: "emankortasun bat" }
-    sentido: neutral
-    decimales: 1
-    regional:
-      fuente: eurostat
-      dataset: demo_r_find2
-      filtros: { indic_de: TOTFERRT, unit: NR }
-      nota: "Verificado el 2026-12-11: demo_r_find2 con indic_de=TOTFERRT da dato para ES21 y ES."
-    mundial:
-      fuente: worldbank
-      indicador: SP.DYN.TFRT.IN
-    ajuste: ninguno
-    universos: [mundo, ue27, ocde]
-    fase: 1
-    verificado: true
-
   - id: poblacion
+    tema:
+      id: poblacion
+      nombre: { es: "Población", eu: "Biztanleria" }
     nombre: { es: "Población", eu: "Biztanleria" }
     unidad: { es: "habitantes", eu: "biztanle" }
     nombre_valor: { es: "una población", eu: "biztanleria bat" }
@@ -224,27 +255,27 @@ indicadores:
     verificado: true
     coherencia: { aviso: 2, bloqueo: 5 }
 
-  - id: tasa_empleo
-    nombre: { es: "Tasa de empleo (20 a 64 años)", eu: "Enplegu-tasa (20-64 urte)" }
-    unidad: { es: "%", eu: "%" }
-    nombre_valor: { es: "una tasa de empleo", eu: "enplegu-tasa bat" }
-    sentido: mas_es_mejor
+  - id: fecundidad
+    tema:
+      id: poblacion
+      nombre: { es: "Población", eu: "Biztanleria" }
+    nombre: { es: "Hijos por mujer", eu: "Seme-alabak emakumeko" }
+    unidad: { es: "hijos por mujer", eu: "seme-alaba emakumeko" }
+    nombre_valor: { es: "una fecundidad", eu: "emankortasun bat" }
+    sentido: neutral
     decimales: 1
     regional:
       fuente: eurostat
-      dataset: lfst_r_lfe2emprt
-      filtros: { sex: T, age: Y20-64, unit: PC }
+      dataset: demo_r_find2
+      filtros: { indic_de: TOTFERRT, unit: NR }
+      nota: "Verificado el 2026-12-11: demo_r_find2 con indic_de=TOTFERRT da dato para ES21 y ES."
     mundial:
-      fuente: eurostat
-      dataset: lfsi_emp_a
-      filtros: { sex: T, age: Y20-64, indic_em: EMP_LFS, unit: PC_POP }
-      nota: "Definición europea (objetivo UE 2030): solo universo UE."
+      fuente: worldbank
+      indicador: SP.DYN.TFRT.IN
     ajuste: ninguno
-    universos: [ue27]
+    universos: [mundo, ue27, ocde]
     fase: 1
     verificado: true
-
-  # ---------- Fase 2 (no implementar en la v1) ----------
 
   - id: pisa_matematicas
     nombre: { es: "PISA: competencia matemática", eu: "PISA: matematika-gaitasuna" }

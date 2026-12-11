@@ -1,5 +1,12 @@
 {
   "id": "idh",
+  "tema": {
+    "id": "bienestar",
+    "nombre": {
+      "es": "Bienestar",
+      "eu": "Ongizatea"
+    }
+  },
   "nombre": {
     "es": "Índice de Desarrollo Humano",
     "eu": "Giza Garapenaren Indizea"

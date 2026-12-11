@@ -1,5 +1,12 @@
 {
   "id": "riesgo_pobreza",
+  "tema": {
+    "id": "bienestar",
+    "nombre": {
+      "es": "Bienestar",
+      "eu": "Ongizatea"
+    }
+  },
   "nombre": {
     "es": "Población en riesgo de pobreza o exclusión social (AROPE)",
     "eu": "Pobrezia edo gizarte-bazterketa arriskuan dauden biztanleak (AROPE)"

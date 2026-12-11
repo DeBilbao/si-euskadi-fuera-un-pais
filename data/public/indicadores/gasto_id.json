@@ -1,5 +1,12 @@
 {
   "id": "gasto_id",
+  "tema": {
+    "id": "economia",
+    "nombre": {
+      "es": "Economía e innovación",
+      "eu": "Ekonomia eta berrikuntza"
+    }
+  },
   "nombre": {
     "es": "Gasto en I+D sobre el PIB",
     "eu": "I+G gastua BPGaren gainean"

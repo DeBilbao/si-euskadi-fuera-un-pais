@@ -3,6 +3,13 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Portada por temas e iconos Lucide
+
+- **Decisión**: la portada agrupa las tarjetas por tema y el catálogo (`config/indicadores.yaml`) guarda para cada indicador el `tema` con su nombre en castellano y euskera. El orden del catálogo fija el orden de los grupos y de las tarjetas.
+- **Iconos**: se usa la colección libre **Lucide** (https://lucide.dev), licencia **ISC**, en su variante de línea de 24 × 24. Los SVG se copian en línea en `web/src/iconos.ts` para no añadir una dependencia en tiempo de ejecución; no se redibujan. Cada tarjeta muestra el icono de su tema junto al título.
+- **Afecta a**: `config/indicadores.yaml`, `exportar.py`, `datos.ts`, `iconos.ts`, `inicio.ts`, `styles.css`, `i18n` y `data/public/resumen.json`.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Marca propia del proyecto
 
 - **Decisión**: la marca de «Si Euskadi fuera un país» es un **diseño propio del proyecto**, sin licencias de terceros. Los originales viven en `web/src/marca/`; no se redibujan ni se modifican. `logo-marca-cabecera.svg` se usa en la cabecera junto al nombre en HTML, con «Euskadi» en `#0E5A3A` y peso 700.

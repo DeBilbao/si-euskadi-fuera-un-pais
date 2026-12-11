@@ -1,5 +1,12 @@
 {
   "id": "tasa_paro",
+  "tema": {
+    "id": "trabajo",
+    "nombre": {
+      "es": "Trabajo",
+      "eu": "Lana"
+    }
+  },
   "nombre": {
     "es": "Tasa de paro",
     "eu": "Langabezia-tasa"

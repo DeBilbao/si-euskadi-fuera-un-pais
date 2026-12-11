@@ -215,12 +215,22 @@ class ContrasteModel(BaseModel):
     nota: Texto
 
 
+class TemaModel(BaseModel):
+    """Tema de portada al que pertenece un indicador."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    nombre: Texto
+
+
 class IndicadorModel(BaseModel):
     """Esquema de `data/public/indicadores/<id>.json` (SPECS §5.5)."""
 
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    tema: TemaModel | None = None
     nombre: Texto
     unidad: Texto
     unidad_frase: Texto
@@ -282,6 +292,7 @@ class ResumenIndicadorModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    tema: TemaModel | None = None
     nombre: Texto
     unidad: Texto
     unidad_original: Texto
@@ -539,6 +550,7 @@ def construir_indicador(
 
     datos = {
         "id": indicador["id"],
+        "tema": indicador.get("tema"),
         "nombre": indicador["nombre"],
         "unidad": indicador["unidad"],
         "unidad_frase": indicador.get("unidad_frase") or indicador["unidad"],
@@ -712,6 +724,7 @@ def construir_resumen(
         entradas.append(
             {
                 "id": modelo.id,
+                "tema": modelo.tema.model_dump() if modelo.tema else None,
                 "nombre": modelo.nombre.model_dump(),
                 "unidad": modelo.unidad.model_dump(),
                 "unidad_original": modelo.euskadi.unidad_original.model_dump(),

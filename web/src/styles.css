@@ -303,10 +303,29 @@ button[data-accion="compartir"] {
   font-weight: 600;
 }
 
+.temas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tema__titulo {
+  margin: 1.25rem 0 0.65rem;
+}
+
 .rejilla {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
   gap: 1rem;
+}
+
+.icono-tema {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.12rem;
+  color: var(--acento);
+  opacity: 0.8;
 }
 
 .tarjeta {
@@ -324,11 +343,18 @@ button[data-accion="compartir"] {
 }
 
 .tarjeta h2 {
+  display: flex;
   flex: 1;
+  gap: 0.4rem;
+  align-items: flex-start;
   min-height: 2.7em;
   margin: 0 0 0.35rem;
   font-size: 1.125rem;
   line-height: 1.25;
+}
+
+.tarjeta h2 a {
+  min-width: 0;
 }
 
 .tarjeta__anio {

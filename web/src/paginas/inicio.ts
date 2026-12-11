@@ -17,6 +17,7 @@ import {
 import { bandera } from "../banderas";
 import { formatearFecha } from "../fechas";
 import { escapar } from "../html";
+import { iconoTema } from "../iconos";
 import { formatear, textos, type Locale } from "../i18n";
 import { type Ruta, urlRuta } from "../router";
 
@@ -268,7 +269,7 @@ function tarjeta(
     })}?universo=${primerUniverso}`;
     return `
       <article class="tarjeta tarjeta--no-disponible">
-        <h2><a href="${escapar(enlace)}">${nombre}</a></h2>
+        <h2>${iconoTema(indicador.tema?.id)}<a href="${escapar(enlace)}">${nombre}</a></h2>
         <p class="estado">${escapar(formatear(t.inicio.disponibleSolo, { universo: disponibles }))}</p>
       </article>
     `;
@@ -290,7 +291,7 @@ function tarjeta(
   return `
     <article class="tarjeta">
       <div class="tarjeta__cabecera">
-        <h2><a href="${escapar(enlaceIndicador(ruta, indicador, estado))}">${nombre}</a></h2>
+        <h2>${iconoTema(indicador.tema?.id)}<a href="${escapar(enlaceIndicador(ruta, indicador, estado))}">${nombre}</a></h2>
         <span class="tarjeta__anio" aria-label="${escapar(anio)}">${valores.anio}</span>
       </div>
       <div class="tarjeta__cifras">
@@ -347,8 +348,28 @@ export function htmlInicio(
         </select>
       </label>`
     : "";
-  const tarjetas = resumen.indicadores
-    .map((indicador) => tarjeta(ruta, indicador, estado, paises, comparacion))
+  const grupos = new Map<string, { id: string; nombre: string; indicadores: ResumenIndicador[] }>();
+  for (const indicador of resumen.indicadores) {
+    const id = indicador.tema?.id ?? "otros";
+    const grupo = grupos.get(id) ?? {
+      id,
+      nombre: indicador.tema?.nombre[ruta.locale] ?? t.inicio.otrosTemas,
+      indicadores: [],
+    };
+    grupo.indicadores.push(indicador);
+    grupos.set(id, grupo);
+  }
+  const tarjetas = [...grupos.values()]
+    .map(
+      (grupo) => `
+        <section class="tema" aria-labelledby="tema-${escapar(grupo.id)}">
+          <h2 class="tema__titulo" id="tema-${escapar(grupo.id)}">${escapar(grupo.nombre)}</h2>
+          <div class="rejilla">${grupo.indicadores
+            .map((indicador) => tarjeta(ruta, indicador, estado, paises, comparacion))
+            .join("")}</div>
+        </section>
+      `,
+    )
     .join("");
 
   return `
@@ -381,7 +402,7 @@ export function htmlInicio(
           : ""
       }
     </p>
-    <div id="rejilla" class="rejilla">${tarjetas}</div>
+    <div id="rejilla" class="temas">${tarjetas}</div>
   `;
 }
 

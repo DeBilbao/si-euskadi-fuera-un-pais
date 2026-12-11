@@ -1,5 +1,12 @@
 {
   "id": "esperanza_vida",
+  "tema": {
+    "id": "salud_educacion",
+    "nombre": {
+      "es": "Salud y educación",
+      "eu": "Osasuna eta hezkuntza"
+    }
+  },
   "nombre": {
     "es": "Esperanza de vida al nacer",
     "eu": "Jaiotzean bizi-itxaropena"

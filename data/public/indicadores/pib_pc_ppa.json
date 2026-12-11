@@ -1,5 +1,12 @@
 {
   "id": "pib_pc_ppa",
+  "tema": {
+    "id": "economia",
+    "nombre": {
+      "es": "Economía e innovación",
+      "eu": "Ekonomia eta berrikuntza"
+    }
+  },
   "nombre": {
     "es": "PIB por habitante (paridad de poder adquisitivo)",
     "eu": "BPG biztanleko (erosahalmen-parekotasuna)"

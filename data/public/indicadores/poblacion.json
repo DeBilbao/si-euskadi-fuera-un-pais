@@ -1,5 +1,12 @@
 {
   "id": "poblacion",
+  "tema": {
+    "id": "poblacion",
+    "nombre": {
+      "es": "Población",
+      "eu": "Biztanleria"
+    }
+  },
   "nombre": {
     "es": "Población",
     "eu": "Biztanleria"

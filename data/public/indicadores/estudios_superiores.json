@@ -1,5 +1,12 @@
 {
   "id": "estudios_superiores",
+  "tema": {
+    "id": "salud_educacion",
+    "nombre": {
+      "es": "Salud y educación",
+      "eu": "Osasuna eta hezkuntza"
+    }
+  },
   "nombre": {
     "es": "Población de 25 a 64 años con estudios superiores",
     "eu": "Goi-mailako ikasketak dituzten 25-64 urteko biztanleak"

@@ -1,5 +1,12 @@
 {
   "id": "fecundidad",
+  "tema": {
+    "id": "poblacion",
+    "nombre": {
+      "es": "Población",
+      "eu": "Biztanleria"
+    }
+  },
   "nombre": {
     "es": "Hijos por mujer",
     "eu": "Seme-alabak emakumeko"
