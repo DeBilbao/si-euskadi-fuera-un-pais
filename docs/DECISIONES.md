@@ -3,6 +3,21 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Euskadi en la tabla larga: código `ES21`
+
+- **Decisión**: en la tabla larga de `transformar.py`, Euskadi se identifica con `ES21` (NUTS 2) en la columna `geo_iso3`, porque no tiene ISO3 propio y usar `ESP` la confundiría con España. La columna `fuente` distingue la serie regional de la mundial cuando España aparece dos veces.
+- **Motivo**: TAREAS fija `geo_iso3` sin prever una región; `ES21` es el código oficial que ya usa el resto del pipeline.
+- **Afecta a**: `transformar.py`, `ranking.py` y `exportar.py` (fase 2).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Huellas SHA-256 de los CSV del SHDI
+
+- **Decisión**: se registran las huellas de los dos ficheros manuales que usa la fase 2, tal como están en `data/raw/gdl/`:
+  - `Subnational HDI Data v10.2.csv` · 13.464.984 bytes · `2013c5b766149873988684acabe72459e1c4525bfac80d17e10bb7bbb9a526d9`
+  - `Subnational HDI Labels v10.2.csv` · 4.832 bytes · `264a30e21a1c82c80e8f51a97d7ebd574762a5b7c2832069ee9bfd697014bdbb`
+- **Motivo**: el SHDI no se descarga desde el pipeline, así que no queda registrado en `data/raw/manifest.json`. Estas huellas hacen comprobable que la ejecución usa exactamente los ficheros acordados.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Vecinos con empate y lista `empatados`
 
 - **Decisión**: en el ranking, «anterior» y «siguiente» son el primer país por delante y por detrás **con un valor distinto** al de Euskadi. Los países que comparten puesto con Euskadi se publican en una lista `empatados` dentro de cada universo (`[{iso3, valor}]`), para que la frase resumen pueda decir «empatada con…». Si no hay vecino con valor distinto, el campo se omite.
