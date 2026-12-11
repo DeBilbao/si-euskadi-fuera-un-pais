@@ -14,7 +14,7 @@
 
 ## Fase 1 — Verificar fuentes
 
-- [ ] Módulo `geo.py`: conversión Eurostat (2 letras, con `EL` para Grecia) ↔ ISO3, y lista de economías del Banco Mundial excluyendo agregados.
+- [x] Módulo `geo.py`: conversión Eurostat (2 letras, con `EL` para Grecia) ↔ ISO3, y lista de economías del Banco Mundial excluyendo agregados.
 - [ ] Cliente Eurostat (`fuentes/eurostat.py`) con lector JSON-stat 2.0 y caché en `data/raw/`.
 - [ ] Cliente Banco Mundial (`fuentes/worldbank.py`) con paginación y caché.
 - [ ] Lector Global Data Lab SHDI (`fuentes/gdl.py`). Si la descarga requiere registro o aceptación de condiciones, **parar y pedirlo a la persona**.
