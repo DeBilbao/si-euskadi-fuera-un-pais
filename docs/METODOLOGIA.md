@@ -80,9 +80,10 @@ España **siempre** aparece en el ranking como un país más. Euskadi se inserta
 
 ## 6. Ranking
 
-- Orden según `sentido`: `mas_es_mejor` (descendente), `menos_es_mejor` (ascendente). Los indicadores `neutral` (población) muestran posición por tamaño sin lenguaje de "mejor/peor".
+- Orden según `sentido`: `mas_es_mejor` (descendente), `menos_es_mejor` (ascendente) y `neutral` (descendente, por tamaño o magnitud, sin lenguaje de "mejor/peor").
 - **Empates**: mismo puesto para valores iguales al nivel de precisión publicado (ranking "1, 2, 2, 4").
-- **Vecinos**: el país inmediatamente por delante y el inmediatamente por detrás de Euskadi.
+- **Vecinos**: el país inmediatamente por delante y el inmediatamente por detrás de Euskadi **con un valor distinto**. Los países que comparten puesto con Euskadi no son vecinos: se publican aparte en la lista `empatados`, para que la frase pueda decir «empatada con…».
+- **Sin vecino**: si Euskadi es la primera o la última del ranking, o todos los demás países están empatados con ella, el vecino correspondiente se omite.
 - Precisión publicada: definida por indicador (`decimales`). El ranking se calcula con el valor redondeado a esa precisión, para que lo que se ve y el puesto coincidan.
 
 ## 7. Lo que no se hace

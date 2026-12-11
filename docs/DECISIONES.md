@@ -3,6 +3,32 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Vecinos con empate y lista `empatados`
+
+- **Decisión**: en el ranking, «anterior» y «siguiente» son el primer país por delante y por detrás **con un valor distinto** al de Euskadi. Los países que comparten puesto con Euskadi se publican en una lista `empatados` dentro de cada universo (`[{iso3, valor}]`), para que la frase resumen pueda decir «empatada con…». Si no hay vecino con valor distinto, el campo se omite.
+- **Motivo**: con empates, el país contiguo en la lista puede tener el mismo valor y la frase «entre X e Y» sería engañosa.
+- **Afecta a**: METODOLOGIA §6, esquema JSON de SPECS §5.5 y `ranking.py` (fase 2).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Orden de los indicadores neutrales
+
+- **Decisión**: `fecundidad` y `poblacion` se ordenan de mayor a menor valor para asignar el puesto, sin lenguaje de mejor o peor. Los empates siguen la regla general de METODOLOGIA §6.
+- **Motivo**: METODOLOGIA §6 dice «posición por tamaño» pero no fija el sentido; el descendente es el habitual en las tablas de población y permite leer la evolución entre años sin invertir el orden.
+- **Afecta a**: `ranking.py` (fase 2).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Etiquetas del SHDI para documentar las columnas
+
+- **Decisión**: se conserva `Subnational HDI Labels v10.2.csv` junto al fichero de datos en `data/raw/gdl/` y se usa solo para documentar el significado de las columnas que lee el pipeline (`isocode3`, `country`, `year`, `gdlcode`, `level`, `region`, `shdi`, `lifexp`, `esch`, `lgnic`, `pop`). El pipeline no lo lee ni lo interpreta como dato.
+- **Motivo**: trazabilidad y comprensión del fichero; el CSV de datos no trae diccionario propio.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Node 20 fijado para la web
+
+- **Decisión**: `web/package.json` declara `engines.node = "20.x"` y `web/.nvmrc` fija `20`, la misma versión que usa la CI. El equipo local tiene Node 26; con `nvm use` dentro de `web/` se cambia a la esperada.
+- **Motivo**: dejar escrita la versión de referencia y evitar diferencias entre local y CI.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Esperanza de vida 2023: la caché da 83,8 para España
 
 - **Comprobado**: `demo_r_mlifexp` (`sex=T`, `age=Y_LT1`, `unit=YR`), con datos actualizados el **2026-12-10**, da para 2023 **ES = 83,8** y **ES21 = 84,5**; para 2024, **ES = 84,0** y **ES21 = 84,7**. La misma consulta en SDMX-CSV devuelve exactamente lo mismo, y la tabla nacional `demo_mlexpec` (`sex=T`, `age=Y_LT1`) también da España **83,8 en 2023** y **84,0 en 2024**.

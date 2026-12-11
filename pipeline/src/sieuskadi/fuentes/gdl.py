@@ -25,6 +25,20 @@ GDLCODE_EUSKADI = "ESPr104"
 
 DIR_GDL = Path(os.environ.get("SIEUSKADI_GDL_DIR", DIR_CRUDO / "gdl"))
 
+# Significado de las columnas que usa el pipeline, según
+# `Subnational HDI Labels v10.2.csv` (se conserva en `data/raw/gdl/` como
+# trazabilidad; el pipeline no lo lee):
+#   isocode3  ISO 3166-1 alfa-3 del país
+#   country   nombre del país
+#   year      año del dato
+#   gdlcode   código de región de Global Data Lab (p. ej. `ESPr104`)
+#   level     nivel de agregación (`National`, `Subnat`, ...)
+#   region    nombre de la región subnacional (`Pais Vasco`)
+#   shdi      Subnational HDI (0–1)
+#   lifexp    esperanza de vida al nacer (años)
+#   esch      años esperados de escolarización
+#   lgnic     logaritmo del INB per cápita (USD 2017 PPA)
+#   pop       población en miles
 COLUMNAS = [
     "isocode3",
     "country",

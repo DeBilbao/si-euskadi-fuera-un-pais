@@ -128,6 +128,7 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
       "puesto": 4,
       "anterior": { "iso3": "CHE", "valor": 84.2 },
       "siguiente": { "iso3": "ESP", "valor": 83.7 },
+      "empatados": [ { "iso3": "FRA", "valor": 84.1 } ],
       "paises": [ { "iso3": "JPN", "valor": 84.7, "anio": 2023, "anio_sustituto": false } ]
     }
   },
