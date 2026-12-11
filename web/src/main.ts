@@ -1,5 +1,6 @@
 import "./styles.css";
-import { type Locale, locales, textos } from "./i18n";
+import { cargarIndicador, cargarManifest } from "./datos";
+import { formatear, type Locale, locales, textos } from "./i18n";
 import { iniciarRouter, parsearRuta, rutaEnIdioma, type Ruta, urlRuta } from "./router";
 
 const app = document.querySelector<HTMLDivElement>("#app");
@@ -69,35 +70,66 @@ function cabecera(ruta: Ruta): string {
   `;
 }
 
-function contenido(ruta: Ruta): { html: string; titulo: string; descripcion: string } {
+interface Pagina {
+  html: string;
+  titulo: string;
+  descripcion: string;
+  tipo: "website" | "article";
+}
+
+async function contenido(ruta: Ruta): Promise<Pagina> {
   const t = textos(ruta.locale);
   if (ruta.tipo === "inicio") {
+    const manifest = await cargarManifest();
+    const lista = manifest.indicadores
+      .map(
+        (indicador) =>
+          `<li><a href="${escapar(urlRuta({ tipo: "indicador", locale: ruta.locale, id: indicador.id }))}">${escapar(indicador.nombre[ruta.locale])}</a></li>`,
+      )
+      .join("");
     return {
       titulo: t.comun.titulo,
       descripcion: t.inicio.descripcion,
+      tipo: "website",
       html: `
         <h1>${escapar(t.inicio.titular)}</h1>
         <p class="subtitulo">${escapar(t.inicio.descripcion)}</p>
-        <p class="estado">${escapar(t.comun.cargando)}</p>
+        <ul class="lista-indicadores">${lista}</ul>
       `,
     };
   }
   if (ruta.tipo === "indicador") {
-    const titulo = `${ruta.id} · ${t.comun.titulo}`;
-    return {
-      titulo,
-      descripcion: t.indicador.metaDescripcion.replace("{nombre}", ruta.id),
-      html: `
-        <p><a href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}">← ${escapar(t.indicador.volver)}</a></p>
-        <h1>${escapar(ruta.id)}</h1>
-        <p class="estado">${escapar(t.indicador.enConstruccion)}</p>
-      `,
-    };
+    try {
+      const indicador = await cargarIndicador(ruta.id);
+      const nombre = indicador.nombre[ruta.locale];
+      return {
+        titulo: `${nombre} · ${t.comun.titulo}`,
+        descripcion: formatear(t.indicador.metaDescripcion, { nombre }),
+        tipo: "article",
+        html: `
+          <p><a href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}">← ${escapar(t.indicador.volver)}</a></p>
+          <h1>${escapar(nombre)}</h1>
+          <p class="subtitulo">${escapar(indicador.unidad[ruta.locale])}</p>
+          <p class="estado">${escapar(t.indicador.enConstruccion)}</p>
+        `,
+      };
+    } catch {
+      return {
+        titulo: `${t.errores.noEncontrado} · ${t.comun.titulo}`,
+        descripcion: t.errores.noEncontrado,
+        tipo: "website",
+        html: `
+          <h1>${escapar(t.errores.noEncontrado)}</h1>
+          <p><a href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}">${escapar(t.errores.volver)}</a></p>
+        `,
+      };
+    }
   }
   if (ruta.tipo === "metodologia") {
     return {
       titulo: `${t.metodologia.titulo} · ${t.comun.titulo}`,
       descripcion: t.metodologia.descripcion,
+      tipo: "website",
       html: `
         <h1>${escapar(t.metodologia.titulo)}</h1>
         <p class="subtitulo">${escapar(t.metodologia.descripcion)}</p>
@@ -108,6 +140,7 @@ function contenido(ruta: Ruta): { html: string; titulo: string; descripcion: str
   return {
     titulo: `${t.errores.noEncontrado} · ${t.comun.titulo}`,
     descripcion: t.errores.noEncontrado,
+    tipo: "website",
     html: `
       <h1>${escapar(t.errores.noEncontrado)}</h1>
       <p><a href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}">${escapar(t.errores.volver)}</a></p>
@@ -115,21 +148,45 @@ function contenido(ruta: Ruta): { html: string; titulo: string; descripcion: str
   };
 }
 
-function render(): void {
-  const ruta = parsearRuta(window.location.pathname);
+function pintar(ruta: Ruta, html: string): void {
   const t = textos(ruta.locale);
-  const pagina = contenido(ruta);
-  actualizarMeta(
-    ruta.locale,
-    pagina.titulo,
-    pagina.descripcion,
-    ruta.tipo === "indicador" ? "article" : "website",
-  );
   raiz.innerHTML = `
     ${cabecera(ruta)}
-    <main>${pagina.html}</main>
+    <main>${html}</main>
     <footer class="pie">${escapar(t.comun.pie)}</footer>
   `;
 }
 
-iniciarRouter(render);
+let token = 0;
+
+async function render(): Promise<void> {
+  const actual = ++token;
+  const ruta = parsearRuta(window.location.pathname);
+  const t = textos(ruta.locale);
+  actualizarMeta(
+    ruta.locale,
+    t.comun.titulo,
+    t.comun.subtitulo,
+    ruta.tipo === "indicador" ? "article" : "website",
+  );
+  pintar(ruta, `<p class="estado" aria-live="polite">${escapar(t.comun.cargando)}</p>`);
+
+  try {
+    const pagina = await contenido(ruta);
+    if (actual !== token) return;
+    actualizarMeta(ruta.locale, pagina.titulo, pagina.descripcion, pagina.tipo);
+    pintar(ruta, pagina.html);
+  } catch {
+    if (actual !== token) return;
+    actualizarMeta(ruta.locale, `${t.comun.error} · ${t.comun.titulo}`, t.comun.error, "website");
+    pintar(
+      ruta,
+      `<h1>${escapar(t.comun.error)}</h1>
+       <p><a href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}">${escapar(t.errores.volver)}</a></p>`,
+    );
+  }
+}
+
+iniciarRouter(() => {
+  void render();
+});

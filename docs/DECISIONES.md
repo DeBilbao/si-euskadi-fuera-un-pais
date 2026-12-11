@@ -3,6 +3,14 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Datos copiados al build, sin duplicarlos en git
+
+- **Decisión**: `web/scripts/copiar-datos.mjs` copia `data/public` a `web/public/data` en `predev` y `prebuild`. `web/public/data` está en `.gitignore` y `.prettierignore`; la única copia versionada es `data/public`.
+- **Motivo**: la web necesita servir los JSON y CSV desde su propio `dist`, pero duplicar los datos en git obligaría a mantener dos versiones. La copia se regenera en cada build.
+- **Comprobado**: `npm run build` genera `dist/data` (24 ficheros) y `vite preview` sirve `manifest.json`, `resumen.json`, `paises.json`, los JSON de indicadores y los CSV.
+- **Afecta a**: `web/package.json`, `web/scripts/copiar-datos.mjs`, `.gitignore` y `web/.prettierignore`.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Rutas con HTML estático por ruta
 
 - **Decisión**: el build genera un HTML por ruta (`/es/`, `/eu/`, metodología y cada indicador) mediante `web/scripts/rutas-html.ts`, con `lang`, título, descripción y metadatos Open Graph. La navegación interna sigue siendo JavaScript con History API y el router propio.

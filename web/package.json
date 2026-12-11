@@ -7,7 +7,10 @@
     "node": "24.x"
   },
   "scripts": {
+    "datos": "node scripts/copiar-datos.mjs",
+    "predev": "node scripts/copiar-datos.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/copiar-datos.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "check": "tsc --noEmit && prettier --check .",
