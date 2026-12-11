@@ -3,6 +3,14 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Global Data Lab: descarga manual y código de Euskadi
+
+- **Decisión**: el SHDI se descarga **a mano** desde la web de Global Data Lab (la descarga anónima devuelve HTTP 403) y se deja en `data/raw/gdl/`. El pipeline no lo descarga ni usa rutas alternativas. Versión usada: **10.2** (13 de mayo de 2026), DOI `https://doi.org/10.34973/qbpx-by38`.
+- **Código de Euskadi**: `ESPr104` («Pais Vasco», nivel `Subnat`); el nivel nacional de España es `ESPt`. Último año del fichero: **2023**. El `gdlcode` y el año se leen del propio CSV, no se escriben a mano.
+- **Motivo**: SPECS §5.1 obliga a parar si una fuente pide registro; la persona responsable ha descargado el fichero y lo ha puesto en la caché.
+- **Pendiente (fase 4)**: comprobar si desde el DOI se puede descargar sin registro para automatizar la actualización mensual.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Lector JSON-stat 2.0 propio
 
 - **Decisión**: el pipeline lee JSON-stat 2.0 con un módulo propio (`pipeline/src/sieuskadi/fuentes/eurostat.py`) en vez de añadir `pyjstat`. Convierte el vector plano a tabla larga, conserva las marcas de estado (`p`, `e`, `b`) y trata los huecos como ausencia de dato.
