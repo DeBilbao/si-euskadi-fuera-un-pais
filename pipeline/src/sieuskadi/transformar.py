@@ -18,6 +18,7 @@ este paso, para que no puedan colarse en un ranking.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Any
 
 import pandas as pd
@@ -29,6 +30,18 @@ COLUMNAS = ["geo_iso3", "anio", "valor", "estado", "fuente"]
 
 GEO_EUSKADI = "ES21"
 FUENTE_GDL = "gdl:shdi"
+
+
+def etiqueta_fuente(fuente: Mapping[str, Any]) -> str:
+    """Etiqueta estable de una fuente, la misma que usa la tabla larga."""
+    nombre = fuente.get("fuente")
+    if nombre == "eurostat":
+        return f"eurostat:{fuente['dataset']}"
+    if nombre == "worldbank":
+        return f"worldbank:{fuente['indicador']}"
+    if nombre in {"gdl", "globaldatalab_shdi"}:
+        return FUENTE_GDL
+    raise ValueError(f"Fuente {nombre!r} no soportada")
 
 
 def _agregar(
@@ -60,7 +73,7 @@ def _eurostat(
     filtros: dict[str, Any] = dict(fuente.get("filtros") or {})
     filtros["geo"] = geos
     datos = eurostat.consulta(fuente["dataset"], filtros, refrescar=refrescar)
-    etiqueta = f"eurostat:{fuente['dataset']}"
+    etiqueta = etiqueta_fuente(fuente)
     filas: list[dict[str, object]] = []
     for fila in eurostat.filas(datos):
         codigo = str(fila["geo"])
@@ -119,7 +132,7 @@ def _gdl_mundial(fuente: dict[str, Any], *, refrescar: bool) -> list[dict[str, o
 
 def _worldbank(fuente: dict[str, Any], *, refrescar: bool) -> list[dict[str, object]]:
     """Serie mundial del Banco Mundial, sin agregados (METODOLOGIA §5)."""
-    etiqueta = f"worldbank:{fuente['indicador']}"
+    etiqueta = etiqueta_fuente(fuente)
     paises = worldbank.metadatos_paises(refrescar=refrescar)
     filas: list[dict[str, object]] = []
     for fila in worldbank.serie(fuente["indicador"], refrescar=refrescar):

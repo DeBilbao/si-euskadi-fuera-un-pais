@@ -3,6 +3,27 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Año de referencia también con ajuste `ninguno`
+
+- **Decisión**: el año de referencia es el último año común a Euskadi, España regional y España mundial **para todos los métodos**, no solo para `ratio` y `diferencia`. Si la fuente mundial no llega al último año de Euskadi, se retrocede a ese año común.
+- **Motivo**: evita que, cuando la fuente mundial va por detrás, todos los países entren como año sustituto y se comparen años distintos. Es el caso de `gasto_id`, ya decidido en la fase 1: Euskadi llega a 2024, pero la serie mundial de España solo a 2023, así que el ranking se hace a 2023.
+- **Afecta a**: METODOLOGIA §3.5 y `ranking.py` (fase 2).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Redondeo del ranking: mitad hacia arriba
+
+- **Decisión**: los valores se redondean a los `decimales` publicados con `ROUND_HALF_UP` antes de ordenar y asignar puestos, tanto para Euskadi como para los países.
+- **Motivo**: el redondeo bancario de Python puede dar un resultado distinto al esperado en los empates; la mitad hacia arriba es la convención habitual y deja el puesto reproducible.
+- **Afecta a**: `ranking.py` y `exportar.py` (fase 2).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Filtro de tamaño parecido: España y Euskadi siempre
+
+- **Decisión**: el filtro de 1 a 10 millones de habitantes se aplica a los países del universo, pero **España y Euskadi se mantienen siempre** como referencias. Los países sin dato de población en el año de referencia quedan fuera del filtro.
+- **Motivo**: METODOLOGIA §5 dice que España siempre aparece en el ranking; Euskadi es el sujeto de la comparación. Sin ellos, el filtro dejaría la página sin referencia.
+- **Afecta a**: `ranking.py` (fase 2).
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Contraste del IDH con Eustat
 
 - **Decisión**: se mantiene **Global Data Lab (SHDI)** como fuente principal del `idh`. Se añade un contraste informativo con **Eustat**: **0,948** para Euskadi en 2023 (**puesto 12**), frente al **0,947** del SHDI. El dato se guarda en `config/indicadores.yaml` (`contrastes`) con enlace a la nota del 27/05/2025 y se exportará en el JSON del indicador; no entra en el cálculo ni en el ranking.

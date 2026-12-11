@@ -1,0 +1,359 @@
+"""Pruebas del ranking por universos (METODOLOGIA §3, §5 y §6)."""
+
+from typing import Any
+
+import pandas as pd
+import pytest
+
+from sieuskadi import ranking
+
+REGIONAL = "eurostat:regional"
+MUNDIAL = "worldbank:W"
+
+UNIVERSOS = {
+    "ue27": ["ESP", "FRA", "DEU", "ITA", "PRT", "IRL", "SVN", "MLT", "CZE"],
+    "ocde": ["ESP", "FRA", "DEU", "USA"],
+    "tamano_parecido": {"poblacion_min": 1_000_000, "poblacion_max": 10_000_000},
+}
+
+
+def _fila(geo: str, anio: int, valor: float, fuente: str) -> dict[str, Any]:
+    return {
+        "geo_iso3": geo,
+        "anio": anio,
+        "valor": valor,
+        "estado": None,
+        "fuente": fuente,
+    }
+
+
+def _tabla(filas: list[dict[str, Any]]) -> pd.DataFrame:
+    return pd.DataFrame(filas, columns=["geo_iso3", "anio", "valor", "estado", "fuente"])
+
+
+def _indicador(**cambios: Any) -> dict[str, Any]:
+    base: dict[str, Any] = {
+        "id": "prueba",
+        "sentido": "mas_es_mejor",
+        "decimales": 1,
+        "ajuste": "ninguno",
+        "universos": ["mundo"],
+        "regional": {"fuente": "eurostat", "dataset": "regional"},
+        "mundial": {"fuente": "worldbank", "indicador": "W"},
+    }
+    base.update(cambios)
+    return base
+
+
+def test_anio_referencia_usa_el_ultimo_anio_comun() -> None:
+    tabla = _tabla(
+        [
+            _fila("ES21", 2023, 84.7, REGIONAL),
+            _fila("ES21", 2024, 84.9, REGIONAL),
+            _fila("ESP", 2023, 84.0, REGIONAL),
+            _fila("ESP", 2024, 84.2, REGIONAL),
+            _fila("ESP", 2023, 83.9, MUNDIAL),
+        ]
+    )
+    assert ranking.anio_referencia(_indicador(), tabla) == 2023
+
+
+def test_anio_referencia_sin_anio_comun_falla() -> None:
+    tabla = _tabla(
+        [
+            _fila("ES21", 2024, 1.0, REGIONAL),
+            _fila("ESP", 2024, 1.0, REGIONAL),
+            _fila("ESP", 2023, 1.0, MUNDIAL),
+        ]
+    )
+    with pytest.raises(ValueError, match="no hay ningún año común"):
+        ranking.anio_referencia(_indicador(), tabla)
+
+
+def test_ranking_mas_es_mejor_con_empates_y_vecinos() -> None:
+    tabla = _tabla(
+        [
+            _fila("ES21", 2023, 84.7, REGIONAL),
+            _fila("ESP", 2023, 84.0, REGIONAL),
+            _fila("ESP", 2023, 84.0, MUNDIAL),
+            _fila("FRA", 2023, 85.0, MUNDIAL),
+            _fila("DEU", 2023, 84.7, MUNDIAL),
+            _fila("ITA", 2023, 83.0, MUNDIAL),
+            _fila("PRT", 2023, 84.0, MUNDIAL),
+        ]
+    )
+    resultado = ranking.construir_universo(
+        _indicador(),
+        tabla,
+        universo="mundo",
+        paises_mundo={"ESP", "FRA", "DEU", "ITA", "PRT"},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+
+    assert resultado.anio == 2023
+    assert resultado.total == 6
+    assert resultado.puesto == 2
+    assert [pais.iso3 for pais in resultado.paises] == [
+        "FRA",
+        "DEU",
+        "ES21",
+        "ESP",
+        "PRT",
+        "ITA",
+    ]
+    assert resultado.empatados == [ranking.Vecino(iso3="DEU", valor=84.7)]
+    assert resultado.anterior == ranking.Vecino(iso3="FRA", valor=85.0)
+    assert resultado.siguiente == ranking.Vecino(iso3="ESP", valor=84.0)
+    assert resultado.ajuste.metodo == "ninguno"
+    assert resultado.ajuste.valor_original == 84.7
+
+
+def test_ranking_menos_es_mejor() -> None:
+    tabla = _tabla(
+        [
+            _fila("ES21", 2025, 7.3, REGIONAL),
+            _fila("ESP", 2025, 10.5, REGIONAL),
+            _fila("ESP", 2025, 10.5, MUNDIAL),
+            _fila("CZE", 2025, 2.6, MUNDIAL),
+            _fila("DEU", 2025, 3.4, MUNDIAL),
+            _fila("ITA", 2025, 6.0, MUNDIAL),
+            _fila("PRT", 2025, 6.5, MUNDIAL),
+            _fila("FRA", 2025, 7.3, MUNDIAL),
+        ]
+    )
+    resultado = ranking.construir_universo(
+        _indicador(sentido="menos_es_mejor"),
+        tabla,
+        universo="mundo",
+        paises_mundo={"ESP", "CZE", "DEU", "ITA", "PRT", "FRA"},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+
+    assert [pais.iso3 for pais in resultado.paises] == [
+        "CZE",
+        "DEU",
+        "ITA",
+        "PRT",
+        "ES21",
+        "FRA",
+        "ESP",
+    ]
+    assert resultado.puesto == 5
+    assert resultado.empatados == [ranking.Vecino(iso3="FRA", valor=7.3)]
+    assert resultado.anterior == ranking.Vecino(iso3="PRT", valor=6.5)
+    assert resultado.siguiente == ranking.Vecino(iso3="ESP", valor=10.5)
+
+
+def test_ranking_neutral_ordena_descendente() -> None:
+    tabla = _tabla(
+        [
+            _fila("ES21", 2025, 2.2, REGIONAL),
+            _fila("ESP", 2025, 48.0, REGIONAL),
+            _fila("ESP", 2025, 48.0, MUNDIAL),
+            _fila("FRA", 2025, 68.0, MUNDIAL),
+            _fila("PRT", 2025, 10.4, MUNDIAL),
+            _fila("IRL", 2025, 5.3, MUNDIAL),
+        ]
+    )
+    resultado = ranking.construir_universo(
+        _indicador(sentido="neutral"),
+        tabla,
+        universo="mundo",
+        paises_mundo={"ESP", "FRA", "PRT", "IRL"},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+
+    valores = [pais.valor for pais in resultado.paises]
+    assert valores == sorted(valores, reverse=True)
+    assert resultado.puesto == 5
+
+
+def test_anio_sustituto_hasta_dos_anios() -> None:
+    tabla = _tabla(
+        [
+            _fila("ES21", 2023, 10.0, REGIONAL),
+            _fila("ESP", 2023, 10.0, REGIONAL),
+            _fila("ESP", 2023, 10.0, MUNDIAL),
+            _fila("FRA", 2023, 12.0, MUNDIAL),
+            _fila("DEU", 2021, 11.0, MUNDIAL),
+            _fila("ITA", 2020, 9.0, MUNDIAL),
+        ]
+    )
+    resultado = ranking.construir_universo(
+        _indicador(),
+        tabla,
+        universo="mundo",
+        paises_mundo={"ESP", "FRA", "DEU", "ITA"},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+
+    por_pais = {pais.iso3: pais for pais in resultado.paises}
+    assert "ITA" not in por_pais
+    assert por_pais["DEU"].anio == 2021
+    assert por_pais["DEU"].anio_sustituto is True
+    assert por_pais["FRA"].anio == 2023
+    assert por_pais["FRA"].anio_sustituto is False
+
+
+def test_universo_ue27_filtra_paises_de_fuera() -> None:
+    tabla = _tabla(
+        [
+            _fila("ES21", 2023, 10.0, REGIONAL),
+            _fila("ESP", 2023, 10.0, REGIONAL),
+            _fila("ESP", 2023, 10.0, MUNDIAL),
+            _fila("FRA", 2023, 11.0, MUNDIAL),
+            _fila("DEU", 2023, 9.0, MUNDIAL),
+            _fila("USA", 2023, 12.0, MUNDIAL),
+        ]
+    )
+    resultado = ranking.construir_universo(
+        _indicador(universos=["ue27"]),
+        tabla,
+        universo="ue27",
+        paises_mundo={"ESP", "FRA", "DEU", "USA"},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+
+    assert {pais.iso3 for pais in resultado.paises} == {"ESP", "FRA", "DEU", "ES21"}
+
+
+def test_filtro_tamano_parecido_mantiene_espana_y_euskadi() -> None:
+    tabla = _tabla(
+        [
+            _fila("ES21", 2023, 2.2, REGIONAL),
+            _fila("ESP", 2023, 48.0, REGIONAL),
+            _fila("ESP", 2023, 48.0, MUNDIAL),
+            _fila("FRA", 2023, 68.0, MUNDIAL),
+            _fila("PRT", 2023, 10.4, MUNDIAL),
+            _fila("IRL", 2023, 5.3, MUNDIAL),
+            _fila("SVN", 2023, 2.1, MUNDIAL),
+            _fila("MLT", 2023, 0.5, MUNDIAL),
+        ]
+    )
+    poblacion = {
+        2023: {
+            "ESP": 48_000_000,
+            "FRA": 68_000_000,
+            "PRT": 10_400_000,
+            "IRL": 5_300_000,
+            "SVN": 2_100_000,
+            "MLT": 500_000,
+        }
+    }
+    resultado = ranking.construir_universo(
+        _indicador(universos=["ue27"]),
+        tabla,
+        universo="ue27",
+        paises_mundo={"ESP", "FRA", "PRT", "IRL", "SVN", "MLT"},
+        config_universos=UNIVERSOS,
+        poblacion=poblacion,
+        tamano_parecido=True,
+    )
+
+    assert {pais.iso3 for pais in resultado.paises} == {"ESP", "IRL", "SVN", "ES21"}
+
+
+def test_ajuste_ratio_en_el_ranking() -> None:
+    tabla = _tabla(
+        [
+            _fila("ES21", 2024, 125.0, REGIONAL),
+            _fila("ESP", 2024, 100.0, REGIONAL),
+            _fila("ESP", 2024, 50_000.0, MUNDIAL),
+            _fila("FRA", 2024, 60_000.0, MUNDIAL),
+            _fila("DEU", 2024, 70_000.0, MUNDIAL),
+        ]
+    )
+    resultado = ranking.construir_universo(
+        _indicador(ajuste="ratio", decimales=0),
+        tabla,
+        universo="mundo",
+        paises_mundo={"ESP", "FRA", "DEU"},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+
+    assert resultado.ajuste.metodo == "ratio"
+    assert resultado.ajuste.valor == pytest.approx(62_500.0)
+    assert resultado.ajuste.valor_original == 125.0
+    assert resultado.ajuste.espana_regional == 100.0
+    assert resultado.ajuste.espana_mundial == 50_000.0
+    assert resultado.puesto == 2
+    assert resultado.anterior == ranking.Vecino(iso3="DEU", valor=70_000.0)
+    assert resultado.siguiente == ranking.Vecino(iso3="FRA", valor=60_000.0)
+
+
+def test_ajuste_diferencia_en_el_ranking() -> None:
+    tabla = _tabla(
+        [
+            _fila("ES21", 2025, 7.3, REGIONAL),
+            _fila("ESP", 2025, 10.5, REGIONAL),
+            _fila("ESP", 2025, 12.0, MUNDIAL),
+            _fila("FRA", 2025, 8.0, MUNDIAL),
+            _fila("DEU", 2025, 10.0, MUNDIAL),
+        ]
+    )
+    resultado = ranking.construir_universo(
+        _indicador(ajuste="diferencia", sentido="menos_es_mejor"),
+        tabla,
+        universo="mundo",
+        paises_mundo={"ESP", "FRA", "DEU"},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+
+    assert resultado.ajuste.metodo == "diferencia"
+    assert resultado.ajuste.valor == pytest.approx(8.8)
+    assert resultado.ajuste.valor_original == 7.3
+    assert resultado.puesto == 2
+    assert resultado.anterior == ranking.Vecino(iso3="FRA", valor=8.0)
+    assert resultado.siguiente == ranking.Vecino(iso3="DEU", valor=10.0)
+
+
+def test_sin_dato_de_euskadi_falla() -> None:
+    tabla = _tabla(
+        [
+            _fila("ESP", 2023, 10.0, REGIONAL),
+            _fila("ESP", 2023, 10.0, MUNDIAL),
+        ]
+    )
+    with pytest.raises(ValueError, match="no hay ningún año común"):
+        ranking.construir_universo(
+            _indicador(),
+            tabla,
+            universo="mundo",
+            paises_mundo={"ESP"},
+            config_universos=UNIVERSOS,
+            poblacion={},
+        )
+
+
+def test_universo_desconocido_falla() -> None:
+    tabla = _tabla(
+        [
+            _fila("ES21", 2023, 10.0, REGIONAL),
+            _fila("ESP", 2023, 10.0, REGIONAL),
+            _fila("ESP", 2023, 10.0, MUNDIAL),
+        ]
+    )
+    with pytest.raises(ValueError, match="Universo desconocido"):
+        ranking.construir_universo(
+            _indicador(),
+            tabla,
+            universo="planeta",
+            paises_mundo={"ESP"},
+            config_universos=UNIVERSOS,
+            poblacion={},
+        )
+
+
+@pytest.mark.parametrize(
+    ("valor", "esperado"),
+    [(1.25, 1.3), (1.15, 1.2), (1.24, 1.2)],
+)
+def test_redondeo_mitad_hacia_arriba(valor: float, esperado: float) -> None:
+    assert ranking._redondear(valor, 1) == esperado

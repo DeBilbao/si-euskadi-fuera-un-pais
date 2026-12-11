@@ -47,7 +47,7 @@ El ancla nacional supone que la diferencia entre Euskadi y España es la misma e
 2. Para el ranking, cada país usa su dato de ese mismo año.
 3. Si a un país le falta ese año, se usa su dato de **hasta dos años antes** y se marca `anio_sustituto: true` (se muestra con un símbolo en el gráfico).
 4. Si tampoco hay dato, el país queda fuera de ese ranking. El total `M` del "puesto N de M" cuenta solo los países incluidos.
-5. Con ajuste `ratio` o `diferencia`, el dato de España en la fuente mundial debe ser del **mismo año** que el de referencia. Si no existe, se usa el último año común a las tres series (Euskadi, España regional, España mundial) y ese año pasa a ser el de referencia.
+5. El dato de España en la fuente mundial debe ser del **mismo año** que el de referencia, también con ajuste `ninguno`, porque el control de coherencia y la comparación con los países se hacen a ese año. Si no existe, se usa el último año común a las tres series (Euskadi, España regional, España mundial) y ese año pasa a ser el de referencia.
 
 ## 4. Control de coherencia
 
