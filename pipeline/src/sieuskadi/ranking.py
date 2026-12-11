@@ -100,30 +100,32 @@ def _valor_en(tabla: pd.DataFrame, geo: str, fuente: str, anio: int) -> float | 
 
 
 def anios_comparables(indicador: dict[str, Any], tabla: pd.DataFrame) -> list[int]:
-    """Años con dato de Euskadi, España regional y España mundial."""
+    """Años utilizables para el ranking.
+
+    Con ajuste `ninguno` basta con que haya dato de Euskadi. Con `ratio` o
+    `diferencia` se exige además que España tenga dato regional y mundial en el
+    mismo año, porque el ajuste usa las dos series (METODOLOGIA §3.5).
+    """
     regional = etiqueta_fuente(indicador["regional"])
-    mundial = etiqueta_fuente(indicador["mundial"])
-    comunes = (
-        _anios(tabla, GEO_EUSKADI, regional)
-        & _anios(tabla, GEO_ESPANA, regional)
-        & _anios(tabla, GEO_ESPANA, mundial)
-    )
-    return sorted(comunes)
+    anios_euskadi = _anios(tabla, GEO_EUSKADI, regional)
+    if indicador.get("ajuste", "ninguno") in {"ratio", "diferencia"}:
+        mundial = etiqueta_fuente(indicador["mundial"])
+        anios_euskadi = (
+            anios_euskadi & _anios(tabla, GEO_ESPANA, regional) & _anios(tabla, GEO_ESPANA, mundial)
+        )
+    return sorted(anios_euskadi)
 
 
 def anio_referencia(indicador: dict[str, Any], tabla: pd.DataFrame) -> int:
-    """Último año con dato de Euskadi, España regional y España mundial.
-
-    Se exige también con ajuste `ninguno`: si la fuente mundial va por detrás,
-    se usa el último año común en vez de marcar a todos los países como
-    sustitutos (caso de `gasto_id`, decidido en la fase 1).
-    """
+    """Último año de Euskadi o, con ratio/diferencia, último año común."""
     anios = anios_comparables(indicador, tabla)
     if not anios:
-        raise ValueError(
-            f"{indicador['id']}: no hay ningún año común a Euskadi, España regional "
-            "y España mundial"
-        )
+        if indicador.get("ajuste", "ninguno") in {"ratio", "diferencia"}:
+            raise ValueError(
+                f"{indicador['id']}: no hay ningún año común a Euskadi, España regional "
+                "y España mundial"
+            )
+        raise ValueError(f"{indicador['id']}: no hay ningún año con dato de Euskadi")
     return anios[-1]
 
 

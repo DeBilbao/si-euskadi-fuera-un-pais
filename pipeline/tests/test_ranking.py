@@ -45,7 +45,7 @@ def _indicador(**cambios: Any) -> dict[str, Any]:
     return base
 
 
-def test_anio_referencia_usa_el_ultimo_anio_comun() -> None:
+def test_anio_referencia_con_ninguno_usa_el_ultimo_de_euskadi() -> None:
     tabla = _tabla(
         [
             _fila("ES21", 2023, 84.7, REGIONAL),
@@ -55,10 +55,23 @@ def test_anio_referencia_usa_el_ultimo_anio_comun() -> None:
             _fila("ESP", 2023, 83.9, MUNDIAL),
         ]
     )
-    assert ranking.anio_referencia(_indicador(), tabla) == 2023
+    assert ranking.anio_referencia(_indicador(), tabla) == 2024
 
 
-def test_anio_referencia_sin_anio_comun_falla() -> None:
+def test_anio_referencia_con_ratio_usa_el_ultimo_anio_comun() -> None:
+    tabla = _tabla(
+        [
+            _fila("ES21", 2023, 84.7, REGIONAL),
+            _fila("ES21", 2024, 84.9, REGIONAL),
+            _fila("ESP", 2023, 84.0, REGIONAL),
+            _fila("ESP", 2024, 84.2, REGIONAL),
+            _fila("ESP", 2023, 83.9, MUNDIAL),
+        ]
+    )
+    assert ranking.anio_referencia(_indicador(ajuste="ratio"), tabla) == 2023
+
+
+def test_anio_referencia_con_ratio_sin_anio_comun_falla() -> None:
     tabla = _tabla(
         [
             _fila("ES21", 2024, 1.0, REGIONAL),
@@ -67,7 +80,7 @@ def test_anio_referencia_sin_anio_comun_falla() -> None:
         ]
     )
     with pytest.raises(ValueError, match="no hay ningún año común"):
-        ranking.anio_referencia(_indicador(), tabla)
+        ranking.anio_referencia(_indicador(ajuste="ratio"), tabla)
 
 
 def test_ranking_mas_es_mejor_con_empates_y_vecinos() -> None:
@@ -93,6 +106,8 @@ def test_ranking_mas_es_mejor_con_empates_y_vecinos() -> None:
 
     assert resultado.anio == 2023
     assert resultado.total == 6
+    assert resultado.total == len(resultado.paises)
+    assert sum(pais.es_euskadi for pais in resultado.paises) == 1
     assert resultado.puesto == 2
     assert [pais.iso3 for pais in resultado.paises] == [
         "FRA",
@@ -324,7 +339,7 @@ def test_sin_dato_de_euskadi_falla() -> None:
             _fila("ESP", 2023, 10.0, MUNDIAL),
         ]
     )
-    with pytest.raises(ValueError, match="no hay ningún año común"):
+    with pytest.raises(ValueError, match="no hay ningún año con dato de Euskadi"):
         ranking.construir_universo(
             _indicador(),
             tabla,
@@ -461,7 +476,7 @@ def test_serie_puesto_solo_usa_anios_comparables() -> None:
     for anio in range(2018, 2023):
         filas.append(_fila("ESP", anio, 9.0, MUNDIAL))
     puntos = ranking.serie_puesto(
-        _indicador(),
+        _indicador(ajuste="ratio"),
         _tabla(filas),
         paises_mundo={"ESP"},
         config_universos=UNIVERSOS,

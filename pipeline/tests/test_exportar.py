@@ -90,6 +90,8 @@ def test_construir_indicador_valida_el_esquema() -> None:
     assert modelo.control_coherencia.estado == "ok"
     assert modelo.universos["mundo"].puesto == 2
     assert modelo.universos["mundo"].total == 5
+    assert modelo.universos["mundo"].total == len(modelo.universos["mundo"].paises)
+    assert sum(pais.es_euskadi for pais in modelo.universos["mundo"].paises) == 1
     assert modelo.universos["mundo"].anterior.iso3 == "FRA"
     assert modelo.universos["mundo"].siguiente.iso3 == "ESP"
     assert [vecino.iso3 for vecino in modelo.universos["mundo"].empatados] == ["DEU"]

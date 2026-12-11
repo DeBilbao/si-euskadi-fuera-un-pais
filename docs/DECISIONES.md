@@ -3,6 +3,27 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Año de referencia de `gasto_id`: se aplica la regla de §3.5
+
+- **Corrección**: la entrada «Año de referencia también con ajuste `ninguno`» extendía §3.5 a todos los métodos. No era lo que dice la metodología. Se revierte: con ajuste `ninguno`, el año de referencia es el **último año de Euskadi** (2024 para `gasto_id`) y los países usan años sustitutos si hace falta.
+- **Comparación de las dos opciones** (mundo / UE-27 / OCDE, con Euskadi incluida en el total):
+
+  | Opción | Mundo | Sustitutos mundo | UE-27 | Sustitutos UE-27 | OCDE | Sustitutos OCDE | Puesto |
+  | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+  | 2024 (regla actual) | 99 | 68 | 28 | 27 | 37 | 34 | 16 / 7 / 14 |
+  | 2023 (año común) | 103 | 18 | 28 | 0 | 38 | 2 | 16 / 7 / 14 |
+
+- **Decisión**: se aplica la regla tal como está (2024). La opción 2023 daría más países y menos sustitutos, pero exigiría un cambio de método y usaría un dato anterior de Euskadi sin alterar el puesto. No se adopta.
+- **Afecta a**: METODOLOGIA §3.5, `ranking.py` y el JSON de `gasto_id`.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Kosovo: GDL `XKO` se traduce a ISO3 `XKX`
+
+- **Decisión**: en `transformar.py`, el código `XKO` del SHDI se traduce a `XKX` mediante `geo.gdl_a_iso3`. Es el único código nacional del SHDI que no coincide con el ISO3 del Banco Mundial.
+- **Motivo**: el universo `mundo` se define con los metadatos del Banco Mundial (`XKX`); sin la traducción, Kosovo quedaba fuera y el total del `idh` era 188 (187 países + Euskadi) en vez de 189 (188 + Euskadi).
+- **Afecta a**: `geo.py`, `transformar.py` y el JSON del `idh`.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Población en el JSON para el filtro de tamaño
 
 - **Decisión**: cada entrada de `paises` incluye `poblacion`, la población del país en el año de referencia según el Banco Mundial. Euskadi lleva `null` porque el filtro de tamaño no la excluye nunca.
@@ -29,8 +50,9 @@
 - **Afecta a**: `ranking.py` y `exportar.py` (fase 2).
 - **Decide**: José Ramón.
 
-## 2026-12-11 · Año de referencia también con ajuste `ninguno`
+## 2026-12-11 · Año de referencia también con ajuste `ninguno` · **sustituida**
 
+- **Sustituida** por la entrada «Año de referencia de `gasto_id`: se aplica la regla de §3.5».
 - **Decisión**: el año de referencia es el último año común a Euskadi, España regional y España mundial **para todos los métodos**, no solo para `ratio` y `diferencia`. Si la fuente mundial no llega al último año de Euskadi, se retrocede a ese año común.
 - **Motivo**: evita que, cuando la fuente mundial va por detrás, todos los países entren como año sustituto y se comparen años distintos. Es el caso de `gasto_id`, ya decidido en la fase 1: Euskadi llega a 2024, pero la serie mundial de España solo a 2023, así que el ranking se hace a 2023.
 - **Afecta a**: METODOLOGIA §3.5 y `ranking.py` (fase 2).

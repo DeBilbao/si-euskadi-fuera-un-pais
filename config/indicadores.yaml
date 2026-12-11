@@ -129,6 +129,9 @@ indicadores:
     universos: [mundo, ue27, ocde]
     fase: 1
     verificado: true
+    advertencias:
+      es: "El año de referencia es 2024, el último con dato de Euskadi. La serie mundial de España termina en 2023: los países usan años sustitutos y el control de coherencia no se aplica en 2024."
+      eu: "PENDIENTE DE TRADUCCIÓN"
 
   - id: estudios_superiores
     nombre: { es: "Población de 25 a 64 años con estudios superiores", eu: "Goi-mailako ikasketak dituzten 25-64 urteko biztanleak" }

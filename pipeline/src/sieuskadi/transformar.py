@@ -123,7 +123,7 @@ def _gdl_mundial(fuente: dict[str, Any], *, refrescar: bool) -> list[dict[str, o
     nacional = datos[datos["level"] == "National"]
     filas: list[dict[str, object]] = []
     for _, fila in nacional.iterrows():
-        iso3 = str(fila["isocode3"]).strip().upper()
+        iso3 = geo.gdl_a_iso3(str(fila["isocode3"]))
         if len(iso3) != 3 or not iso3.isalpha():
             continue
         _agregar(filas, iso3, int(fila["year"]), fila[campo], None, FUENTE_GDL)

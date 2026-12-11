@@ -5,6 +5,7 @@ import pytest
 from sieuskadi.geo import (
     es_agregado_eurostat,
     eurostat_a_iso3,
+    gdl_a_iso3,
     iso3_a_eurostat,
     pais_de_geo,
     paises_mundo,
@@ -20,6 +21,12 @@ def test_conversiones_especiales() -> None:
 def test_ida_y_vuelta() -> None:
     for codigo in ["EL", "ES", "SE"]:
         assert iso3_a_eurostat(eurostat_a_iso3(codigo)) == codigo
+
+
+def test_gdl_traduce_kosovo() -> None:
+    assert gdl_a_iso3("XKO") == "XKX"
+    assert gdl_a_iso3("esp") == "ESP"
+    assert gdl_a_iso3("FRA") == "FRA"
 
 
 def test_un_agregado_no_se_convierte_en_pais() -> None:

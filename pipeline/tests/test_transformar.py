@@ -171,6 +171,23 @@ def test_gdl_usa_euskadi_subnacional_y_espana_nacional(
     assert tabla[tabla["geo_iso3"] == "ES21"].iloc[-1]["valor"] == 0.947
 
 
+def test_gdl_traduce_kosovo_a_iso3(monkeypatch: pytest.MonkeyPatch) -> None:
+    nacional = pd.DataFrame(
+        {
+            "isocode3": ["XKO"],
+            "gdlcode": ["XKOt"],
+            "level": ["National"],
+            "year": [2023],
+            "shdi": [0.797],
+        }
+    )
+    monkeypatch.setattr(transformar.gdl, "cargar", lambda: nacional)
+
+    filas = transformar._gdl_mundial({"fuente": "globaldatalab_shdi"}, refrescar=False)
+
+    assert [fila["geo_iso3"] for fila in filas] == ["XKX"]
+
+
 def test_los_huecos_no_entran_en_la_tabla(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
         transformar.worldbank,
