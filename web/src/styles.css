@@ -377,16 +377,14 @@ button[data-accion="compartir"] {
 }
 
 .pais-con-bandera {
-  display: inline-flex;
-  gap: 0.3rem;
-  align-items: center;
+  display: inline;
   white-space: nowrap;
 }
 
 .bandera {
   width: 1.25rem;
   height: 0.9375rem;
-  flex: none;
+  margin-right: 0.3rem;
   object-fit: cover;
   border-radius: 2px;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--texto) 18%, transparent);

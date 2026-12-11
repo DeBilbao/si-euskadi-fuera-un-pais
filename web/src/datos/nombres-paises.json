@@ -5,6 +5,7 @@
     "fuente": "Unicode CLDR (cldr-json)",
     "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/release-46",
     "licencia": "Unicode License V3",
+    "nombres": "alt-short de CLDR para Hong Kong, Macao y Palestina",
     "script": "scripts/generar-nombres-paises.py",
     "generado": "2026-12-11"
   },
@@ -340,8 +341,8 @@
       "eu": "Guyana"
     },
     "HKG": {
-      "es": "RAE de Hong Kong (China)",
-      "eu": "Hong Kong Txinako AEB"
+      "es": "Hong Kong",
+      "eu": "Hong Kong"
     },
     "HND": {
       "es": "Honduras",
@@ -484,8 +485,8 @@
       "eu": "Letonia"
     },
     "MAC": {
-      "es": "RAE de Macao (China)",
-      "eu": "Macau Txinako AEB"
+      "es": "Macao",
+      "eu": "Macau"
     },
     "MAF": {
       "es": "San Martín",
@@ -656,8 +657,8 @@
       "eu": "Paraguai"
     },
     "PSE": {
-      "es": "Territorios Palestinos",
-      "eu": "Palestinar Lurralde Okupatuak"
+      "es": "Palestina",
+      "eu": "Palestina"
     },
     "PYF": {
       "es": "Polinesia Francesa",
