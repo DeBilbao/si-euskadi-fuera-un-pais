@@ -92,7 +92,7 @@ function tablaVecinos(
     })
     .join("");
   return `
-    <section class="vecinos">
+    <section class="vecinos" tabindex="0">
       <h2>${escapar(t.indicador.vecinos)}</h2>
       <table>
         <caption class="solo-lectores">${escapar(t.indicador.vecinos)}</caption>
