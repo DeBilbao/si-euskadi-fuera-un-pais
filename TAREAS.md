@@ -69,7 +69,7 @@
 
 ## Fase 4 — Publicación y automatización
 
-- [ ] Workflow `desplegar.yml`: en cada *push* a `main`, compila la web y publica en GitHub Pages.
+- [x] Workflow `desplegar.yml`: en cada *push* a `main`, compila la web y publica en GitHub Pages.
 - [ ] Workflow `actualizar-datos.yml`: el día 5 de cada mes (y manual), ejecuta `sieuskadi actualizar`; si `data/public/` cambia, abre una *pull request* con el resumen de cambios de puesto.
 - [ ] Imágenes Open Graph por indicador generadas en el *build*.
 - [ ] Lighthouse ≥ 90 en rendimiento y accesibilidad (anotar resultado en DECISIONES).
