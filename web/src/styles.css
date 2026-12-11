@@ -307,8 +307,8 @@ button[data-accion="compartir"] {
 }
 
 .tarjeta h2 {
-  min-height: 3.6em;
-  margin: 0 0 0.5rem;
+  min-height: 2.7em;
+  margin: 0 0 0.35rem;
   font-size: 1.125rem;
   line-height: 1.25;
 }
@@ -317,26 +317,12 @@ button[data-accion="compartir"] {
   margin-top: 0.15rem;
 }
 
-@supports (grid-template-rows: subgrid) {
-  .tarjeta {
-    display: grid;
-    grid-row: span 6;
-    grid-template-rows: subgrid;
-  }
-
-  .tarjeta h2,
-  .valor,
-  .puesto {
-    min-height: 0;
-  }
-}
-
 .tarjeta--no-disponible {
   border-style: dashed;
 }
 
 .valor {
-  min-height: 3em;
+  min-height: 2.25em;
   margin: 0;
   font-size: 1.5rem;
   font-weight: 700;

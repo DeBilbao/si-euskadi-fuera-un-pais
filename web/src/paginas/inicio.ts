@@ -228,15 +228,7 @@ function tarjeta(
       <p class="valor">${escapar(valor)} <span class="unidad">${unidad}</span></p>
       <p class="puesto">${escapar(puesto)} · ${escapar(t.inicio.universos[estado.universo])}</p>
       ${escalaPosicion(indicador, valores, t)}
-      <div class="tarjeta__comparacion">${lineaComparacion(
-        indicador,
-        estado,
-        valores,
-        ruta.locale,
-        paises,
-        comparacion,
-        t,
-      )}</div>
+      ${lineaComparacion(indicador, estado, valores, ruta.locale, paises, comparacion, t)}
       <div class="tarjeta__detalle">
         ${vecinos ? `<p class="vecinos">${vecinos}</p>` : ""}
         ${lineaEmpate}
