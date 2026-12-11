@@ -136,6 +136,24 @@ def test_construir_indicador_valida_el_esquema() -> None:
     assert modelo.universos["mundo"].completo.faltantes == []
 
 
+def test_exporta_puesto_porcentaje_y_parecido() -> None:
+    modelo = _construir()
+    completo = modelo.universos["mundo"].completo
+
+    assert {pais.iso3: pais.puesto for pais in completo.paises} == {
+        "FRA": 1,
+        "DEU": 2,
+        "ES21": 2,
+        "ESP": 4,
+        "PRT": 4,
+    }
+    assert completo.porcentaje_por_detras == 50
+    assert completo.posicion_pct == 50.0
+    assert completo.posicion_espana_pct == 0.0
+    assert completo.parecido is not None
+    assert completo.parecido.iso3 == "DEU"
+
+
 def test_el_filtro_de_tamano_se_exporta_calculado() -> None:
     modelo = _construir()
 
@@ -309,12 +327,43 @@ def test_exportar_escribe_json_csv_manifiesto_resumen_y_paises(
 
 
 def test_serie_puesto_se_exporta() -> None:
+    inicio = ranking.InicioSerie(anio=2022, total=10, total_reciente=10, umbral_pct=50)
+    escalera = [
+        ranking.Escalon(iso3="FRA", puesto=1, es_euskadi=False),
+        ranking.Escalon(iso3="ES21", puesto=2, es_euskadi=True),
+        ranking.Escalon(iso3="ESP", puesto=3, es_euskadi=False),
+    ]
     serie = [
-        ranking.PuntoSerie(anio=2022, universo="mundo", puesto=3, total=10),
-        ranking.PuntoSerie(anio=2023, universo="mundo", puesto=2, total=10),
+        ranking.PuntoSerie(
+            anio=2022,
+            universo="mundo",
+            puesto=3,
+            total=10,
+            porcentaje_por_detras=70,
+            escalera=escalera,
+            inicio=inicio,
+        ),
+        ranking.PuntoSerie(
+            anio=2023,
+            universo="mundo",
+            puesto=2,
+            total=10,
+            porcentaje_por_detras=80,
+            escalera=escalera,
+            inicio=inicio,
+        ),
     ]
     modelo = _construir(serie=serie)
 
     assert [punto.anio for punto in modelo.serie_puesto.completo] == [2022, 2023]
     assert modelo.serie_puesto.completo[-1].puesto == 2
+    assert modelo.serie_puesto.completo[-1].porcentaje_por_detras == 80
+    assert [escalon.iso3 for escalon in modelo.serie_puesto.completo[-1].escalera] == [
+        "FRA",
+        "ES21",
+        "ESP",
+    ]
+    assert modelo.serie_puesto.inicio.completo["mundo"].anio == 2022
+    assert modelo.serie_puesto.inicio.completo["mundo"].total_reciente == 10
     assert modelo.serie_puesto.tamano_parecido == []
+    assert modelo.serie_puesto.inicio.tamano_parecido == {}

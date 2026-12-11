@@ -3,6 +3,14 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Escala de posición, país parecido y escalera
+
+- **Escala de tarjeta**: izquierda = último puesto, derecha = primero. El relleno nace en la izquierda y llega hasta el punto de Euskadi. `posicion_pct` y `posicion_espana_pct` son iguales al porcentaje de países estrictamente por detrás, sin contar empatados; así el relleno y el punto coinciden. En indicadores `neutral` no hay relleno ni frase de porcentaje; solo puesto y total.
+- **País parecido**: se elige por diferencia absoluta de valor en el universo y variante activos, con empate resuelto por ISO3. No se usa un índice compuesto ni se interpreta como similitud sustantiva.
+- **Escalera histórica**: cada año exporta 5 países por encima, Euskadi y 5 por debajo. La serie empieza en el primer año con al menos el 50 % del total de países del año más reciente (METODOLOGIA §3.6), para no comparar rankings con muy pocos países. El umbral se calcula en el pipeline y el JSON guarda `serie_puesto.inicio`.
+- **Afecta a**: `ranking.py`, `exportar.py`, `data/public`, `METODOLOGIA.md` y la web.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Fechas en euskera con regla propia
 
 - **Decisión**: no se usa `Intl` para las fechas en euskera, porque devuelve la plantilla genérica «2026(e)ko abenduaren 11(a)». `formatearFechaEuskera` produce «2026ko abenduaren 11»: sufijo **`-eko`** cuando el año termina en 1 o 5, o en 10, 30, 50, 70 o 90 (2021eko, 2025eko, 2030eko); **`-ko`** en el resto (2020ko, 2024ko, 2026ko), incluidos los años terminados en **11, 31, 51, 71 o 91** («hamaika»: 2011ko, 2031ko, 2091ko). El día va sin sufijo.

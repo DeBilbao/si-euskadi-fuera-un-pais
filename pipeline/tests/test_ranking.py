@@ -126,6 +126,97 @@ def test_ranking_mas_es_mejor_con_empates_y_vecinos() -> None:
     assert resultado.control_coherencia.anio == 2023
 
 
+def test_porcentaje_por_detras_y_parecido_con_empates() -> None:
+    tabla = _tabla(
+        [
+            _fila("ES21", 2023, 84.7, REGIONAL),
+            _fila("ESP", 2023, 84.0, REGIONAL),
+            _fila("ESP", 2023, 84.0, MUNDIAL),
+            _fila("FRA", 2023, 85.0, MUNDIAL),
+            _fila("DEU", 2023, 84.7, MUNDIAL),
+            _fila("ITA", 2023, 83.0, MUNDIAL),
+            _fila("PRT", 2023, 84.0, MUNDIAL),
+        ]
+    )
+    resultado = ranking.construir_universo(
+        _indicador(),
+        tabla,
+        universo="mundo",
+        paises_mundo={"ESP", "FRA", "DEU", "ITA", "PRT"},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+
+    assert resultado.porcentaje_por_detras == 60
+    assert resultado.posicion_pct == 60.0
+    assert resultado.posicion_espana_pct == 20.0
+    assert resultado.parecido == ranking.Parecido(
+        iso3="DEU", valor=84.7, anio=2023, anio_sustituto=False
+    )
+    assert {pais.iso3: pais.puesto for pais in resultado.paises} == {
+        "FRA": 1,
+        "DEU": 2,
+        "ES21": 2,
+        "ESP": 4,
+        "PRT": 4,
+        "ITA": 6,
+    }
+
+
+def test_porcentaje_por_detras_en_primero_y_ultimo() -> None:
+    tabla = _tabla(
+        [
+            _fila("ES21", 2023, 99.0, REGIONAL),
+            _fila("ESP", 2023, 98.0, REGIONAL),
+            _fila("ESP", 2023, 98.0, MUNDIAL),
+            _fila("FRA", 2023, 97.0, MUNDIAL),
+        ]
+    )
+    primero = ranking.construir_universo(
+        _indicador(),
+        tabla,
+        universo="mundo",
+        paises_mundo={"ESP", "FRA"},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+    assert primero.puesto == 1
+    assert primero.porcentaje_por_detras == 100
+    assert primero.posicion_pct == 100.0
+
+    tabla_ultimo = tabla.copy()
+    tabla_ultimo.loc[tabla_ultimo["geo_iso3"] == "ES21", "valor"] = 90.0
+    ultimo = ranking.construir_universo(
+        _indicador(),
+        tabla_ultimo,
+        universo="mundo",
+        paises_mundo={"ESP", "FRA"},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+    assert ultimo.puesto == 3
+    assert ultimo.porcentaje_por_detras == 0
+    assert ultimo.posicion_pct == 0.0
+
+
+def test_escalera_cinco_por_encima_y_cinco_por_debajo() -> None:
+    elementos = [
+        ranking.Pais(
+            iso3=f"P{indice:02d}",
+            valor=float(100 - indice),
+            anio=2023,
+            anio_sustituto=False,
+            puesto=indice + 1,
+            es_euskadi=indice == 7,
+        )
+        for indice in range(15)
+    ]
+    escalera = ranking._escalera(elementos, 7)
+
+    assert [escalon.puesto for escalon in escalera] == list(range(3, 14))
+    assert sum(escalon.es_euskadi for escalon in escalera) == 1
+
+
 def test_ranking_menos_es_mejor() -> None:
     tabla = _tabla(
         [
@@ -486,6 +577,68 @@ def test_serie_puesto_solo_usa_anios_comparables() -> None:
     )
 
     assert [punto.anio for punto in puntos] == [2018, 2019, 2020, 2021, 2022]
+
+
+def test_serie_puesto_empieza_al_alcanzar_el_50_por_ciento_del_total_reciente() -> None:
+    filas = []
+    paises_tardios = ["DEU", "ITA", "PRT", "IRL", "SVN", "CZE", "MLT"]
+    for anio in range(2015, 2024):
+        filas.extend(
+            [
+                _fila("ES21", anio, 10.0, REGIONAL),
+                _fila("ESP", anio, 9.0, REGIONAL),
+                _fila("ESP", anio, 9.0, MUNDIAL),
+                _fila("FRA", anio, 11.0, MUNDIAL),
+            ]
+        )
+        if anio >= 2017:
+            for posicion, iso3 in enumerate(paises_tardios, start=1):
+                filas.append(_fila(iso3, anio, 8.0 - posicion / 10, MUNDIAL))
+
+    puntos = ranking.serie_puesto(
+        _indicador(),
+        _tabla(filas),
+        paises_mundo={"ESP", "FRA", *paises_tardios},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+
+    assert [punto.anio for punto in puntos] == list(range(2017, 2024))
+    assert puntos[0].inicio is not None
+    assert puntos[0].inicio.anio == 2017
+    assert puntos[0].inicio.total == 10
+    assert puntos[0].inicio.total_reciente == 10
+    assert puntos[0].inicio.umbral_pct == 50
+    assert all(punto.inicio == puntos[0].inicio for punto in puntos)
+    assert len(puntos[0].escalera) == 7  # 1 por encima, Euskadi y 5 por debajo
+
+
+def test_serie_puesto_se_omite_si_tras_el_umbral_quedan_menos_de_cinco_anios() -> None:
+    filas = []
+    paises_tardios = ["DEU", "ITA", "PRT", "IRL", "SVN", "CZE", "MLT"]
+    for anio in range(2015, 2024):
+        filas.extend(
+            [
+                _fila("ES21", anio, 10.0, REGIONAL),
+                _fila("ESP", anio, 9.0, REGIONAL),
+                _fila("ESP", anio, 9.0, MUNDIAL),
+                _fila("FRA", anio, 11.0, MUNDIAL),
+            ]
+        )
+        if anio >= 2022:
+            for posicion, iso3 in enumerate(paises_tardios, start=1):
+                filas.append(_fila(iso3, anio, 8.0 - posicion / 10, MUNDIAL))
+
+    assert (
+        ranking.serie_puesto(
+            _indicador(),
+            _tabla(filas),
+            paises_mundo={"ESP", "FRA", *paises_tardios},
+            config_universos=UNIVERSOS,
+            poblacion={},
+        )
+        == []
+    )
 
 
 def test_faltantes_indican_motivo() -> None:
