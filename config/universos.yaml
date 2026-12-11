@@ -1,16 +1,15 @@
 # Universos de comparación (códigos ISO 3166-1 alfa-3)
 #
-# VERIFICAR en la fase 1:
-#   - UE-27: lista oficial actual de Estados miembros.
-#   - OCDE: lista oficial actual de miembros (hay países en proceso de adhesión;
-#     comprobar en https://www.oecd.org/en/about/members-partners.html si alguno se ha incorporado).
+# Verificado el 2026-12-11 contra las fuentes oficiales:
+#   - UE-27: https://european-union.europa.eu/principles-countries-history/eu-countries_en (27 Estados miembros)
+#   - OCDE: https://www.oecd.org/en/about/members-partners.html (38 miembros; Costa Rica fue el último, 2021)
 # Anotar la fecha de verificación y cualquier cambio en docs/DECISIONES.md.
 #
 # Ojo con Eurostat: usa códigos de 2 letras y algunos difieren de ISO
 # (Grecia = EL, no GR). La conversión vive en pipeline/src/sieuskadi/geo.py.
 
-verificado: false
-fecha_verificacion: null
+verificado: true
+fecha_verificacion: "2026-12-11"
 
 ue27:
   - AUT

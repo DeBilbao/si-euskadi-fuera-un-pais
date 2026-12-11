@@ -3,6 +3,13 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Universos verificados (UE-27 y OCDE)
+
+- **Decisión**: se confirman las listas de `config/universos.yaml` y se marcan `verificado: true` con fecha 2026-12-11. No hubo cambios.
+- **Fuentes consultadas**: 27 Estados miembros según `https://european-union.europa.eu/principles-countries-history/eu-countries_en`; 38 miembros de la OCDE según `https://www.oecd.org/en/about/members-partners.html` (Costa Rica fue el último en incorporarse, 2021; los países en proceso de adhesión no cuentan como miembros).
+- **Motivo**: el universo `ue27` se usa en tres indicadores y el `ocde` en siete; un miembro de más o de menos cambia el total `M` y el puesto.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Verificación de los 10 indicadores de fase 1
 
 - **Decisión**: los códigos y filtros candidatos del catálogo se confirman contra las APIs y se marcan `verificado: true` (solo los de fase 1; el de PISA sigue en `false`). Ningún código hubo que cambiarlo.
