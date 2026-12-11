@@ -192,6 +192,12 @@
       }
     ]
   },
+  "og": {
+    "puesto": "Puesto {puesto}.º de {total}",
+    "valor": "{valor} {unidad}",
+    "anioUniverso": "Año {anio} · {universo}",
+    "sinDatos": "Datos oficiales, país a país"
+  },
   "errores": {
     "noEncontrado": "No hemos encontrado esta página.",
     "volver": "Volver al inicio"

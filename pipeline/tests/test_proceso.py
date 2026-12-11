@@ -55,6 +55,19 @@ def _tabla(anios: range = range(2019, 2024)) -> pd.DataFrame:
     return pd.DataFrame(filas, columns=["geo_iso3", "anio", "valor", "estado", "fuente"])
 
 
+def _tabla_gdl() -> pd.DataFrame:
+    filas = []
+    for anio in range(2019, 2024):
+        filas.extend(
+            [
+                _fila("ES21", anio, 0.947, "gdl:shdi"),
+                _fila("ESP", anio, 0.918, "gdl:shdi"),
+                _fila("FRA", anio, 0.920, "gdl:shdi"),
+            ]
+        )
+    return pd.DataFrame(filas, columns=["geo_iso3", "anio", "valor", "estado", "fuente"])
+
+
 @pytest.fixture
 def entorno(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(proceso.config, "indicadores_de_fase", lambda fase: [INDICADOR])
@@ -136,6 +149,47 @@ def test_actualizar_registra_errores_sin_parar(
     assert resultado.manifiesto is None
 
 
+def test_sin_shdi_omite_el_idh_y_conserva_el_json_publicado(
+    entorno: None, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    indicador_gdl = {
+        **INDICADOR,
+        "id": "idh",
+        "regional": {"fuente": "globaldatalab_shdi"},
+        "mundial": {"fuente": "globaldatalab_shdi"},
+    }
+    monkeypatch.setattr(proceso.config, "indicadores_de_fase", lambda fase: [indicador_gdl])
+    monkeypatch.setattr(proceso.gdl, "disponible", lambda *args, **kwargs: True)
+    monkeypatch.setattr(proceso.gdl, "version", lambda *args, **kwargs: "10.2")
+    monkeypatch.setattr(
+        proceso.transformar,
+        "transformar_indicador",
+        lambda indicador, refrescar=False: _tabla_gdl(),
+    )
+
+    proceso.actualizar(fase=1, directorio=tmp_path, actualizado="2026-12-11")
+    ruta_json = tmp_path / "indicadores" / "idh.json"
+    publicado = ruta_json.read_text(encoding="utf-8")
+    assert (
+        "idh"
+        in json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))["indicadores"][0][
+            "id"
+        ]
+    )
+
+    monkeypatch.setattr(proceso.gdl, "disponible", lambda *args, **kwargs: False)
+    resultado = proceso.actualizar(fase=1, directorio=tmp_path, actualizado="2026-12-12")
+
+    assert resultado.exportados == []
+    assert [estado.id for estado in resultado.omitidos] == ["idh"]
+    assert "se conserva el JSON publicado" in resultado.omitidos[0].detalle
+    assert ruta_json.read_text(encoding="utf-8") == publicado
+    manifiesto = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
+    assert [entrada["id"] for entrada in manifiesto["indicadores"]] == ["idh"]
+    resumen = json.loads((tmp_path / "resumen.json").read_text(encoding="utf-8"))
+    assert [entrada["id"] for entrada in resumen["indicadores"]] == ["idh"]
+
+
 def test_solo_no_reescribe_el_manifiesto(entorno: None, tmp_path: Path) -> None:
     resultado = proceso.actualizar(
         fase=1,
@@ -167,4 +221,4 @@ def test_formatear_resume_los_estados(entorno: None, tmp_path: Path) -> None:
     assert "prueba" in texto
     assert "exportado" in texto
     assert "mundo 2/3" in texto
-    assert "1 exportados, 0 bloqueados, 0 errores." in texto
+    assert "1 exportados, 0 bloqueados, 0 omitidos, 0 errores." in texto

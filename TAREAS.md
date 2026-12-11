@@ -69,16 +69,18 @@
 
 ## Fase 4 — Publicación y automatización
 
-- [ ] Workflow `desplegar.yml`: en cada *push* a `main`, compila la web y publica en GitHub Pages.
-- [ ] Workflow `actualizar-datos.yml`: el día 5 de cada mes (y manual), ejecuta `sieuskadi actualizar`; si `data/public/` cambia, abre una *pull request* con el resumen de cambios de puesto.
-- [ ] Imágenes Open Graph por indicador generadas en el *build*.
-- [ ] Lighthouse ≥ 90 en rendimiento y accesibilidad (anotar resultado en DECISIONES).
+- [x] Workflow `desplegar.yml`: en cada *push* a `main`, compila la web y publica en GitHub Pages.
+- [x] Workflow `actualizar-datos.yml`: el día 5 de cada mes (y manual), ejecuta `sieuskadi actualizar`; si `data/public/` cambia, abre una *pull request* con el resumen de cambios de puesto.
+- [x] `sieuskadi actualizar` omite el IDH si falta el CSV del SHDI, conserva su JSON publicado y lo avisa en el cuerpo de la PR sin hacer fallar el workflow.
+- [x] Imágenes Open Graph por indicador generadas en el *build*.
+- [x] Lighthouse ≥ 90 en rendimiento y accesibilidad (anotar resultado en DECISIONES).
 - [ ] Ejecutar manualmente el workflow de datos una vez y comprobar el resultado.
 
 ## Fase 5 — Revisión y lanzamiento
 
 - [ ] Revisión del euskera por una persona; quitar marcas `_revisar` y anotar en DECISIONES quién y cuándo.
 - [ ] Revisión de la metodología por una segunda persona (idealmente con perfil estadístico).
+- [ ] Quitar el bloqueo de indexación: cambiar `NOINDEX` a `false` en `web/src/config-publicacion.ts` para retirar el `noindex` de todas las páginas. El `robots.txt` ya permite el acceso.
 - [ ] README final con capturas, enlace a la web y cómo citar los datos.
 - [ ] Elegir licencia del código y de los datos derivados (pendiente de decisión).
 - [ ] Etiqueta `v1.0.0` y nota de publicación.

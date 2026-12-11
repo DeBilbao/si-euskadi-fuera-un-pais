@@ -1,5 +1,7 @@
 """Pruebas de la CLI."""
 
+from pathlib import Path
+
 import pytest
 from typer.testing import CliRunner
 
@@ -57,3 +59,40 @@ def test_actualizar_termina_bien_si_hay_exportados(
     resultado = runner.invoke(app, ["actualizar"])
     assert resultado.exit_code == 0
     assert "exportado" in resultado.stdout
+
+
+def test_actualizar_termina_bien_si_solo_hay_omitidos(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        proceso,
+        "actualizar",
+        lambda **kwargs: ResultadoActualizacion(
+            "2026-12-11", [EstadoIndicador("idh", "omitido", "falta el SHDI")], None
+        ),
+    )
+    resultado = runner.invoke(app, ["actualizar"])
+    assert resultado.exit_code == 0
+    assert "omitido" in resultado.stdout
+
+
+def test_informe_escribe_el_markdown(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def comparar(**kwargs: object) -> str:
+        return "## Resumen de cambios de puesto\n"
+
+    monkeypatch.setattr("sieuskadi.cli.modulo_informe.comparar", comparar)
+    salida = tmp_path / "pr.md"
+    resultado = runner.invoke(
+        app,
+        [
+            "informe",
+            "--antes",
+            str(tmp_path / "antes"),
+            "--despues",
+            str(tmp_path / "despues"),
+            "--salida",
+            str(salida),
+        ],
+    )
+    assert resultado.exit_code == 0
+    assert salida.read_text(encoding="utf-8").startswith("## Resumen")

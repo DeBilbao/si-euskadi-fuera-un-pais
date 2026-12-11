@@ -63,6 +63,15 @@ def _version_de(ruta: Path) -> tuple[int, ...]:
     return tuple(int(parte) for parte in coincidencia.group("version").split("."))
 
 
+def disponible(directorio: Path | None = None) -> bool:
+    """Indica si el CSV del SHDI está presente en la caché local."""
+    try:
+        fichero_datos(directorio)
+    except FileNotFoundError:
+        return False
+    return True
+
+
 def fichero_datos(directorio: Path | None = None) -> Path:
     """Ruta del CSV de datos más reciente dentro del directorio.
 

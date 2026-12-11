@@ -3,6 +3,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 
+import { NOINDEX, SITIO } from "../src/config-publicacion";
+import { generarImagenesOg, rutaImagenOg } from "./og";
+
 type Locale = "es" | "eu";
 
 interface Manifest {
@@ -38,6 +41,19 @@ function formatear(plantilla: string, valores: Record<string, string>): string {
   return plantilla.replace(/\{(\w+)\}/g, (_coincidencia, clave: string) => valores[clave] ?? "");
 }
 
+const META_ROBOTS = '<meta name="robots" content="noindex" />';
+
+function conNoindex(html: string): string {
+  if (!NOINDEX || html.includes('name="robots"')) return html;
+  return html.replace("</head>", `    ${META_ROBOTS}\n  </head>`);
+}
+
+function robotsTxt(): string {
+  // Se permite el rastreo para que los buscadores puedan leer el meta noindex
+  // y las redes sociales no bloqueen las vistas previas.
+  return "User-agent: *\nAllow: /\n";
+}
+
 function rutaRelativa(
   locale: Locale,
   tipo: "inicio" | "metodologia" | "indicador",
@@ -55,6 +71,8 @@ function transformar(
   descripcion: string,
   tipo: "website" | "article",
   sitio: string,
+  ruta: string,
+  imagen: string,
 ): string {
   const conLang = plantilla.replace(/<html lang="[^"]*">/, `<html lang="${locale}">`);
   const conTitulo = conLang.replace(/<title>.*?<\/title>/s, `<title>${escapar(titulo)}</title>`);
@@ -62,14 +80,22 @@ function transformar(
     /<meta\s+name="description"\s+content="[^"]*"\s*\/>/s,
     `<meta name="description" content="${escapar(descripcion)}" />`,
   );
+  const absoluta = `${SITIO}${ruta}`;
+  const imagenAbsoluta = `${SITIO}${imagen}`;
   const metas = [
     `<meta property="og:title" content="${escapar(titulo)}" />`,
     `<meta property="og:description" content="${escapar(descripcion)}" />`,
     `<meta property="og:type" content="${tipo}" />`,
     `<meta property="og:locale" content="${locale === "eu" ? "eu_ES" : "es_ES"}" />`,
     `<meta property="og:site_name" content="${escapar(sitio)}" />`,
+    `<meta property="og:url" content="${escapar(absoluta)}" />`,
+    `<meta property="og:image" content="${escapar(imagenAbsoluta)}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${escapar(titulo)}" />`,
+    `<link rel="canonical" href="${escapar(absoluta)}" />`,
   ].join("\n    ");
-  return conDescripcion.replace("</head>", `    ${metas}\n  </head>`);
+  return conNoindex(conDescripcion.replace("</head>", `    ${metas}\n  </head>`));
 }
 
 export function rutasHtml(): Plugin {
@@ -83,8 +109,12 @@ export function rutasHtml(): Plugin {
       outDir = config.build.outDir;
       base = config.base.endsWith("/") ? config.base : `${config.base}/`;
     },
-    closeBundle() {
+    transformIndexHtml(html) {
+      return conNoindex(html);
+    },
+    async closeBundle() {
       const dist = path.resolve(raizWeb, outDir);
+      await generarImagenesOg(dist);
       const plantilla = fs.readFileSync(path.join(dist, "index.html"), "utf8");
       const manifest = leerJson<Manifest>(path.join(raizDatos, "manifest.json"));
       const textos = {
@@ -98,6 +128,7 @@ export function rutasHtml(): Plugin {
         titulo: string;
         descripcion: string;
         tipo: "website" | "article";
+        imagen: string;
       }> = [];
 
       for (const locale of ["es", "eu"] as const) {
@@ -108,6 +139,7 @@ export function rutasHtml(): Plugin {
           titulo: t.comun.titulo,
           descripcion: t.inicio.descripcion,
           tipo: "website",
+          imagen: rutaImagenOg("inicio", locale),
         });
         paginas.push({
           locale,
@@ -115,6 +147,7 @@ export function rutasHtml(): Plugin {
           titulo: `${t.metodologia.titulo} · ${t.comun.titulo}`,
           descripcion: t.metodologia.descripcion,
           tipo: "website",
+          imagen: rutaImagenOg("metodologia", locale),
         });
         for (const indicador of manifest.indicadores) {
           paginas.push({
@@ -125,6 +158,7 @@ export function rutasHtml(): Plugin {
               nombre: indicador.nombre[locale],
             }),
             tipo: "article",
+            imagen: rutaImagenOg("indicador", locale, indicador.id),
           });
         }
       }
@@ -137,6 +171,8 @@ export function rutasHtml(): Plugin {
           pagina.descripcion,
           pagina.tipo,
           textos[pagina.locale].comun.titulo,
+          pagina.ruta,
+          pagina.imagen,
         ).replace(
           "</head>",
           `    <link rel="alternate" hreflang="es" href="${base}es/${pagina.ruta.slice(3)}" />\n` +
@@ -146,6 +182,7 @@ export function rutasHtml(): Plugin {
         fs.mkdirSync(path.dirname(destino), { recursive: true });
         fs.writeFileSync(destino, html);
       }
+      fs.writeFileSync(path.join(dist, "robots.txt"), robotsTxt());
     },
   };
 }

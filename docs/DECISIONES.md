@@ -3,6 +3,43 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-12 · Comprobación de Lighthouse de la fase 4
+
+- **Entorno**: `npm run preview -- --port 4173` con la base `/si-euskadi-fuera-un-pais/`, Chromium de Playwright en modo headless y Lighthouse en su configuración móvil por defecto.
+- **Resultados**: portada ES **100 rendimiento / 100 accesibilidad**; portada EU **100 / 100**; ficha del IDH **96 / 100**. En escritorio, portada ES **100 / 100**.
+- **Nota**: la primera ejecución en frío de la portada dio 81 de rendimiento por una tarea larga no atribuible de 771 ms; las ejecuciones siguientes dieron 100. Se anota para no confundir esa variación con una regresión del sitio.
+- **Pendiente**: repetir la comprobación sobre la URL publicada en GitHub Pages cuando esté activo el despliegue.
+- **Decide**: José Ramón.
+
+## 2026-12-12 · Imágenes Open Graph generadas en el build
+
+- **Decisión**: el *build* genera imágenes PNG de 1200 × 630 para la portada, la metodología y cada indicador, en castellano y euskera. Llevan la marca de la barra con el punto, el nombre del sitio, el nombre del indicador, el puesto, el valor con su unidad y el año con el universo. Usan `web/src/marca/skyline-capitales.svg` (Guggenheim, Peine del Viento y torre de Santa María) sin modificar el dibujo.
+- **Datos**: el nombre, el puesto, el valor, la unidad y el año salen de `data/public/`. El universo es `mundo` si el indicador lo admite y, si no, el primero disponible. No hay cifras escritas a mano.
+- **Metadatos**: cada página añade `og:image`, `og:image:width`, `og:image:height`, `og:image:alt`, `og:url` absoluto y `canonical`, con la URL pública `https://debilbao.github.io/si-euskadi-fuera-un-pais/`.
+- **Dependencia**: `sharp` `^0.35.6` como dependencia de desarrollo. Solo se usa en el *build*; no llega al navegador.
+- **Comprobado**: `npm run check` y `npm run build` en verde; se generan 24 PNG (inicio, metodología y 10 indicadores × 2 idiomas), todas de 1200 × 630, y el HTML apunta a la imagen y a la URL absoluta correctas. Revisadas visualmente `indicador-idh-es.png`, `indicador-riesgo_pobreza-eu.png` e `inicio-es.png`.
+- **Afecta a**: `web/scripts/og.ts`, `rutas-html.ts`, `src/config-publicacion.ts`, `src/i18n/{es,eu}.json`, `web/package.json`, `web/package-lock.json`, `web/tsconfig.json`, `web/src/marca/LEEME.md` y `TAREAS.md`.
+- **Decide**: José Ramón.
+
+## 2026-12-12 · Bloqueo de indexación hasta cerrar la fase 5
+
+- **Decisión**: mientras no estén revisados el euskera y la metodología, todas las páginas llevan `<meta name="robots" content="noindex">`. El *build* genera un `robots.txt` con `Allow: /`, **no** con `Disallow: /`: si se bloquea el rastreo, los buscadores no pueden leer la meta `noindex` y podrían listar las URL sin contenido; además se bloquearían los lectores de vistas previas de redes sociales. El único interruptor sigue siendo `NOINDEX` en `web/src/config-publicacion.ts`: al ponerlo en `false` se retira la meta de todas las páginas.
+- **Motivo**: evitar que los buscadores indexen una versión provisional con textos en euskera pendientes de revisión, sin impedir que lean la directiva ni que las redes sociales generen la vista previa.
+- **Comprobado**: el HTML generado para la portada, la metodología y cada indicador contiene la meta; `dist/robots.txt` contiene `User-agent: *` y `Allow: /`.
+- **Pendiente (fase 5)**: cambiar `NOINDEX` a `false` tras las dos revisiones y comprobar que desaparece la meta. El `robots.txt` puede seguir permitiendo el acceso.
+- **Afecta a**: `web/src/config-publicacion.ts`, `web/scripts/rutas-html.ts` y `TAREAS.md`.
+- **Decide**: José Ramón.
+
+## 2026-12-12 · Workflow mensual de datos y omisión del SHDI
+
+- **Decisión**: `actualizar-datos.yml` se ejecuta el día 5 de cada mes a las 06:00 UTC y manualmente. Guarda una copia de `data/public`, ejecuta `sieuskadi actualizar --informe`, genera un Markdown con los cambios de puesto y las incidencias, y abre o actualiza una PR en la rama `actualizacion-datos` solo si hay cambios. Usa `GITHUB_TOKEN` con permisos `contents: write` y `pull-requests: write`.
+- **SHDI**: si falta el CSV de Global Data Lab, `sieuskadi actualizar` marca el indicador como `omitido`, conserva su JSON y su CSV publicados, y sigue con el resto. El comando termina con éxito; el cuerpo de la PR explica que el IDH no se ha actualizado. Así el workflow no falla porque los CSV del SHDI no se versionan y no existen en GitHub Actions.
+- **Informe**: `sieuskadi informe` compara los `manifest.json` y los JSON de indicadores antes y después. Solo lee datos publicados; no calcula puestos ni valores nuevos.
+- **Comprobado en local** con `SIEUSKADI_GDL_DIR` apuntando a un directorio vacío: 9 exportados, 1 omitido, 0 errores, salida 0, `idh.json` byte a byte intacto y PR con la incidencia del SHDI.
+- **Ajustes manuales en GitHub**: (1) Pages debe usar **GitHub Actions** como fuente; (2) hay que permitir que GitHub Actions cree *pull requests*.
+- **Afecta a**: `.github/workflows/actualizar-datos.yml`, `pipeline/src/sieuskadi/{proceso,cli,informe}.py`, `pipeline/src/sieuskadi/fuentes/gdl.py`, `exportar.py`, pruebas y `TAREAS.md`.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Renombrado del repositorio a `si-euskadi-fuera-un-pais`
 
 - **Decisión**: el repositorio pasa de `si-euskadi-opencode` a `DeBilbao/si-euskadi-fuera-un-pais`. Se actualizan las referencias del README y del script `scripts/crear-repo.sh` (nombre por defecto) y se fija `base: "/si-euskadi-fuera-un-pais/"` en `web/vite.config.ts`, porque la web se publicará en `https://debilbao.github.io/si-euskadi-fuera-un-pais/`.

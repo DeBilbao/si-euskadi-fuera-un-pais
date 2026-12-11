@@ -14,6 +14,7 @@ Logo elegido: propuesta A, «Barra y punto». Diseño propio del proyecto, sin l
 | `favicon-16.png`, `favicon-32.png` | Favicons en PNG. |
 | `apple-touch-icon.png` | 180 × 180, icono al añadir la web a la pantalla de inicio en iPhone/iPad. |
 | `icon-192.png`, `icon-512.png` | Iconos para el manifiesto web (Android). |
+| `skyline-capitales.svg` | Guggenheim, Peine del Viento y torre de Santa María para las imágenes Open Graph. No se modifica el dibujo. |
 | `vista-previa-marca.png` | Solo referencia visual; no se publica. |
 
 ## Colores

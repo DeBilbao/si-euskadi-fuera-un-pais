@@ -658,6 +658,19 @@ def _escribir_csv(destino: Path, filas: list[dict[str, object]]) -> None:
         escritor.writerows(filas)
 
 
+def leer_indicador(id_indicador: str, *, directorio: Path | None = None) -> IndicadorModel | None:
+    """Lee un JSON público ya publicado, si existe.
+
+    Sirve para conservar un indicador cuya fuente no está disponible en una
+    ejecución (por ejemplo, el SHDI de Global Data Lab) sin reescribir su JSON.
+    """
+    raiz = directorio or DIR_PUBLICO
+    ruta = raiz / "indicadores" / f"{id_indicador}.json"
+    if not ruta.exists():
+        return None
+    return IndicadorModel.model_validate_json(ruta.read_text(encoding="utf-8"))
+
+
 def exportar_indicador(
     indicador: Mapping[str, Any],
     resultados: Mapping[str, ResultadoUniverso],
