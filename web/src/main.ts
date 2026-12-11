@@ -13,6 +13,7 @@ import { escapar } from "./html";
 import { formatear, type Locale, locales, textos } from "./i18n";
 import { conectarIndicador, consumirFocoIndicador, htmlIndicador } from "./paginas/indicador";
 import { conectarInicio, htmlInicio, leerEstadoInicio } from "./paginas/inicio";
+import { htmlMetodologia } from "./paginas/metodologia";
 import { iniciarRouter, parsearRuta, rutaEnIdioma, type Ruta, urlRuta } from "./router";
 
 const app = document.querySelector<HTMLDivElement>("#app");
@@ -174,15 +175,12 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
     }
   }
   if (ruta.tipo === "metodologia") {
+    const manifest = await cargarManifest();
     return {
       titulo: `${t.metodologia.titulo} · ${t.comun.titulo}`,
       descripcion: t.metodologia.descripcion,
       tipo: "website",
-      html: `
-        <h1>${escapar(t.metodologia.titulo)}</h1>
-        <p class="subtitulo">${escapar(t.metodologia.descripcion)}</p>
-        <p class="estado">${escapar(t.metodologia.enConstruccion)}</p>
-      `,
+      html: htmlMetodologia(ruta.locale, manifest),
     };
   }
   return {

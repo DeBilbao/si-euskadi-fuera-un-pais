@@ -279,3 +279,11 @@ h1 {
   border-left: 3px solid var(--acento);
   padding-left: 0.75rem;
 }
+
+.metodologia section {
+  margin-top: 1.5rem;
+}
+
+.metodologia p {
+  margin: 0.5rem 0;
+}

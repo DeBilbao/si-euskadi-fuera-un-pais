@@ -93,7 +93,56 @@
   "metodologia": {
     "titulo": "Nola kalkulatzen dugun",
     "descripcion": "Metodoa, iturriak eta konparazioaren mugak.",
-    "enConstruccion": "Metodologiaren orria eraikitzen ari da."
+    "version": "Metodoa v{version} · eguneratua {fecha}",
+    "secciones": [
+      {
+        "titulo": "Zer konparatzen dugun",
+        "parrafos": [
+          "Webguneak Euskadi herrialdeekin alderatzen du, datu ofizialak erabilita. Euskadi ez da herrialde bat, beraz haren datuak eskualdeko iturrietatik datoz normalean (Eurostat, Eustat), eta herrialdeetakoak, berriz, iturri nazionaletatik edo mundukoetatik (Munduko Bankua, ELGA, Global Data Lab).",
+          "Adierazle bakoitzak balioa, urtea, iturria eta metodoa erakusten ditu. Ez da inolako daturik argitaratzen erreferentzia horiek gabe."
+        ]
+      },
+      {
+        "titulo": "Nola egiten ditugun datuak konparagarri",
+        "parrafos": [
+          "Definizioa bera denean, Euskadiko balioa erabiltzen dugu. Hala gertatzen da bizi-itxaropenarekin, ugalkortasunarekin edo Global Data Laben azpi-nazionaleko GGIarekin.",
+          "BPG biztanleko kalkulatzeko, zatiki bidezko ankla erabiltzen dugu: Euskadi Espainiaren gainetik edo azpitik zenbat dagoen ikusten dugu eskualdeko iturrian, eta proportzio hori Espainiako datu mundialari aplikatzen diogu.",
+          "Langabezia edo enplegua bezalako tasetarako, diferentzia bidezko ankla erabiltzen dugu: Euskadik eta Espainiak eskualdeko iturrian duten puntu-diferentzia munduko iturrira eramaten dugu.",
+          "Anklak suposatzen du Euskadiren eta Espainiaren arteko aldea berbera dela bi iturrietan. Suposizio zentzuzkoa da, baina suposizioa da; fitxak adierazten du aplikatzen denean."
+        ]
+      },
+      {
+        "titulo": "Zein urte erabiltzen dugun",
+        "parrafos": [
+          "Erreferentzia-urtea Euskadik eskualdeko iturrian duen azken urtea da. Herrialde bakoitzak urte horretako datua erabiltzen du edo, falta bazaio, bi urte lehenagokoa; kasu horretan izartxo batekin markatzen da.",
+          "Zatiki edo diferentzia bidezko doikuntzetan, Espainiako datu mundialak urte berekoa izan behar du. Ez badago, hiru serieen azken urte komuna erabiltzen da.",
+          "Ez ditugu urteak nahasten markatu gabe."
+        ]
+      },
+      {
+        "titulo": "Koherentzia-kontrola",
+        "parrafos": [
+          "Espainiaren balioa eskualdeko iturrian eta munduko iturrian alderatzen ditugu, urte berean. Aldea % 5era artekoa bada, kontrola zuzena da; % 5etik % 15era, abisuarekin argitaratzen da; % 15etik gora, ez da argitaratzen metodoa berrikusi arte.",
+          "Zatiki edo diferentzia bidezko doikuntzetan kontrolak ez du blokeatzen, doikuntzak desnibela zuzentzen duelako. Erreferentzia-urtean datu mundiala falta bada, azken urte komunena kalkulatzen da eta zein den adierazten da."
+        ]
+      },
+      {
+        "titulo": "Unibertsoak eta rankinga",
+        "parrafos": [
+          "Hiru unibertsotan konparatzen dugu: mundua (Munduko Bankuko herrialdeak, agregaturik gabe), EB-27 eta ELGA. Adierazle batzuk unibertso batzuetan bakarrik daude erabilgarri.",
+          "Antzeko tamainako filtroak 1 eta 10 milioi biztanle arteko herrialdeetara mugatzen du. Datuen prozesuan kalkulatzen da, ez nabigatzailean.",
+          "Espainia beti agertzen da herrialde gehiago gisa. Euskadi rankingera gehitzen da; guztizkoak Euskadi barne hartzen du. Berdinketek postua partekatzen dute eta fitxak berdindutako herrialdeak erakusten ditu."
+        ]
+      },
+      {
+        "titulo": "Zer ez dugun egiten",
+        "parrafos": [
+          "Ez ditugu gure indize konposatuak sortzen ezta adierazleak batzen.",
+          "Ez ditugu iragarpenak edo gure estimazioak argitaratzen, ankla nazionalaren doikuntzatik haratago.",
+          "Ez ditugu lizentzia irekirik gabeko iturriak erabiltzen ezta urteak markatu gabe nahasten."
+        ]
+      }
+    ]
   },
   "errores": {
     "noEncontrado": "Ez dugu orri hau aurkitu.",

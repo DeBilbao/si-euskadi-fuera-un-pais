@@ -93,7 +93,56 @@
   "metodologia": {
     "titulo": "Cómo lo calculamos",
     "descripcion": "Método, fuentes y límites de la comparación.",
-    "enConstruccion": "Página de metodología en construcción."
+    "version": "Método v{version} · actualizado {fecha}",
+    "secciones": [
+      {
+        "titulo": "Qué comparamos",
+        "parrafos": [
+          "La web compara Euskadi con países usando datos oficiales. Euskadi no es un país, así que sus datos suelen venir de fuentes regionales (Eurostat, Eustat) y los de los países, de fuentes nacionales o mundiales (Banco Mundial, OCDE, Global Data Lab).",
+          "Cada indicador muestra el valor, el año, la fuente y el método. No se publica ninguna cifra sin esas referencias."
+        ]
+      },
+      {
+        "titulo": "Cómo hacemos comparables los datos",
+        "parrafos": [
+          "Cuando la definición es la misma, usamos el valor de Euskadi tal cual. Es el caso de la esperanza de vida, la fecundidad o el IDH subnacional de Global Data Lab.",
+          "Para el PIB por habitante usamos un ancla por cociente: vemos cuánto está Euskadi por encima o por debajo de España en la fuente regional y aplicamos esa proporción al dato de España en la fuente mundial.",
+          "Para tasas como el paro o el empleo usamos un ancla por diferencia: trasladamos a la fuente mundial la distancia en puntos entre Euskadi y España.",
+          "El ancla supone que la diferencia entre Euskadi y España es la misma en las dos fuentes. Es un supuesto razonable, pero es un supuesto; la ficha lo indica cuando se aplica."
+        ]
+      },
+      {
+        "titulo": "Qué año usamos",
+        "parrafos": [
+          "El año de referencia es el último con dato de Euskadi en la fuente regional. Cada país usa el dato de ese año o, si le falta, el de hasta dos años antes; en ese caso se marca con un asterisco.",
+          "Con los ajustes por cociente o diferencia, el dato de España en la fuente mundial debe ser del mismo año. Si no existe, se usa el último año común a las tres series.",
+          "No mezclamos años sin marcarlo."
+        ]
+      },
+      {
+        "titulo": "Control de coherencia",
+        "parrafos": [
+          "Comparamos el valor de España en la fuente regional y en la mundial para el mismo año. Si la diferencia es de hasta el 5 %, el control es correcto; entre el 5 % y el 15 %, se publica con aviso; por encima del 15 %, no se publica hasta revisar el método.",
+          "Con los ajustes por cociente o diferencia el control no bloquea, porque el ajuste ya corrige el desnivel. Si en el año de referencia falta el dato mundial, se calcula en el último año común y se indica cuál."
+        ]
+      },
+      {
+        "titulo": "Universos y ranking",
+        "parrafos": [
+          "Comparamos en tres universos: mundo (países del Banco Mundial, sin agregados), UE-27 y OCDE. Algunos indicadores solo están disponibles en algunos universos.",
+          "El filtro de tamaño parecido limita a países de entre 1 y 10 millones de habitantes. Se calcula en el proceso de datos, no en el navegador.",
+          "España aparece siempre como un país más. Euskadi se añade al ranking; el total incluye a Euskadi. Los empates comparten puesto y la ficha muestra los países empatados."
+        ]
+      },
+      {
+        "titulo": "Lo que no hacemos",
+        "parrafos": [
+          "No creamos índices compuestos propios ni sumamos indicadores.",
+          "No publicamos predicciones ni estimaciones propias más allá del ajuste por ancla nacional.",
+          "No usamos fuentes sin licencia abierta ni mezclamos años sin marcarlo."
+        ]
+      }
+    ]
   },
   "errores": {
     "noEncontrado": "No hemos encontrado esta página.",
