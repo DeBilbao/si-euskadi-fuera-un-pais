@@ -48,8 +48,8 @@
 - [x] Gráfico de ranking (tira de puntos) con Euskadi y España resaltadas, tooltip y tabla equivalente accesible.
 - [x] Página de indicador completa (SPECS §4.2): vecinos, evolución, ficha técnica, descargas, compartir.
 - [x] Página "Cómo lo calculamos" a partir de `docs/METODOLOGIA.md` en lenguaje llano.
-- [ ] Diseño móvil primero; revisar a 360 px, 768 px y 1280 px.
-- [ ] Accesibilidad: teclado, contraste, `lang` correcto por página.
+- [x] Diseño móvil primero; revisar a 360 px, 768 px y 1280 px.
+- [x] Accesibilidad: teclado, contraste, `lang` correcto por página.
 
 ## Fase 4 — Publicación y automatización
 

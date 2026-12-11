@@ -83,7 +83,6 @@ function tablaVecinos(
         <td>${escapar(nombre)}</td>
         <td>${escapar(formatearValor(pais.valor, decimales, locale))}${pais.anio_sustituto ? "*" : ""}</td>
         <td>${pais.anio}</td>
-        <td>${pais.anio_sustituto ? escapar(t.grafico.si) : escapar(t.grafico.no)}</td>
       </tr>`;
     })
     .join("");
@@ -98,7 +97,6 @@ function tablaVecinos(
             <th scope="col">${escapar(t.grafico.pais)}</th>
             <th scope="col">${escapar(t.grafico.valor)}</th>
             <th scope="col">${escapar(t.grafico.anio)}</th>
-            <th scope="col">${escapar(t.grafico.sustituto)}</th>
           </tr>
         </thead>
         <tbody>${cuerpo}</tbody>
@@ -128,7 +126,7 @@ function ficha(ruta: Ruta, indicador: Indicador): string {
       : `<p>${escapar(t.ficha.sinAdvertencias)}</p>`;
   const contrastes =
     indicador.contrastes.length > 0
-      ? `<ul>${indicador.contrastes
+      ? `<h3>${escapar(t.ficha.contrastes)}</h3><ul>${indicador.contrastes
           .map(
             (contraste) => `<li>
               <a href="${escapar(contraste.url)}" target="_blank" rel="noreferrer">${escapar(contraste.fuente)} ${contraste.anio}</a>:

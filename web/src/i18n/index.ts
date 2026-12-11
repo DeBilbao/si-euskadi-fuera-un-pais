@@ -8,7 +8,9 @@ type IgualEstructura<T> = T extends string
   ? string
   : T extends boolean
     ? boolean
-    : { [K in keyof T]: IgualEstructura<T[K]> };
+    : T extends readonly (infer U)[]
+      ? IgualEstructura<U>[]
+      : { [K in keyof T]: IgualEstructura<T[K]> };
 
 export type Textos = IgualEstructura<typeof es>;
 

@@ -64,6 +64,7 @@ function cabecera(ruta: Ruta): string {
   const metodologia = ruta.tipo === "metodologia" ? ' aria-current="page"' : "";
 
   return `
+    <a class="salto" href="#contenido">${escapar(t.comun.saltar)}</a>
     <header class="cabecera">
       <a class="marca" href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}">${escapar(t.comun.titulo)}</a>
       <nav class="navegacion" aria-label="${escapar(t.comun.navegacion)}">
@@ -198,7 +199,7 @@ function pintar(ruta: Ruta, html: string): void {
   const t = textos(ruta.locale);
   raiz.innerHTML = `
     ${cabecera(ruta)}
-    <main>${html}</main>
+    <main id="contenido">${html}</main>
     <footer class="pie">${escapar(t.comun.pie)}</footer>
   `;
   const main = raiz.querySelector("main");

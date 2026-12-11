@@ -3,6 +3,13 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Revisión móvil y accesibilidad
+
+- **Comprobado**: capturas con Firefox headless a **360, 768 y 1280 px** de la portada, la página de indicador y la metodología; `axe-core` da **0 violaciones** en `/es/`, `/eu/`, `/es/indicador/idh/` y `/es/metodologia/` a 360 px; `lang` correcto en cada página.
+- **Ajustes**: `main` pasa a 64 rem para aprovechar escritorio (3 columnas a 1280), la ficha técnica se apila a menos de 480 px, las etiquetas del gráfico se separan, la tabla de vecinos elimina la columna de sustituto (se marca con `*` y una nota) y las tarjetas no disponibles dejan de usar opacidad para no bajar el contraste.
+- **Accesibilidad**: enlace de salto, foco visible, botones y enlaces nativos, `aria-pressed` en selectores, tablas con `th scope`, gráficos con tabla equivalente oculta y `aria-live` en cargas y estado de compartir.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Página de indicador y estado en la URL
 
 - **Decisión**: la página de indicador reutiliza `?universo` y `?tamano` de la URL, muestra el ranking, los vecinos, la evolución, la ficha técnica (método, valor original/comparable, control con su año, advertencias, contrastes y fuentes), las descargas y un botón para copiar el enlace. Al cambiar de universo o filtro se vuelve a renderizar la página y se conserva el foco en el control usado.

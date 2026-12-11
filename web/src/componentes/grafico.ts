@@ -91,14 +91,16 @@ export async function montarGrafico(
   const secundario = estilos.getPropertyValue("--secundario").trim() || "#b45309";
   const tenue = estilos.getPropertyValue("--tenue").trim() || "#5a5a5a";
   const texto = estilos.getPropertyValue("--texto").trim() || "#1b1b1b";
+  const fondo = estilos.getPropertyValue("--fondo").trim() || "#ffffff";
 
   const dibujar = (): void => {
     const ancho = lienzo.clientWidth || 720;
     const grafico = Plot.plot({
       width: ancho,
-      height: 180,
+      height: 200,
+      marginTop: 30,
       marginLeft: 16,
-      marginRight: 16,
+      marginRight: 90,
       style: { maxWidth: "100%", height: "auto" },
       x: {
         label: datos.unidad,
@@ -124,15 +126,35 @@ export async function montarGrafico(
             )} ${datos.unidad} (${pais.anio}${pais.anio_sustituto ? "*" : ""})`,
         }),
         Plot.text(
-          datos.paises.filter((pais) => pais.iso3 === "ES21" || pais.iso3 === "ESP"),
+          datos.paises.filter((pais) => pais.iso3 === "ES21"),
           {
             x: "valor",
             y: (pais: Pais) => jitter(pais.iso3),
             text: (pais: Pais) => nombrePais(pais.iso3, datos.locale, paises),
-            dy: -10,
-            fontSize: 11,
+            textAnchor: "end",
+            dx: -10,
+            dy: -14,
+            fontSize: 12,
             fontWeight: 600,
             fill: texto,
+            stroke: fondo,
+            strokeWidth: 3,
+          },
+        ),
+        Plot.text(
+          datos.paises.filter((pais) => pais.iso3 === "ESP"),
+          {
+            x: "valor",
+            y: (pais: Pais) => jitter(pais.iso3),
+            text: (pais: Pais) => nombrePais(pais.iso3, datos.locale, paises),
+            textAnchor: "end",
+            dx: -10,
+            dy: 16,
+            fontSize: 12,
+            fontWeight: 600,
+            fill: texto,
+            stroke: fondo,
+            strokeWidth: 3,
           },
         ),
       ],

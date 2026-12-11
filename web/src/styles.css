@@ -28,6 +28,26 @@
   box-sizing: border-box;
 }
 
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.salto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  padding: 0.5rem 0.75rem;
+  background: var(--fondo);
+  color: var(--acento);
+  transform: translateY(-200%);
+}
+
+.salto:focus {
+  transform: none;
+}
+
 body {
   margin: 0;
   background: var(--fondo);
@@ -57,7 +77,7 @@ nav {
 }
 
 .pie {
-  max-width: 40rem;
+  max-width: 64rem;
   margin: 0 auto;
   padding: 0 1.25rem 2rem;
   color: var(--tenue);
@@ -158,13 +178,25 @@ td {
 }
 
 button[data-accion="compartir"] {
-  padding: 0.4rem 0.7rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.8rem;
   border: 1px solid var(--acento);
   border-radius: 999px;
   background: transparent;
   color: var(--acento);
   font: inherit;
   cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .ficha dl {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .ficha dt {
+    margin-top: 0.6rem;
+  }
 }
 
 .controles {
@@ -182,7 +214,8 @@ button[data-accion="compartir"] {
 }
 
 .selector button {
-  padding: 0.4rem 0.7rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.8rem;
   border: 1px solid color-mix(in srgb, var(--texto) 25%, transparent);
   border-radius: 999px;
   background: transparent;
@@ -223,7 +256,7 @@ button[data-accion="compartir"] {
 }
 
 .tarjeta--no-disponible {
-  opacity: 0.8;
+  border-style: dashed;
 }
 
 .valor {
@@ -256,9 +289,14 @@ a[aria-current="page"] {
 }
 
 main {
-  max-width: 40rem;
+  max-width: 64rem;
   margin: 0 auto;
   padding: 2rem 1.25rem 4rem;
+}
+
+.metodologia {
+  max-width: 40rem;
+  margin: 0 auto;
 }
 
 h1 {
