@@ -27,6 +27,8 @@
     "disponibleSolo": "{universo} unibertsoan bakarrik eskuragarri",
     "verIndicador": "Adierazlea ikusi",
     "puesto": "{puesto}. postua {total}tik",
+    "ordinal": "{n}.",
+    "deTotal": "{total}tik",
     "entre": "{anterior} eta {siguiente} artean",
     "porDelanteDe": "{pais} aurretik",
     "porDetrasDe": "{pais} atzetik",

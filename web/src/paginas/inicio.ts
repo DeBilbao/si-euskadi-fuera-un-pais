@@ -187,10 +187,8 @@ function tarjeta(
 
   const valores = datos[variante];
   const valor = formatearValor(valores.valor, indicador.decimales, ruta.locale);
-  const puesto = formatear(t.inicio.puesto, {
-    puesto: valores.puesto,
-    total: valores.total,
-  });
+  const ordinal = formatear(t.inicio.ordinal, { n: valores.puesto });
+  const deTotal = formatear(t.inicio.deTotal, { total: valores.total });
   const vecinos = lineaVecinos(valores, ruta.locale, paises, t);
   const empatados = valores.empatados
     .map((vecino) => nombreConBandera(vecino.iso3, ruta.locale, paises))
@@ -225,8 +223,14 @@ function tarjeta(
   return `
     <article class="tarjeta">
       <h2><a href="${escapar(enlaceIndicador(ruta, indicador, estado))}">${nombre}</a></h2>
-      <p class="valor">${escapar(valor)} <span class="unidad">${unidad}</span></p>
-      <p class="puesto">${escapar(puesto)} · ${escapar(t.inicio.universos[estado.universo])}</p>
+      <div class="tarjeta__cifras">
+        <p class="puesto-grande">
+          <span class="puesto-grande__num">${escapar(ordinal)}</span>
+          <span class="puesto-grande__de">${escapar(deTotal)}</span>
+          <span class="puesto-grande__universo">· ${escapar(t.inicio.universos[estado.universo])}</span>
+        </p>
+        <p class="valor">${escapar(valor)} <span class="unidad">${unidad}</span></p>
+      </div>
       ${escalaPosicion(indicador, valores, t)}
       ${lineaComparacion(indicador, estado, valores, ruta.locale, paises, comparacion, t)}
       <div class="tarjeta__detalle">

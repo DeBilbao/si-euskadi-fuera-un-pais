@@ -27,6 +27,8 @@
     "disponibleSolo": "Disponible solo en {universo}",
     "verIndicador": "Ver indicador",
     "puesto": "Puesto {puesto} de {total}",
+    "ordinal": "{n}.º",
+    "deTotal": "de {total}",
     "entre": "Entre {anterior} y {siguiente}",
     "porDelanteDe": "Por delante de {pais}",
     "porDetrasDe": "Por detrás de {pais}",

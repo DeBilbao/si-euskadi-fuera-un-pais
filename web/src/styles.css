@@ -321,21 +321,50 @@ button[data-accion="compartir"] {
   border-style: dashed;
 }
 
-.valor {
-  min-height: 2.25em;
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
+.tarjeta__cifras {
+  min-height: 3.6rem;
 }
 
-.puesto {
-  min-height: 1.5em;
+.puesto-grande {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: baseline;
+  margin: 0;
+}
+
+.puesto-grande__num {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.puesto-grande__de {
+  color: var(--tenue);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.puesto-grande__universo {
+  color: var(--tenue);
+  font-size: 0.8125rem;
+}
+
+.valor {
+  margin: 0.15rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 600;
 }
 
 .unidad {
   color: var(--tenue);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 400;
+}
+
+.puesto {
+  min-height: 1.5em;
 }
 
 .puesto,
