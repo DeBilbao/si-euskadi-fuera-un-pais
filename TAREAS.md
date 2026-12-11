@@ -9,7 +9,7 @@
 - [x] Crear `pipeline/` con `pyproject.toml` (paquete `sieuskadi`, Python 3.12, dependencias: httpx, pandas, pydantic, pyyaml, typer; desarrollo: pytest, ruff) y un CLI vacío con los comandos `verificar` y `actualizar`.
 - [x] Crear `web/` con Vite + TypeScript estricto, Observable Plot y Prettier; página "Hola" en `/es/` y `/eu/`.
 - [x] Crear `data/public/.gitkeep`, `data/raw/` y `data/interim/` (estas dos ignoradas por git).
-- [ ] Workflow `.github/workflows/ci.yml`: `ruff`, `pytest`, `npm run check`, `npm run build` en cada *push* y *pull request*.
+- [x] Workflow `.github/workflows/ci.yml`: `ruff`, `pytest`, `npm run check`, `npm run build` en cada *push* y *pull request*.
 - [ ] Comprobar que todo pasa en local y en CI.
 
 ## Fase 1 — Verificar fuentes
