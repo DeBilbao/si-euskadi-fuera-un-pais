@@ -16,6 +16,10 @@
     "anio": 2024,
     "valor": 1.1,
     "valor_original": 1.1,
+    "unidad_original": {
+      "es": "hijos por mujer",
+      "eu": "seme-alaba emakumeko"
+    },
     "fuente": "eurostat:demo_r_find2"
   },
   "control_coherencia": {
@@ -1808,7 +1812,8 @@
             "es_euskadi": false,
             "poblacion": 687000.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2024,
@@ -2369,7 +2374,8 @@
             "es_euskadi": false,
             "poblacion": 7524100.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     },
     "ue27": {
@@ -2624,7 +2630,8 @@
             "es_euskadi": false,
             "poblacion": 568847.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2024,
@@ -2766,7 +2773,8 @@
             "es_euskadi": false,
             "poblacion": 2888278.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     },
     "ocde": {
@@ -3113,7 +3121,8 @@
             "es_euskadi": false,
             "poblacion": 51751065.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2024,
@@ -3263,7 +3272,8 @@
             "es_euskadi": false,
             "poblacion": 2888278.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     }
   },

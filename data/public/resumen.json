@@ -12,12 +12,20 @@
         "es": "índice (0–1)",
         "eu": "indizea (0–1)"
       },
+      "unidad_original": {
+        "es": "índice (0–1)",
+        "eu": "indizea (0–1)"
+      },
       "sentido": "mas_es_mejor",
       "decimales": 3,
+      "metodo_ajuste": "ninguno",
+      "valor_original": 0.947,
       "universos": {
         "mundo": {
           "completo": {
             "anio": 2023,
+            "anio_paises": 2023,
+            "sustitutos_paises": 0,
             "valor": 0.947,
             "puesto": 12,
             "total": 189,
@@ -33,6 +41,8 @@
           },
           "tamano_parecido": {
             "anio": 2023,
+            "anio_paises": 2023,
+            "sustitutos_paises": 0,
             "valor": 0.947,
             "puesto": 6,
             "total": 66,
@@ -50,6 +60,8 @@
         "ue27": {
           "completo": {
             "anio": 2023,
+            "anio_paises": 2023,
+            "sustitutos_paises": 0,
             "valor": 0.947,
             "puesto": 8,
             "total": 27,
@@ -65,6 +77,8 @@
           },
           "tamano_parecido": {
             "anio": 2023,
+            "anio_paises": 2023,
+            "sustitutos_paises": 0,
             "valor": 0.947,
             "puesto": 4,
             "total": 15,
@@ -82,6 +96,8 @@
         "ocde": {
           "completo": {
             "anio": 2023,
+            "anio_paises": 2023,
+            "sustitutos_paises": 0,
             "valor": 0.947,
             "puesto": 12,
             "total": 39,
@@ -97,6 +113,8 @@
           },
           "tamano_parecido": {
             "anio": 2023,
+            "anio_paises": 2023,
+            "sustitutos_paises": 0,
             "valor": 0.947,
             "puesto": 6,
             "total": 17,
@@ -123,12 +141,20 @@
         "es": "dólares internacionales PPA",
         "eu": "nazioarteko dolarrak (EAP)"
       },
+      "unidad_original": {
+        "es": "PPS por habitante",
+        "eu": "PPS biztanleko"
+      },
       "sentido": "mas_es_mejor",
       "decimales": 0,
+      "metodo_ajuste": "ratio",
+      "valor_original": 45800.0,
       "universos": {
         "mundo": {
           "completo": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 4,
             "valor": 73058.0,
             "puesto": 25,
             "total": 200,
@@ -144,6 +170,8 @@
           },
           "tamano_parecido": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 73058.0,
             "puesto": 9,
             "total": 66,
@@ -161,6 +189,8 @@
         "ue27": {
           "completo": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 73058.0,
             "puesto": 8,
             "total": 28,
@@ -176,6 +206,8 @@
           },
           "tamano_parecido": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 73058.0,
             "puesto": 4,
             "total": 15,
@@ -193,6 +225,8 @@
         "ocde": {
           "completo": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 73058.0,
             "puesto": 12,
             "total": 39,
@@ -208,6 +242,8 @@
           },
           "tamano_parecido": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 73058.0,
             "puesto": 6,
             "total": 16,
@@ -234,12 +270,20 @@
         "es": "años",
         "eu": "urte"
       },
+      "unidad_original": {
+        "es": "años",
+        "eu": "urte"
+      },
       "sentido": "mas_es_mejor",
       "decimales": 1,
+      "metodo_ajuste": "ninguno",
+      "valor_original": 84.7,
       "universos": {
         "mundo": {
           "completo": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 84.7,
             "puesto": 4,
             "total": 218,
@@ -255,6 +299,8 @@
           },
           "tamano_parecido": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 84.7,
             "puesto": 2,
             "total": 67,
@@ -272,6 +318,8 @@
         "ue27": {
           "completo": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 84.7,
             "puesto": 1,
             "total": 28,
@@ -284,6 +332,8 @@
           },
           "tamano_parecido": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 84.7,
             "puesto": 1,
             "total": 15,
@@ -298,6 +348,8 @@
         "ocde": {
           "completo": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 84.7,
             "puesto": 1,
             "total": 39,
@@ -310,6 +362,8 @@
           },
           "tamano_parecido": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 84.7,
             "puesto": 1,
             "total": 16,
@@ -333,12 +387,20 @@
         "es": "% de la población activa",
         "eu": "biztanle aktiboaren %"
       },
+      "unidad_original": {
+        "es": "% de la población activa",
+        "eu": "biztanle aktiboaren %"
+      },
       "sentido": "menos_es_mejor",
       "decimales": 1,
+      "metodo_ajuste": "diferencia",
+      "valor_original": 7.3,
       "universos": {
         "mundo": {
           "completo": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 2,
             "valor": 7.2,
             "puesto": 129,
             "total": 185,
@@ -354,6 +416,8 @@
           },
           "tamano_parecido": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 1,
             "valor": 7.2,
             "puesto": 44,
             "total": 65,
@@ -371,6 +435,8 @@
         "ue27": {
           "completo": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 7.2,
             "puesto": 22,
             "total": 28,
@@ -386,6 +452,8 @@
           },
           "tamano_parecido": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 7.2,
             "puesto": 12,
             "total": 15,
@@ -403,6 +471,8 @@
         "ocde": {
           "completo": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 7.2,
             "puesto": 30,
             "total": 39,
@@ -418,6 +488,8 @@
           },
           "tamano_parecido": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 7.2,
             "puesto": 13,
             "total": 16,
@@ -444,12 +516,20 @@
         "es": "% del PIB",
         "eu": "BPGaren %"
       },
+      "unidad_original": {
+        "es": "% del PIB",
+        "eu": "BPGaren %"
+      },
       "sentido": "mas_es_mejor",
       "decimales": 2,
+      "metodo_ajuste": "ninguno",
+      "valor_original": 2.3,
       "universos": {
         "mundo": {
           "completo": {
             "anio": 2024,
+            "anio_paises": 2023,
+            "sustitutos_paises": 68,
             "valor": 2.3,
             "puesto": 16,
             "total": 99,
@@ -465,6 +545,8 @@
           },
           "tamano_parecido": {
             "anio": 2024,
+            "anio_paises": 2023,
+            "sustitutos_paises": 29,
             "valor": 2.3,
             "puesto": 5,
             "total": 45,
@@ -482,6 +564,8 @@
         "ue27": {
           "completo": {
             "anio": 2024,
+            "anio_paises": 2023,
+            "sustitutos_paises": 27,
             "valor": 2.3,
             "puesto": 7,
             "total": 28,
@@ -497,6 +581,8 @@
           },
           "tamano_parecido": {
             "anio": 2024,
+            "anio_paises": 2023,
+            "sustitutos_paises": 14,
             "valor": 2.3,
             "puesto": 4,
             "total": 15,
@@ -514,6 +600,8 @@
         "ocde": {
           "completo": {
             "anio": 2024,
+            "anio_paises": 2023,
+            "sustitutos_paises": 34,
             "valor": 2.3,
             "puesto": 14,
             "total": 37,
@@ -529,6 +617,8 @@
           },
           "tamano_parecido": {
             "anio": 2024,
+            "anio_paises": 2023,
+            "sustitutos_paises": 15,
             "valor": 2.3,
             "puesto": 5,
             "total": 16,
@@ -555,12 +645,20 @@
         "es": "%",
         "eu": "%"
       },
+      "unidad_original": {
+        "es": "%",
+        "eu": "%"
+      },
       "sentido": "mas_es_mejor",
       "decimales": 1,
+      "metodo_ajuste": "ninguno",
+      "valor_original": 58.2,
       "universos": {
         "ue27": {
           "completo": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 58.2,
             "puesto": 2,
             "total": 28,
@@ -576,6 +674,8 @@
           },
           "tamano_parecido": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 58.2,
             "puesto": 2,
             "total": 15,
@@ -602,12 +702,20 @@
         "es": "% de la población",
         "eu": "biztanleriaren %"
       },
+      "unidad_original": {
+        "es": "% de la población",
+        "eu": "biztanleriaren %"
+      },
       "sentido": "menos_es_mejor",
       "decimales": 1,
+      "metodo_ajuste": "ninguno",
+      "valor_original": 14.7,
       "universos": {
         "ue27": {
           "completo": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 14.7,
             "puesto": 2,
             "total": 28,
@@ -623,6 +731,8 @@
           },
           "tamano_parecido": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 14.7,
             "puesto": 1,
             "total": 15,
@@ -646,12 +756,20 @@
         "es": "hijos por mujer",
         "eu": "seme-alaba emakumeko"
       },
+      "unidad_original": {
+        "es": "hijos por mujer",
+        "eu": "seme-alaba emakumeko"
+      },
       "sentido": "neutral",
       "decimales": 1,
+      "metodo_ajuste": "ninguno",
+      "valor_original": 1.1,
       "universos": {
         "mundo": {
           "completo": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 1.1,
             "puesto": 204,
             "total": 218,
@@ -688,6 +806,8 @@
           },
           "tamano_parecido": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 1.1,
             "puesto": 62,
             "total": 67,
@@ -714,6 +834,8 @@
         "ue27": {
           "completo": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 1.1,
             "puesto": 24,
             "total": 28,
@@ -742,6 +864,8 @@
           },
           "tamano_parecido": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 1.1,
             "puesto": 13,
             "total": 15,
@@ -765,6 +889,8 @@
         "ocde": {
           "completo": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 1.1,
             "puesto": 34,
             "total": 39,
@@ -797,6 +923,8 @@
           },
           "tamano_parecido": {
             "anio": 2024,
+            "anio_paises": 2024,
+            "sustitutos_paises": 0,
             "valor": 1.1,
             "puesto": 14,
             "total": 16,
@@ -829,12 +957,20 @@
         "es": "habitantes",
         "eu": "biztanle"
       },
+      "unidad_original": {
+        "es": "habitantes",
+        "eu": "biztanle"
+      },
       "sentido": "neutral",
       "decimales": 0,
+      "metodo_ajuste": "ninguno",
+      "valor_original": 2242343.0,
       "universos": {
         "mundo": {
           "completo": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 2242343.0,
             "puesto": 148,
             "total": 218,
@@ -850,6 +986,8 @@
           },
           "tamano_parecido": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 2242343.0,
             "puesto": 54,
             "total": 67,
@@ -867,6 +1005,8 @@
         "ue27": {
           "completo": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 2242343.0,
             "puesto": 22,
             "total": 28,
@@ -882,6 +1022,8 @@
           },
           "tamano_parecido": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 2242343.0,
             "puesto": 11,
             "total": 15,
@@ -899,6 +1041,8 @@
         "ocde": {
           "completo": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 2242343.0,
             "puesto": 34,
             "total": 39,
@@ -914,6 +1058,8 @@
           },
           "tamano_parecido": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 2242343.0,
             "puesto": 13,
             "total": 16,
@@ -940,12 +1086,20 @@
         "es": "%",
         "eu": "%"
       },
+      "unidad_original": {
+        "es": "%",
+        "eu": "%"
+      },
       "sentido": "mas_es_mejor",
       "decimales": 1,
+      "metodo_ajuste": "ninguno",
+      "valor_original": 74.7,
       "universos": {
         "ue27": {
           "completo": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 74.7,
             "puesto": 21,
             "total": 28,
@@ -961,6 +1115,8 @@
           },
           "tamano_parecido": {
             "anio": 2025,
+            "anio_paises": 2025,
+            "sustitutos_paises": 0,
             "valor": 74.7,
             "puesto": 13,
             "total": 15,

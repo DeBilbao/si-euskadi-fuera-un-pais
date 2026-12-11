@@ -122,7 +122,7 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
   "decimales": 1,
   "metodo_ajuste": "ninguno",
   "actualizado": "2027-01-05",
-  "euskadi": { "anio": 2023, "valor": 84.1, "valor_original": 84.1, "fuente": "eurostat:demo_r_mlifexp" },
+  "euskadi": { "anio": 2023, "valor": 84.1, "valor_original": 84.1, "unidad_original": { "es": "años", "eu": "urte" }, "fuente": "eurostat:demo_r_mlifexp" },
   "control_coherencia": { "anio": 2023, "espana_fuente_regional": 83.8, "espana_fuente_mundial": 83.7, "diferencia_pct": 0.1, "estado": "ok", "bloquea": false, "detalle": null },
   "universos": {
     "mundo": {
@@ -133,9 +133,10 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
         "anterior": { "iso3": "CHE", "valor": 84.2 },
         "siguiente": { "iso3": "ESP", "valor": 83.7 },
         "empatados": [ { "iso3": "FRA", "valor": 84.1 } ],
-        "paises": [ { "iso3": "JPN", "valor": 84.7, "anio": 2023, "anio_sustituto": false, "es_euskadi": false, "poblacion": 125000000 } ]
+        "paises": [ { "iso3": "JPN", "valor": 84.7, "anio": 2023, "anio_sustituto": false, "es_euskadi": false, "poblacion": 125000000 } ],
+        "faltantes": [ { "iso3": "MLT", "motivo": "sin_datos" } ]
       },
-      "tamano_parecido": { "anio": 2023, "total": 60, "puesto": 4, "anterior": null, "siguiente": null, "empatados": [], "paises": [] }
+      "tamano_parecido": { "anio": 2023, "total": 60, "puesto": 4, "anterior": null, "siguiente": null, "empatados": [], "paises": [], "faltantes": [] }
     }
   },
   "serie_puesto": {
@@ -150,7 +151,9 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
 
 (Los valores del ejemplo son ilustrativos, no datos reales.)
 
-`decimales` fija la precisión publicada. Cada universo tiene dos variantes ya calculadas: `completo` y `tamano_parecido` (1–10 millones de habitantes, con España y Euskadi siempre incluidas). La web no filtra ni recalcula: elige una variante. `serie_puesto` contiene la evolución de las dos variantes. `advertencias` es una lista de pares `es`/`eu`. Cada país de `paises` incluye su `poblacion` del año de referencia para mostrarla; Euskadi puede llevarla a `null`. `contrastes` (opcional) recoge valores de otras fuentes oficiales para el mismo indicador y año, con su enlace. Son informativos: no se usan en el cálculo ni en el ranking. Cada entrada tiene `fuente`, `anio`, `valor`, `puesto` (opcional), `publicado`, `consultado`, `url` y `nota` en `es`/`eu`.
+`decimales` fija la precisión publicada. `euskadi.unidad_original` es la unidad del dato regional antes del ajuste (por ejemplo, PPS por habitante en el PIB); en los indicadores sin ajuste coincide con `unidad`. Cada universo tiene dos variantes ya calculadas: `completo` y `tamano_parecido` (1–10 millones de habitantes, con España y Euskadi siempre incluidas). La web no filtra ni recalcula: elige una variante. `faltantes` recoge los países del universo que no entran en el ranking: `sin_datos` si no aparecen en la fuente para ese indicador y `sin_anio` si tienen datos pero no en el año de referencia ni en los dos anteriores. `serie_puesto` contiene la evolución de las dos variantes. `advertencias` es una lista de pares `es`/`eu`. Cada país de `paises` incluye su `poblacion` del año de referencia para mostrarla; Euskadi puede llevarla a `null`. `contrastes` (opcional) recoge valores de otras fuentes oficiales para el mismo indicador y año, con su enlace. Son informativos: no se usan en el cálculo ni en el ranking. Cada entrada tiene `fuente`, `anio`, `valor`, `puesto` (opcional), `publicado`, `consultado`, `url` y `nota` en `es`/`eu`.
+
+`data/public/resumen.json` replica los datos de tarjeta: `metodo_ajuste`, `valor_original`, `unidad_original` y, por universo y variante, `anio_paises` (el año más frecuente de los países), `sustitutos_paises` (cuántos usan un año anterior) y los vecinos. La web usa `anio_paises` y `sustitutos_paises` para avisar de los años sustitutos sin cargar el JSON completo.
 
 ## 6. Arquitectura técnica
 

@@ -488,6 +488,30 @@ def test_serie_puesto_solo_usa_anios_comparables() -> None:
     assert [punto.anio for punto in puntos] == [2018, 2019, 2020, 2021, 2022]
 
 
+def test_faltantes_indican_motivo() -> None:
+    tabla = _tabla(
+        [
+            _fila("ES21", 2023, 10.0, REGIONAL),
+            _fila("ESP", 2023, 10.0, REGIONAL),
+            _fila("ESP", 2023, 10.0, MUNDIAL),
+            _fila("FRA", 2023, 11.0, MUNDIAL),
+            _fila("DEU", 2020, 9.0, MUNDIAL),
+            _fila("ITA", 2020, 8.0, MUNDIAL),
+        ]
+    )
+    resultado = ranking.construir_universo(
+        _indicador(),
+        tabla,
+        universo="mundo",
+        paises_mundo={"ESP", "FRA", "DEU", "ITA", "MLT"},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+
+    faltantes = {faltante.iso3: faltante.motivo for faltante in resultado.faltantes}
+    assert faltantes == {"DEU": "sin_anio", "ITA": "sin_anio", "MLT": "sin_datos"}
+
+
 @pytest.mark.parametrize(
     ("valor", "esperado"),
     [(1.25, 1.3), (1.15, 1.2), (1.24, 1.2)],

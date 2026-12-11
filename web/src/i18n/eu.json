@@ -29,6 +29,13 @@
     "porDetrasDe": "{pais} atzetik",
     "empatada": "{paises} herrialdeekin berdinduta",
     "anio": "Urtea {anio}",
+    "valorAjustado": "Balio doituta",
+    "ajusteExplicacion": "Ankla nazionalarekin estimatuta, Espainiako datutik abiatuta munduko iturrian.",
+    "ajusteRatio": "Espainiari Euskadiren proportzioa aplikatuta estimatuta eskualdeko iturrian.",
+    "ajusteDiferencia": "Espainiari Euskadiren diferentzia aplikatuta estimatuta eskualdeko iturrian.",
+    "anioEuskadiPaises": "Euskadi {euskadi} · herrialdeak {paises}",
+    "conSustitutos": "{n} urte ordezkoarekin",
+    "soloSustitutos": "{n} herrialde urte ordezkoarekin",
     "sinDatos": "Daturik ez"
   },
   "indicador": {
@@ -44,6 +51,10 @@
     "compartir": "Partekatu",
     "copiar": "Esteka kopiatu",
     "copiado": "Esteka kopiatuta",
+    "faltantes": "Falta diren herrialdeak",
+    "verFaltantes": "Ikusi falta diren herrialdeak ({n})",
+    "faltanteSinDatos": "Ez da iturrian agertzen adierazle honetarako.",
+    "faltanteSinAnio": "Datuak ditu, baina ez erreferentzia-urtean ez aurreko bi urteetan.",
     "metaDescripcion": "{nombre}: Euskadi munduko herrialdeekin alderatuta, datu ofizialekin."
   },
   "frase": {

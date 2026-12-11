@@ -16,6 +16,10 @@
     "anio": 2025,
     "valor": 2242343.0,
     "valor_original": 2242343.0,
+    "unidad_original": {
+      "es": "habitantes",
+      "eu": "biztanle"
+    },
     "fuente": "eurostat:demo_r_d2jan"
   },
   "control_coherencia": {
@@ -1787,7 +1791,8 @@
             "es_euskadi": false,
             "poblacion": 9492.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2025,
@@ -2339,7 +2344,8 @@
             "es_euskadi": false,
             "poblacion": 1184076.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     },
     "ue27": {
@@ -2581,7 +2587,8 @@
             "es_euskadi": false,
             "poblacion": 579704.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2025,
@@ -2717,7 +2724,8 @@
             "es_euskadi": false,
             "poblacion": 1366475.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     },
     "ocde": {
@@ -3047,7 +3055,8 @@
             "es_euskadi": false,
             "poblacion": 392404.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2025,
@@ -3191,7 +3200,8 @@
             "es_euskadi": false,
             "poblacion": 1366475.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     }
   },

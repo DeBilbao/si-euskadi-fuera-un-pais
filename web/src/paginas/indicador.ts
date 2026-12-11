@@ -1,6 +1,7 @@
 import { fraseResumen } from "../componentes/frase";
 import {
   esUniverso,
+  formatearFecha,
   formatearValor,
   nombrePais,
   urlDato,
@@ -10,7 +11,7 @@ import {
   type UniversoId,
 } from "../datos";
 import { escapar } from "../html";
-import { textos, type Locale } from "../i18n";
+import { formatear, textos, type Locale } from "../i18n";
 import { posiciones } from "../posiciones";
 import { type Ruta, urlRuta } from "../router";
 import { leerEstadoInicio } from "./inicio";
@@ -106,10 +107,32 @@ function tablaVecinos(
   `;
 }
 
-function ficha(ruta: Ruta, indicador: Indicador): string {
+function aniosResumen(datos: Universo): {
+  anioPaises: number | null;
+  sustitutos: number;
+} {
+  const cuenta = new Map<number, number>();
+  for (const pais of datos.paises) {
+    if (pais.es_euskadi) continue;
+    cuenta.set(pais.anio, (cuenta.get(pais.anio) ?? 0) + 1);
+  }
+  const entradas = [...cuenta.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0]);
+  return {
+    anioPaises: entradas[0]?.[0] ?? null,
+    sustitutos: datos.paises.filter((pais) => pais.anio_sustituto).length,
+  };
+}
+
+function ficha(
+  ruta: Ruta,
+  indicador: Indicador,
+  datos: Universo | undefined,
+  paises: Paises | undefined,
+): string {
   const t = textos(ruta.locale);
   const decimales = indicador.decimales;
   const unidad = indicador.unidad[ruta.locale];
+  const unidadOriginal = indicador.euskadi.unidad_original[ruta.locale];
   const estados = {
     ok: t.ficha.coherenciaOk,
     aviso: t.ficha.coherenciaAviso,
@@ -140,9 +163,26 @@ function ficha(ruta: Ruta, indicador: Indicador): string {
   const fuentes = indicador.fuentes
     .map(
       (fuente) =>
-        `<li><a href="${escapar(fuente.url)}" target="_blank" rel="noreferrer">${escapar(fuente.nombre)}</a> · ${escapar(t.ficha.consultado)} ${escapar(fuente.consultado)}</li>`,
+        `<li><a href="${escapar(fuente.url)}" target="_blank" rel="noreferrer">${escapar(fuente.nombre)}</a> · ${escapar(t.ficha.consultado)} ${escapar(formatearFecha(fuente.consultado, ruta.locale))}</li>`,
     )
     .join("");
+  const faltantes =
+    datos && datos.faltantes.length > 0
+      ? `<h3>${escapar(t.indicador.faltantes)}</h3>
+        <details class="faltantes"${datos.faltantes.length <= 5 ? " open" : ""}>
+          <summary>${escapar(formatear(t.indicador.verFaltantes, { n: datos.faltantes.length }))}</summary>
+          <ul>${datos.faltantes
+            .map(
+              (faltante) =>
+                `<li>${escapar(nombrePais(faltante.iso3, ruta.locale, paises))}: ${escapar(
+                  faltante.motivo === "sin_datos"
+                    ? t.indicador.faltanteSinDatos
+                    : t.indicador.faltanteSinAnio,
+                )}</li>`,
+            )
+            .join("")}</ul>
+        </details>`
+      : "";
 
   return `
     <section class="ficha">
@@ -150,13 +190,13 @@ function ficha(ruta: Ruta, indicador: Indicador): string {
       <dl>
         <dt>${escapar(t.ficha.metodo)}</dt><dd>${escapar(metodo)}</dd>
         <dt>${escapar(t.ficha.valorComparable)}</dt><dd>${escapar(valor(indicador.euskadi.valor, decimales, ruta.locale, t.ficha.noDisponible))} ${escapar(unidad)}</dd>
-        <dt>${escapar(t.ficha.valorOriginal)}</dt><dd>${escapar(valor(indicador.euskadi.valor_original, decimales, ruta.locale, t.ficha.noDisponible))} ${escapar(unidad)}</dd>
+        <dt>${escapar(t.ficha.valorOriginal)}</dt><dd>${escapar(valor(indicador.euskadi.valor_original, decimales, ruta.locale, t.ficha.noDisponible))} ${escapar(unidadOriginal)}</dd>
         <dt>${escapar(t.ficha.control)}</dt><dd>${escapar(estados[control.estado])}</dd>
         <dt>${escapar(t.ficha.anioControl)}</dt><dd>${control.anio ?? t.ficha.noDisponible}</dd>
         <dt>${escapar(t.ficha.espanaRegional)}</dt><dd>${escapar(valor(control.espana_fuente_regional, decimales, ruta.locale, t.ficha.noDisponible))} ${escapar(unidad)}</dd>
         <dt>${escapar(t.ficha.espanaMundial)}</dt><dd>${escapar(valor(control.espana_fuente_mundial, decimales, ruta.locale, t.ficha.noDisponible))} ${escapar(unidad)}</dd>
         <dt>${escapar(t.ficha.diferencia)}</dt><dd>${control.diferencia_pct === null ? escapar(t.ficha.noDisponible) : `${control.diferencia_pct.toFixed(2)} %`}</dd>
-        <dt>${escapar(t.ficha.actualizado)}</dt><dd>${escapar(indicador.actualizado)}</dd>
+        <dt>${escapar(t.ficha.actualizado)}</dt><dd>${escapar(formatearFecha(indicador.actualizado, ruta.locale))}</dd>
       </dl>
       ${control.detalle ? `<p class="nota">${escapar(control.detalle)}</p>` : ""}
       <h3>${escapar(t.ficha.advertencias)}</h3>
@@ -164,6 +204,7 @@ function ficha(ruta: Ruta, indicador: Indicador): string {
       ${contrastes}
       <h3>${escapar(t.ficha.fuentes)}</h3>
       <ul>${fuentes}</ul>
+      ${faltantes}
     </section>
   `;
 }
@@ -209,6 +250,22 @@ export function htmlIndicador(
 
   const puntos = indicador.serie_puesto[variante].filter((punto) => punto.universo === universo);
 
+  const { anioPaises, sustitutos } = datos
+    ? aniosResumen(datos)
+    : { anioPaises: null, sustitutos: 0 };
+  let lineaAnios = "";
+  if (datos && anioPaises !== null && anioPaises !== datos.anio) {
+    lineaAnios = formatear(t.inicio.anioEuskadiPaises, {
+      euskadi: datos.anio,
+      paises: anioPaises,
+    });
+    if (sustitutos > 0) {
+      lineaAnios += ` · ${formatear(t.inicio.conSustitutos, { n: sustitutos })}`;
+    }
+  } else if (datos && sustitutos > 0) {
+    lineaAnios = formatear(t.inicio.soloSustitutos, { n: sustitutos });
+  }
+
   return `
     <div id="contenido-indicador">
       <p><a href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}">← ${escapar(t.indicador.volver)}</a></p>
@@ -222,6 +279,7 @@ export function htmlIndicador(
         </label>
       </div>
       <p class="frase">${escapar(frase)}</p>
+      ${lineaAnios ? `<p class="anios">${escapar(lineaAnios)}</p>` : ""}
       <div id="grafico-ranking"><p class="estado">${escapar(t.comun.cargando)}</p></div>
       ${datos ? tablaVecinos(datos, indicador.decimales, ruta.locale, paises) : ""}
       ${
@@ -229,7 +287,7 @@ export function htmlIndicador(
           ? `<section><h2>${escapar(t.indicador.evolucion)}</h2><div id="grafico-evolucion"><p class="estado">${escapar(t.comun.cargando)}</p></div></section>`
           : ""
       }
-      ${ficha(ruta, indicador)}
+      ${ficha(ruta, indicador, datos, paises)}
       <section>
         <h2>${escapar(t.indicador.descargas)}</h2>
         <p>

@@ -29,6 +29,11 @@ export interface Pais {
   poblacion: number | null;
 }
 
+export interface Faltante {
+  iso3: string;
+  motivo: "sin_datos" | "sin_anio";
+}
+
 export interface Universo {
   anio: number;
   total: number;
@@ -37,6 +42,7 @@ export interface Universo {
   siguiente: Vecino | null;
   empatados: Vecino[];
   paises: Pais[];
+  faltantes: Faltante[];
 }
 
 export interface VariantesUniverso {
@@ -55,6 +61,7 @@ export interface Euskadi {
   anio: number;
   valor: number;
   valor_original: number;
+  unidad_original: Texto;
   fuente: string;
 }
 
@@ -126,6 +133,8 @@ export interface Manifest {
 
 export interface ResumenUniverso {
   anio: number;
+  anio_paises: number | null;
+  sustitutos_paises: number;
   valor: number;
   puesto: number;
   total: number;
@@ -138,8 +147,11 @@ export interface ResumenIndicador {
   id: string;
   nombre: Texto;
   unidad: Texto;
+  unidad_original: Texto;
   sentido: Sentido;
   decimales: number;
+  metodo_ajuste: "ninguno" | "ratio" | "diferencia";
+  valor_original: number;
   universos: Record<string, { completo: ResumenUniverso; tamano_parecido: ResumenUniverso }>;
 }
 
@@ -216,4 +228,13 @@ export function formatearValor(valor: number, decimales: number, locale: Locale)
     minimumFractionDigits: decimales,
     maximumFractionDigits: decimales,
   }).format(valor);
+}
+
+export function formatearFecha(iso: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${iso}T00:00:00Z`));
 }

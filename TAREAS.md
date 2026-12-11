@@ -50,6 +50,7 @@
 - [x] Página "Cómo lo calculamos" a partir de `docs/METODOLOGIA.md` en lenguaje llano.
 - [x] Diseño móvil primero; revisar a 360 px, 768 px y 1280 px.
 - [x] Accesibilidad: teclado, contraste, `lang` correcto por página.
+- [x] Correcciones de revisión: valores ajustados, años sustitutos, fechas localizadas y países faltantes.
 
 ## Fase 4 — Publicación y automatización
 

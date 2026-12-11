@@ -16,6 +16,10 @@
     "anio": 2025,
     "valor": 7.2,
     "valor_original": 7.3,
+    "unidad_original": {
+      "es": "% de la población activa",
+      "eu": "biztanle aktiboaren %"
+    },
     "fuente": "eurostat:lfst_r_lfu3rt"
   },
   "control_coherencia": {
@@ -1523,6 +1527,140 @@
             "es_euskadi": false,
             "poblacion": 1256174.0
           }
+        ],
+        "faltantes": [
+          {
+            "iso3": "ABW",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "AND",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "ASM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "ATG",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "BMU",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "CUW",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "CYM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "DMA",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "FRO",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "FSM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GIB",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GRD",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GRL",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "IMN",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "KIR",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "KNA",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "LIE",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MAF",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MCO",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MHL",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MNP",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "NRU",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PLW",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PSE",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "SDN",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "SMR",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "SXM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "SYC",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "TCA",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "TUV",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "UKR",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "VGB",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "XKX",
+            "motivo": "sin_datos"
+          }
         ]
       },
       "tamano_parecido": {
@@ -2059,6 +2197,16 @@
             "es_euskadi": false,
             "poblacion": 1256174.0
           }
+        ],
+        "faltantes": [
+          {
+            "iso3": "PSE",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "XKX",
+            "motivo": "sin_datos"
+          }
         ]
       }
     },
@@ -2301,7 +2449,8 @@
             "es_euskadi": false,
             "poblacion": 49355143.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2025,
@@ -2437,7 +2586,8 @@
             "es_euskadi": false,
             "poblacion": 49355143.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     },
     "ocde": {
@@ -2767,7 +2917,8 @@
             "es_euskadi": false,
             "poblacion": 49355143.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2025,
@@ -2911,7 +3062,8 @@
             "es_euskadi": false,
             "poblacion": 49355143.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     }
   },
@@ -3893,7 +4045,12 @@
       }
     ]
   },
-  "advertencias": [],
+  "advertencias": [
+    {
+      "es": "Eurostat mide la población de 15 a 74 años y el Banco Mundial usa una estimación modelizada de la OIT para 15 años o más. El ajuste por diferencia corrige el nivel, pero no la diferencia de población de referencia.",
+      "eu": "PENDIENTE DE TRADUCCIÓN"
+    }
+  ],
   "contrastes": [],
   "fuentes": [
     {

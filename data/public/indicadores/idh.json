@@ -16,6 +16,10 @@
     "anio": 2023,
     "valor": 0.947,
     "valor_original": 0.947,
+    "unidad_original": {
+      "es": "índice (0–1)",
+      "eu": "indizea (0–1)"
+    },
     "fuente": "gdl:shdi"
   },
   "control_coherencia": {
@@ -1555,6 +1559,124 @@
             "es_euskadi": false,
             "poblacion": 11483374.0
           }
+        ],
+        "faltantes": [
+          {
+            "iso3": "ABW",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "ASM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "BMU",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "CHI",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "CUW",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "CYM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "FRO",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GIB",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GRL",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GUM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "HKG",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "IMN",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MAC",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MAF",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MCO",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MHL",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MLT",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MNP",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "NCL",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "NRU",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PLW",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PRI",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PRK",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PYF",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "SMR",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "SXM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "TCA",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "VGB",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "VIR",
+            "motivo": "sin_datos"
+          }
         ]
       },
       "tamano_parecido": {
@@ -2099,6 +2221,16 @@
             "es_euskadi": false,
             "poblacion": 5152421.0
           }
+        ],
+        "faltantes": [
+          {
+            "iso3": "HKG",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PRI",
+            "motivo": "sin_datos"
+          }
         ]
       }
     },
@@ -2333,6 +2465,12 @@
             "es_euskadi": false,
             "poblacion": 19061062.0
           }
+        ],
+        "faltantes": [
+          {
+            "iso3": "MLT",
+            "motivo": "sin_datos"
+          }
         ]
       },
       "tamano_parecido": {
@@ -2469,7 +2607,8 @@
             "es_euskadi": false,
             "poblacion": 6446596.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     },
     "ocde": {
@@ -2799,7 +2938,8 @@
             "es_euskadi": false,
             "poblacion": 52321152.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2023,
@@ -2951,7 +3091,8 @@
             "es_euskadi": false,
             "poblacion": 5105525.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     }
   },

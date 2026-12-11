@@ -29,6 +29,13 @@
     "porDetrasDe": "Por detrás de {pais}",
     "empatada": "Empatada con {paises}",
     "anio": "Año {anio}",
+    "valorAjustado": "Valor ajustado",
+    "ajusteExplicacion": "Estimado con el ancla nacional a partir del dato de España en la fuente mundial.",
+    "ajusteRatio": "Estimado aplicando a España la proporción de Euskadi en la fuente regional.",
+    "ajusteDiferencia": "Estimado aplicando a España la diferencia de Euskadi en la fuente regional.",
+    "anioEuskadiPaises": "Euskadi {euskadi} · países {paises}",
+    "conSustitutos": "{n} con año sustituto",
+    "soloSustitutos": "{n} países con año sustituto",
     "sinDatos": "Sin datos"
   },
   "indicador": {
@@ -44,6 +51,10 @@
     "compartir": "Compartir",
     "copiar": "Copiar enlace",
     "copiado": "Enlace copiado",
+    "faltantes": "Países que faltan",
+    "verFaltantes": "Ver los países que faltan ({n})",
+    "faltanteSinDatos": "No aparece en la fuente para este indicador.",
+    "faltanteSinAnio": "Tiene datos, pero no en el año de referencia ni en los dos anteriores.",
     "metaDescripcion": "{nombre}: Euskadi comparada con los países con datos oficiales."
   },
   "frase": {

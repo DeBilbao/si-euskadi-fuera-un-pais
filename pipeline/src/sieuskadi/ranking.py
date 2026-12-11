@@ -50,6 +50,14 @@ class Vecino:
 
 
 @dataclass(frozen=True)
+class Faltante:
+    """País del universo que no entra en el ranking y por qué."""
+
+    iso3: str
+    motivo: str  # "sin_datos" | "sin_anio"
+
+
+@dataclass(frozen=True)
 class ResultadoUniverso:
     """Ranking completo de un universo."""
 
@@ -63,6 +71,7 @@ class ResultadoUniverso:
     paises: list[Pais]
     ajuste: Ajuste
     control_coherencia: coherencia.ResultadoCoherencia
+    faltantes: list[Faltante]
 
 
 @dataclass(frozen=True)
@@ -284,6 +293,13 @@ def construir_universo(
         if pais.valor == euskadi.valor and not pais.es_euskadi
     ]
 
+    presentes = {pais.iso3 for pais in elementos}
+    faltantes: list[Faltante] = []
+    for iso3 in sorted(paises_universo - presentes):
+        filas = tabla[(tabla["geo_iso3"] == iso3) & (tabla["fuente"] == mundial)]
+        motivo = "sin_datos" if filas.empty else "sin_anio"
+        faltantes.append(Faltante(iso3=iso3, motivo=motivo))
+
     return ResultadoUniverso(
         universo=universo,
         anio=anio,
@@ -295,6 +311,7 @@ def construir_universo(
         paises=elementos,
         ajuste=ajuste,
         control_coherencia=coherencia.evaluar_indicador_tabla(indicador, tabla, anio),
+        faltantes=faltantes,
     )
 
 

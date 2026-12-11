@@ -3,6 +3,20 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Valores ajustados y años sustitutos visibles
+
+- **Decisión**: el resumen de tarjetas incluye `metodo_ajuste`, `valor_original`, `unidad_original`, `anio_paises` y `sustitutos_paises`. Las tarjetas marcan «Valor ajustado» con una explicación breve cuando el método es `ratio` o `diferencia`, y muestran «Euskadi X · países Y» cuando el año de los países difiere del de Euskadi. La ficha enseña el valor original con su unidad original y las fechas en formato largo localizado.
+- **Motivo**: evitar que un valor ajustado (7,2 % de paro, 73.058 USD PPA) se confunda con el dato oficial de Euskadi (7,3 %, 45.800 PPS) y explicar por qué la tarjeta no coincide con el último dato publicado.
+- **Afecta a**: `exportar.py`, `ranking.py`, `data/public/resumen.json`, `inicio.ts`, `indicador.ts` e i18n.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Países faltantes con motivo
+
+- **Decisión**: cada universo exporta `faltantes` con el motivo `sin_datos` (no aparece en la fuente para ese indicador) o `sin_anio` (tiene datos, pero no en el año de referencia ni en los dos anteriores). La ficha muestra la lista con el nombre y el motivo, abierta si hay cinco o menos.
+- **Motivo**: un total menor que el universo debe poder explicarse; por ejemplo, Malta no tiene SHDI en el IDH y el total de UE-27 baja a 27.
+- **Afecta a**: `ranking.py`, `exportar.py`, `indicador.ts` y SPECS §5.5.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Revisión móvil y accesibilidad
 
 - **Comprobado**: capturas con Firefox headless a **360, 768 y 1280 px** de la portada, la página de indicador y la metodología; `axe-core` da **0 violaciones** en `/es/`, `/eu/`, `/es/indicador/idh/` y `/es/metodologia/` a 360 px; `lang` correcto en cada página.

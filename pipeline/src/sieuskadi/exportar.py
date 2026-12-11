@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import json
+from collections import Counter
 from collections.abc import Iterable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
@@ -59,6 +60,15 @@ class PaisModel(BaseModel):
     poblacion: float | None = None
 
 
+class FaltanteModel(BaseModel):
+    """País del universo que no entra en el ranking."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    iso3: str
+    motivo: Literal["sin_datos", "sin_anio"]
+
+
 class UniversoModel(BaseModel):
     """Ranking de un universo."""
 
@@ -71,6 +81,7 @@ class UniversoModel(BaseModel):
     siguiente: VecinoModel | None
     empatados: list[VecinoModel]
     paises: list[PaisModel]
+    faltantes: list[FaltanteModel]
 
 
 class VariantesUniversoModel(BaseModel):
@@ -90,6 +101,7 @@ class EuskadiModel(BaseModel):
     anio: int
     valor: float
     valor_original: float
+    unidad_original: Texto
     fuente: str
 
 
@@ -179,6 +191,8 @@ class ResumenUniversoModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     anio: int
+    anio_paises: int | None
+    sustitutos_paises: int
     valor: float
     puesto: int
     total: int
@@ -204,8 +218,11 @@ class ResumenIndicadorModel(BaseModel):
     id: str
     nombre: Texto
     unidad: Texto
+    unidad_original: Texto
     sentido: Sentido
     decimales: int
+    metodo_ajuste: Metodo
+    valor_original: float
     universos: dict[str, VariantesResumenModel]
 
 
@@ -370,6 +387,9 @@ def _universo(resultado: ResultadoUniverso) -> dict[str, Any]:
             }
             for pais in resultado.paises
         ],
+        "faltantes": [
+            {"iso3": faltante.iso3, "motivo": faltante.motivo} for faltante in resultado.faltantes
+        ],
     }
 
 
@@ -417,6 +437,7 @@ def construir_indicador(
             "anio": primero.anio,
             "valor": round(ajuste.valor, decimales),
             "valor_original": ajuste.valor_original,
+            "unidad_original": indicador.get("unidad_original") or indicador["unidad"],
             "fuente": etiqueta_fuente(indicador["regional"]),
         },
         "control_coherencia": _control(indicador, primero).model_dump(),
@@ -530,8 +551,14 @@ def exportar_indicador(
 
 
 def _resumen_universo(valor_euskadi: float, resultado: ResultadoUniverso) -> dict[str, Any]:
+    conteo_anios = Counter(pais.anio for pais in resultado.paises if not pais.es_euskadi)
+    anio_paises = (
+        max(conteo_anios.items(), key=lambda item: (item[1], item[0]))[0] if conteo_anios else None
+    )
     return {
         "anio": resultado.anio,
+        "anio_paises": anio_paises,
+        "sustitutos_paises": sum(1 for pais in resultado.paises if pais.anio_sustituto),
         "valor": valor_euskadi,
         "puesto": resultado.puesto,
         "total": resultado.total,
@@ -565,8 +592,11 @@ def construir_resumen(
                 "id": modelo.id,
                 "nombre": modelo.nombre.model_dump(),
                 "unidad": modelo.unidad.model_dump(),
+                "unidad_original": modelo.euskadi.unidad_original.model_dump(),
                 "sentido": modelo.sentido,
                 "decimales": modelo.decimales,
+                "metodo_ajuste": modelo.metodo_ajuste,
+                "valor_original": modelo.euskadi.valor_original,
                 "universos": {
                     universo: {
                         "completo": _resumen_universo(modelo.euskadi.valor, variantes.completo),

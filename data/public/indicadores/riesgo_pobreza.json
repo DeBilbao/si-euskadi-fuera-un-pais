@@ -16,6 +16,10 @@
     "anio": 2025,
     "valor": 14.7,
     "valor_original": 14.7,
+    "unidad_original": {
+      "es": "% de la población",
+      "eu": "biztanleriaren %"
+    },
     "fuente": "eurostat:ilc_peps11n"
   },
   "control_coherencia": {
@@ -267,7 +271,8 @@
             "es_euskadi": false,
             "poblacion": 6433302.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2025,
@@ -400,7 +405,8 @@
             "es_euskadi": false,
             "poblacion": 6433302.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     }
   },

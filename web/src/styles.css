@@ -273,10 +273,31 @@ button[data-accion="compartir"] {
 
 .puesto,
 .vecinos,
-.anio {
+.anio,
+.anios {
   margin: 0.25rem 0;
   color: var(--tenue);
   font-size: 0.875rem;
+}
+
+.ajuste {
+  margin: 0.4rem 0;
+  padding-left: 0.5rem;
+  border-left: 2px solid var(--secundario);
+  color: var(--tenue);
+  font-size: 0.8125rem;
+}
+
+.ajuste strong {
+  color: var(--texto);
+}
+
+.faltantes {
+  margin-top: 0.75rem;
+}
+
+.faltantes ul {
+  margin: 0.5rem 0 0 1rem;
 }
 
 a {

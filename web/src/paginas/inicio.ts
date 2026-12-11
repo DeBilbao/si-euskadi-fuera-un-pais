@@ -2,6 +2,7 @@ import {
   cargarPaises,
   cargarResumen,
   esUniverso,
+  formatearFecha,
   formatearValor,
   nombrePais,
   UNIVERSOS,
@@ -115,6 +116,28 @@ function tarjeta(
     : "";
   const anio = formatear(t.inicio.anio, { anio: valores.anio });
 
+  const ajustado = indicador.metodo_ajuste !== "ninguno";
+  const explicacionAjuste =
+    indicador.metodo_ajuste === "ratio" ? t.inicio.ajusteRatio : t.inicio.ajusteDiferencia;
+  const lineaAjuste = ajustado
+    ? `<p class="ajuste"><strong>${escapar(t.inicio.valorAjustado)}</strong>. ${escapar(explicacionAjuste)}</p>`
+    : "";
+
+  let lineaAnios = "";
+  if (valores.anio_paises !== null && valores.anio_paises !== valores.anio) {
+    lineaAnios = formatear(t.inicio.anioEuskadiPaises, {
+      euskadi: valores.anio,
+      paises: valores.anio_paises,
+    });
+    if (valores.sustitutos_paises > 0) {
+      lineaAnios += ` · ${formatear(t.inicio.conSustitutos, { n: valores.sustitutos_paises })}`;
+    }
+  } else if (valores.sustitutos_paises > 0) {
+    lineaAnios = formatear(t.inicio.soloSustitutos, {
+      n: valores.sustitutos_paises,
+    });
+  }
+
   return `
     <article class="tarjeta">
       <h2><a href="${escapar(enlaceIndicador(ruta, indicador, estado))}">${nombre}</a></h2>
@@ -122,6 +145,8 @@ function tarjeta(
       <p class="puesto">${escapar(puesto)} · ${escapar(t.inicio.universos[estado.universo])}</p>
       ${vecinos ? `<p class="vecinos">${escapar(vecinos)}</p>` : ""}
       ${lineaEmpate}
+      ${lineaAnios ? `<p class="anios">${escapar(lineaAnios)}</p>` : ""}
+      ${lineaAjuste}
       <p class="anio">${escapar(anio)}</p>
     </article>
   `;
@@ -146,7 +171,11 @@ export function htmlInicio(
   return `
     <h1>${escapar(t.inicio.titular)}</h1>
     <p class="subtitulo">${escapar(t.inicio.descripcion)}</p>
-    <p class="actualizado">${escapar(formatear(t.comun.actualizado, { fecha: actualizado }))}</p>
+    <p class="actualizado">${escapar(
+      formatear(t.comun.actualizado, {
+        fecha: formatearFecha(actualizado, ruta.locale),
+      }),
+    )}</p>
     <div class="controles">
       <div class="selector" role="group" aria-label="${escapar(t.inicio.selectorUniverso)}">
         ${selector}

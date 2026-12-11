@@ -16,6 +16,10 @@
     "anio": 2024,
     "valor": 2.3,
     "valor_original": 2.3,
+    "unidad_original": {
+      "es": "% del PIB",
+      "eu": "BPGaren %"
+    },
     "fuente": "eurostat:rd_e_gerdreg"
   },
   "control_coherencia": {
@@ -835,6 +839,484 @@
             "es_euskadi": false,
             "poblacion": 18406359.0
           }
+        ],
+        "faltantes": [
+          {
+            "iso3": "ABW",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "AFG",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "AGO",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "ARE",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "ASM",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "ATG",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "AUS",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "BDI",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "BEN",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "BGD",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "BHS",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "BLZ",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "BMU",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "BOL",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "BRB",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "BRN",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "BWA",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "CAF",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "CHI",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "CIV",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "CMR",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "COD",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "COL",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "COM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "CPV",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "CUW",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "CYM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "DJI",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "DMA",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "DOM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "ECU",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "ERI",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "ETH",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "FJI",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "FRO",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "FSM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GAB",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "GHA",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "GIB",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GIN",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GMB",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "GNB",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GNQ",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GRD",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GRL",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "GUM",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "GUY",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "HND",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "HTI",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "IDN",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "IMN",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "IND",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "IRN",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "IRQ",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "JAM",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "JOR",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "KHM",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "KIR",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "KNA",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "LAO",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "LBN",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "LBR",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "LBY",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "LCA",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "MAF",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MAR",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "MCO",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "MDG",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "MDV",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MHL",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MNE",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "MNP",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MOZ",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "MRT",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "MWI",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "NCL",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "NER",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "NGA",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "NIC",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "NPL",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "NRU",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PHL",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "PLW",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PNG",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "PRI",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "PRK",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PSE",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "PYF",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "QAT",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "SDN",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "SEN",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "SLB",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "SLE",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "SMR",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "SOM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "SSD",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "STP",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "SUR",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "SWZ",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "SXM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "SYC",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "TCA",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "TCD",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "TJK",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "TLS",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "TON",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "TUN",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "TUV",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "TZA",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "VCT",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "VEN",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "VGB",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "VIR",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "VUT",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "WSM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "XKX",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "YEM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "ZMB",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "ZWE",
+            "motivo": "sin_datos"
+          }
         ]
       },
       "tamano_parecido": {
@@ -1211,6 +1693,96 @@
             "es_euskadi": false,
             "poblacion": 1368333.0
           }
+        ],
+        "faltantes": [
+          {
+            "iso3": "BWA",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "CAF",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "DJI",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "ERI",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GAB",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "GMB",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "GNB",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GNQ",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "JAM",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "LAO",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "LBN",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "LBR",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "LBY",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MRT",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "NIC",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "PRI",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "PSE",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "QAT",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "SLE",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "SWZ",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "TLS",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "XKX",
+            "motivo": "sin_datos"
+          }
         ]
       }
     },
@@ -1453,7 +2025,8 @@
             "es_euskadi": false,
             "poblacion": 19051804.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2024,
@@ -1589,7 +2162,8 @@
             "es_euskadi": false,
             "poblacion": 1358282.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     },
     "ocde": {
@@ -1903,6 +2477,16 @@
             "es_euskadi": false,
             "poblacion": 130861007.0
           }
+        ],
+        "faltantes": [
+          {
+            "iso3": "AUS",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "COL",
+            "motivo": "sin_anio"
+          }
         ]
       },
       "tamano_parecido": {
@@ -2047,7 +2631,8 @@
             "es_euskadi": false,
             "poblacion": 5129910.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     }
   },

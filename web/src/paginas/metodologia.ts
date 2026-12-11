@@ -1,4 +1,4 @@
-import type { Manifest } from "../datos";
+import { formatearFecha, type Manifest } from "../datos";
 import { escapar } from "../html";
 import { formatear, textos, type Locale } from "../i18n";
 
@@ -21,7 +21,7 @@ export function htmlMetodologia(locale: Locale, manifest: Manifest): string {
       <p class="actualizado">${escapar(
         formatear(t.metodologia.version, {
           version: manifest.version_metodo,
-          fecha: manifest.actualizado,
+          fecha: formatearFecha(manifest.actualizado, locale),
         }),
       )}</p>
       ${secciones}

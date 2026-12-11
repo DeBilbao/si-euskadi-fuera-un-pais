@@ -16,6 +16,10 @@
     "anio": 2025,
     "valor": 74.7,
     "valor_original": 74.7,
+    "unidad_original": {
+      "es": "%",
+      "eu": "%"
+    },
     "fuente": "eurostat:lfst_r_lfe2emprt"
   },
   "control_coherencia": {
@@ -267,7 +271,8 @@
             "es_euskadi": false,
             "poblacion": 58915656.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2025,
@@ -403,7 +408,8 @@
             "es_euskadi": false,
             "poblacion": 49355143.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     }
   },

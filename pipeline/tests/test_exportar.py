@@ -120,6 +120,7 @@ def test_construir_indicador_valida_el_esquema() -> None:
     assert modelo.euskadi.anio == 2023
     assert modelo.euskadi.valor == 84.7
     assert modelo.euskadi.valor_original == 84.7
+    assert modelo.euskadi.unidad_original.es == "puntos"
     assert modelo.euskadi.fuente == REGIONAL
     assert modelo.control_coherencia.estado == "ok"
     assert modelo.control_coherencia.anio == 2023
@@ -132,6 +133,7 @@ def test_construir_indicador_valida_el_esquema() -> None:
     assert modelo.universos["mundo"].completo.anterior.iso3 == "FRA"
     assert modelo.universos["mundo"].completo.siguiente.iso3 == "ESP"
     assert [vecino.iso3 for vecino in modelo.universos["mundo"].completo.empatados] == ["DEU"]
+    assert modelo.universos["mundo"].completo.faltantes == []
 
 
 def test_el_filtro_de_tamano_se_exporta_calculado() -> None:
@@ -281,6 +283,12 @@ def test_exportar_escribe_json_csv_manifiesto_resumen_y_paises(
     resumen = exportar.exportar_resumen([modelo], directorio=tmp_path, actualizado="2026-12-11")
     datos_resumen = json.loads((tmp_path / "resumen.json").read_text(encoding="utf-8"))
     assert datos_resumen["indicadores"][0]["decimales"] == 1
+    assert datos_resumen["indicadores"][0]["metodo_ajuste"] == "ninguno"
+    assert datos_resumen["indicadores"][0]["unidad_original"]["es"] == "puntos"
+    assert datos_resumen["indicadores"][0]["valor_original"] == 84.7
+    resumen_mundo = datos_resumen["indicadores"][0]["universos"]["mundo"]["completo"]
+    assert resumen_mundo["anio_paises"] == 2023
+    assert resumen_mundo["sustitutos_paises"] == 0
     assert "tamano_parecido" in datos_resumen["indicadores"][0]["universos"]["mundo"]
     assert resumen.indicadores[0].id == "prueba"
 

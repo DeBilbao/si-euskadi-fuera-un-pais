@@ -16,6 +16,10 @@
     "anio": 2024,
     "valor": 84.7,
     "valor_original": 84.7,
+    "unidad_original": {
+      "es": "años",
+      "eu": "urte"
+    },
     "fuente": "eurostat:demo_r_mlifexp"
   },
   "control_coherencia": {
@@ -1787,7 +1791,8 @@
             "es_euskadi": false,
             "poblacion": 232679478.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2024,
@@ -2339,7 +2344,8 @@
             "es_euskadi": false,
             "poblacion": 5330690.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     },
     "ue27": {
@@ -2578,7 +2584,8 @@
             "es_euskadi": false,
             "poblacion": 6441421.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2024,
@@ -2711,7 +2718,8 @@
             "es_euskadi": false,
             "poblacion": 6441421.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     },
     "ocde": {
@@ -3038,7 +3046,8 @@
             "es_euskadi": false,
             "poblacion": 130861007.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2024,
@@ -3179,7 +3188,8 @@
             "es_euskadi": false,
             "poblacion": 1866124.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     }
   },

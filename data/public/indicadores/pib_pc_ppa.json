@@ -16,6 +16,10 @@
     "anio": 2024,
     "valor": 73058.0,
     "valor_original": 45800.0,
+    "unidad_original": {
+      "es": "PPS por habitante",
+      "eu": "PPS biztanleko"
+    },
     "fuente": "eurostat:nama_10r_2gdp"
   },
   "control_coherencia": {
@@ -1643,6 +1647,80 @@
             "es_euskadi": false,
             "poblacion": 14047786.0
           }
+        ],
+        "faltantes": [
+          {
+            "iso3": "ASM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "CHI",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "CUB",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "ERI",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "GIB",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GUM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "IMN",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "LIE",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MAF",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MCO",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MNP",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "NCL",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PRK",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PYF",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "SSD",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "VEN",
+            "motivo": "sin_anio"
+          },
+          {
+            "iso3": "VGB",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "YEM",
+            "motivo": "sin_anio"
+          }
         ]
       },
       "tamano_parecido": {
@@ -2187,6 +2265,12 @@
             "es_euskadi": false,
             "poblacion": 5330690.0
           }
+        ],
+        "faltantes": [
+          {
+            "iso3": "ERI",
+            "motivo": "sin_anio"
+          }
         ]
       }
     },
@@ -2429,7 +2513,8 @@
             "es_euskadi": false,
             "poblacion": 6441421.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2024,
@@ -2565,7 +2650,8 @@
             "es_euskadi": false,
             "poblacion": 6441421.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     },
     "ocde": {
@@ -2895,7 +2981,8 @@
             "es_euskadi": false,
             "poblacion": 52886363.0
           }
-        ]
+        ],
+        "faltantes": []
       },
       "tamano_parecido": {
         "anio": 2024,
@@ -3039,7 +3126,8 @@
             "es_euskadi": false,
             "poblacion": 5129910.0
           }
-        ]
+        ],
+        "faltantes": []
       }
     }
   },
