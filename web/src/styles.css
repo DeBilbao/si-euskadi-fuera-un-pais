@@ -408,7 +408,7 @@ button[data-accion="compartir"] {
   height: 0.875rem;
   margin: 0 0.7rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--texto) 8%, transparent);
+  background: color-mix(in srgb, var(--texto) 5%, transparent);
 }
 
 .escala__marcas {
@@ -417,11 +417,11 @@ button[data-accion="compartir"] {
   border-radius: inherit;
   background-image: linear-gradient(
     to right,
-    color-mix(in srgb, var(--texto) 35%, transparent) 1px,
+    color-mix(in srgb, var(--texto) 28%, transparent) 1px,
     transparent 1px
   );
   background-size: calc(100% / var(--total)) 100%;
-  opacity: 0.55;
+  opacity: 0.32;
 }
 
 .escala__relleno {
@@ -430,7 +430,6 @@ button[data-accion="compartir"] {
   width: var(--posicion);
   border-radius: inherit;
   background: var(--acento);
-  opacity: 0.28;
 }
 
 .escala__espana {
@@ -449,17 +448,18 @@ button[data-accion="compartir"] {
   z-index: 2;
   display: grid;
   place-items: center;
-  min-width: 1.35rem;
-  height: 1.35rem;
-  padding: 0 0.2rem;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.25rem;
   border: 2px solid var(--fondo);
   border-radius: 999px;
   background: var(--acento);
   color: var(--fondo);
-  font-size: 0.625rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 800;
   line-height: 1;
   transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px var(--acento);
   animation: punto-escala 650ms ease-out;
 }
 
