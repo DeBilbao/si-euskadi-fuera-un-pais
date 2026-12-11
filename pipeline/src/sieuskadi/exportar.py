@@ -22,7 +22,7 @@ from sieuskadi.fuentes import cache, gdl
 from sieuskadi.ranking import PuntoSerie, ResultadoUniverso
 from sieuskadi.transformar import etiqueta_fuente
 
-VERSION_METODO = "1.0"
+VERSION_METODO = "1.1"
 DIR_PUBLICO = Path(__file__).resolve().parents[3] / "data" / "public"
 
 Sentido = Literal["mas_es_mejor", "menos_es_mejor", "neutral"]

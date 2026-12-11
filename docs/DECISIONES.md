@@ -3,12 +3,28 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Comprobaciones de la fase 3b
+
+- **Accesibilidad**: `axe-core` da **0 violaciones** en portada ES/EU, IDH UE-27 con comparación, gasto y metodología a 360 px. `lang` correcto en cada página.
+- **Rendimiento**: Lighthouse en local con Chromium headless: portada ES **99 rendimiento / 100 accesibilidad**, indicador IDH **100 / 100**, portada EU **99 / 100**.
+- **Peso**: JS inicial 60,1 KB (19,6 gzip), CSS 9,0 KB (2,5 gzip), `resumen.json` 2,9 KB gzip; cada indicador añade unos 5–7 KB gzip por la escalera. Las banderas se cargan bajo demanda.
+- **Movimiento reducido**: comprobado que el punto no anima y la escalera muestra directamente 2023 sin autoplay.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Banderas SVG y comparación
+
+- **Banderas**: SVG de `flag-icons` 7.8.0, licencia MIT (© Panayiotis Lipiridis), copiados desde `node_modules` en `predev`/`prebuild` a `web/public/banderas`. La ikurriña es un SVG propio de dominio público, con proporción 14:25. `JG` (Islas del Canal) no tiene bandera libre: se usa un cuadrado neutro, nunca una bandera inventada. No se usan emojis.
+- **Carga**: solo se piden las banderas visibles (`loading="lazy"`); no se incluyen en el JS inicial. En el gráfico de ranking se muestran en la leyenda de Euskadi, España y el país comparado, no en los 200 puntos.
+- **Comparación**: el selector vive en la URL (`?compara=ISO3`), aparece en portada y ficha, y muestra Euskadi y el país elegido lado a lado. La portada carga los JSON de indicador solo al elegir país y los cachea; no se crea un fichero de datos duplicado.
+- **Movimiento**: el punto de la escala y la escalera se desactivan con `prefers-reduced-motion: reduce`; la escalera no se reproduce automáticamente.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Escala de posición, país parecido y escalera
 
 - **Escala de tarjeta**: izquierda = último puesto, derecha = primero. El relleno nace en la izquierda y llega hasta el punto de Euskadi. `posicion_pct` y `posicion_espana_pct` son iguales al porcentaje de países estrictamente por detrás, sin contar empatados; así el relleno y el punto coinciden. En indicadores `neutral` no hay relleno ni frase de porcentaje; solo puesto y total.
 - **País parecido**: se elige por diferencia absoluta de valor en el universo y variante activos, con empate resuelto por ISO3. No se usa un índice compuesto ni se interpreta como similitud sustantiva.
 - **Escalera histórica**: cada año exporta 5 países por encima, Euskadi y 5 por debajo. La serie empieza en el primer año con al menos el 50 % del total de países del año más reciente (METODOLOGIA §3.6), para no comparar rankings con muy pocos países. El umbral se calcula en el pipeline y el JSON guarda `serie_puesto.inicio`.
-- **Afecta a**: `ranking.py`, `exportar.py`, `data/public`, `METODOLOGIA.md` y la web.
+- **Afecta a**: `ranking.py`, `exportar.py`, `data/public`, `METODOLOGIA.md` y la web. El método sube a **1.1** porque cambia el inicio de la serie histórica.
 - **Decide**: José Ramón.
 
 ## 2026-12-11 · Fechas en euskera con regla propia

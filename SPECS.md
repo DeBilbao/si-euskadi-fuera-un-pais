@@ -48,19 +48,24 @@ comparación con regiones de otros países, PISA, datos municipales, mapas corop
 ### 4.1 Inicio
 
 - Titular: "Si Euskadi fuera un país…" / "Euskadi herrialde bat balitz…".
-- Rejilla de tarjetas, una por indicador. Cada tarjeta: nombre, valor de Euskadi, puesto (p. ej. "Puesto 18 de 190 en el mundo") y la pareja de países vecinos.
+- Rejilla de tarjetas, una por indicador. Cada tarjeta: nombre, valor de Euskadi, puesto (p. ej. "Puesto 18 de 190 en el mundo"), una escala de posición y la pareja de países vecinos con su bandera.
+- La escala va de izquierda (último puesto) a derecha (primero), con una marca por país, el punto de Euskadi con su puesto y una referencia de España. El relleno llega desde la izquierda hasta Euskadi y crece con el porcentaje de países por detrás. En indicadores neutrales no hay relleno ni frase de porcentaje.
 - Selector de universo global (Mundo / UE / OCDE) que cambia todas las tarjetas.
+- Selector "Compara Euskadi con…" que añade el país elegido a cada tarjeta; el estado vive en la URL (`?compara=ISO3`).
 - Enlace visible a "Cómo lo calculamos".
 
 ### 4.2 Página de indicador (`/indicador/<id>`)
 
 1. **Frase resumen** generada desde los datos, nunca escrita a mano. Plantilla:
    "Con [valor] [unidad] en [año], Euskadi estaría en el puesto [N] de [M] [universo], entre [país anterior] y [país siguiente]."
-2. **Gráfico de ranking**: tira horizontal de puntos (un punto por país, ordenados por valor), Euskadi resaltada y etiquetada; España también etiquetada como referencia. Al pasar el ratón, nombre y valor del país.
-3. **Tabla de vecinos**: los 5 países por encima y los 5 por debajo.
-4. **Evolución** (si hay al menos 5 años comparables): puesto de Euskadi por año.
-5. **Ficha técnica**: fuentes con enlace, año, método de ajuste (ver METODOLOGIA), control de coherencia y advertencias.
-6. Botones: descargar CSV/JSON, copiar enlace, compartir.
+2. **Escalera de puestos**: primer bloque de la página. Muestra hasta 5 países por encima, Euskadi y 5 por debajo para cada año, con bandera, puesto, total y porcentaje de países por detrás. Se reproduce una vez al entrar en pantalla, con reproducir/pausa, repetir y barra de años. Sin textos interpretativos.
+3. **Gráfico de ranking**: tira horizontal de puntos (un punto por país, ordenados por valor), Euskadi resaltada y etiquetada; España también etiquetada como referencia. Leyenda con banderas de Euskadi, España y el país comparado. Al pasar el ratón, nombre y valor del país.
+4. **Tabla de vecinos**: los 5 países por encima y los 5 por debajo, con bandera.
+5. **Comparación**: selector "Compara Euskadi con…" y tabla a dos columnas con valor, año y puesto de Euskadi y del país elegido. Si no hay dato en el universo activo, se indica.
+6. **Euskadi se parece a…**: país de valor absoluto más cercano en el universo y variante activos, con bandera, valor y año. Se explica que es por valor más cercano y no por un índice compuesto.
+7. **Evolución** (si hay al menos 5 años comparables): puesto de Euskadi por año, debajo de la escalera. La serie empieza en el primer año con al menos el 50 % de los países del año más reciente (METODOLOGIA §3.6) y se indica desde qué año y por qué.
+8. **Ficha técnica**: fuentes con enlace, año, método de ajuste (ver METODOLOGIA), control de coherencia y advertencias.
+9. Botones: descargar CSV/JSON, copiar enlace, compartir.
 
 ### 4.3 Cómo lo calculamos (`/metodologia`)
 
@@ -69,10 +74,12 @@ Versión divulgativa de `docs/METODOLOGIA.md`.
 ### 4.4 Requisitos transversales
 
 - Diseño móvil primero; legible en una pantalla de 360 px.
-- Accesibilidad WCAG 2.1 AA: contraste, navegación por teclado, textos alternativos en gráficos (tabla equivalente oculta para lectores de pantalla).
+- Accesibilidad WCAG 2.1 AA: contraste, navegación por teclado, textos alternativos en gráficos (tabla equivalente oculta para lectores de pantalla), controles de la escalera etiquetados y barras con descripción textual.
+- Con `prefers-reduced-motion: reduce` no hay animaciones: el punto de la escala aparece en su posición final y la escalera muestra directamente el último año, sin autoplay.
+- Banderas SVG de `flag-icons` (MIT) e ikurriña propia de dominio público; se cargan solo las visibles, sin emojis. Los códigos sin bandera libre usan un cuadrado neutro.
 - Cada página tiene metadatos Open Graph con imagen generada para compartir en redes (estática, creada en el *build*).
 - Sin cookies ni analítica de terceros en la v1.
-- Carga inicial < 200 KB comprimidos sin contar datos; los datos se cargan por indicador.
+- Carga inicial < 200 KB comprimidos sin contar datos; los datos se cargan por indicador. La comparación carga los JSON de indicador solo cuando se elige un país.
 
 ## 5. Datos
 
@@ -87,6 +94,8 @@ Versión divulgativa de `docs/METODOLOGIA.md`.
 | Eustat — API de datos de alto valor | Contraste y, en fase 2, datos más recientes de Euskadi | `https://en.eustat.eus/daveweb/index.html` |
 
 Todas las fuentes son abiertas. Ninguna requiere secretos en la v1. Si alguna pide registro, el agente se detiene y lo pide a la persona responsable.
+
+Las banderas no son datos estadísticos: se usan SVG de `flag-icons` 7.8.0 (licencia MIT, © Panayiotis Lipiridis) y una ikurriña propia de dominio público. El *build* copia solo los SVG y la web carga únicamente los visibles; los códigos sin bandera libre (`JG`, Islas del Canal) usan un cuadrado neutro.
 
 ### 5.2 Código geográfico de Euskadi
 
@@ -133,15 +142,23 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
         "anterior": { "iso3": "CHE", "valor": 84.2 },
         "siguiente": { "iso3": "ESP", "valor": 83.7 },
         "empatados": [ { "iso3": "FRA", "valor": 84.1 } ],
-        "paises": [ { "iso3": "JPN", "valor": 84.7, "anio": 2023, "anio_sustituto": false, "es_euskadi": false, "poblacion": 125000000 } ],
-        "faltantes": [ { "iso3": "MLT", "motivo": "sin_datos" } ]
+        "paises": [ { "iso3": "JPN", "valor": 84.7, "anio": 2023, "anio_sustituto": false, "es_euskadi": false, "poblacion": 125000000, "puesto": 2 } ],
+        "faltantes": [ { "iso3": "MLT", "motivo": "sin_datos" } ],
+        "porcentaje_por_detras": 98,
+        "posicion_pct": 98.0,
+        "posicion_espana_pct": 96.0,
+        "parecido": { "iso3": "CHE", "valor": 84.2, "anio": 2023, "anio_sustituto": false }
       },
-      "tamano_parecido": { "anio": 2023, "total": 60, "puesto": 4, "anterior": null, "siguiente": null, "empatados": [], "paises": [], "faltantes": [] }
+      "tamano_parecido": { "anio": 2023, "total": 60, "puesto": 4, "anterior": null, "siguiente": null, "empatados": [], "paises": [], "faltantes": [], "porcentaje_por_detras": 94, "posicion_pct": 94.0, "posicion_espana_pct": 90.0, "parecido": null }
     }
   },
   "serie_puesto": {
-    "completo": [ { "anio": 2015, "universo": "mundo", "puesto": 6, "total": 189 } ],
-    "tamano_parecido": [ { "anio": 2015, "universo": "mundo", "puesto": 5, "total": 60 } ]
+    "completo": [ { "anio": 2015, "universo": "mundo", "puesto": 6, "total": 189, "porcentaje_por_detras": 97, "escalera": [ { "iso3": "CHE", "puesto": 1, "es_euskadi": false }, { "iso3": "ES21", "puesto": 6, "es_euskadi": true } ] } ],
+    "tamano_parecido": [ { "anio": 2015, "universo": "mundo", "puesto": 5, "total": 60, "porcentaje_por_detras": 93, "escalera": [] } ],
+    "inicio": {
+      "completo": { "mundo": { "anio": 2015, "total": 189, "total_reciente": 190, "umbral_pct": 50 } },
+      "tamano_parecido": { "mundo": { "anio": 2015, "total": 60, "total_reciente": 60, "umbral_pct": 50 } }
+    }
   },
   "advertencias": [ { "es": "texto", "eu": "testua" } ],
   "contrastes": [],
@@ -151,7 +168,7 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
 
 (Los valores del ejemplo son ilustrativos, no datos reales.)
 
-`decimales` fija la precisión publicada. `euskadi.unidad_original` es la unidad del dato regional antes del ajuste (por ejemplo, PPS por habitante en el PIB); en los indicadores sin ajuste coincide con `unidad`. Cada universo tiene dos variantes ya calculadas: `completo` y `tamano_parecido` (1–10 millones de habitantes, con España y Euskadi siempre incluidas). La web no filtra ni recalcula: elige una variante. `faltantes` recoge los países del universo que no entran en el ranking: `sin_datos` si no aparecen en la fuente para ese indicador y `sin_anio` si tienen datos pero no en el año de referencia ni en los dos anteriores. `serie_puesto` contiene la evolución de las dos variantes. `advertencias` es una lista de pares `es`/`eu`. Cada país de `paises` incluye su `poblacion` del año de referencia para mostrarla; Euskadi puede llevarla a `null`. `contrastes` (opcional) recoge valores de otras fuentes oficiales para el mismo indicador y año, con su enlace. Son informativos: no se usan en el cálculo ni en el ranking. Cada entrada tiene `fuente`, `anio`, `valor`, `puesto` (opcional), `publicado`, `consultado`, `url` y `nota` en `es`/`eu`.
+`decimales` fija la precisión publicada. `euskadi.unidad_original` es la unidad del dato regional antes del ajuste (por ejemplo, PPS por habitante en el PIB); en los indicadores sin ajuste coincide con `unidad`. Cada universo tiene dos variantes ya calculadas: `completo` y `tamano_parecido` (1–10 millones de habitantes, con España y Euskadi siempre incluidas). La web no filtra ni recalcula: elige una variante. `faltantes` recoge los países del universo que no entran en el ranking: `sin_datos` si no aparecen en la fuente para ese indicador y `sin_anio` si tienen datos pero no en el año de referencia ni en los dos anteriores. Cada país de `paises` incluye su `puesto` ya calculado, con la misma regla de empates, y su `poblacion` del año de referencia; Euskadi puede llevar la población a `null`. `porcentaje_por_detras` es el entero 0–100 de países estrictamente peor situados, sin contar empatados ni a Euskadi. `posicion_pct` y `posicion_espana_pct` son las coordenadas de la escala (0 = último puesto, 100 = primero) e iguales al porcentaje por detrás, para que el relleno termine en el punto. `parecido` es el país de menor diferencia absoluta de valor, con año y marca de sustituto; es informativo y no crea un índice. `serie_puesto` contiene la evolución de las dos variantes, con `porcentaje_por_detras` y la `escalera` de hasta 5 países por encima y 5 por debajo de Euskadi en cada año. `serie_puesto.inicio` guarda por universo el primer año con al menos el 50 % (`umbral_pct`) del total de países del año más reciente (`total_reciente`), el total de ese año (`total`) y el año (`anio`). `advertencias` es una lista de pares `es`/`eu`. `contrastes` (opcional) recoge valores de otras fuentes oficiales para el mismo indicador y año, con su enlace. Son informativos: no se usan en el cálculo ni en el ranking. Cada entrada tiene `fuente`, `anio`, `valor`, `puesto` (opcional), `publicado`, `consultado`, `url` y `nota` en `es`/`eu`.
 
 `data/public/resumen.json` replica los datos de tarjeta: `metodo_ajuste`, `valor_original`, `unidad_original` y, por universo y variante, `anio_paises` (el año más frecuente de los países), `sustitutos_paises` (cuántos usan un año anterior) y los vecinos. La web usa `anio_paises` y `sustitutos_paises` para avisar de los años sustitutos sin cargar el JSON completo.
 
@@ -213,6 +230,7 @@ npm run build                                              # genera web/dist
 7. Las dos lenguas tienen todos los textos; el euskera está marcado como revisado en `docs/DECISIONES.md`.
 8. El sitio se publica en GitHub Pages desde `main`.
 9. El workflow mensual se ejecuta manualmente una vez con éxito y abre (o no, si no hay cambios) una *pull request*.
+10. La web no calcula puestos, porcentajes ni valores: todo sale de `data/public/`. Las banderas y la escalera no impiden la navegación sin JavaScript y respetan `prefers-reduced-motion`.
 
 ## 8. Principios no negociables
 

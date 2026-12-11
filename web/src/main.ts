@@ -1,7 +1,9 @@
 import "./styles.css";
+import { montarEscalera } from "./componentes/escalera";
 import { montarEvolucion } from "./componentes/evolucion";
 import { montarGrafico } from "./componentes/grafico";
 import {
+  cargarComparacion,
   cargarIndicador,
   cargarManifest,
   cargarPaises,
@@ -94,16 +96,19 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
       cargarResumen(),
       cargarPaises(),
     ]);
+    const estado = leerEstadoInicio();
+    const comparacion = estado.compara ? await cargarComparacion(estado.compara) : undefined;
     return {
       titulo: t.comun.titulo,
       descripcion: t.inicio.descripcion,
       tipo: "website",
       html: `<div id="inicio">${htmlInicio(
         ruta,
-        leerEstadoInicio(),
+        estado,
         resumen,
         paises,
         manifest.actualizado,
+        comparacion,
       )}</div>`,
     };
   }
@@ -141,6 +146,7 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
                     decimales: indicador.decimales,
                     locale: ruta.locale,
                     universo: elegido,
+                    compara: estado.compara,
                   },
                   paises,
                 )
@@ -153,12 +159,23 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
                   universo: elegido,
                 })
               : undefined;
+          const inicio = indicador.serie_puesto.inicio[variante]?.[elegido];
+          const limpiarEscalera =
+            puntos.length > 0
+              ? montarEscalera(contenedor, {
+                  puntos,
+                  inicio,
+                  locale: ruta.locale,
+                  paises,
+                })
+              : undefined;
           const limpiarControles = conectarIndicador(ruta, () => {
             void render();
           });
           return () => {
             limpiarGrafico?.();
             limpiarEvolucion?.();
+            limpiarEscalera?.();
             limpiarControles();
           };
         },

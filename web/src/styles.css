@@ -107,6 +107,15 @@ nav {
   width: 100%;
 }
 
+.grafico-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0 0 0.5rem;
+  color: var(--tenue);
+  font-size: 0.8125rem;
+}
+
 .nota {
   color: var(--tenue);
   font-size: 0.875rem;
@@ -237,6 +246,52 @@ button[data-accion="compartir"] {
   font-size: 0.9375rem;
 }
 
+.filtro--comparacion {
+  flex-wrap: wrap;
+}
+
+.filtro--comparacion select {
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--texto) 25%, transparent);
+  border-radius: 0.4rem;
+  background: var(--fondo);
+  color: var(--texto);
+  font: inherit;
+}
+
+.comparacion-carta {
+  margin: 0.35rem 0 0;
+  padding-left: 0.5rem;
+  border-left: 2px solid var(--secundario);
+  color: var(--tenue);
+  font-size: 0.8125rem;
+}
+
+.comparacion {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+
+.comparacion table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.comparacion th,
+.comparacion td {
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, var(--texto) 12%, transparent);
+}
+
+.comparacion th {
+  font-weight: 600;
+}
+
 .rejilla {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
@@ -244,15 +299,36 @@ button[data-accion="compartir"] {
 }
 
 .tarjeta {
+  display: flex;
+  flex-direction: column;
   padding: 1rem;
   border: 1px solid color-mix(in srgb, var(--texto) 15%, transparent);
   border-radius: 0.75rem;
 }
 
 .tarjeta h2 {
+  min-height: 3.6em;
   margin: 0 0 0.5rem;
   font-size: 1.125rem;
   line-height: 1.25;
+}
+
+.tarjeta__detalle {
+  margin-top: 0.15rem;
+}
+
+@supports (grid-template-rows: subgrid) {
+  .tarjeta {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+  }
+
+  .tarjeta h2,
+  .valor,
+  .puesto {
+    min-height: 0;
+  }
 }
 
 .tarjeta--no-disponible {
@@ -260,9 +336,14 @@ button[data-accion="compartir"] {
 }
 
 .valor {
+  min-height: 3em;
   margin: 0;
   font-size: 1.5rem;
   font-weight: 700;
+}
+
+.puesto {
+  min-height: 1.5em;
 }
 
 .unidad {
@@ -278,6 +359,276 @@ button[data-accion="compartir"] {
   margin: 0.25rem 0;
   color: var(--tenue);
   font-size: 0.875rem;
+}
+
+.pais-con-bandera {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.bandera {
+  width: 1.25rem;
+  height: 0.9375rem;
+  flex: none;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--texto) 18%, transparent);
+  vertical-align: -0.15em;
+}
+
+.bandera--vacia {
+  display: inline-block;
+  background: color-mix(in srgb, var(--tenue) 20%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--tenue) 45%, transparent);
+}
+
+.escala {
+  margin: 0.75rem 0 0.35rem;
+}
+
+.escala__barra {
+  position: relative;
+  height: 0.875rem;
+  margin: 0 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--texto) 8%, transparent);
+}
+
+.escala__marcas {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--texto) 35%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / var(--total)) 100%;
+  opacity: 0.55;
+}
+
+.escala__relleno {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--posicion);
+  border-radius: inherit;
+  background: var(--acento);
+  opacity: 0.28;
+}
+
+.escala__espana {
+  position: absolute;
+  top: -0.2rem;
+  bottom: -0.2rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--secundario);
+  transform: translateX(-1px);
+}
+
+.escala__punto {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.2rem;
+  border: 2px solid var(--fondo);
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--fondo);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  animation: punto-escala 650ms ease-out;
+}
+
+.escala__texto {
+  margin: 0.4rem 0 0;
+  color: var(--tenue);
+  font-size: 0.8125rem;
+}
+
+.escala__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  align-items: center;
+  margin: 0.3rem 0 0;
+  color: var(--tenue);
+  font-size: 0.75rem;
+}
+
+.escala__leyenda .escala__clave:not(:first-child) {
+  margin-left: 0.4rem;
+}
+
+.escala__clave {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+}
+
+.escala__clave--euskadi {
+  background: var(--acento);
+}
+
+.escala__clave--espana {
+  width: 2px;
+  height: 0.65rem;
+  border-radius: 2px;
+  background: var(--secundario);
+}
+
+.escala--neutral .escala__relleno {
+  display: none;
+}
+
+.parecido {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--acento) 8%, transparent);
+  font-size: 0.9375rem;
+}
+
+.parecido .nota {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.escalera-indicador {
+  margin: 1.5rem 0;
+}
+
+.escalera__panel {
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--texto) 15%, transparent);
+  border-radius: 0.75rem;
+}
+
+.escalera__anio {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.escalera__resumen {
+  margin: 0.35rem 0 0;
+  color: var(--tenue);
+  font-size: 0.875rem;
+}
+
+.escalera__filas {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.escalon {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.4rem;
+}
+
+.escalon__puesto {
+  color: var(--tenue);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.escalon__pais {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.escalon--euskadi {
+  background: color-mix(in srgb, var(--acento) 14%, transparent);
+  font-weight: 700;
+}
+
+.escalon--euskadi .escalon__puesto {
+  color: var(--texto);
+}
+
+.escalon__marca {
+  justify-self: end;
+  color: var(--acento);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.escalera__controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.escalera__boton {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--acento);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--acento);
+  font: inherit;
+  cursor: pointer;
+}
+
+.escalera__boton[aria-pressed="true"] {
+  background: var(--acento);
+  color: var(--fondo);
+}
+
+.escalera__rango {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 12rem;
+  color: var(--tenue);
+  font-size: 0.8125rem;
+}
+
+.escalera__rango input {
+  width: 100%;
+  accent-color: var(--acento);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escala__punto {
+    animation: none;
+  }
+
+  .escalon {
+    transition: none;
+  }
+}
+
+@keyframes punto-escala {
+  from {
+    left: 100%;
+  }
+  to {
+    left: var(--posicion);
+  }
 }
 
 .ajuste {

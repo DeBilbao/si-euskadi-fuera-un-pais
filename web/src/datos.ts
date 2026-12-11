@@ -10,6 +10,10 @@ export function esUniverso(valor: string | null | undefined): valor is UniversoI
   return valor === "mundo" || valor === "ue27" || valor === "ocde";
 }
 
+export function esIso3(valor: string | null | undefined): valor is string {
+  return typeof valor === "string" && /^[A-Z]{3}$/.test(valor) && valor !== "ES21";
+}
+
 export interface Texto {
   es: string;
   eu: string;
@@ -27,6 +31,27 @@ export interface Pais {
   anio_sustituto: boolean;
   es_euskadi: boolean;
   poblacion: number | null;
+  puesto: number;
+}
+
+export interface Parecido {
+  iso3: string;
+  valor: number;
+  anio: number;
+  anio_sustituto: boolean;
+}
+
+export interface Escalon {
+  iso3: string;
+  puesto: number;
+  es_euskadi: boolean;
+}
+
+export interface InicioSerie {
+  anio: number;
+  total: number;
+  total_reciente: number;
+  umbral_pct: number;
 }
 
 export interface Faltante {
@@ -43,6 +68,10 @@ export interface Universo {
   empatados: Vecino[];
   paises: Pais[];
   faltantes: Faltante[];
+  porcentaje_por_detras: number;
+  posicion_pct: number;
+  posicion_espana_pct: number | null;
+  parecido: Parecido | null;
 }
 
 export interface VariantesUniverso {
@@ -55,6 +84,8 @@ export interface PuntoSerie {
   universo: string;
   puesto: number;
   total: number;
+  porcentaje_por_detras: number;
+  escalera: Escalon[];
 }
 
 export interface Euskadi {
@@ -106,6 +137,10 @@ export interface Indicador {
   serie_puesto: {
     completo: PuntoSerie[];
     tamano_parecido: PuntoSerie[];
+    inicio: {
+      completo: Record<string, InicioSerie>;
+      tamano_parecido: Record<string, InicioSerie>;
+    };
   };
   advertencias: Texto[];
   contrastes: Contraste[];
@@ -141,6 +176,9 @@ export interface ResumenUniverso {
   anterior: Vecino | null;
   siguiente: Vecino | null;
   empatados: Vecino[];
+  porcentaje_por_detras: number;
+  posicion_pct: number;
+  posicion_espana_pct: number | null;
 }
 
 export interface ResumenIndicador {
@@ -160,6 +198,16 @@ export interface Resumen {
   actualizado: string;
   indicadores: ResumenIndicador[];
 }
+
+export interface DatoComparacion {
+  valor: number;
+  puesto: number;
+  anio: number;
+  anio_sustituto: boolean;
+}
+
+/** Indicador → universo → variante → dato del país elegido. */
+export type Comparacion = Record<string, Record<string, Record<string, DatoComparacion | null>>>;
 
 export interface PaisFuente {
   nombre: string;
@@ -214,6 +262,43 @@ export function cargarIndicador(id: string): Promise<Indicador> {
 
 export function cargarNombres(): NombresPaises {
   return NOMBRES;
+}
+
+const cacheComparacion = new Map<string, Promise<Comparacion>>();
+
+/** Valores de un país en todos los indicadores, cargados bajo demanda. */
+export function cargarComparacion(iso3: string): Promise<Comparacion> {
+  const existente = cacheComparacion.get(iso3);
+  if (existente) return existente;
+  const promesa = (async () => {
+    const manifest = await cargarManifest();
+    const indicadores = await Promise.all(
+      manifest.indicadores.map((entrada) => cargarIndicador(entrada.id)),
+    );
+    const salida: Comparacion = {};
+    for (const indicador of indicadores) {
+      const universos: Record<string, Record<string, DatoComparacion | null>> = {};
+      for (const [universo, variantes] of Object.entries(indicador.universos)) {
+        const variantesSalida: Record<string, DatoComparacion | null> = {};
+        for (const variante of ["completo", "tamano_parecido"] as const) {
+          const pais = variantes[variante].paises.find((elemento) => elemento.iso3 === iso3);
+          variantesSalida[variante] = pais
+            ? {
+                valor: pais.valor,
+                puesto: pais.puesto,
+                anio: pais.anio,
+                anio_sustituto: pais.anio_sustituto,
+              }
+            : null;
+        }
+        universos[universo] = variantesSalida;
+      }
+      salida[indicador.id] = universos;
+    }
+    return salida;
+  })();
+  cacheComparacion.set(iso3, promesa);
+  return promesa;
 }
 
 export function nombrePais(iso3: string, locale: Locale, paises: Paises | undefined): string {

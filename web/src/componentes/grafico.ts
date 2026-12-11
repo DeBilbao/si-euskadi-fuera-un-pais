@@ -1,7 +1,7 @@
+import { bandera } from "../banderas";
 import { formatearValor, nombrePais, type Pais, type Paises, type UniversoId } from "../datos";
 import { escapar } from "../html";
 import { formatear, textos, type Locale } from "../i18n";
-import { posiciones } from "../posiciones";
 
 export interface DatosGrafico {
   paises: Pais[];
@@ -11,17 +11,17 @@ export interface DatosGrafico {
   decimales: number;
   locale: Locale;
   universo: UniversoId;
+  compara?: string | null;
 }
 
 function tablaEquivalente(datos: DatosGrafico, paises: Paises | undefined): string {
   const t = textos(datos.locale);
-  const puestos = posiciones(datos.paises);
   const filas = datos.paises
     .map((pais) => {
       const nombre = nombrePais(pais.iso3, datos.locale, paises);
       const valor = formatearValor(pais.valor, datos.decimales, datos.locale);
       return `<tr>
-        <td>${puestos.get(pais.iso3) ?? ""}</td>
+        <td>${pais.puesto}</td>
         <td>${escapar(nombre)}</td>
         <td>${escapar(valor)}${pais.anio_sustituto ? "*" : ""}</td>
         <td>${pais.anio}</td>
@@ -50,8 +50,19 @@ export function htmlGrafico(datos: DatosGrafico, paises: Paises | undefined): st
   const t = textos(datos.locale);
   const sustitutos = datos.paises.some((pais) => pais.anio_sustituto);
   const descripcion = formatear(t.grafico.descripcion, { total: datos.total });
+  const comparado =
+    datos.compara && datos.compara !== "ES21" && datos.compara !== "ESP"
+      ? `<span class="pais-con-bandera">${bandera(datos.compara, paises)}${escapar(
+          nombrePais(datos.compara, datos.locale, paises),
+        )}</span>`
+      : "";
   return `
     <figure class="grafico">
+      <p class="grafico-leyenda">
+        <span class="pais-con-bandera">${bandera("ES21", paises)}${escapar(t.inicio.euskadi)}</span>
+        <span class="pais-con-bandera">${bandera("ESP", paises)}${escapar(t.inicio.espana)}</span>
+        ${comparado}
+      </p>
       <div class="grafico-svg" aria-hidden="true"></div>
       <figcaption class="solo-lectores">${escapar(descripcion)}</figcaption>
       ${tablaEquivalente(datos, paises)}

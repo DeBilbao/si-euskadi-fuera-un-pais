@@ -1,3 +1,5 @@
+import { bandera } from "../banderas";
+import { htmlEscalera } from "../componentes/escalera";
 import { fraseResumen } from "../componentes/frase";
 import {
   esUniverso,
@@ -12,13 +14,13 @@ import {
 import { formatearFecha } from "../fechas";
 import { escapar } from "../html";
 import { formatear, textos, type Locale } from "../i18n";
-import { posiciones } from "../posiciones";
 import { type Ruta, urlRuta } from "../router";
 import { leerEstadoInicio } from "./inicio";
 
 interface EstadoIndicador {
   universo: UniversoId;
   tamano: boolean;
+  compara: string | null;
 }
 
 let focoPendiente: string | null = null;
@@ -41,6 +43,9 @@ function queryEstado(estado: EstadoIndicador): string {
   }
   if (estado.tamano) {
     parametros.set("tamano", "1");
+  }
+  if (estado.compara) {
+    parametros.set("compara", estado.compara);
   }
   const query = parametros.toString();
   return query ? `?${query}` : "";
@@ -74,14 +79,13 @@ function tablaVecinos(
   const desde = Math.max(0, indice - 5);
   const hasta = Math.min(datos.paises.length, indice + 6);
   const filas = datos.paises.slice(desde, hasta);
-  const puestos = posiciones(datos.paises);
   const haySustitutos = filas.some((pais) => pais.anio_sustituto);
   const cuerpo = filas
     .map((pais) => {
       const nombre = nombrePais(pais.iso3, locale, paises);
       return `<tr${pais.es_euskadi || pais.iso3 === "ES21" ? ' class="fila-euskadi"' : ""}>
-        <td>${puestos.get(pais.iso3) ?? ""}</td>
-        <td>${escapar(nombre)}</td>
+        <td>${pais.puesto}</td>
+        <td><span class="pais-con-bandera">${bandera(pais.iso3, paises)}${escapar(nombre)}</span></td>
         <td>${escapar(formatearValor(pais.valor, decimales, locale))}${pais.anio_sustituto ? "*" : ""}</td>
         <td>${pais.anio}</td>
       </tr>`;
@@ -209,6 +213,111 @@ function ficha(
   `;
 }
 
+function bloqueComparacion(
+  ruta: Ruta,
+  indicador: Indicador,
+  datos: Universo | undefined,
+  paises: Paises | undefined,
+  estado: EstadoIndicador,
+): string {
+  if (!datos) return "";
+  const t = textos(ruta.locale);
+  const euskadi = datos.paises.find((pais) => pais.es_euskadi);
+  const comparado = estado.compara
+    ? datos.paises.find((pais) => pais.iso3 === estado.compara)
+    : undefined;
+  const nombreComparado = estado.compara ? nombrePais(estado.compara, ruta.locale, paises) : "";
+  const opciones = datos.paises
+    .filter((pais) => !pais.es_euskadi)
+    .map(
+      (pais) =>
+        `<option value="${escapar(pais.iso3)}"${pais.iso3 === estado.compara ? " selected" : ""}>${escapar(
+          nombrePais(pais.iso3, ruta.locale, paises),
+        )}</option>`,
+    )
+    .join("");
+  const opcionElegida =
+    estado.compara && !datos.paises.some((pais) => pais.iso3 === estado.compara)
+      ? `<option value="${escapar(estado.compara)}" selected>${escapar(nombreComparado)}</option>`
+      : "";
+  const cabeceraComparada = estado.compara
+    ? `<th scope="col"><span class="pais-con-bandera">${bandera(estado.compara, paises)}${escapar(nombreComparado)}</span></th>`
+    : `<th scope="col">${escapar(t.ficha.noDisponible)}</th>`;
+  const valorEuskadi = formatearValor(
+    euskadi?.valor ?? indicador.euskadi.valor,
+    indicador.decimales,
+    ruta.locale,
+  );
+  const valorComparado = comparado
+    ? formatearValor(comparado.valor, indicador.decimales, ruta.locale)
+    : t.indicador.comparaSinDatos;
+  const puestoEuskadi = formatear(t.inicio.puesto, {
+    puesto: datos.puesto,
+    total: datos.total,
+  });
+  const puestoComparado = comparado
+    ? formatear(t.inicio.puesto, { puesto: comparado.puesto, total: datos.total })
+    : t.indicador.comparaSinDatos;
+  const anioComparado = comparado
+    ? `${comparado.anio}${comparado.anio_sustituto ? "*" : ""}`
+    : t.ficha.noDisponible;
+
+  return `
+    <section class="comparacion">
+      <h2>${escapar(t.inicio.comparaTitulo)}</h2>
+      <label class="filtro filtro--comparacion">
+        <span>${escapar(t.inicio.comparaTitulo)}</span>
+        <select id="selector-comparacion">
+          <option value="">${escapar(t.inicio.comparaNinguno)}</option>
+          ${opciones}${opcionElegida}
+        </select>
+      </label>
+      <table>
+        <caption class="solo-lectores">${escapar(t.inicio.comparaTitulo)}</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">${escapar(t.inicio.euskadi)}</th>
+            ${cabeceraComparada}
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">${escapar(t.grafico.valor)}</th><td>${escapar(valorEuskadi)} ${escapar(
+            indicador.unidad[ruta.locale],
+          )}</td><td>${escapar(valorComparado)}${
+            comparado ? ` ${escapar(indicador.unidad[ruta.locale])}` : ""
+          }</td></tr>
+          <tr><th scope="row">${escapar(t.grafico.anio)}</th><td>${datos.anio}</td><td>${escapar(anioComparado)}</td></tr>
+          <tr><th scope="row">${escapar(t.grafico.puesto)}</th><td>${escapar(puestoEuskadi)}</td><td>${escapar(puestoComparado)}</td></tr>
+        </tbody>
+      </table>
+      ${comparado?.anio_sustituto ? `<p class="nota">${escapar(t.grafico.notaSustituto)}</p>` : ""}
+    </section>
+  `;
+}
+
+function bloqueParecido(
+  ruta: Ruta,
+  indicador: Indicador,
+  datos: Universo | undefined,
+  paises: Paises | undefined,
+): string {
+  if (!datos?.parecido) return "";
+  const t = textos(ruta.locale);
+  const parecido = datos.parecido;
+  const nombre = nombrePais(parecido.iso3, ruta.locale, paises);
+  const valor = formatearValor(parecido.valor, indicador.decimales, ruta.locale);
+  return `
+    <p class="parecido">
+      <strong>${escapar(t.indicador.parecidoTitulo)}</strong>
+      <span class="pais-con-bandera">${bandera(parecido.iso3, paises)}${escapar(nombre)}</span>
+      (${escapar(valor)} ${escapar(indicador.unidad[ruta.locale])}, ${parecido.anio}${parecido.anio_sustituto ? "*" : ""})
+      <span class="nota">${escapar(t.indicador.parecidoNota)}</span>
+      ${parecido.anio_sustituto ? `<span class="nota">${escapar(t.grafico.notaSustituto)}</span>` : ""}
+    </p>
+  `;
+}
+
 export function htmlIndicador(
   ruta: Ruta,
   indicador: Indicador,
@@ -249,6 +358,7 @@ export function htmlIndicador(
     : t.inicio.sinDatos;
 
   const puntos = indicador.serie_puesto[variante].filter((punto) => punto.universo === universo);
+  const inicio = indicador.serie_puesto.inicio[variante]?.[universo];
 
   const { anioPaises, sustitutos } = datos
     ? aniosResumen(datos)
@@ -279,9 +389,12 @@ export function htmlIndicador(
         </label>
       </div>
       <p class="frase">${escapar(frase)}</p>
+      ${bloqueParecido(ruta, indicador, datos, paises)}
       ${lineaAnios ? `<p class="anios">${escapar(lineaAnios)}</p>` : ""}
+      ${puntos.length > 0 ? htmlEscalera({ puntos, inicio, locale: ruta.locale, paises }) : ""}
       <div id="grafico-ranking"><p class="estado">${escapar(t.comun.cargando)}</p></div>
       ${datos ? tablaVecinos(datos, indicador.decimales, ruta.locale, paises) : ""}
+      ${bloqueComparacion(ruta, indicador, datos, paises, estado)}
       ${
         puntos.length > 0
           ? `<section><h2>${escapar(t.indicador.evolucion)}</h2><div id="grafico-evolucion"><p class="estado">${escapar(t.comun.cargando)}</p></div></section>`
@@ -324,7 +437,7 @@ export function conectarIndicador(ruta: Ruta, alCambiar: () => void): () => void
       const universo = boton.dataset.universo;
       if (!esUniverso(universo)) return;
       const estado = leerEstadoInicio();
-      escribirEstado(ruta, { universo, tamano: estado.tamano });
+      escribirEstado(ruta, { universo, tamano: estado.tamano, compara: estado.compara });
       focoPendiente = `[data-universo="${universo}"]`;
       alCambiar();
       return;
@@ -338,12 +451,27 @@ export function conectarIndicador(ruta: Ruta, alCambiar: () => void): () => void
   };
 
   main.onchange = (evento) => {
-    const control = evento.target as HTMLInputElement;
-    if (control.id !== "filtro-tamano") return;
+    const control = evento.target as HTMLInputElement | HTMLSelectElement;
     const estado = leerEstadoInicio();
-    escribirEstado(ruta, { universo: estado.universo, tamano: control.checked });
-    focoPendiente = "#filtro-tamano";
-    alCambiar();
+    if (control.id === "filtro-tamano" && control instanceof HTMLInputElement) {
+      escribirEstado(ruta, {
+        universo: estado.universo,
+        tamano: control.checked,
+        compara: estado.compara,
+      });
+      focoPendiente = "#filtro-tamano";
+      alCambiar();
+      return;
+    }
+    if (control.id === "selector-comparacion" && control instanceof HTMLSelectElement) {
+      escribirEstado(ruta, {
+        universo: estado.universo,
+        tamano: estado.tamano,
+        compara: control.value || null,
+      });
+      focoPendiente = "#selector-comparacion";
+      alCambiar();
+    }
   };
 
   return () => {

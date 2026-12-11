@@ -52,6 +52,20 @@
 - [x] Accesibilidad: teclado, contraste, `lang` correcto por página.
 - [x] Correcciones de revisión: valores ajustados, años sustitutos, fechas localizadas y países faltantes.
 
+## Fase 3b — Diseño
+
+- [x] Pipeline: `puesto` por país, `porcentaje_por_detras`, `posicion_pct`, `posicion_espana_pct`, `parecido` y `escalera` por año, con el umbral del 50 % (METODOLOGIA §3.6).
+- [x] Pruebas del pipeline para puestos, empates, parecido y umbral de la serie.
+- [x] Banderas SVG de `flag-icons` (MIT) e ikurriña propia; copia en el *build* y licencia anotada.
+- [x] Tarjetas: escala de posición, frase de porcentaje, banderas y animación breve del punto.
+- [x] Indicador: escalera de puestos con reproducción, pausa, repetir y barra de años.
+- [x] Comparación "Compara Euskadi con…" en portada y ficha.
+- [x] Bloque "Euskadi se parece a…" con el país de valor más cercano.
+- [x] Banderas en tablas, escalera y gráficos; leyenda del gráfico de ranking.
+- [x] Movimiento reducido: estado final sin animaciones.
+- [x] i18n ES/EU, `DECISIONES.md` y `SPECS.md` actualizados.
+- [x] Accesibilidad AA, capturas a 360/768/1280 y Lighthouse ≥90.
+
 ## Fase 4 — Publicación y automatización
 
 - [ ] Workflow `desplegar.yml`: en cada *push* a `main`, compila la web y publica en GitHub Pages.
