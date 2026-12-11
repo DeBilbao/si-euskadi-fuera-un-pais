@@ -72,6 +72,7 @@
     "parecidoNota": "Balio hurbilena, ez indize konposatua.",
     "euskadi": "Euskadi",
     "evolucion": "Postuaren bilakaera",
+    "evolucionDePaises": "datuak dituzten {total} herrialdeetatik",
     "evolucionDescripcion": "Euskadiko postuaren bilakaera {universo} unibertsoan ({total} urte).",
     "ficha": "Fitxa teknikoa",
     "descargas": "Datuak deskargatu",

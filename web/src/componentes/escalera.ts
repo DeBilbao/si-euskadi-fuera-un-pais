@@ -141,6 +141,17 @@ function pasoBonito(maximo: number): number {
   return paso * potencia;
 }
 
+function franjaPuestos(puntos: PuntoSerie[]): { minimo: number; maximo: number } {
+  // La escalera puede mover su ventana de 15 filas año a año. El gráfico cubre
+  // la unión de esas franjas, no el ranking completo.
+  const minimo = Math.min(...puntos.map((punto) => punto.franja_desde));
+  const maximo = Math.max(...puntos.map((punto) => punto.franja_hasta));
+  return {
+    minimo: Number.isFinite(minimo) ? minimo : 1,
+    maximo: Number.isFinite(maximo) ? Math.max(minimo + 1, maximo) : 2,
+  };
+}
+
 interface GraficoEvolucion {
   actualizar: (indice: number) => void;
   destruir: () => void;
@@ -166,7 +177,7 @@ function montarEvolucion(
     const ancho = Number(svg.dataset.ancho ?? 0);
     const alto = Number(svg.dataset.alto ?? 0);
     const margen = { arriba: 22, derecha: 16, abajo: 30, izquierda: 42 };
-    const maxPuesto = Math.max(1, ...datos.puntos.map((elemento) => elemento.total));
+    const { minimo: minPuesto, maximo: maxPuesto } = franjaPuestos(datos.puntos);
     const minAnio = datos.puntos[0]?.anio ?? punto.anio;
     const maxAnio = datos.puntos[datos.puntos.length - 1]?.anio ?? punto.anio;
     const anchoUtil = Math.max(1, ancho - margen.izquierda - margen.derecha);
@@ -175,7 +186,8 @@ function montarEvolucion(
       maxAnio === minAnio
         ? margen.izquierda + anchoUtil / 2
         : margen.izquierda + ((punto.anio - minAnio) / (maxAnio - minAnio)) * anchoUtil;
-    const y = margen.arriba + ((punto.puesto - 1) / Math.max(1, maxPuesto - 1)) * altoUtil;
+    const y =
+      margen.arriba + ((punto.puesto - minPuesto) / Math.max(1, maxPuesto - minPuesto)) * altoUtil;
     cursor.setAttribute("x1", String(x));
     cursor.setAttribute("x2", String(x));
     cursor.setAttribute("y1", String(margen.arriba));
@@ -190,7 +202,7 @@ function montarEvolucion(
     const ancho = Math.max(260, contenedor.clientWidth || 520);
     const alto = 300;
     const margen = { arriba: 22, derecha: 16, abajo: 30, izquierda: 42 };
-    const maxPuesto = Math.max(1, ...datos.puntos.map((elemento) => elemento.total));
+    const { minimo: minPuesto, maximo: maxPuesto } = franjaPuestos(datos.puntos);
     const minAnio = datos.puntos[0]?.anio ?? 0;
     const maxAnio = datos.puntos[datos.puntos.length - 1]?.anio ?? 0;
     const anchoUtil = Math.max(1, ancho - margen.izquierda - margen.derecha);
@@ -200,11 +212,16 @@ function montarEvolucion(
         ? margen.izquierda + anchoUtil / 2
         : margen.izquierda + ((anio - minAnio) / (maxAnio - minAnio)) * anchoUtil;
     const y = (puesto: number): number =>
-      margen.arriba + ((puesto - 1) / Math.max(1, maxPuesto - 1)) * altoUtil;
+      margen.arriba + ((puesto - minPuesto) / Math.max(1, maxPuesto - minPuesto)) * altoUtil;
 
-    const paso = pasoBonito(maxPuesto);
+    const paso = pasoBonito(maxPuesto - minPuesto + 1);
+    const puestos: number[] = [];
+    for (let puesto = minPuesto; puesto <= maxPuesto; puesto += paso) {
+      puestos.push(puesto);
+    }
+    if (puestos[puestos.length - 1] !== maxPuesto) puestos.push(maxPuesto);
     const lineas: string[] = [];
-    for (let puesto = 1; puesto <= maxPuesto; puesto += paso) {
+    for (const puesto of puestos) {
       const posicion = y(puesto);
       lineas.push(
         `<line x1="${margen.izquierda}" x2="${ancho - margen.derecha}" y1="${posicion}" y2="${posicion}" class="evolucion__rejilla" />`,
@@ -321,7 +338,12 @@ export function htmlEscalera(datos: DatosEscalera): string {
       )}</p>
       <div class="escalera-evolucion">
         <div class="evolucion-panel">
-          <h3 class="evolucion__titulo">${escapar(t.indicador.evolucion)}</h3>
+          <div class="evolucion__cabecera">
+            <h3 class="evolucion__titulo">${escapar(t.indicador.evolucion)}</h3>
+            <p class="evolucion__cobertura">${escapar(
+              formatear(t.indicador.evolucionDePaises, { total: ultimo.total }),
+            )}</p>
+          </div>
           <div class="evolucion-svg" data-evolucion></div>
           ${tablaEvolucion(datos.puntos, datos.locale)}
         </div>

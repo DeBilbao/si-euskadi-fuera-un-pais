@@ -72,6 +72,7 @@
     "parecidoNota": "Por valor más cercano, no por un índice compuesto.",
     "euskadi": "Euskadi",
     "evolucion": "Evolución del puesto",
+    "evolucionDePaises": "de {total} países",
     "evolucionDescripcion": "Evolución del puesto de Euskadi en {universo} ({total} años).",
     "ficha": "Ficha técnica",
     "descargas": "Descargar datos",
