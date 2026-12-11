@@ -15,19 +15,20 @@ const MESES_EU = [
   "abenduaren",
 ];
 
-/** Sufijo del año en euskera: `-eko` en 1/5 y en 10/30/50/70/90; `-ko` en el resto. */
+/**
+ * Sufijo del año en euskera.
+ *
+ * `-ko` en los años terminados en 11, 31, 51, 71 o 91 («hamaika») y en el
+ * resto de terminaciones que no sean 1/5 ni 10/30/50/70/90.
+ * `-eko` en 1/5 (salvo las terminaciones anteriores) y en 10/30/50/70/90.
+ */
 export function sufijoAnioEuskera(anio: number): "eko" | "ko" {
-  const ultima = anio % 10;
   const dosUltimas = anio % 100;
-  return ultima === 1 ||
-    ultima === 5 ||
-    dosUltimas === 10 ||
-    dosUltimas === 30 ||
-    dosUltimas === 50 ||
-    dosUltimas === 70 ||
-    dosUltimas === 90
-    ? "eko"
-    : "ko";
+  const ultima = anio % 10;
+  if ([11, 31, 51, 71, 91].includes(dosUltimas)) {
+    return "ko";
+  }
+  return ultima === 1 || ultima === 5 || [10, 30, 50, 70, 90].includes(dosUltimas) ? "eko" : "ko";
 }
 
 export function formatearFechaEuskera(iso: string): string {

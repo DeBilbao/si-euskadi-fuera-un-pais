@@ -12,6 +12,10 @@ describe("sufijoAnioEuskera", () => {
     [2010, "eko"],
     [2030, "eko"],
     [2000, "ko"],
+    [2011, "ko"],
+    [2031, "ko"],
+    [2041, "eko"],
+    [2091, "ko"],
   ])("devuelve el sufijo correcto para %i", (anio, sufijo) => {
     expect(sufijoAnioEuskera(anio)).toBe(sufijo);
   });
@@ -25,6 +29,10 @@ describe("formatearFechaEuskera", () => {
     ["2024-05-01", "2024ko maiatzaren 1"],
     ["2025-06-30", "2025eko ekainaren 30"],
     ["2010-10-10", "2010eko urriaren 10"],
+    ["2011-01-05", "2011ko urtarrilaren 5"],
+    ["2031-03-10", "2031ko martxoaren 10"],
+    ["2041-05-01", "2041eko maiatzaren 1"],
+    ["2091-12-11", "2091ko abenduaren 11"],
   ])("formatea %s como %s", (iso, esperado) => {
     expect(formatearFechaEuskera(iso)).toBe(esperado);
   });

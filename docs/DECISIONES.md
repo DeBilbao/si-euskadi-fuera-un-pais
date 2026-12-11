@@ -5,9 +5,9 @@
 
 ## 2026-12-11 · Fechas en euskera con regla propia
 
-- **Decisión**: no se usa `Intl` para las fechas en euskera, porque devuelve la plantilla genérica «2026(e)ko abenduaren 11(a)». `formatearFechaEuskera` produce «2026ko abenduaren 11»: sufijo **`-eko`** cuando el año termina en 1 o 5, o en 10, 30, 50, 70 o 90 (2021eko, 2025eko, 2030eko); **`-ko`** en el resto (2020ko, 2024ko, 2026ko); el día va sin sufijo.
+- **Decisión**: no se usa `Intl` para las fechas en euskera, porque devuelve la plantilla genérica «2026(e)ko abenduaren 11(a)». `formatearFechaEuskera` produce «2026ko abenduaren 11»: sufijo **`-eko`** cuando el año termina en 1 o 5, o en 10, 30, 50, 70 o 90 (2021eko, 2025eko, 2030eko); **`-ko`** en el resto (2020ko, 2024ko, 2026ko), incluidos los años terminados en **11, 31, 51, 71 o 91** («hamaika»: 2011ko, 2031ko, 2091ko). El día va sin sufijo.
 - **Aplicado en**: portada, ficha, metodología y fechas de consulta de fuentes.
-- **Pruebas**: se añade **Vitest** como dependencia de desarrollo, `npm test` a la CI y 16 casos para 2000, 2010, 2020, 2021, 2024, 2025, 2026 y 2030, además de fechas completas.
+- **Pruebas**: se añade **Vitest** como dependencia de desarrollo, `npm test` a la CI y casos para 2000, 2010, 2020, 2021, 2024, 2025, 2026, 2030, 2011, 2031, 2041 y 2091, además de fechas completas.
 - **Motivo**: evitar una forma agramatical y dejar una regla reproducible y comprobada.
 - **Afecta a**: `web/src/fechas.ts`, `inicio.ts`, `indicador.ts`, `metodologia.ts`, `package.json` y CI.
 - **Decide**: José Ramón.
