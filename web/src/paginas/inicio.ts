@@ -375,7 +375,7 @@ export function htmlInicio(
     .join("");
 
   return `
-    <p class="subtitulo">${escapar(t.inicio.descripcion)}</p>
+    <p class="subtitulo subtitulo--portada">${escapar(t.inicio.descripcion)}</p>
     <p class="actualizado">${escapar(
       formatear(t.comun.actualizado, {
         fecha: formatearFecha(actualizado, ruta.locale),
