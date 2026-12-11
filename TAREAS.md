@@ -80,7 +80,7 @@
 
 - [ ] Revisión del euskera por una persona; quitar marcas `_revisar` y anotar en DECISIONES quién y cuándo.
 - [ ] Revisión de la metodología por una segunda persona (idealmente con perfil estadístico).
-- [ ] Quitar el bloqueo de indexación: cambiar `NOINDEX` a `false` en `web/src/config-publicacion.ts` para retirar el `noindex` de todas las páginas y el `robots.txt` de bloqueo.
+- [ ] Quitar el bloqueo de indexación: cambiar `NOINDEX` a `false` en `web/src/config-publicacion.ts` para retirar el `noindex` de todas las páginas. El `robots.txt` ya permite el acceso.
 - [ ] README final con capturas, enlace a la web y cómo citar los datos.
 - [ ] Elegir licencia del código y de los datos derivados (pendiente de decisión).
 - [ ] Etiqueta `v1.0.0` y nota de publicación.

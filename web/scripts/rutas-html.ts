@@ -49,7 +49,9 @@ function conNoindex(html: string): string {
 }
 
 function robotsTxt(): string {
-  return NOINDEX ? "User-agent: *\nDisallow: /\n" : "User-agent: *\nAllow: /\n";
+  // Se permite el rastreo para que los buscadores puedan leer el meta noindex
+  // y las redes sociales no bloqueen las vistas previas.
+  return "User-agent: *\nAllow: /\n";
 }
 
 function rutaRelativa(

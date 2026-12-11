@@ -23,10 +23,10 @@
 
 ## 2026-12-12 · Bloqueo de indexación hasta cerrar la fase 5
 
-- **Decisión**: mientras no estén revisados el euskera y la metodología, todas las páginas llevan `<meta name="robots" content="noindex">` y el *build* genera un `robots.txt` con `Disallow: /`. El único interruptor es `NOINDEX` en `web/src/config-publicacion.ts`: al ponerlo en `false` se retiran la meta y el bloqueo del `robots.txt` a la vez.
-- **Motivo**: evitar que los buscadores indexen una versión provisional con textos en euskera pendientes de revisión.
-- **Comprobado**: el HTML generado para la portada, la metodología y cada indicador contiene la meta; `dist/robots.txt` contiene `Disallow: /`.
-- **Pendiente (fase 5)**: cambiar `NOINDEX` a `false` tras las dos revisiones y comprobar que desaparecen la meta y el bloqueo.
+- **Decisión**: mientras no estén revisados el euskera y la metodología, todas las páginas llevan `<meta name="robots" content="noindex">`. El *build* genera un `robots.txt` con `Allow: /`, **no** con `Disallow: /`: si se bloquea el rastreo, los buscadores no pueden leer la meta `noindex` y podrían listar las URL sin contenido; además se bloquearían los lectores de vistas previas de redes sociales. El único interruptor sigue siendo `NOINDEX` en `web/src/config-publicacion.ts`: al ponerlo en `false` se retira la meta de todas las páginas.
+- **Motivo**: evitar que los buscadores indexen una versión provisional con textos en euskera pendientes de revisión, sin impedir que lean la directiva ni que las redes sociales generen la vista previa.
+- **Comprobado**: el HTML generado para la portada, la metodología y cada indicador contiene la meta; `dist/robots.txt` contiene `User-agent: *` y `Allow: /`.
+- **Pendiente (fase 5)**: cambiar `NOINDEX` a `false` tras las dos revisiones y comprobar que desaparece la meta. El `robots.txt` puede seguir permitiendo el acceso.
 - **Afecta a**: `web/src/config-publicacion.ts`, `web/scripts/rutas-html.ts` y `TAREAS.md`.
 - **Decide**: José Ramón.
 
