@@ -1,6 +1,8 @@
 {
   "version_metodo": "1.0",
   "actualizado": "2026-12-11",
+  "resumen": "resumen.json",
+  "paises": "paises.json",
   "indicadores": [
     {
       "id": "idh",
@@ -13,6 +15,7 @@
         "eu": "indizea (0–1)"
       },
       "sentido": "mas_es_mejor",
+      "decimales": 3,
       "universos": [
         "mundo",
         "ue27",
@@ -32,6 +35,7 @@
         "eu": "nazioarteko dolarrak (EAP)"
       },
       "sentido": "mas_es_mejor",
+      "decimales": 0,
       "universos": [
         "mundo",
         "ue27",
@@ -51,6 +55,7 @@
         "eu": "urte"
       },
       "sentido": "mas_es_mejor",
+      "decimales": 1,
       "universos": [
         "mundo",
         "ue27",
@@ -70,6 +75,7 @@
         "eu": "biztanle aktiboaren %"
       },
       "sentido": "menos_es_mejor",
+      "decimales": 1,
       "universos": [
         "mundo",
         "ue27",
@@ -89,6 +95,7 @@
         "eu": "BPGaren %"
       },
       "sentido": "mas_es_mejor",
+      "decimales": 2,
       "universos": [
         "mundo",
         "ue27",
@@ -108,6 +115,7 @@
         "eu": "%"
       },
       "sentido": "mas_es_mejor",
+      "decimales": 1,
       "universos": [
         "ue27"
       ],
@@ -125,6 +133,7 @@
         "eu": "biztanleriaren %"
       },
       "sentido": "menos_es_mejor",
+      "decimales": 1,
       "universos": [
         "ue27"
       ],
@@ -142,6 +151,7 @@
         "eu": "seme-alaba emakumeko"
       },
       "sentido": "neutral",
+      "decimales": 1,
       "universos": [
         "mundo",
         "ue27",
@@ -161,6 +171,7 @@
         "eu": "biztanle"
       },
       "sentido": "neutral",
+      "decimales": 0,
       "universos": [
         "mundo",
         "ue27",
@@ -180,6 +191,7 @@
         "eu": "%"
       },
       "sentido": "mas_es_mejor",
+      "decimales": 1,
       "universos": [
         "ue27"
       ],

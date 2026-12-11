@@ -1,0 +1,981 @@
+{
+  "version_metodo": "1.0",
+  "actualizado": "2026-12-11",
+  "indicadores": [
+    {
+      "id": "idh",
+      "nombre": {
+        "es": "Índice de Desarrollo Humano",
+        "eu": "Giza Garapenaren Indizea"
+      },
+      "unidad": {
+        "es": "índice (0–1)",
+        "eu": "indizea (0–1)"
+      },
+      "sentido": "mas_es_mejor",
+      "decimales": 3,
+      "universos": {
+        "mundo": {
+          "completo": {
+            "anio": 2023,
+            "valor": 0.947,
+            "puesto": 12,
+            "total": 189,
+            "anterior": {
+              "iso3": "FIN",
+              "valor": 0.948
+            },
+            "siguiente": {
+              "iso3": "GBR",
+              "valor": 0.946
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2023,
+            "valor": 0.947,
+            "puesto": 6,
+            "total": 66,
+            "anterior": {
+              "iso3": "FIN",
+              "valor": 0.948
+            },
+            "siguiente": {
+              "iso3": "SGP",
+              "valor": 0.946
+            },
+            "empatados": []
+          }
+        },
+        "ue27": {
+          "completo": {
+            "anio": 2023,
+            "valor": 0.947,
+            "puesto": 8,
+            "total": 27,
+            "anterior": {
+              "iso3": "FIN",
+              "valor": 0.948
+            },
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 0.931
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2023,
+            "valor": 0.947,
+            "puesto": 4,
+            "total": 15,
+            "anterior": {
+              "iso3": "FIN",
+              "valor": 0.948
+            },
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 0.931
+            },
+            "empatados": []
+          }
+        },
+        "ocde": {
+          "completo": {
+            "anio": 2023,
+            "valor": 0.947,
+            "puesto": 12,
+            "total": 39,
+            "anterior": {
+              "iso3": "FIN",
+              "valor": 0.948
+            },
+            "siguiente": {
+              "iso3": "GBR",
+              "valor": 0.946
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2023,
+            "valor": 0.947,
+            "puesto": 6,
+            "total": 17,
+            "anterior": {
+              "iso3": "FIN",
+              "valor": 0.948
+            },
+            "siguiente": {
+              "iso3": "NZL",
+              "valor": 0.938
+            },
+            "empatados": []
+          }
+        }
+      }
+    },
+    {
+      "id": "pib_pc_ppa",
+      "nombre": {
+        "es": "PIB por habitante (paridad de poder adquisitivo)",
+        "eu": "BPG biztanleko (erosahalmen-parekotasuna)"
+      },
+      "unidad": {
+        "es": "dólares internacionales PPA",
+        "eu": "nazioarteko dolarrak (EAP)"
+      },
+      "sentido": "mas_es_mejor",
+      "decimales": 0,
+      "universos": {
+        "mundo": {
+          "completo": {
+            "anio": 2024,
+            "valor": 73058.0,
+            "puesto": 25,
+            "total": 200,
+            "anterior": {
+              "iso3": "DEU",
+              "valor": 73957.0
+            },
+            "siguiente": {
+              "iso3": "AUS",
+              "valor": 72118.0
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2024,
+            "valor": 73058.0,
+            "puesto": 9,
+            "total": 66,
+            "anterior": {
+              "iso3": "HKG",
+              "valor": 75342.0
+            },
+            "siguiente": {
+              "iso3": "BHR",
+              "valor": 67230.0
+            },
+            "empatados": []
+          }
+        },
+        "ue27": {
+          "completo": {
+            "anio": 2024,
+            "valor": 73058.0,
+            "puesto": 8,
+            "total": 28,
+            "anterior": {
+              "iso3": "DEU",
+              "valor": 73957.0
+            },
+            "siguiente": {
+              "iso3": "SWE",
+              "valor": 71222.0
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2024,
+            "valor": 73058.0,
+            "puesto": 4,
+            "total": 15,
+            "anterior": {
+              "iso3": "AUT",
+              "valor": 75774.0
+            },
+            "siguiente": {
+              "iso3": "FIN",
+              "valor": 65137.0
+            },
+            "empatados": []
+          }
+        },
+        "ocde": {
+          "completo": {
+            "anio": 2024,
+            "valor": 73058.0,
+            "puesto": 12,
+            "total": 39,
+            "anterior": {
+              "iso3": "DEU",
+              "valor": 73957.0
+            },
+            "siguiente": {
+              "iso3": "AUS",
+              "valor": 72118.0
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2024,
+            "valor": 73058.0,
+            "puesto": 6,
+            "total": 16,
+            "anterior": {
+              "iso3": "AUT",
+              "valor": 75774.0
+            },
+            "siguiente": {
+              "iso3": "FIN",
+              "valor": 65137.0
+            },
+            "empatados": []
+          }
+        }
+      }
+    },
+    {
+      "id": "esperanza_vida",
+      "nombre": {
+        "es": "Esperanza de vida al nacer",
+        "eu": "Jaiotzean bizi-itxaropena"
+      },
+      "unidad": {
+        "es": "años",
+        "eu": "urte"
+      },
+      "sentido": "mas_es_mejor",
+      "decimales": 1,
+      "universos": {
+        "mundo": {
+          "completo": {
+            "anio": 2024,
+            "valor": 84.7,
+            "puesto": 4,
+            "total": 218,
+            "anterior": {
+              "iso3": "HKG",
+              "valor": 85.4
+            },
+            "siguiente": {
+              "iso3": "KWT",
+              "valor": 84.6
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2024,
+            "valor": 84.7,
+            "puesto": 2,
+            "total": 67,
+            "anterior": {
+              "iso3": "HKG",
+              "valor": 85.4
+            },
+            "siguiente": {
+              "iso3": "KWT",
+              "valor": 84.6
+            },
+            "empatados": []
+          }
+        },
+        "ue27": {
+          "completo": {
+            "anio": 2024,
+            "valor": 84.7,
+            "puesto": 1,
+            "total": 28,
+            "anterior": null,
+            "siguiente": {
+              "iso3": "SWE",
+              "valor": 84.1
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2024,
+            "valor": 84.7,
+            "puesto": 1,
+            "total": 15,
+            "anterior": null,
+            "siguiente": {
+              "iso3": "ESP",
+              "valor": 83.9
+            },
+            "empatados": []
+          }
+        },
+        "ocde": {
+          "completo": {
+            "anio": 2024,
+            "valor": 84.7,
+            "puesto": 1,
+            "total": 39,
+            "anterior": null,
+            "siguiente": {
+              "iso3": "CHE",
+              "valor": 84.4
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2024,
+            "valor": 84.7,
+            "puesto": 1,
+            "total": 16,
+            "anterior": null,
+            "siguiente": {
+              "iso3": "CHE",
+              "valor": 84.4
+            },
+            "empatados": []
+          }
+        }
+      }
+    },
+    {
+      "id": "tasa_paro",
+      "nombre": {
+        "es": "Tasa de paro",
+        "eu": "Langabezia-tasa"
+      },
+      "unidad": {
+        "es": "% de la población activa",
+        "eu": "biztanle aktiboaren %"
+      },
+      "sentido": "menos_es_mejor",
+      "decimales": 1,
+      "universos": {
+        "mundo": {
+          "completo": {
+            "anio": 2025,
+            "valor": 7.2,
+            "puesto": 129,
+            "total": 185,
+            "anterior": {
+              "iso3": "ARG",
+              "valor": 7.1
+            },
+            "siguiente": {
+              "iso3": "FRA",
+              "valor": 7.5
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "valor": 7.2,
+            "puesto": 44,
+            "total": 65,
+            "anterior": {
+              "iso3": "SRB",
+              "valor": 7.1
+            },
+            "siguiente": {
+              "iso3": "URY",
+              "valor": 7.5
+            },
+            "empatados": []
+          }
+        },
+        "ue27": {
+          "completo": {
+            "anio": 2025,
+            "valor": 7.2,
+            "puesto": 22,
+            "total": 28,
+            "anterior": {
+              "iso3": "LTU",
+              "valor": 6.7
+            },
+            "siguiente": {
+              "iso3": "FRA",
+              "valor": 7.5
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "valor": 7.2,
+            "puesto": 12,
+            "total": 15,
+            "anterior": {
+              "iso3": "LTU",
+              "valor": 6.7
+            },
+            "siguiente": {
+              "iso3": "EST",
+              "valor": 8.3
+            },
+            "empatados": []
+          }
+        },
+        "ocde": {
+          "completo": {
+            "anio": 2025,
+            "valor": 7.2,
+            "puesto": 30,
+            "total": 39,
+            "anterior": {
+              "iso3": "CAN",
+              "valor": 6.9
+            },
+            "siguiente": {
+              "iso3": "FRA",
+              "valor": 7.5
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "valor": 7.2,
+            "puesto": 13,
+            "total": 16,
+            "anterior": {
+              "iso3": "CRI",
+              "valor": 6.8
+            },
+            "siguiente": {
+              "iso3": "EST",
+              "valor": 8.3
+            },
+            "empatados": []
+          }
+        }
+      }
+    },
+    {
+      "id": "gasto_id",
+      "nombre": {
+        "es": "Gasto en I+D sobre el PIB",
+        "eu": "I+G gastua BPGaren gainean"
+      },
+      "unidad": {
+        "es": "% del PIB",
+        "eu": "BPGaren %"
+      },
+      "sentido": "mas_es_mejor",
+      "decimales": 2,
+      "universos": {
+        "mundo": {
+          "completo": {
+            "anio": 2024,
+            "valor": 2.3,
+            "puesto": 16,
+            "total": 99,
+            "anterior": {
+              "iso3": "CHN",
+              "valor": 2.58
+            },
+            "siguiente": {
+              "iso3": "NLD",
+              "valor": 2.27
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2024,
+            "valor": 2.3,
+            "puesto": 5,
+            "total": 45,
+            "anterior": {
+              "iso3": "DNK",
+              "valor": 3.05
+            },
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 2.13
+            },
+            "empatados": []
+          }
+        },
+        "ue27": {
+          "completo": {
+            "anio": 2024,
+            "valor": 2.3,
+            "puesto": 7,
+            "total": 28,
+            "anterior": {
+              "iso3": "DNK",
+              "valor": 3.05
+            },
+            "siguiente": {
+              "iso3": "NLD",
+              "valor": 2.27
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2024,
+            "valor": 2.3,
+            "puesto": 4,
+            "total": 15,
+            "anterior": {
+              "iso3": "DNK",
+              "valor": 3.05
+            },
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 2.13
+            },
+            "empatados": []
+          }
+        },
+        "ocde": {
+          "completo": {
+            "anio": 2024,
+            "valor": 2.3,
+            "puesto": 14,
+            "total": 37,
+            "anterior": {
+              "iso3": "ISL",
+              "valor": 2.64
+            },
+            "siguiente": {
+              "iso3": "NLD",
+              "valor": 2.27
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2024,
+            "valor": 2.3,
+            "puesto": 5,
+            "total": 16,
+            "anterior": {
+              "iso3": "DNK",
+              "valor": 3.05
+            },
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 2.13
+            },
+            "empatados": []
+          }
+        }
+      }
+    },
+    {
+      "id": "estudios_superiores",
+      "nombre": {
+        "es": "Población de 25 a 64 años con estudios superiores",
+        "eu": "Goi-mailako ikasketak dituzten 25-64 urteko biztanleak"
+      },
+      "unidad": {
+        "es": "%",
+        "eu": "%"
+      },
+      "sentido": "mas_es_mejor",
+      "decimales": 1,
+      "universos": {
+        "ue27": {
+          "completo": {
+            "anio": 2025,
+            "valor": 58.2,
+            "puesto": 2,
+            "total": 28,
+            "anterior": {
+              "iso3": "IRL",
+              "valor": 58.7
+            },
+            "siguiente": {
+              "iso3": "LUX",
+              "valor": 55.7
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "valor": 58.2,
+            "puesto": 2,
+            "total": 15,
+            "anterior": {
+              "iso3": "IRL",
+              "valor": 58.7
+            },
+            "siguiente": {
+              "iso3": "CYP",
+              "valor": 52.1
+            },
+            "empatados": []
+          }
+        }
+      }
+    },
+    {
+      "id": "riesgo_pobreza",
+      "nombre": {
+        "es": "Población en riesgo de pobreza o exclusión social (AROPE)",
+        "eu": "Pobrezia edo gizarte-bazterketa arriskuan dauden biztanleak (AROPE)"
+      },
+      "unidad": {
+        "es": "% de la población",
+        "eu": "biztanleriaren %"
+      },
+      "sentido": "menos_es_mejor",
+      "decimales": 1,
+      "universos": {
+        "ue27": {
+          "completo": {
+            "anio": 2025,
+            "valor": 14.7,
+            "puesto": 2,
+            "total": 28,
+            "anterior": {
+              "iso3": "CZE",
+              "valor": 11.5
+            },
+            "siguiente": {
+              "iso3": "POL",
+              "valor": 15.0
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "valor": 14.7,
+            "puesto": 1,
+            "total": 15,
+            "anterior": null,
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 15.5
+            },
+            "empatados": []
+          }
+        }
+      }
+    },
+    {
+      "id": "fecundidad",
+      "nombre": {
+        "es": "Hijos por mujer",
+        "eu": "Seme-alabak emakumeko"
+      },
+      "unidad": {
+        "es": "hijos por mujer",
+        "eu": "seme-alaba emakumeko"
+      },
+      "sentido": "neutral",
+      "decimales": 1,
+      "universos": {
+        "mundo": {
+          "completo": {
+            "anio": 2024,
+            "valor": 1.1,
+            "puesto": 204,
+            "total": 218,
+            "anterior": {
+              "iso3": "ARE",
+              "valor": 1.2
+            },
+            "siguiente": {
+              "iso3": "CHN",
+              "valor": 1.0
+            },
+            "empatados": [
+              {
+                "iso3": "AND",
+                "valor": 1.1
+              },
+              {
+                "iso3": "CHL",
+                "valor": 1.1
+              },
+              {
+                "iso3": "ESP",
+                "valor": 1.1
+              },
+              {
+                "iso3": "LTU",
+                "valor": 1.1
+              },
+              {
+                "iso3": "POL",
+                "valor": 1.1
+              }
+            ]
+          },
+          "tamano_parecido": {
+            "anio": 2024,
+            "valor": 1.1,
+            "puesto": 62,
+            "total": 67,
+            "anterior": {
+              "iso3": "BLR",
+              "valor": 1.2
+            },
+            "siguiente": {
+              "iso3": "SGP",
+              "valor": 1.0
+            },
+            "empatados": [
+              {
+                "iso3": "ESP",
+                "valor": 1.1
+              },
+              {
+                "iso3": "LTU",
+                "valor": 1.1
+              }
+            ]
+          }
+        },
+        "ue27": {
+          "completo": {
+            "anio": 2024,
+            "valor": 1.1,
+            "puesto": 24,
+            "total": 28,
+            "anterior": {
+              "iso3": "EST",
+              "valor": 1.2
+            },
+            "siguiente": {
+              "iso3": "MLT",
+              "valor": 1.0
+            },
+            "empatados": [
+              {
+                "iso3": "ESP",
+                "valor": 1.1
+              },
+              {
+                "iso3": "LTU",
+                "valor": 1.1
+              },
+              {
+                "iso3": "POL",
+                "valor": 1.1
+              }
+            ]
+          },
+          "tamano_parecido": {
+            "anio": 2024,
+            "valor": 1.1,
+            "puesto": 13,
+            "total": 15,
+            "anterior": {
+              "iso3": "EST",
+              "valor": 1.2
+            },
+            "siguiente": null,
+            "empatados": [
+              {
+                "iso3": "ESP",
+                "valor": 1.1
+              },
+              {
+                "iso3": "LTU",
+                "valor": 1.1
+              }
+            ]
+          }
+        },
+        "ocde": {
+          "completo": {
+            "anio": 2024,
+            "valor": 1.1,
+            "puesto": 34,
+            "total": 39,
+            "anterior": {
+              "iso3": "EST",
+              "valor": 1.2
+            },
+            "siguiente": {
+              "iso3": "KOR",
+              "valor": 0.7
+            },
+            "empatados": [
+              {
+                "iso3": "CHL",
+                "valor": 1.1
+              },
+              {
+                "iso3": "ESP",
+                "valor": 1.1
+              },
+              {
+                "iso3": "LTU",
+                "valor": 1.1
+              },
+              {
+                "iso3": "POL",
+                "valor": 1.1
+              }
+            ]
+          },
+          "tamano_parecido": {
+            "anio": 2024,
+            "valor": 1.1,
+            "puesto": 14,
+            "total": 16,
+            "anterior": {
+              "iso3": "EST",
+              "valor": 1.2
+            },
+            "siguiente": null,
+            "empatados": [
+              {
+                "iso3": "ESP",
+                "valor": 1.1
+              },
+              {
+                "iso3": "LTU",
+                "valor": 1.1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "poblacion",
+      "nombre": {
+        "es": "Población",
+        "eu": "Biztanleria"
+      },
+      "unidad": {
+        "es": "habitantes",
+        "eu": "biztanle"
+      },
+      "sentido": "neutral",
+      "decimales": 0,
+      "universos": {
+        "mundo": {
+          "completo": {
+            "anio": 2025,
+            "valor": 2242343.0,
+            "puesto": 148,
+            "total": 218,
+            "anterior": {
+              "iso3": "GNB",
+              "valor": 2249515.0
+            },
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 2130986.0
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "valor": 2242343.0,
+            "puesto": 54,
+            "total": 67,
+            "anterior": {
+              "iso3": "GNB",
+              "valor": 2249515.0
+            },
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 2130986.0
+            },
+            "empatados": []
+          }
+        },
+        "ue27": {
+          "completo": {
+            "anio": 2025,
+            "valor": 2242343.0,
+            "puesto": 22,
+            "total": 28,
+            "anterior": {
+              "iso3": "LTU",
+              "valor": 2888774.0
+            },
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 2130986.0
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "valor": 2242343.0,
+            "puesto": 11,
+            "total": 15,
+            "anterior": {
+              "iso3": "LTU",
+              "valor": 2888774.0
+            },
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 2130986.0
+            },
+            "empatados": []
+          }
+        },
+        "ocde": {
+          "completo": {
+            "anio": 2025,
+            "valor": 2242343.0,
+            "puesto": 34,
+            "total": 39,
+            "anterior": {
+              "iso3": "LTU",
+              "valor": 2888774.0
+            },
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 2130986.0
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "valor": 2242343.0,
+            "puesto": 13,
+            "total": 16,
+            "anterior": {
+              "iso3": "LTU",
+              "valor": 2888774.0
+            },
+            "siguiente": {
+              "iso3": "SVN",
+              "valor": 2130986.0
+            },
+            "empatados": []
+          }
+        }
+      }
+    },
+    {
+      "id": "tasa_empleo",
+      "nombre": {
+        "es": "Tasa de empleo (20 a 64 años)",
+        "eu": "Enplegu-tasa (20-64 urte)"
+      },
+      "unidad": {
+        "es": "%",
+        "eu": "%"
+      },
+      "sentido": "mas_es_mejor",
+      "decimales": 1,
+      "universos": {
+        "ue27": {
+          "completo": {
+            "anio": 2025,
+            "valor": 74.7,
+            "puesto": 21,
+            "total": 28,
+            "anterior": {
+              "iso3": "FRA",
+              "valor": 75.4
+            },
+            "siguiente": {
+              "iso3": "HRV",
+              "valor": 74.4
+            },
+            "empatados": []
+          },
+          "tamano_parecido": {
+            "anio": 2025,
+            "valor": 74.7,
+            "puesto": 13,
+            "total": 15,
+            "anterior": {
+              "iso3": "FIN",
+              "valor": 76.3
+            },
+            "siguiente": {
+              "iso3": "HRV",
+              "valor": 74.4
+            },
+            "empatados": []
+          }
+        }
+      }
+    }
+  ]
+}
