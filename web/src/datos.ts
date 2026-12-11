@@ -3,6 +3,13 @@ import { type Locale } from "./i18n";
 
 export type Sentido = "mas_es_mejor" | "menos_es_mejor" | "neutral";
 
+export const UNIVERSOS = ["mundo", "ue27", "ocde"] as const;
+export type UniversoId = (typeof UNIVERSOS)[number];
+
+export function esUniverso(valor: string | null | undefined): valor is UniversoId {
+  return valor === "mundo" || valor === "ue27" || valor === "ocde";
+}
+
 export interface Texto {
   es: string;
   eu: string;

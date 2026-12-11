@@ -1,5 +1,13 @@
 import "./styles.css";
-import { cargarIndicador, cargarManifest, cargarPaises, cargarResumen } from "./datos";
+import { fraseResumen } from "./componentes/frase";
+import {
+  cargarIndicador,
+  cargarManifest,
+  cargarPaises,
+  cargarResumen,
+  esUniverso,
+  type UniversoId,
+} from "./datos";
 import { escapar } from "./html";
 import { formatear, type Locale, locales, textos } from "./i18n";
 import { conectarInicio, htmlInicio, leerEstadoInicio } from "./paginas/inicio";
@@ -94,8 +102,34 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
   }
   if (ruta.tipo === "indicador") {
     try {
-      const indicador = await cargarIndicador(ruta.id);
+      const [indicador, paises] = await Promise.all([cargarIndicador(ruta.id), cargarPaises()]);
       const nombre = indicador.nombre[ruta.locale];
+      const estado = leerEstadoInicio();
+      const universo: UniversoId | undefined = esUniverso(estado.universo)
+        ? estado.universo
+        : undefined;
+      const disponible = universo && indicador.universos[universo] ? universo : undefined;
+      const elegido = disponible ?? (Object.keys(indicador.universos)[0] as UniversoId | undefined);
+      const variante = estado.tamano ? "tamano_parecido" : "completo";
+      const datos = elegido ? indicador.universos[elegido]?.[variante] : undefined;
+      const frase =
+        elegido && datos
+          ? fraseResumen(
+              ruta.locale,
+              { unidad: indicador.unidad, decimales: indicador.decimales },
+              {
+                valor: indicador.euskadi.valor,
+                anio: indicador.euskadi.anio,
+                puesto: datos.puesto,
+                total: datos.total,
+                anterior: datos.anterior,
+                siguiente: datos.siguiente,
+                empatados: datos.empatados,
+              },
+              elegido,
+              paises,
+            )
+          : "";
       return {
         titulo: `${nombre} · ${t.comun.titulo}`,
         descripcion: formatear(t.indicador.metaDescripcion, { nombre }),
@@ -104,6 +138,7 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
           <p><a href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}">← ${escapar(t.indicador.volver)}</a></p>
           <h1>${escapar(nombre)}</h1>
           <p class="subtitulo">${escapar(indicador.unidad[ruta.locale])}</p>
+          ${frase ? `<p class="frase">${escapar(frase)}</p>` : ""}
           <p class="estado">${escapar(t.indicador.enConstruccion)}</p>
         `,
       };

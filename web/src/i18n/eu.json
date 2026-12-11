@@ -44,6 +44,14 @@
     "copiado": "Esteka kopiatuta",
     "metaDescripcion": "{nombre}: Euskadi munduko herrialdeekin alderatuta, datu ofizialekin."
   },
+  "frase": {
+    "con": "{anio}an, Euskadik {valor} {unidad} izango luke eta {puesto}. postuan egongo litzateke {total} {universo} unibertsoan",
+    "entre": ", {anterior} eta {siguiente} artean.",
+    "empatada": ", {paises} herrialdeekin berdinduta.",
+    "porDelante": ", {pais} aurretik.",
+    "porDetras": ", {pais} atzetik.",
+    "punto": "."
+  },
   "metodologia": {
     "titulo": "Nola kalkulatzen dugun",
     "descripcion": "Metodoa, iturriak eta konparazioaren mugak.",

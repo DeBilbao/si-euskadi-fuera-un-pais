@@ -71,6 +71,12 @@ nav {
   font-size: 0.875rem;
 }
 
+.frase {
+  margin: 1rem 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
 .controles {
   display: flex;
   flex-wrap: wrap;

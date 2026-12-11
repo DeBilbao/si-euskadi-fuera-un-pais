@@ -1,27 +1,23 @@
 import {
   cargarPaises,
   cargarResumen,
+  esUniverso,
   formatearValor,
   nombrePais,
+  UNIVERSOS,
   type Paises,
   type Resumen,
   type ResumenIndicador,
   type ResumenUniverso,
+  type UniversoId,
 } from "../datos";
 import { escapar } from "../html";
 import { formatear, textos, type Locale } from "../i18n";
 import { type Ruta, urlRuta } from "../router";
 
-const UNIVERSOS = ["mundo", "ue27", "ocde"] as const;
-type Universo = (typeof UNIVERSOS)[number];
-
 interface EstadoInicio {
-  universo: Universo;
+  universo: UniversoId;
   tamano: boolean;
-}
-
-function esUniverso(valor: string | null | undefined): valor is Universo {
-  return valor === "mundo" || valor === "ue27" || valor === "ocde";
 }
 
 export function leerEstadoInicio(): EstadoInicio {
@@ -88,7 +84,7 @@ function tarjeta(
 
   if (!datos) {
     const disponibles = Object.keys(indicador.universos)
-      .map((universo) => t.inicio.universos[universo as Universo] ?? universo)
+      .map((universo) => t.inicio.universos[universo as UniversoId] ?? universo)
       .join(", ");
     const primerUniverso = Object.keys(indicador.universos)[0] ?? "mundo";
     const enlace = `${urlRuta({
