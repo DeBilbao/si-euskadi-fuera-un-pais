@@ -3,6 +3,16 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Nombres de país desde CLDR 46
+
+- **Fuente**: Unicode CLDR, paquete `cldr-json`, etiqueta **`release-46`** (CLDR 46); ficheros `cldr-localenames-full/main/{es,eu}/territories.json`.
+- **Licencia**: **Unicode License V3**.
+- **Mapa**: `web/src/datos/nombres-paises.json`, generado por `scripts/generar-nombres-paises.py`. El propio JSON lleva `_meta` con versión, etiqueta, fuente, licencia, script y fecha de generación.
+- **Códigos sin nombre en CLDR**: `CHI` (Channel Islands, `iso2` `JG` en el Banco Mundial; **no** es China) se añade a mano como «Islas del Canal» / «Kanaleko uharteak», marcado `_revisar`. `XKX` (Kosovo) resuelve por `XK` y no necesita entrada manual.
+- **Respaldo**: el nombre de la fuente de `paises.json` solo se usa si aparece un código nuevo sin entrada en el mapa.
+- **Pendiente**: revisión humana de los nombres en euskera en la fase 5.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Nombres de país: CLDR empaquetado, no `Intl.DisplayNames`
 
 - **Comprobado**: `Intl.DisplayNames` está soportado en Chrome 81+, Firefox 86+ y Safari 14.1+ (MDN). En V8/Deno, `supportedLocalesOf(["eu"])` devuelve `[]` y los nombres caen al español; `XK` sí devuelve «Kosovo», pero `XKX` y `CHI` lanzan `RangeError` porque la API solo acepta ISO2. CLDR sí tiene nombres en euskera (`ES` = «Espainia», `FR` = «Frantzia», `XK` = «Kosovo»).
