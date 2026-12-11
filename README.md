@@ -30,8 +30,8 @@
 ### 2. Crear el repositorio y subirlo a GitHub
 
 ```bash
-cd si-euskadi-opencode
-bash scripts/crear-repo.sh                 # nombre por defecto: si-euskadi-opencode
+cd si-euskadi-fuera-un-pais
+bash scripts/crear-repo.sh                 # nombre por defecto: si-euskadi-fuera-un-pais
 # o con otro nombre:
 bash scripts/crear-repo.sh otro-nombre
 ```
@@ -43,7 +43,7 @@ Sin el script, los pasos equivalentes son:
 ```bash
 git init -b main
 git add . && git commit -m "chore: especificación inicial del proyecto"
-gh repo create si-euskadi-opencode --public --source=. --remote=origin --push
+gh repo create si-euskadi-fuera-un-pais --public --source=. --remote=origin --push
 ```
 
 ### 3. Arrancar el agente

@@ -2,8 +2,9 @@ import { defineConfig } from "vite";
 
 import { rutasHtml } from "./scripts/rutas-html";
 
-// `base` se ajusta en la fase 4, cuando se decida la ruta de publicación en GitHub Pages.
+// El sitio se publica en https://debilbao.github.io/si-euskadi-fuera-un-pais/.
 export default defineConfig({
+  base: "/si-euskadi-fuera-un-pais/",
   plugins: [rutasHtml()],
   build: {
     target: "es2022",
