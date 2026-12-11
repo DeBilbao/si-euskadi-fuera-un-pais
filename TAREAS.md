@@ -33,8 +33,8 @@
 - [x] Serie histórica del puesto de Euskadi (si hay al menos 5 años comparables).
 - [x] `exportar.py`: un JSON por indicador con el esquema de SPECS §5.5, un CSV equivalente y `manifest.json`. Validación con modelos `pydantic`.
 - [x] Comando `sieuskadi actualizar` de principio a fin.
-- [ ] Ejecutarlo con datos reales, revisar a mano 3 indicadores contra la web de la fuente y anotar la comprobación en DECISIONES.
-- [ ] Presentar a la persona un resumen con el puesto de Euskadi por indicador y universo, **antes** de construir la web.
+- [x] Ejecutarlo con datos reales, revisar a mano 3 indicadores contra la web de la fuente y anotar la comprobación en DECISIONES.
+- [x] Presentar a la persona un resumen con el puesto de Euskadi por indicador y universo, **antes** de construir la web.
 
 ## Fase 3 — Web
 
