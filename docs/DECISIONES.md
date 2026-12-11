@@ -3,6 +3,20 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Comprobación manual de la ejecución real (fase 2)
+
+- **PIB per cápita PPA**: comprobados en Eurostat `nama_10r_2gdp` (2024) Euskadi **45.800** PPS/hab y España **36.400** PPS/hab, y en el Banco Mundial `NY.GDP.PCAP.PP.CD` España **58.064** USD PPA. El ratio da **73.058** USD PPA para Euskadi. Cuadra.
+- **IDH**: Euskadi **0,947** en 2023 comprobado en la tabla del SHDI de Global Data Lab; España **0,918** confirmado con el informe del PNUD. Eustat da **0,948** (contraste informativo, no fuente principal). Cuadra.
+- **`gasto_id`**: se mantiene la regla de §3.5 (año de referencia 2024, 99 en el mundo, 68 sustitutos). El control de coherencia se calcula en 2023 (0,43 %, `ok`).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Control de coherencia en el último año común
+
+- **Decisión**: si en el año de referencia falta el dato de España en la fuente mundial, el control de coherencia se calcula en el **último año común** a las dos fuentes (España regional y España mundial). El JSON indica ese año en `control_coherencia.anio` y lo explica en `detalle`. Si no hay ningún año común, se marca `no_aplica`.
+- **Motivo**: en `gasto_id` el año de referencia es 2024, pero la serie mundial de España termina en 2023. Marcar `no_aplica` ocultaba una comparación que sí se puede hacer con un año anterior; calcularla en 2023 da 0,43 % (`ok`) y deja claro qué año se ha usado.
+- **Afecta a**: METODOLOGIA §4, `coherencia.py`, `ranking.py`, `exportar.py`, el JSON de `gasto_id` y SPECS §5.5.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Año de referencia de `gasto_id`: se aplica la regla de §3.5
 
 - **Corrección**: la entrada «Año de referencia también con ajuste `ninguno`» extendía §3.5 a todos los métodos. No era lo que dice la metodología. Se revierte: con ajuste `ninguno`, el año de referencia es el **último año de Euskadi** (2024 para `gasto_id`) y los países usan años sustitutos si hace falta.

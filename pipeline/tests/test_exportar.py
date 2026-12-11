@@ -88,6 +88,7 @@ def test_construir_indicador_valida_el_esquema() -> None:
     assert modelo.euskadi.valor_original == 84.7
     assert modelo.euskadi.fuente == REGIONAL
     assert modelo.control_coherencia.estado == "ok"
+    assert modelo.control_coherencia.anio == 2023
     assert modelo.universos["mundo"].puesto == 2
     assert modelo.universos["mundo"].total == 5
     assert modelo.universos["mundo"].total == len(modelo.universos["mundo"].paises)

@@ -16,7 +16,7 @@ from typing import Any
 
 import pandas as pd
 
-from sieuskadi import ajustar
+from sieuskadi import ajustar, coherencia
 from sieuskadi.ajustar import Ajuste
 from sieuskadi.transformar import etiqueta_fuente
 
@@ -62,6 +62,7 @@ class ResultadoUniverso:
     empatados: list[Vecino]
     paises: list[Pais]
     ajuste: Ajuste
+    control_coherencia: coherencia.ResultadoCoherencia
 
 
 @dataclass(frozen=True)
@@ -293,6 +294,7 @@ def construir_universo(
         empatados=empatados,
         paises=elementos,
         ajuste=ajuste,
+        control_coherencia=coherencia.evaluar_indicador_tabla(indicador, tabla, anio),
     )
 
 

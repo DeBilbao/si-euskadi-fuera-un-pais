@@ -67,6 +67,8 @@ Con ajuste `ratio` o `diferencia`, este control no bloquea (el ajuste ya corrige
 
 En indicadores medidos con unidades distintas en cada fuente (por ejemplo PPS de la UE frente a dólares PPA), el control no aplica y se marca `no_aplica`.
 
+Si en el año de referencia falta el dato de España en la fuente mundial, el control se calcula en el **último año común** a las dos fuentes (España regional y España mundial) y el JSON indica ese año en `control_coherencia.anio`. Si no hay ningún año común, se marca `no_aplica`.
+
 ## 5. Universos de comparación
 
 | Universo | Definición | Origen de la lista |

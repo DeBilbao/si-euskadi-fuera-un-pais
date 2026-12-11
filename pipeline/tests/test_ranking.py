@@ -122,6 +122,8 @@ def test_ranking_mas_es_mejor_con_empates_y_vecinos() -> None:
     assert resultado.siguiente == ranking.Vecino(iso3="ESP", valor=84.0)
     assert resultado.ajuste.metodo == "ninguno"
     assert resultado.ajuste.valor_original == 84.7
+    assert resultado.control_coherencia.estado == "ok"
+    assert resultado.control_coherencia.anio == 2023
 
 
 def test_ranking_menos_es_mejor() -> None:

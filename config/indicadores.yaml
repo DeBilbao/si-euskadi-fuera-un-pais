@@ -130,7 +130,7 @@ indicadores:
     fase: 1
     verificado: true
     advertencias:
-      es: "El año de referencia es 2024, el último con dato de Euskadi. La serie mundial de España termina en 2023: los países usan años sustitutos y el control de coherencia no se aplica en 2024."
+      es: "El año de referencia es 2024, el último con dato de Euskadi. La serie mundial de España termina en 2023: los países usan años sustitutos y el control de coherencia se calcula en 2023, último año común a las dos fuentes."
       eu: "PENDIENTE DE TRADUCCIÓN"
 
   - id: estudios_superiores

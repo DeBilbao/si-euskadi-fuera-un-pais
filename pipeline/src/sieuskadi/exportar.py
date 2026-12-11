@@ -17,8 +17,6 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from sieuskadi import coherencia
-from sieuskadi.ajustar import Ajuste
 from sieuskadi.fuentes import cache, gdl
 from sieuskadi.ranking import PuntoSerie, ResultadoUniverso
 from sieuskadi.transformar import etiqueta_fuente
@@ -91,6 +89,7 @@ class ControlCoherenciaModel(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    anio: int | None
     espana_fuente_regional: float | None
     espana_fuente_mundial: float | None
     diferencia_pct: float | None
@@ -254,19 +253,15 @@ def _fuentes(indicador: Mapping[str, Any], actualizado: str) -> list[dict[str, s
 
 
 def _control(indicador: Mapping[str, Any], resultado: ResultadoUniverso) -> ControlCoherenciaModel:
-    """Calcula el control de coherencia y bloquea si procede."""
-    ajuste: Ajuste = resultado.ajuste
-    control = coherencia.evaluar_indicador(
-        dict(indicador),
-        espana_regional=ajuste.espana_regional,
-        espana_mundial=ajuste.espana_mundial,
-    )
+    """Convierte el control calculado por el ranking y bloquea si procede."""
+    control = resultado.control_coherencia
     if control.bloquea:
         raise IndicadorBloqueado(
             str(indicador["id"]),
             f"coherencia {control.diferencia_pct:.1f} % en estado {control.estado}",
         )
     return ControlCoherenciaModel(
+        anio=control.anio,
         espana_fuente_regional=control.espana_regional,
         espana_fuente_mundial=control.espana_mundial,
         diferencia_pct=(

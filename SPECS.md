@@ -120,7 +120,7 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
   "metodo_ajuste": "ninguno",
   "actualizado": "2027-01-05",
   "euskadi": { "anio": 2023, "valor": 84.1, "valor_original": 84.1, "fuente": "eurostat:demo_r_mlifexp" },
-  "control_coherencia": { "espana_fuente_regional": 83.8, "espana_fuente_mundial": 83.7, "diferencia_pct": 0.1, "estado": "ok", "bloquea": false, "detalle": null },
+  "control_coherencia": { "anio": 2023, "espana_fuente_regional": 83.8, "espana_fuente_mundial": 83.7, "diferencia_pct": 0.1, "estado": "ok", "bloquea": false, "detalle": null },
   "universos": {
     "mundo": {
       "anio": 2023,
