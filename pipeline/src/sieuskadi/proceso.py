@@ -82,7 +82,8 @@ def actualizar(
         if not indicadores:
             raise ValueError(f"No hay ningún indicador de fase {fase} con id {solo!r}")
 
-    paises_mundo = worldbank.metadatos_paises(refrescar=refrescar)
+    paises_detalle = worldbank.metadatos_paises_detalle(refrescar=refrescar)
+    paises_mundo = {iso3: datos["nombre"] for iso3, datos in paises_detalle.items()}
     universos_cfg = config.universos()
     poblacion = cargar_poblacion(refrescar=refrescar)
 
@@ -98,17 +99,36 @@ def actualizar(
                 config_universos=universos_cfg,
                 poblacion=poblacion,
             )
-            serie = ranking.serie_puesto(
+            resultados_filtrados = ranking.construir_universos(
                 indicador,
                 tabla,
                 paises_mundo=paises_mundo,
                 config_universos=universos_cfg,
                 poblacion=poblacion,
+                tamano_parecido=True,
             )
+            series = {
+                "completo": ranking.serie_puesto(
+                    indicador,
+                    tabla,
+                    paises_mundo=paises_mundo,
+                    config_universos=universos_cfg,
+                    poblacion=poblacion,
+                ),
+                "tamano_parecido": ranking.serie_puesto(
+                    indicador,
+                    tabla,
+                    paises_mundo=paises_mundo,
+                    config_universos=universos_cfg,
+                    poblacion=poblacion,
+                    tamano_parecido=True,
+                ),
+            }
             modelo = exportar.exportar_indicador(
                 indicador,
                 resultados,
-                serie,
+                resultados_filtrados,
+                series,
                 directorio=directorio,
                 actualizado=actualizado,
             )
@@ -127,6 +147,8 @@ def actualizar(
 
     manifiesto = None
     if modelos and solo is None:
+        exportar.exportar_resumen(modelos, directorio=directorio, actualizado=actualizado)
+        exportar.exportar_paises(paises_detalle, directorio=directorio)
         manifiesto = exportar.exportar_manifest(
             modelos, directorio=directorio, actualizado=actualizado
         )
@@ -139,9 +161,9 @@ def formatear(resultado: ResultadoActualizacion) -> str:
     for estado in resultado.indicadores:
         if estado.estado == EXPORTADO and estado.modelo is not None:
             modelo = estado.modelo
-            anio = next(iter(modelo.universos.values())).anio if modelo.universos else "—"
+            anio = next(iter(modelo.universos.values())).completo.anio if modelo.universos else "—"
             posiciones = " · ".join(
-                f"{universo} {datos.puesto}/{datos.total}"
+                f"{universo} {datos.completo.puesto}/{datos.completo.total}"
                 for universo, datos in modelo.universos.items()
             )
             lineas.append(

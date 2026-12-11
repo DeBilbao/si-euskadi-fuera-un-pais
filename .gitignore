@@ -13,6 +13,7 @@ __pycache__/
 # Node / web
 node_modules/
 web/dist/
+web/public/data/
 .vite/
 
 # Entorno y sistema

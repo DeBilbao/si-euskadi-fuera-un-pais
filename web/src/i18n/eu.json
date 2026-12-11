@@ -1,9 +1,163 @@
 {
   "_revisar": true,
-  "titulo": "Euskadi herrialde bat balitz",
-  "subtitulo": "Euskadi munduko herrialdeekin alderatuta, datu ofizialekin.",
-  "hola": "Kaixo. Webgune hau eraikitzen ari gara.",
-  "estado": "0. fasea: proiektuaren hezurdura.",
-  "idioma": "Hizkuntza",
-  "idiomas": { "es": "Gaztelania", "eu": "Euskara" }
+  "comun": {
+    "titulo": "Euskadi herrialde bat balitz",
+    "subtitulo": "Euskadi munduko herrialdeekin alderatuta, datu ofizialekin.",
+    "idioma": "Hizkuntza",
+    "idiomas": { "es": "Gaztelania", "eu": "Euskara" },
+    "inicio": "Hasiera",
+    "navegacion": "Nabigazioa",
+    "saltar": "Edukira salto egin",
+    "metodologia": "Nola kalkulatzen dugun",
+    "cargando": "Kargatzen…",
+    "error": "Ezin izan dira datuak kargatu.",
+    "reintentar": "Saiatu berriro",
+    "actualizado": "Datuak eguneratuta: {fecha}",
+    "pie": "Datu ofizialak, iturria, urtea eta metodoa adierazita."
+  },
+  "inicio": {
+    "titular": "Euskadi herrialde bat balitz…",
+    "descripcion": "Euskadi munduko herrialdeekin alderatuta, datu ofizialekin.",
+    "selectorUniverso": "Unibertsoa",
+    "universos": { "mundo": "Mundua", "ue27": "EB-27", "ocde": "ELGA" },
+    "filtroTamano": "Antzeko tamainako herrialdeak (1–10 milioi)",
+    "disponibleSolo": "{universo} unibertsoan bakarrik eskuragarri",
+    "verIndicador": "Adierazlea ikusi",
+    "puesto": "{puesto}. postua {total}tik",
+    "entre": "{anterior} eta {siguiente} artean",
+    "porDelanteDe": "{pais} aurretik",
+    "porDetrasDe": "{pais} atzetik",
+    "empatada": "{paises} herrialdeekin berdinduta",
+    "anio": "Urtea {anio}",
+    "valorAjustado": "Balio doituta",
+    "ajusteExplicacion": "Ankla nazionalarekin estimatuta, Espainiako datutik abiatuta munduko iturrian.",
+    "ajusteRatio": "Espainiari Euskadiren proportzioa aplikatuta estimatuta eskualdeko iturrian.",
+    "ajusteDiferencia": "Espainiari Euskadiren diferentzia aplikatuta estimatuta eskualdeko iturrian.",
+    "anioEuskadiPaises": "Euskadi {euskadi} · herrialdeak {paises}",
+    "conSustitutos": "{n} urte ordezkoarekin",
+    "soloSustitutos": "{n} herrialde urte ordezkoarekin",
+    "sinDatos": "Daturik ez"
+  },
+  "indicador": {
+    "volver": "Hasierara itzuli",
+    "enConstruccion": "Adierazlearen orria eraikitzen ari da.",
+    "vecinos": "Alboko herrialdeak",
+    "evolucion": "Postuaren bilakaera",
+    "evolucionDescripcion": "Euskadiko postuaren bilakaera {universo} unibertsoan ({total} urte).",
+    "ficha": "Fitxa teknikoa",
+    "descargas": "Datuak deskargatu",
+    "csv": "CSV",
+    "json": "JSON",
+    "compartir": "Partekatu",
+    "copiar": "Esteka kopiatu",
+    "copiado": "Esteka kopiatuta",
+    "faltantes": "Falta diren herrialdeak",
+    "verFaltantes": "Ikusi falta diren herrialdeak ({n})",
+    "faltanteSinDatos": "Ez da iturrian agertzen adierazle honetarako.",
+    "faltanteSinAnio": "Datuak ditu, baina ez erreferentzia-urtean ez aurreko bi urteetan.",
+    "metaDescripcion": "{nombre}: Euskadi munduko herrialdeekin alderatuta, datu ofizialekin."
+  },
+  "frase": {
+    "con": "{anio}an, Euskadik {valor} {unidad} izango luke eta {puesto}. postuan egongo litzateke {total} {universo} unibertsoan",
+    "entre": ", {anterior} eta {siguiente} artean.",
+    "empatada": ", {paises} herrialdeekin berdinduta.",
+    "porDelante": ", {pais} aurretik.",
+    "porDetras": ", {pais} atzetik.",
+    "punto": "."
+  },
+  "grafico": {
+    "descripcion": "{total} herrialdeko puntu-grafikoa; Euskadi eta Espainia nabarmenduta.",
+    "tabla": "Grafikoko datuen taula",
+    "puesto": "Postua",
+    "pais": "Herrialdea",
+    "valor": "Balioa",
+    "anio": "Urtea",
+    "sustituto": "Urte ordezkoa",
+    "total": "Guztira",
+    "si": "Bai",
+    "no": "Ez",
+    "notaSustituto": "* Erreferentzia-urtearen aurreko datua."
+  },
+  "ficha": {
+    "metodo": "Doikuntza-metodoa",
+    "ninguno": "Doikuntzarik gabe",
+    "ratio": "Ankla nazionala zatikiaren bidez",
+    "diferencia": "Ankla nazionala diferentziaren bidez",
+    "valorComparable": "Konparagarria den balioa",
+    "valorOriginal": "Euskadiko jatorrizko balioa",
+    "control": "Koherentzia-kontrola",
+    "coherenciaOk": "Koherentea",
+    "coherenciaAviso": "Abisua",
+    "coherenciaBloqueo": "Blokeoa",
+    "coherenciaNoAplica": "Ez da aplikatzen",
+    "espanaRegional": "Espainia eskualdekoa",
+    "espanaMundial": "Espainia mundiala",
+    "diferencia": "Diferentzia",
+    "anioControl": "Kontrolaren urtea",
+    "advertencias": "Oharrak",
+    "contrastes": "Beste datu batzuk",
+    "fuentes": "Iturriak",
+    "consultado": "Kontsultatua",
+    "actualizado": "Eguneratua",
+    "sinAdvertencias": "Oharrik ez.",
+    "noDisponible": "—"
+  },
+  "metodologia": {
+    "titulo": "Nola kalkulatzen dugun",
+    "descripcion": "Metodoa, iturriak eta konparazioaren mugak.",
+    "version": "Metodoa v{version} · eguneratua {fecha}",
+    "secciones": [
+      {
+        "titulo": "Zer konparatzen dugun",
+        "parrafos": [
+          "Webguneak Euskadi herrialdeekin alderatzen du, datu ofizialak erabilita. Euskadi ez da herrialde bat, beraz haren datuak eskualdeko iturrietatik datoz normalean (Eurostat, Eustat), eta herrialdeetakoak, berriz, iturri nazionaletatik edo mundukoetatik (Munduko Bankua, ELGA, Global Data Lab).",
+          "Adierazle bakoitzak balioa, urtea, iturria eta metodoa erakusten ditu. Ez da inolako daturik argitaratzen erreferentzia horiek gabe."
+        ]
+      },
+      {
+        "titulo": "Nola egiten ditugun datuak konparagarri",
+        "parrafos": [
+          "Definizioa bera denean, Euskadiko balioa erabiltzen dugu. Hala gertatzen da bizi-itxaropenarekin, ugalkortasunarekin edo Global Data Laben azpi-nazionaleko GGIarekin.",
+          "BPG biztanleko kalkulatzeko, zatiki bidezko ankla erabiltzen dugu: Euskadi Espainiaren gainetik edo azpitik zenbat dagoen ikusten dugu eskualdeko iturrian, eta proportzio hori Espainiako datu mundialari aplikatzen diogu.",
+          "Langabezia edo enplegua bezalako tasetarako, diferentzia bidezko ankla erabiltzen dugu: Euskadik eta Espainiak eskualdeko iturrian duten puntu-diferentzia munduko iturrira eramaten dugu.",
+          "Anklak suposatzen du Euskadiren eta Espainiaren arteko aldea berbera dela bi iturrietan. Suposizio zentzuzkoa da, baina suposizioa da; fitxak adierazten du aplikatzen denean."
+        ]
+      },
+      {
+        "titulo": "Zein urte erabiltzen dugun",
+        "parrafos": [
+          "Erreferentzia-urtea Euskadik eskualdeko iturrian duen azken urtea da. Herrialde bakoitzak urte horretako datua erabiltzen du edo, falta bazaio, bi urte lehenagokoa; kasu horretan izartxo batekin markatzen da.",
+          "Zatiki edo diferentzia bidezko doikuntzetan, Espainiako datu mundialak urte berekoa izan behar du. Ez badago, hiru serieen azken urte komuna erabiltzen da.",
+          "Ez ditugu urteak nahasten markatu gabe."
+        ]
+      },
+      {
+        "titulo": "Koherentzia-kontrola",
+        "parrafos": [
+          "Espainiaren balioa eskualdeko iturrian eta munduko iturrian alderatzen ditugu, urte berean. Aldea % 5era artekoa bada, kontrola zuzena da; % 5etik % 15era, abisuarekin argitaratzen da; % 15etik gora, ez da argitaratzen metodoa berrikusi arte.",
+          "Zatiki edo diferentzia bidezko doikuntzetan kontrolak ez du blokeatzen, doikuntzak desnibela zuzentzen duelako. Erreferentzia-urtean datu mundiala falta bada, azken urte komunena kalkulatzen da eta zein den adierazten da."
+        ]
+      },
+      {
+        "titulo": "Unibertsoak eta rankinga",
+        "parrafos": [
+          "Hiru unibertsotan konparatzen dugu: mundua (Munduko Bankuko herrialdeak, agregaturik gabe), EB-27 eta ELGA. Adierazle batzuk unibertso batzuetan bakarrik daude erabilgarri.",
+          "Antzeko tamainako filtroak 1 eta 10 milioi biztanle arteko herrialdeetara mugatzen du. Datuen prozesuan kalkulatzen da, ez nabigatzailean.",
+          "Espainia beti agertzen da herrialde gehiago gisa. Euskadi rankingera gehitzen da; guztizkoak Euskadi barne hartzen du. Berdinketek postua partekatzen dute eta fitxak berdindutako herrialdeak erakusten ditu."
+        ]
+      },
+      {
+        "titulo": "Zer ez dugun egiten",
+        "parrafos": [
+          "Ez ditugu gure indize konposatuak sortzen ezta adierazleak batzen.",
+          "Ez ditugu iragarpenak edo gure estimazioak argitaratzen, ankla nazionalaren doikuntzatik haratago.",
+          "Ez ditugu lizentzia irekirik gabeko iturriak erabiltzen ezta urteak markatu gabe nahasten."
+        ]
+      }
+    ]
+  },
+  "errores": {
+    "noEncontrado": "Ez dugu orri hau aurkitu.",
+    "volver": "Hasierara itzuli"
+  }
 }

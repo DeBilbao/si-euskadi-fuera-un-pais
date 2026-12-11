@@ -1,8 +1,163 @@
 {
-  "titulo": "Si Euskadi fuera un país",
-  "subtitulo": "Euskadi comparada con los países del mundo con datos oficiales.",
-  "hola": "Hola. Estamos construyendo esta web.",
-  "estado": "Fase 0: esqueleto del proyecto.",
-  "idioma": "Idioma",
-  "idiomas": { "es": "Castellano", "eu": "Euskera" }
+  "_revisar": false,
+  "comun": {
+    "titulo": "Si Euskadi fuera un país",
+    "subtitulo": "Euskadi comparada con los países del mundo con datos oficiales.",
+    "idioma": "Idioma",
+    "idiomas": { "es": "Castellano", "eu": "Euskera" },
+    "inicio": "Inicio",
+    "navegacion": "Navegación",
+    "saltar": "Saltar al contenido",
+    "metodologia": "Cómo lo calculamos",
+    "cargando": "Cargando…",
+    "error": "No se han podido cargar los datos.",
+    "reintentar": "Reintentar",
+    "actualizado": "Datos actualizados: {fecha}",
+    "pie": "Datos oficiales con fuente, año y método."
+  },
+  "inicio": {
+    "titular": "Si Euskadi fuera un país…",
+    "descripcion": "Euskadi comparada con los países del mundo con datos oficiales.",
+    "selectorUniverso": "Universo",
+    "universos": { "mundo": "Mundo", "ue27": "UE-27", "ocde": "OCDE" },
+    "filtroTamano": "Países de tamaño parecido (1–10 millones)",
+    "disponibleSolo": "Disponible solo en {universo}",
+    "verIndicador": "Ver indicador",
+    "puesto": "Puesto {puesto} de {total}",
+    "entre": "Entre {anterior} y {siguiente}",
+    "porDelanteDe": "Por delante de {pais}",
+    "porDetrasDe": "Por detrás de {pais}",
+    "empatada": "Empatada con {paises}",
+    "anio": "Año {anio}",
+    "valorAjustado": "Valor ajustado",
+    "ajusteExplicacion": "Estimado con el ancla nacional a partir del dato de España en la fuente mundial.",
+    "ajusteRatio": "Estimado aplicando a España la proporción de Euskadi en la fuente regional.",
+    "ajusteDiferencia": "Estimado aplicando a España la diferencia de Euskadi en la fuente regional.",
+    "anioEuskadiPaises": "Euskadi {euskadi} · países {paises}",
+    "conSustitutos": "{n} con año sustituto",
+    "soloSustitutos": "{n} países con año sustituto",
+    "sinDatos": "Sin datos"
+  },
+  "indicador": {
+    "volver": "Volver al inicio",
+    "enConstruccion": "Página del indicador en construcción.",
+    "vecinos": "Países vecinos",
+    "evolucion": "Evolución del puesto",
+    "evolucionDescripcion": "Evolución del puesto de Euskadi en {universo} ({total} años).",
+    "ficha": "Ficha técnica",
+    "descargas": "Descargar datos",
+    "csv": "CSV",
+    "json": "JSON",
+    "compartir": "Compartir",
+    "copiar": "Copiar enlace",
+    "copiado": "Enlace copiado",
+    "faltantes": "Países que faltan",
+    "verFaltantes": "Ver los países que faltan ({n})",
+    "faltanteSinDatos": "No aparece en la fuente para este indicador.",
+    "faltanteSinAnio": "Tiene datos, pero no en el año de referencia ni en los dos anteriores.",
+    "metaDescripcion": "{nombre}: Euskadi comparada con los países con datos oficiales."
+  },
+  "frase": {
+    "con": "Con {valor} {unidad} en {anio}, Euskadi estaría en el puesto {puesto} de {total} {universo}",
+    "entre": ", entre {anterior} y {siguiente}.",
+    "empatada": ", empatada con {paises}.",
+    "porDelante": ", por delante de {pais}.",
+    "porDetras": ", por detrás de {pais}.",
+    "punto": "."
+  },
+  "grafico": {
+    "descripcion": "Gráfico de puntos con {total} países; Euskadi y España resaltadas.",
+    "tabla": "Tabla de datos del gráfico",
+    "puesto": "Puesto",
+    "pais": "País",
+    "valor": "Valor",
+    "anio": "Año",
+    "sustituto": "Año sustituto",
+    "total": "Total",
+    "si": "Sí",
+    "no": "No",
+    "notaSustituto": "* Dato de un año anterior al de referencia."
+  },
+  "ficha": {
+    "metodo": "Método de ajuste",
+    "ninguno": "Sin ajuste",
+    "ratio": "Ancla nacional por cociente",
+    "diferencia": "Ancla nacional por diferencia",
+    "valorComparable": "Valor comparable",
+    "valorOriginal": "Valor original de Euskadi",
+    "control": "Control de coherencia",
+    "coherenciaOk": "Coherente",
+    "coherenciaAviso": "Aviso",
+    "coherenciaBloqueo": "Bloqueo",
+    "coherenciaNoAplica": "No aplica",
+    "espanaRegional": "España regional",
+    "espanaMundial": "España mundial",
+    "diferencia": "Diferencia",
+    "anioControl": "Año del control",
+    "advertencias": "Advertencias",
+    "contrastes": "Otros datos",
+    "fuentes": "Fuentes",
+    "consultado": "Consultado",
+    "actualizado": "Actualizado",
+    "sinAdvertencias": "Sin advertencias.",
+    "noDisponible": "—"
+  },
+  "metodologia": {
+    "titulo": "Cómo lo calculamos",
+    "descripcion": "Método, fuentes y límites de la comparación.",
+    "version": "Método v{version} · actualizado {fecha}",
+    "secciones": [
+      {
+        "titulo": "Qué comparamos",
+        "parrafos": [
+          "La web compara Euskadi con países usando datos oficiales. Euskadi no es un país, así que sus datos suelen venir de fuentes regionales (Eurostat, Eustat) y los de los países, de fuentes nacionales o mundiales (Banco Mundial, OCDE, Global Data Lab).",
+          "Cada indicador muestra el valor, el año, la fuente y el método. No se publica ninguna cifra sin esas referencias."
+        ]
+      },
+      {
+        "titulo": "Cómo hacemos comparables los datos",
+        "parrafos": [
+          "Cuando la definición es la misma, usamos el valor de Euskadi tal cual. Es el caso de la esperanza de vida, la fecundidad o el IDH subnacional de Global Data Lab.",
+          "Para el PIB por habitante usamos un ancla por cociente: vemos cuánto está Euskadi por encima o por debajo de España en la fuente regional y aplicamos esa proporción al dato de España en la fuente mundial.",
+          "Para tasas como el paro o el empleo usamos un ancla por diferencia: trasladamos a la fuente mundial la distancia en puntos entre Euskadi y España.",
+          "El ancla supone que la diferencia entre Euskadi y España es la misma en las dos fuentes. Es un supuesto razonable, pero es un supuesto; la ficha lo indica cuando se aplica."
+        ]
+      },
+      {
+        "titulo": "Qué año usamos",
+        "parrafos": [
+          "El año de referencia es el último con dato de Euskadi en la fuente regional. Cada país usa el dato de ese año o, si le falta, el de hasta dos años antes; en ese caso se marca con un asterisco.",
+          "Con los ajustes por cociente o diferencia, el dato de España en la fuente mundial debe ser del mismo año. Si no existe, se usa el último año común a las tres series.",
+          "No mezclamos años sin marcarlo."
+        ]
+      },
+      {
+        "titulo": "Control de coherencia",
+        "parrafos": [
+          "Comparamos el valor de España en la fuente regional y en la mundial para el mismo año. Si la diferencia es de hasta el 5 %, el control es correcto; entre el 5 % y el 15 %, se publica con aviso; por encima del 15 %, no se publica hasta revisar el método.",
+          "Con los ajustes por cociente o diferencia el control no bloquea, porque el ajuste ya corrige el desnivel. Si en el año de referencia falta el dato mundial, se calcula en el último año común y se indica cuál."
+        ]
+      },
+      {
+        "titulo": "Universos y ranking",
+        "parrafos": [
+          "Comparamos en tres universos: mundo (países del Banco Mundial, sin agregados), UE-27 y OCDE. Algunos indicadores solo están disponibles en algunos universos.",
+          "El filtro de tamaño parecido limita a países de entre 1 y 10 millones de habitantes. Se calcula en el proceso de datos, no en el navegador.",
+          "España aparece siempre como un país más. Euskadi se añade al ranking; el total incluye a Euskadi. Los empates comparten puesto y la ficha muestra los países empatados."
+        ]
+      },
+      {
+        "titulo": "Lo que no hacemos",
+        "parrafos": [
+          "No creamos índices compuestos propios ni sumamos indicadores.",
+          "No publicamos predicciones ni estimaciones propias más allá del ajuste por ancla nacional.",
+          "No usamos fuentes sin licencia abierta ni mezclamos años sin marcarlo."
+        ]
+      }
+    ]
+  },
+  "errores": {
+    "noEncontrado": "No hemos encontrado esta página.",
+    "volver": "Volver al inicio"
+  }
 }

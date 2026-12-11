@@ -13,7 +13,6 @@ from collections.abc import Iterable, Mapping
 from typing import Any
 
 from sieuskadi.fuentes.cache import descargar
-from sieuskadi.geo import paises_mundo
 
 BASE = "https://api.worldbank.org/v2"
 POR_PAGINA = 20000
@@ -57,8 +56,8 @@ def serie(indicador: str, *, refrescar: bool = False) -> list[dict[str, object]]
     return filas
 
 
-def metadatos_paises(*, refrescar: bool = False) -> dict[str, str]:
-    """`{iso3: nombre}` de los países del mundo, sin agregados (METODOLOGIA §5)."""
+def metadatos_paises_detalle(*, refrescar: bool = False) -> dict[str, dict[str, str]]:
+    """`{iso3: {nombre, iso2}}` de los países, sin agregados (METODOLOGIA §5)."""
     destino = descargar(
         f"{BASE}/country",
         "worldbank/paises.json",
@@ -67,7 +66,28 @@ def metadatos_paises(*, refrescar: bool = False) -> dict[str, str]:
     )
     metadatos, paises = _extraer(json.loads(destino.read_text(encoding="utf-8")))
     del metadatos
-    return paises_mundo(paises)
+    detalle: dict[str, dict[str, str]] = {}
+    for fila in paises:
+        iso3 = str(fila.get("id", "")).strip().upper()
+        if len(iso3) != 3 or not iso3.isalpha():
+            continue
+        region = fila.get("region")
+        region_id = region.get("id") if isinstance(region, Mapping) else None
+        if region_id == "NA":
+            continue
+        detalle[iso3] = {
+            "nombre": str(fila.get("name", iso3)),
+            "iso2": str(fila.get("iso2Code", "")).strip().upper(),
+        }
+    return detalle
+
+
+def metadatos_paises(*, refrescar: bool = False) -> dict[str, str]:
+    """`{iso3: nombre}` de los países del mundo, sin agregados (METODOLOGIA §5)."""
+    return {
+        iso3: datos["nombre"]
+        for iso3, datos in metadatos_paises_detalle(refrescar=refrescar).items()
+    }
 
 
 def ultimo_anio(serie_pais: Iterable[Mapping[str, object]]) -> int | None:

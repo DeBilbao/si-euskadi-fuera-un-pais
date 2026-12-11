@@ -50,6 +50,14 @@ class Vecino:
 
 
 @dataclass(frozen=True)
+class Faltante:
+    """País del universo que no entra en el ranking y por qué."""
+
+    iso3: str
+    motivo: str  # "sin_datos" | "sin_anio"
+
+
+@dataclass(frozen=True)
 class ResultadoUniverso:
     """Ranking completo de un universo."""
 
@@ -63,6 +71,7 @@ class ResultadoUniverso:
     paises: list[Pais]
     ajuste: Ajuste
     control_coherencia: coherencia.ResultadoCoherencia
+    faltantes: list[Faltante]
 
 
 @dataclass(frozen=True)
@@ -284,6 +293,13 @@ def construir_universo(
         if pais.valor == euskadi.valor and not pais.es_euskadi
     ]
 
+    presentes = {pais.iso3 for pais in elementos}
+    faltantes: list[Faltante] = []
+    for iso3 in sorted(paises_universo - presentes):
+        filas = tabla[(tabla["geo_iso3"] == iso3) & (tabla["fuente"] == mundial)]
+        motivo = "sin_datos" if filas.empty else "sin_anio"
+        faltantes.append(Faltante(iso3=iso3, motivo=motivo))
+
     return ResultadoUniverso(
         universo=universo,
         anio=anio,
@@ -295,6 +311,7 @@ def construir_universo(
         paises=elementos,
         ajuste=ajuste,
         control_coherencia=coherencia.evaluar_indicador_tabla(indicador, tabla, anio),
+        faltantes=faltantes,
     )
 
 
@@ -331,12 +348,9 @@ def serie_puesto(
     paises_mundo: Mapping[str, Any],
     config_universos: Mapping[str, Any],
     poblacion: Poblacion,
+    tamano_parecido: bool = False,
 ) -> list[PuntoSerie]:
-    """Evolución del puesto de Euskadi, si hay al menos cinco años comparables.
-
-    Se calcula sobre el universo completo: el filtro de tamaño parecido es una
-    vista del ranking actual y no cambia la serie histórica.
-    """
+    """Evolución del puesto de Euskadi, si hay al menos cinco años comparables."""
     anios = anios_comparables(indicador, tabla)
     if len(anios) < 5:
         return []
@@ -351,7 +365,7 @@ def serie_puesto(
                 paises_mundo=paises_mundo,
                 config_universos=config_universos,
                 poblacion=poblacion,
-                tamano_parecido=False,
+                tamano_parecido=tamano_parecido,
                 anio=anio,
             )
             puntos.append(

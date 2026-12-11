@@ -3,6 +3,106 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Fechas en euskera con regla propia
+
+- **Decisión**: no se usa `Intl` para las fechas en euskera, porque devuelve la plantilla genérica «2026(e)ko abenduaren 11(a)». `formatearFechaEuskera` produce «2026ko abenduaren 11»: sufijo **`-eko`** cuando el año termina en 1 o 5, o en 10, 30, 50, 70 o 90 (2021eko, 2025eko, 2030eko); **`-ko`** en el resto (2020ko, 2024ko, 2026ko), incluidos los años terminados en **11, 31, 51, 71 o 91** («hamaika»: 2011ko, 2031ko, 2091ko). El día va sin sufijo.
+- **Aplicado en**: portada, ficha, metodología y fechas de consulta de fuentes.
+- **Pruebas**: se añade **Vitest** como dependencia de desarrollo, `npm test` a la CI y casos para 2000, 2010, 2020, 2021, 2024, 2025, 2026, 2030, 2011, 2031, 2041 y 2091, además de fechas completas.
+- **Motivo**: evitar una forma agramatical y dejar una regla reproducible y comprobada.
+- **Afecta a**: `web/src/fechas.ts`, `inicio.ts`, `indicador.ts`, `metodologia.ts`, `package.json` y CI.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Valores ajustados y años sustitutos visibles
+
+- **Decisión**: el resumen de tarjetas incluye `metodo_ajuste`, `valor_original`, `unidad_original`, `anio_paises` y `sustitutos_paises`. Las tarjetas marcan «Valor ajustado» con una explicación breve cuando el método es `ratio` o `diferencia`, y muestran «Euskadi X · países Y» cuando el año de los países difiere del de Euskadi. La ficha enseña el valor original con su unidad original y las fechas en formato largo localizado.
+- **Motivo**: evitar que un valor ajustado (7,2 % de paro, 73.058 USD PPA) se confunda con el dato oficial de Euskadi (7,3 %, 45.800 PPS) y explicar por qué la tarjeta no coincide con el último dato publicado.
+- **Afecta a**: `exportar.py`, `ranking.py`, `data/public/resumen.json`, `inicio.ts`, `indicador.ts` e i18n.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Países faltantes con motivo
+
+- **Decisión**: cada universo exporta `faltantes` con el motivo `sin_datos` (no aparece en la fuente para ese indicador) o `sin_anio` (tiene datos, pero no en el año de referencia ni en los dos anteriores). La ficha muestra la lista con el nombre y el motivo, abierta si hay cinco o menos.
+- **Motivo**: un total menor que el universo debe poder explicarse; por ejemplo, Malta no tiene SHDI en el IDH y el total de UE-27 baja a 27.
+- **Afecta a**: `ranking.py`, `exportar.py`, `indicador.ts` y SPECS §5.5.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Revisión móvil y accesibilidad
+
+- **Comprobado**: capturas con Firefox headless a **360, 768 y 1280 px** de la portada, la página de indicador y la metodología; `axe-core` da **0 violaciones** en `/es/`, `/eu/`, `/es/indicador/idh/` y `/es/metodologia/` a 360 px; `lang` correcto en cada página.
+- **Ajustes**: `main` pasa a 64 rem para aprovechar escritorio (3 columnas a 1280), la ficha técnica se apila a menos de 480 px, las etiquetas del gráfico se separan, la tabla de vecinos elimina la columna de sustituto (se marca con `*` y una nota) y las tarjetas no disponibles dejan de usar opacidad para no bajar el contraste.
+- **Accesibilidad**: enlace de salto, foco visible, botones y enlaces nativos, `aria-pressed` en selectores, tablas con `th scope`, gráficos con tabla equivalente oculta y `aria-live` en cargas y estado de compartir.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Página de indicador y estado en la URL
+
+- **Decisión**: la página de indicador reutiliza `?universo` y `?tamano` de la URL, muestra el ranking, los vecinos, la evolución, la ficha técnica (método, valor original/comparable, control con su año, advertencias, contrastes y fuentes), las descargas y un botón para copiar el enlace. Al cambiar de universo o filtro se vuelve a renderizar la página y se conserva el foco en el control usado.
+- **Motivo**: coherencia con la portada y enlaces compartibles; la ficha reúne toda la trazabilidad que exige SPECS §4.2.
+- **Afecta a**: `web/src/paginas/indicador.ts`, `main.ts`, `componentes/evolucion.ts` y `posiciones.ts`.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Gráfico de ranking con Observable Plot
+
+- **Decisión**: el gráfico de ranking se carga solo en la página de indicador, con `import()` dinámico de Observable Plot. Es una tira horizontal de puntos con jitter determinista, Euskadi y España resaltadas, tooltip y una tabla equivalente oculta para lectores de pantalla.
+- **Motivo**: Plot pesa unos 131 KB gzip y no debe cargarse en la portada; la tabla oculta garantiza una alternativa accesible sin duplicar la vista visible.
+- **Afecta a**: `web/src/componentes/grafico.ts`, `main.ts` y `styles.css`.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Estado de la portada en la URL
+
+- **Decisión**: el universo y el filtro de tamaño se guardan en la URL (`?universo=ue27&tamano=1`) y la portada consume `resumen.json` y los rankings precalculados. Los indicadores que no admiten el universo elegido no desaparecen: muestran «Disponible solo en…».
+- **Motivo**: los enlaces son compartibles y la web no filtra ni recalcula nada en el navegador.
+- **Afecta a**: `web/src/paginas/inicio.ts`, `router.ts` y `resumen.json`.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Datos copiados al build, sin duplicarlos en git
+
+- **Decisión**: `web/scripts/copiar-datos.mjs` copia `data/public` a `web/public/data` en `predev` y `prebuild`. `web/public/data` está en `.gitignore` y `.prettierignore`; la única copia versionada es `data/public`.
+- **Motivo**: la web necesita servir los JSON y CSV desde su propio `dist`, pero duplicar los datos en git obligaría a mantener dos versiones. La copia se regenera en cada build.
+- **Comprobado**: `npm run build` genera `dist/data` (24 ficheros) y `vite preview` sirve `manifest.json`, `resumen.json`, `paises.json`, los JSON de indicadores y los CSV.
+- **Afecta a**: `web/package.json`, `web/scripts/copiar-datos.mjs`, `.gitignore` y `web/.prettierignore`.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Rutas con HTML estático por ruta
+
+- **Decisión**: el build genera un HTML por ruta (`/es/`, `/eu/`, metodología y cada indicador) mediante `web/scripts/rutas-html.ts`, con `lang`, título, descripción y metadatos Open Graph. La navegación interna sigue siendo JavaScript con History API y el router propio.
+- **Motivo**: cada URL responde 200 en GitHub Pages sin depender de un `404.html`, y los metadatos se sirven sin ejecutar JavaScript. Se evita además un SPA con redirecciones.
+- **Afecta a**: `vite.config.ts`, `web/scripts/rutas-html.ts`, `web/src/router.ts`, `web/src/main.ts` y `web/src/i18n/`.
+- **Pendiente (fase 4)**: `og:url`, imagen Open Graph y `base` definitivo de GitHub Pages.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Node 24 para la web
+
+- **Decisión**: el proyecto pasa a **Node 24**. `web/.nvmrc` fija `24`, `web/package.json` declara `engines.node = "24.x"` y la CI usa `node-version: "24"`. El README pide Node.js 24.
+- **Motivo**: Node 20 dejó de tener soporte en abril de 2026. El equipo usa Node 24.24.0 mediante `nvm`; el Node 26 de Homebrew estaba roto y se ha retirado.
+- **Comprobado**: `npm install`, `npm run check` y `npm run build` pasan con Node 24.24.0 y npm 11.21.3.
+- **Sustituye a**: la entrada «Node 20 fijado para la web».
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Nombres de país desde CLDR 46
+
+- **Fuente**: Unicode CLDR, paquete `cldr-json`, etiqueta **`release-46`** (CLDR 46); ficheros `cldr-localenames-full/main/{es,eu}/territories.json`.
+- **Licencia**: **Unicode License V3**.
+- **Mapa**: `web/src/datos/nombres-paises.json`, generado por `scripts/generar-nombres-paises.py`. El propio JSON lleva `_meta` con versión, etiqueta, fuente, licencia, script y fecha de generación.
+- **Códigos sin nombre en CLDR**: `CHI` (Channel Islands, `iso2` `JG` en el Banco Mundial; **no** es China) se añade a mano como «Islas del Canal» / «Kanaleko uharteak», marcado `_revisar`. `XKX` (Kosovo) resuelve por `XK` y no necesita entrada manual.
+- **Respaldo**: el nombre de la fuente de `paises.json` solo se usa si aparece un código nuevo sin entrada en el mapa.
+- **Pendiente**: revisión humana de los nombres en euskera en la fase 5.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Nombres de país: CLDR empaquetado, no `Intl.DisplayNames`
+
+- **Comprobado**: `Intl.DisplayNames` está soportado en Chrome 81+, Firefox 86+ y Safari 14.1+ (MDN). En V8/Deno, `supportedLocalesOf(["eu"])` devuelve `[]` y los nombres caen al español; `XK` sí devuelve «Kosovo», pero `XKX` y `CHI` lanzan `RangeError` porque la API solo acepta ISO2. CLDR sí tiene nombres en euskera (`ES` = «Espainia», `FR` = «Frantzia», `XK` = «Kosovo»).
+- **Decisión**: la web usará un mapa CLDR empaquetado con `nombre_es` y `nombre_eu`; `data/public/paises.json` aporta `iso2` y el nombre de la fuente como respaldo para códigos no ISO o desconocidos. No se dependerá de `Intl.DisplayNames`.
+- **Motivo**: garantizar el euskera en todos los navegadores y evitar diferencias de datos ICU entre Chrome, Firefox y Safari.
+- **Afecta a**: capa de datos de la web y `paises.json`.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Datos precalculados para la web
+
+- **Decisión**: `exportar.py` genera `decimales`, rankings y series en dos variantes (`completo` y `tamano_parecido`) para cada universo, un `resumen.json` compacto para las tarjetas y un `paises.json` con ISO2 y nombre de la fuente. La web solo elige la variante; no filtra ni recalcula.
+- **Motivo**: el filtro de tamaño debe aplicar exactamente las reglas de METODOLOGIA y la portada no debe cargar los 10 JSON completos.
+- **Afecta a**: `exportar.py`, `proceso.py`, SPECS §5.5 y `data/public/`.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Comprobación manual de la ejecución real (fase 2)
 
 - **PIB per cápita PPA**: comprobados en Eurostat `nama_10r_2gdp` (2024) Euskadi **45.800** PPS/hab y España **36.400** PPS/hab, y en el Banco Mundial `NY.GDP.PCAP.PP.CD` España **58.064** USD PPA. El ratio da **73.058** USD PPA para Euskadi. Cuadra.
@@ -129,8 +229,9 @@
 - **Motivo**: trazabilidad y comprensión del fichero; el CSV de datos no trae diccionario propio.
 - **Decide**: José Ramón.
 
-## 2026-12-11 · Node 20 fijado para la web
+## 2026-12-11 · Node 20 fijado para la web · **sustituida**
 
+- **Sustituida** por la entrada «Node 24 para la web».
 - **Decisión**: `web/package.json` declara `engines.node = "20.x"` y `web/.nvmrc` fija `20`, la misma versión que usa la CI. El equipo local tiene Node 26; con `nvm use` dentro de `web/` se cambia a la esperada.
 - **Motivo**: dejar escrita la versión de referencia y evitar diferencias entre local y CI.
 - **Decide**: José Ramón.

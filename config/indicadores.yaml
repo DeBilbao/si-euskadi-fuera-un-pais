@@ -60,6 +60,7 @@ indicadores:
   - id: pib_pc_ppa
     nombre: { es: "PIB por habitante (paridad de poder adquisitivo)", eu: "BPG biztanleko (erosahalmen-parekotasuna)" }
     unidad: { es: "dólares internacionales PPA", eu: "nazioarteko dolarrak (EAP)" }
+    unidad_original: { es: "PPS por habitante", eu: "PPS biztanleko" }
     sentido: mas_es_mejor
     decimales: 0
     regional:
@@ -98,6 +99,7 @@ indicadores:
   - id: tasa_paro
     nombre: { es: "Tasa de paro", eu: "Langabezia-tasa" }
     unidad: { es: "% de la población activa", eu: "biztanle aktiboaren %" }
+    unidad_original: { es: "% de la población activa", eu: "biztanle aktiboaren %" }
     sentido: menos_es_mejor
     decimales: 1
     regional:
@@ -112,6 +114,9 @@ indicadores:
     universos: [mundo, ue27, ocde]
     fase: 1
     verificado: true
+    advertencias:
+      es: "Eurostat mide la población de 15 a 74 años y el Banco Mundial usa una estimación modelizada de la OIT para 15 años o más. El ajuste por diferencia corrige el nivel, pero no la diferencia de población de referencia."
+      eu: "PENDIENTE DE TRADUCCIÓN"
 
   - id: gasto_id
     nombre: { es: "Gasto en I+D sobre el PIB", eu: "I+G gastua BPGaren gainean" }

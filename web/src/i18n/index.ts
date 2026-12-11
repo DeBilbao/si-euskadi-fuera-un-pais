@@ -4,30 +4,29 @@ import eu from "./eu.json";
 export const locales = ["es", "eu"] as const;
 export type Locale = (typeof locales)[number];
 
-export interface Textos {
-  titulo: string;
-  subtitulo: string;
-  hola: string;
-  estado: string;
-  idioma: string;
-  idiomas: Record<Locale, string>;
-}
+type IgualEstructura<T> = T extends string
+  ? string
+  : T extends boolean
+    ? boolean
+    : T extends readonly (infer U)[]
+      ? IgualEstructura<U>[]
+      : { [K in keyof T]: IgualEstructura<T[K]> };
+
+export type Textos = IgualEstructura<typeof es>;
 
 const diccionarios: Record<Locale, Textos> = { es, eu };
-
-/** Deduce el idioma de la ruta: `/eu/...` en euskera, todo lo demás en castellano. */
-export function localeDeRuta(pathname: string): Locale {
-  const primero = pathname.split("/").filter(Boolean)[0];
-  return primero === "eu" ? "eu" : "es";
-}
 
 export function textos(locale: Locale): Textos {
   return diccionarios[locale];
 }
 
-/** Ruta equivalente en el otro idioma, conservando el resto de la ruta. */
-export function rutaEnIdioma(pathname: string, locale: Locale): string {
-  const partes = pathname.split("/").filter(Boolean);
-  const resto = partes[0] === "es" || partes[0] === "eu" ? partes.slice(1) : partes;
-  return `/${[locale, ...resto].join("/")}/`.replace(/\/+$/, "/");
+export function esLocale(valor: string | null | undefined): valor is Locale {
+  return valor === "es" || valor === "eu";
+}
+
+/** Sustituye `{clave}` por el valor correspondiente. */
+export function formatear(plantilla: string, valores: Record<string, string | number>): string {
+  return plantilla.replace(/\{(\w+)\}/g, (_coincidencia, clave: string) =>
+    String(valores[clave] ?? `{${clave}}`),
+  );
 }

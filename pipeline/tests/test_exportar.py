@@ -1,4 +1,4 @@
-"""Pruebas de la exportación pública: JSON, CSV y manifiesto."""
+"""Pruebas de la exportación pública: JSON, CSV, resumen y manifiesto."""
 
 import csv
 import json
@@ -17,6 +17,15 @@ UNIVERSOS = {
     "ue27": ["ESP", "FRA", "DEU"],
     "ocde": ["ESP", "FRA", "DEU"],
     "tamano_parecido": {"poblacion_min": 1_000_000, "poblacion_max": 10_000_000},
+}
+
+POBLACION = {
+    2023: {
+        "ESP": 48_000_000,
+        "FRA": 68_000_000,
+        "DEU": 5_000_000,
+        "PRT": 3_000_000,
+    }
 }
 
 
@@ -50,7 +59,9 @@ def _indicador(**cambios: Any) -> dict[str, Any]:
     return base
 
 
-def _resultado(indicador: dict[str, Any] | None = None) -> ranking.ResultadoUniverso:
+def _resultados(
+    indicador: dict[str, Any] | None = None,
+) -> tuple[dict[str, ranking.ResultadoUniverso], dict[str, ranking.ResultadoUniverso]]:
     indicador = indicador or _indicador()
     tabla = _tabla(
         [
@@ -62,51 +73,83 @@ def _resultado(indicador: dict[str, Any] | None = None) -> ranking.ResultadoUniv
             _fila("PRT", 2023, 84.0, MUNDIAL),
         ]
     )
-    return ranking.construir_universo(
+    completo = ranking.construir_universo(
         indicador,
         tabla,
         universo="mundo",
         paises_mundo={"ESP", "FRA", "DEU", "PRT"},
         config_universos=UNIVERSOS,
-        poblacion={},
+        poblacion=POBLACION,
+    )
+    filtrado = ranking.construir_universo(
+        indicador,
+        tabla,
+        universo="mundo",
+        paises_mundo={"ESP", "FRA", "DEU", "PRT"},
+        config_universos=UNIVERSOS,
+        poblacion=POBLACION,
+        tamano_parecido=True,
+    )
+    return {"mundo": completo}, {"mundo": filtrado}
+
+
+def _construir(
+    indicador: dict[str, Any] | None = None,
+    serie: list[ranking.PuntoSerie] | None = None,
+    *,
+    actualizado: str | None = None,
+) -> exportar.IndicadorModel:
+    completo, filtrado = _resultados(indicador)
+    return exportar.construir_indicador(
+        indicador or _indicador(),
+        completo,
+        filtrado,
+        {"completo": serie or [], "tamano_parecido": []},
+        actualizado=actualizado,
     )
 
 
 def test_construir_indicador_valida_el_esquema() -> None:
-    modelo = exportar.construir_indicador(
-        _indicador(),
-        {"mundo": _resultado()},
-        actualizado="2026-12-11",
-    )
+    modelo = _construir(actualizado="2026-12-11")
 
     assert modelo.id == "prueba"
     assert modelo.sentido == "mas_es_mejor"
+    assert modelo.decimales == 1
     assert modelo.metodo_ajuste == "ninguno"
     assert modelo.actualizado == "2026-12-11"
     assert modelo.euskadi.anio == 2023
     assert modelo.euskadi.valor == 84.7
     assert modelo.euskadi.valor_original == 84.7
+    assert modelo.euskadi.unidad_original.es == "puntos"
     assert modelo.euskadi.fuente == REGIONAL
     assert modelo.control_coherencia.estado == "ok"
     assert modelo.control_coherencia.anio == 2023
-    assert modelo.universos["mundo"].puesto == 2
-    assert modelo.universos["mundo"].total == 5
-    assert modelo.universos["mundo"].total == len(modelo.universos["mundo"].paises)
-    assert sum(pais.es_euskadi for pais in modelo.universos["mundo"].paises) == 1
-    assert modelo.universos["mundo"].anterior.iso3 == "FRA"
-    assert modelo.universos["mundo"].siguiente.iso3 == "ESP"
-    assert [vecino.iso3 for vecino in modelo.universos["mundo"].empatados] == ["DEU"]
+    assert modelo.universos["mundo"].completo.puesto == 2
+    assert modelo.universos["mundo"].completo.total == 5
+    assert modelo.universos["mundo"].completo.total == len(
+        modelo.universos["mundo"].completo.paises
+    )
+    assert sum(pais.es_euskadi for pais in modelo.universos["mundo"].completo.paises) == 1
+    assert modelo.universos["mundo"].completo.anterior.iso3 == "FRA"
+    assert modelo.universos["mundo"].completo.siguiente.iso3 == "ESP"
+    assert [vecino.iso3 for vecino in modelo.universos["mundo"].completo.empatados] == ["DEU"]
+    assert modelo.universos["mundo"].completo.faltantes == []
+
+
+def test_el_filtro_de_tamano_se_exporta_calculado() -> None:
+    modelo = _construir()
+
+    completo = modelo.universos["mundo"].completo
+    filtrado = modelo.universos["mundo"].tamano_parecido
+    assert completo.total == 5
+    assert filtrado.total < completo.total
+    assert filtrado.total == len(filtrado.paises)
+    assert {pais.iso3 for pais in filtrado.paises} == {"ESP", "DEU", "PRT", "ES21"}
 
 
 def test_las_advertencias_aceptan_texto_o_lista() -> None:
-    texto = exportar.construir_indicador(
-        _indicador(advertencias={"es": "Una", "eu": "Bat"}),
-        {"mundo": _resultado()},
-    )
-    lista = exportar.construir_indicador(
-        _indicador(advertencias={"es": ["Una", "Dos"], "eu": ["Bat", "Bi"]}),
-        {"mundo": _resultado()},
-    )
+    texto = _construir(_indicador(advertencias={"es": "Una", "eu": "Bat"}))
+    lista = _construir(_indicador(advertencias={"es": ["Una", "Dos"], "eu": ["Bat", "Bi"]}))
 
     assert [advertencia.es for advertencia in texto.advertencias] == ["Una"]
     assert [advertencia.es for advertencia in lista.advertencias] == ["Una", "Dos"]
@@ -115,10 +158,7 @@ def test_las_advertencias_aceptan_texto_o_lista() -> None:
 
 def test_las_advertencias_descuadradas_fallan() -> None:
     with pytest.raises(ValueError, match="advertencias"):
-        exportar.construir_indicador(
-            _indicador(advertencias={"es": ["Una", "Dos"], "eu": ["Bat"]}),
-            {"mundo": _resultado()},
-        )
+        _construir(_indicador(advertencias={"es": ["Una", "Dos"], "eu": ["Bat"]}))
 
 
 def test_los_contrastes_se_exportan() -> None:
@@ -132,9 +172,7 @@ def test_los_contrastes_se_exportan() -> None:
         "url": "https://example.org/nota",
         "nota": {"es": "Contraste", "eu": "Kontrastea"},
     }
-    modelo = exportar.construir_indicador(
-        _indicador(contrastes=[contraste]), {"mundo": _resultado()}
-    )
+    modelo = _construir(_indicador(contrastes=[contraste]))
 
     assert modelo.contrastes[0].fuente == "Eustat"
     assert modelo.contrastes[0].valor == 0.948
@@ -160,7 +198,12 @@ def test_un_bloqueo_no_se_exporta() -> None:
         poblacion={},
     )
     with pytest.raises(exportar.IndicadorBloqueado, match="coherencia"):
-        exportar.construir_indicador(indicador, {"mundo": resultado})
+        exportar.construir_indicador(
+            indicador,
+            {"mundo": resultado},
+            {"mundo": resultado},
+            {"completo": [], "tamano_parecido": []},
+        )
 
 
 def test_ratio_no_bloquea_aunque_la_coherencia_sea_alta() -> None:
@@ -181,15 +224,25 @@ def test_ratio_no_bloquea_aunque_la_coherencia_sea_alta() -> None:
         config_universos=UNIVERSOS,
         poblacion={},
     )
-    modelo = exportar.construir_indicador(indicador, {"mundo": resultado})
+    modelo = exportar.construir_indicador(
+        indicador,
+        {"mundo": resultado},
+        {"mundo": resultado},
+        {"completo": [], "tamano_parecido": []},
+    )
     assert modelo.control_coherencia.bloquea is False
     assert modelo.euskadi.valor == 62_500
 
 
-def test_exportar_escribe_json_csv_y_manifiesto(tmp_path: Path) -> None:
+def test_exportar_escribe_json_csv_manifiesto_resumen_y_paises(
+    tmp_path: Path,
+) -> None:
+    completo, filtrado = _resultados()
     modelo = exportar.exportar_indicador(
         _indicador(),
-        {"mundo": _resultado()},
+        completo,
+        filtrado,
+        {"completo": [], "tamano_parecido": []},
         directorio=tmp_path,
         actualizado="2026-12-11",
     )
@@ -201,12 +254,16 @@ def test_exportar_escribe_json_csv_y_manifiesto(tmp_path: Path) -> None:
 
     datos = json.loads(ruta_json.read_text(encoding="utf-8"))
     assert datos["id"] == "prueba"
+    assert datos["decimales"] == 1
     assert datos["euskadi"]["valor"] == 84.7
+    assert "completo" in datos["universos"]["mundo"]
+    assert "tamano_parecido" in datos["universos"]["mundo"]
     assert "Indicador de prueba" in ruta_json.read_text(encoding="utf-8")
 
     with ruta_csv.open(encoding="utf-8") as fichero:
         filas = list(csv.DictReader(fichero))
     assert list(filas[0]) == [
+        "variante",
         "universo",
         "iso3",
         "valor",
@@ -216,17 +273,36 @@ def test_exportar_escribe_json_csv_y_manifiesto(tmp_path: Path) -> None:
         "es_euskadi",
         "poblacion",
     ]
-    assert len(filas) == 5
-    por_pais = {fila["iso3"]: fila for fila in filas}
-    assert por_pais["ES21"]["puesto"] == "2"
-    assert por_pais["DEU"]["puesto"] == "2"
-    assert por_pais["ESP"]["puesto"] == "4"
-    assert por_pais["ES21"]["es_euskadi"] == "True"
+    assert len(filas) == 9  # 5 del ranking completo + 4 del filtrado
+    por_clave = {(fila["variante"], fila["iso3"]): fila for fila in filas}
+    assert por_clave[("completo", "ES21")]["puesto"] == "2"
+    assert por_clave[("completo", "DEU")]["puesto"] == "2"
+    assert por_clave[("completo", "ESP")]["puesto"] == "4"
+    assert por_clave[("completo", "ES21")]["es_euskadi"] == "True"
+
+    resumen = exportar.exportar_resumen([modelo], directorio=tmp_path, actualizado="2026-12-11")
+    datos_resumen = json.loads((tmp_path / "resumen.json").read_text(encoding="utf-8"))
+    assert datos_resumen["indicadores"][0]["decimales"] == 1
+    assert datos_resumen["indicadores"][0]["metodo_ajuste"] == "ninguno"
+    assert datos_resumen["indicadores"][0]["unidad_original"]["es"] == "puntos"
+    assert datos_resumen["indicadores"][0]["valor_original"] == 84.7
+    resumen_mundo = datos_resumen["indicadores"][0]["universos"]["mundo"]["completo"]
+    assert resumen_mundo["anio_paises"] == 2023
+    assert resumen_mundo["sustitutos_paises"] == 0
+    assert "tamano_parecido" in datos_resumen["indicadores"][0]["universos"]["mundo"]
+    assert resumen.indicadores[0].id == "prueba"
+
+    exportar.exportar_paises({"ESP": {"nombre": "Spain", "iso2": "ES"}}, directorio=tmp_path)
+    datos_paises = json.loads((tmp_path / "paises.json").read_text(encoding="utf-8"))
+    assert datos_paises["ESP"] == {"nombre": "Spain", "iso2": "ES"}
 
     manifiesto = exportar.exportar_manifest([modelo], directorio=tmp_path, actualizado="2026-12-11")
     datos_manifiesto = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
     assert datos_manifiesto["version_metodo"] == exportar.VERSION_METODO
     assert datos_manifiesto["actualizado"] == "2026-12-11"
+    assert datos_manifiesto["resumen"] == "resumen.json"
+    assert datos_manifiesto["paises"] == "paises.json"
+    assert datos_manifiesto["indicadores"][0]["decimales"] == 1
     assert datos_manifiesto["indicadores"][0]["archivo"] == "indicadores/prueba.json"
     assert datos_manifiesto["indicadores"][0]["csv"] == "indicadores/prueba.csv"
     assert manifiesto.indicadores[0].id == "prueba"
@@ -237,7 +313,8 @@ def test_serie_puesto_se_exporta() -> None:
         ranking.PuntoSerie(anio=2022, universo="mundo", puesto=3, total=10),
         ranking.PuntoSerie(anio=2023, universo="mundo", puesto=2, total=10),
     ]
-    modelo = exportar.construir_indicador(_indicador(), {"mundo": _resultado()}, serie)
+    modelo = _construir(serie=serie)
 
-    assert [punto.anio for punto in modelo.serie_puesto] == [2022, 2023]
-    assert modelo.serie_puesto[-1].puesto == 2
+    assert [punto.anio for punto in modelo.serie_puesto.completo] == [2022, 2023]
+    assert modelo.serie_puesto.completo[-1].puesto == 2
+    assert modelo.serie_puesto.tamano_parecido == []

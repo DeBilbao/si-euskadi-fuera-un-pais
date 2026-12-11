@@ -38,15 +38,19 @@
 
 ## Fase 3 — Web
 
-- [ ] Sistema de idiomas (`es`, `eu`) con rutas `/es/...` y `/eu/...` y selector visible.
-- [ ] Carga de `manifest.json` y de cada indicador bajo demanda.
-- [ ] Página de inicio: titular, selector de universo, rejilla de tarjetas (SPECS §4.1).
-- [ ] Componente de frase resumen generada con la plantilla.
-- [ ] Gráfico de ranking (tira de puntos) con Euskadi y España resaltadas, tooltip y tabla equivalente accesible.
-- [ ] Página de indicador completa (SPECS §4.2): vecinos, evolución, ficha técnica, descargas, compartir.
-- [ ] Página "Cómo lo calculamos" a partir de `docs/METODOLOGIA.md` en lenguaje llano.
-- [ ] Diseño móvil primero; revisar a 360 px, 768 px y 1280 px.
-- [ ] Accesibilidad: teclado, contraste, `lang` correcto por página.
+- [x] Datos para la web: `decimales`, rankings y series `completo`/`tamano_parecido`, `resumen.json` y `paises.json`.
+- [x] Mapa de nombres de país desde CLDR, con script versionado y respaldo.
+- [x] Sistema de idiomas (`es`, `eu`) con rutas `/es/...` y `/eu/...` y selector visible.
+- [x] Generar en el build un HTML por ruta, con título y Open Graph, para que cada URL responda 200.
+- [x] Carga de `manifest.json` y de cada indicador bajo demanda.
+- [x] Página de inicio: titular, selector de universo, rejilla de tarjetas (SPECS §4.1).
+- [x] Componente de frase resumen generada con la plantilla.
+- [x] Gráfico de ranking (tira de puntos) con Euskadi y España resaltadas, tooltip y tabla equivalente accesible.
+- [x] Página de indicador completa (SPECS §4.2): vecinos, evolución, ficha técnica, descargas, compartir.
+- [x] Página "Cómo lo calculamos" a partir de `docs/METODOLOGIA.md` en lenguaje llano.
+- [x] Diseño móvil primero; revisar a 360 px, 768 px y 1280 px.
+- [x] Accesibilidad: teclado, contraste, `lang` correcto por página.
+- [x] Correcciones de revisión: valores ajustados, años sustitutos, fechas localizadas y países faltantes.
 
 ## Fase 4 — Publicación y automatización
 

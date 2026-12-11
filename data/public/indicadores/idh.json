@@ -9,12 +9,17 @@
     "eu": "indizea (0–1)"
   },
   "sentido": "mas_es_mejor",
+  "decimales": 3,
   "metodo_ajuste": "ninguno",
   "actualizado": "2026-12-11",
   "euskadi": {
     "anio": 2023,
     "valor": 0.947,
     "valor_original": 0.947,
+    "unidad_original": {
+      "es": "índice (0–1)",
+      "eu": "indizea (0–1)"
+    },
     "fuente": "gdl:shdi"
   },
   "control_coherencia": {
@@ -28,2708 +33,4299 @@
   },
   "universos": {
     "mundo": {
-      "anio": 2023,
-      "total": 189,
-      "puesto": 12,
-      "anterior": {
-        "iso3": "FIN",
-        "valor": 0.948
-      },
-      "siguiente": {
-        "iso3": "GBR",
-        "valor": 0.946
-      },
-      "empatados": [],
-      "paises": [
-        {
-          "iso3": "ISL",
-          "valor": 0.972,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 385663.0
-        },
-        {
-          "iso3": "CHE",
-          "valor": 0.97,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 8888822.0
-        },
-        {
-          "iso3": "NOR",
-          "valor": 0.97,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5519601.0
-        },
-        {
-          "iso3": "DNK",
-          "valor": 0.962,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5946952.0
-        },
-        {
-          "iso3": "DEU",
-          "valor": 0.959,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 83287273.0
-        },
-        {
-          "iso3": "SWE",
-          "valor": 0.959,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10536632.0
-        },
-        {
-          "iso3": "AUS",
-          "valor": 0.958,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 26659922.0
-        },
-        {
-          "iso3": "NLD",
-          "valor": 0.955,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 17877117.0
-        },
-        {
-          "iso3": "BEL",
-          "valor": 0.951,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 11779946.0
-        },
-        {
-          "iso3": "IRL",
-          "valor": 0.949,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5311538.0
-        },
-        {
+      "completo": {
+        "anio": 2023,
+        "total": 189,
+        "puesto": 12,
+        "anterior": {
           "iso3": "FIN",
-          "valor": 0.948,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5583911.0
+          "valor": 0.948
         },
-        {
-          "iso3": "ES21",
-          "valor": 0.947,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": true,
-          "poblacion": null
-        },
-        {
+        "siguiente": {
           "iso3": "GBR",
-          "valor": 0.946,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 68526000.0
+          "valor": 0.946
         },
-        {
+        "empatados": [],
+        "paises": [
+          {
+            "iso3": "ISL",
+            "valor": 0.972,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 385663.0
+          },
+          {
+            "iso3": "CHE",
+            "valor": 0.97,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 8888822.0
+          },
+          {
+            "iso3": "NOR",
+            "valor": 0.97,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5519601.0
+          },
+          {
+            "iso3": "DNK",
+            "valor": 0.962,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5946952.0
+          },
+          {
+            "iso3": "DEU",
+            "valor": 0.959,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 83287273.0
+          },
+          {
+            "iso3": "SWE",
+            "valor": 0.959,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10536632.0
+          },
+          {
+            "iso3": "AUS",
+            "valor": 0.958,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 26659922.0
+          },
+          {
+            "iso3": "NLD",
+            "valor": 0.955,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 17877117.0
+          },
+          {
+            "iso3": "BEL",
+            "valor": 0.951,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 11779946.0
+          },
+          {
+            "iso3": "IRL",
+            "valor": 0.949,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5311538.0
+          },
+          {
+            "iso3": "FIN",
+            "valor": 0.948,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5583911.0
+          },
+          {
+            "iso3": "ES21",
+            "valor": 0.947,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": true,
+            "poblacion": null
+          },
+          {
+            "iso3": "GBR",
+            "valor": 0.946,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 68526000.0
+          },
+          {
+            "iso3": "SGP",
+            "valor": 0.946,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5917648.0
+          },
+          {
+            "iso3": "ARE",
+            "valor": 0.94,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10483751.0
+          },
+          {
+            "iso3": "CAN",
+            "valor": 0.939,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 40049088.0
+          },
+          {
+            "iso3": "LIE",
+            "valor": 0.938,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 39846.0
+          },
+          {
+            "iso3": "NZL",
+            "valor": 0.938,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5200000.0
+          },
+          {
+            "iso3": "USA",
+            "valor": 0.938,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 336755052.0
+          },
+          {
+            "iso3": "KOR",
+            "valor": 0.937,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 51712619.0
+          },
+          {
+            "iso3": "SVN",
+            "valor": 0.931,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2120461.0
+          },
+          {
+            "iso3": "AUT",
+            "valor": 0.93,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9131761.0
+          },
+          {
+            "iso3": "JPN",
+            "valor": 0.925,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 124516650.0
+          },
+          {
+            "iso3": "LUX",
+            "valor": 0.922,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 666430.0
+          },
+          {
+            "iso3": "FRA",
+            "valor": 0.92,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 68372286.0
+          },
+          {
+            "iso3": "ISR",
+            "valor": 0.919,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9849000.0
+          },
+          {
+            "iso3": "ESP",
+            "valor": 0.918,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 48352528.0
+          },
+          {
+            "iso3": "CZE",
+            "valor": 0.915,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10864042.0
+          },
+          {
+            "iso3": "ITA",
+            "valor": 0.915,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 58984216.0
+          },
+          {
+            "iso3": "AND",
+            "valor": 0.913,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 80856.0
+          },
+          {
+            "iso3": "CYP",
+            "valor": 0.913,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1344976.0
+          },
+          {
+            "iso3": "GRC",
+            "valor": 0.908,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10407351.0
+          },
+          {
+            "iso3": "POL",
+            "valor": 0.906,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 36687353.0
+          },
+          {
+            "iso3": "EST",
+            "valor": 0.905,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1370286.0
+          },
+          {
+            "iso3": "SAU",
+            "valor": 0.9,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 33702731.0
+          },
+          {
+            "iso3": "BHR",
+            "valor": 0.899,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1577059.0
+          },
+          {
+            "iso3": "LTU",
+            "valor": 0.895,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2871585.0
+          },
+          {
+            "iso3": "PRT",
+            "valor": 0.89,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10578174.0
+          },
+          {
+            "iso3": "HRV",
+            "valor": 0.889,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 3859686.0
+          },
+          {
+            "iso3": "LVA",
+            "valor": 0.889,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1883710.0
+          },
+          {
+            "iso3": "QAT",
+            "valor": 0.886,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2656032.0
+          },
+          {
+            "iso3": "SVK",
+            "valor": 0.88,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5426740.0
+          },
+          {
+            "iso3": "CHL",
+            "valor": 0.878,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 19658835.0
+          },
+          {
+            "iso3": "HUN",
+            "valor": 0.87,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9592186.0
+          },
+          {
+            "iso3": "ARG",
+            "valor": 0.865,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 45538401.0
+          },
+          {
+            "iso3": "MNE",
+            "valor": 0.862,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 623529.0
+          },
+          {
+            "iso3": "URY",
+            "valor": 0.862,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 3388081.0
+          },
+          {
+            "iso3": "OMN",
+            "valor": 0.858,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5049269.0
+          },
+          {
+            "iso3": "TUR",
+            "valor": 0.853,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 85325965.0
+          },
+          {
+            "iso3": "KWT",
+            "valor": 0.852,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 4853420.0
+          },
+          {
+            "iso3": "ATG",
+            "valor": 0.851,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 93316.0
+          },
+          {
+            "iso3": "SYC",
+            "valor": 0.848,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 119773.0
+          },
+          {
+            "iso3": "BGR",
+            "valor": 0.845,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 6446596.0
+          },
+          {
+            "iso3": "ROU",
+            "valor": 0.845,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 19061062.0
+          },
+          {
+            "iso3": "GEO",
+            "valor": 0.844,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 3715483.0
+          },
+          {
+            "iso3": "KNA",
+            "valor": 0.84,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 46758.0
+          },
+          {
+            "iso3": "PAN",
+            "valor": 0.839,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 4458759.0
+          },
+          {
+            "iso3": "BRN",
+            "valor": 0.837,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 458949.0
+          },
+          {
+            "iso3": "KAZ",
+            "valor": 0.837,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 20330104.0
+          },
+          {
+            "iso3": "CRI",
+            "valor": 0.833,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5105525.0
+          },
+          {
+            "iso3": "SRB",
+            "valor": 0.833,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 6623183.0
+          },
+          {
+            "iso3": "RUS",
+            "valor": 0.832,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 143826130.0
+          },
+          {
+            "iso3": "BLR",
+            "valor": 0.824,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9178298.0
+          },
+          {
+            "iso3": "BHS",
+            "valor": 0.82,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 399440.0
+          },
+          {
+            "iso3": "MYS",
+            "valor": 0.819,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 35126298.0
+          },
+          {
+            "iso3": "MKD",
+            "valor": 0.815,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1827816.0
+          },
+          {
+            "iso3": "ARM",
+            "valor": 0.811,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2964300.0
+          },
+          {
+            "iso3": "BRB",
+            "valor": 0.811,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 282336.0
+          },
+          {
+            "iso3": "ALB",
+            "valor": 0.81,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2411658.0
+          },
+          {
+            "iso3": "TTO",
+            "valor": 0.807,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1367510.0
+          },
+          {
+            "iso3": "MUS",
+            "valor": 0.806,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1248647.0
+          },
+          {
+            "iso3": "BIH",
+            "valor": 0.804,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 3185073.0
+          },
+          {
+            "iso3": "IRN",
+            "valor": 0.799,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 90608707.0
+          },
+          {
+            "iso3": "THA",
+            "valor": 0.798,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 71702435.0
+          },
+          {
+            "iso3": "VCT",
+            "valor": 0.798,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 101323.0
+          },
+          {
+            "iso3": "CHN",
+            "valor": 0.797,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1410710000.0
+          },
+          {
+            "iso3": "XKX",
+            "valor": 0.797,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1682668.0
+          },
+          {
+            "iso3": "PER",
+            "valor": 0.794,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 33845617.0
+          },
+          {
+            "iso3": "GRD",
+            "valor": 0.791,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 117081.0
+          },
+          {
+            "iso3": "AZE",
+            "valor": 0.789,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10153958.0
+          },
+          {
+            "iso3": "MEX",
+            "valor": 0.789,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 129739759.0
+          },
+          {
+            "iso3": "COL",
+            "valor": 0.788,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 52321152.0
+          },
+          {
+            "iso3": "BRA",
+            "valor": 0.786,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 211140729.0
+          },
+          {
+            "iso3": "MDA",
+            "valor": 0.785,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2457783.0
+          },
+          {
+            "iso3": "UKR",
+            "valor": 0.779,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 37732836.0
+          },
+          {
+            "iso3": "ECU",
+            "valor": 0.777,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 17980083.0
+          },
+          {
+            "iso3": "DOM",
+            "valor": 0.776,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 11331265.0
+          },
+          {
+            "iso3": "GUY",
+            "valor": 0.776,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 826353.0
+          },
+          {
+            "iso3": "LKA",
+            "valor": 0.776,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 22037000.0
+          },
+          {
+            "iso3": "TON",
+            "valor": 0.769,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 104597.0
+          },
+          {
+            "iso3": "MDV",
+            "valor": 0.766,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 525994.0
+          },
+          {
+            "iso3": "VNM",
+            "valor": 0.766,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 100352192.0
+          },
+          {
+            "iso3": "TKM",
+            "valor": 0.764,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 7364438.0
+          },
+          {
+            "iso3": "DZA",
+            "valor": 0.763,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 46164219.0
+          },
+          {
+            "iso3": "CUB",
+            "valor": 0.762,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 11019931.0
+          },
+          {
+            "iso3": "DMA",
+            "valor": 0.761,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 66510.0
+          },
+          {
+            "iso3": "PRY",
+            "valor": 0.756,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 6844146.0
+          },
+          {
+            "iso3": "EGY",
+            "valor": 0.754,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 114535772.0
+          },
+          {
+            "iso3": "JOR",
+            "valor": 0.754,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 11439213.0
+          },
+          {
+            "iso3": "LBN",
+            "valor": 0.752,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5773493.0
+          },
+          {
+            "iso3": "LCA",
+            "valor": 0.748,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 179285.0
+          },
+          {
+            "iso3": "MNG",
+            "valor": 0.747,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 3481145.0
+          },
+          {
+            "iso3": "TUN",
+            "valor": 0.746,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 12200431.0
+          },
+          {
+            "iso3": "ZAF",
+            "valor": 0.741,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 63212384.0
+          },
+          {
+            "iso3": "UZB",
+            "valor": 0.74,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 35652307.0
+          },
+          {
+            "iso3": "BOL",
+            "valor": 0.733,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 12244159.0
+          },
+          {
+            "iso3": "GAB",
+            "valor": 0.733,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2484789.0
+          },
+          {
+            "iso3": "BWA",
+            "valor": 0.731,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2480244.0
+          },
+          {
+            "iso3": "FJI",
+            "valor": 0.731,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 924145.0
+          },
+          {
+            "iso3": "IDN",
+            "valor": 0.728,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 281190067.0
+          },
+          {
+            "iso3": "SUR",
+            "valor": 0.722,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 628886.0
+          },
+          {
+            "iso3": "BLZ",
+            "valor": 0.721,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 411106.0
+          },
+          {
+            "iso3": "LBY",
+            "valor": 0.721,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 7305659.0
+          },
+          {
+            "iso3": "JAM",
+            "valor": 0.72,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2839786.0
+          },
+          {
+            "iso3": "KGZ",
+            "valor": 0.72,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 7099750.0
+          },
+          {
+            "iso3": "PHL",
+            "valor": 0.72,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 114891199.0
+          },
+          {
+            "iso3": "MAR",
+            "valor": 0.71,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 37712505.0
+          },
+          {
+            "iso3": "VEN",
+            "valor": 0.709,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 28300854.0
+          },
+          {
+            "iso3": "WSM",
+            "valor": 0.708,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 216663.0
+          },
+          {
+            "iso3": "NIC",
+            "valor": 0.706,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 6823613.0
+          },
+          {
+            "iso3": "BTN",
+            "valor": 0.698,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 786385.0
+          },
+          {
+            "iso3": "IRQ",
+            "valor": 0.695,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 45074049.0
+          },
+          {
+            "iso3": "SWZ",
+            "valor": 0.695,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1230506.0
+          },
+          {
+            "iso3": "TJK",
+            "valor": 0.691,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10389799.0
+          },
+          {
+            "iso3": "TUV",
+            "valor": 0.689,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9816.0
+          },
+          {
+            "iso3": "BGD",
+            "valor": 0.685,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 171466990.0
+          },
+          {
+            "iso3": "IND",
+            "valor": 0.685,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1438069596.0
+          },
+          {
+            "iso3": "SLV",
+            "valor": 0.678,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 6309624.0
+          },
+          {
+            "iso3": "GNQ",
+            "valor": 0.674,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1847549.0
+          },
+          {
+            "iso3": "PSE",
+            "valor": 0.674,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5165775.0
+          },
+          {
+            "iso3": "CPV",
+            "valor": 0.668,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 522331.0
+          },
+          {
+            "iso3": "NAM",
+            "valor": 0.665,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2963095.0
+          },
+          {
+            "iso3": "GTM",
+            "valor": 0.662,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 18124838.0
+          },
+          {
+            "iso3": "COG",
+            "valor": 0.649,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 6182885.0
+          },
+          {
+            "iso3": "HND",
+            "valor": 0.645,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10644851.0
+          },
+          {
+            "iso3": "KIR",
+            "valor": 0.644,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 132530.0
+          },
+          {
+            "iso3": "STP",
+            "valor": 0.637,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 230871.0
+          },
+          {
+            "iso3": "TLS",
+            "valor": 0.634,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1384286.0
+          },
+          {
+            "iso3": "GHA",
+            "valor": 0.628,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 33787914.0
+          },
+          {
+            "iso3": "KEN",
+            "valor": 0.628,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 55339003.0
+          },
+          {
+            "iso3": "NPL",
+            "valor": 0.622,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 29694614.0
+          },
+          {
+            "iso3": "VUT",
+            "valor": 0.621,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 320409.0
+          },
+          {
+            "iso3": "LAO",
+            "valor": 0.617,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 7664993.0
+          },
+          {
+            "iso3": "AGO",
+            "valor": 0.616,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 36749906.0
+          },
+          {
+            "iso3": "FSM",
+            "valor": 0.615,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 112630.0
+          },
+          {
+            "iso3": "MMR",
+            "valor": 0.609,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 54133798.0
+          },
+          {
+            "iso3": "KHM",
+            "valor": 0.606,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 17423880.0
+          },
+          {
+            "iso3": "COM",
+            "valor": 0.603,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 850387.0
+          },
+          {
+            "iso3": "ZWE",
+            "valor": 0.598,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 16340822.0
+          },
+          {
+            "iso3": "ZMB",
+            "valor": 0.595,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 20723965.0
+          },
+          {
+            "iso3": "CMR",
+            "valor": 0.588,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 28372687.0
+          },
+          {
+            "iso3": "SLB",
+            "valor": 0.584,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 800005.0
+          },
+          {
+            "iso3": "CIV",
+            "valor": 0.582,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 31165654.0
+          },
+          {
+            "iso3": "UGA",
+            "valor": 0.582,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 48656601.0
+          },
+          {
+            "iso3": "RWA",
+            "valor": 0.578,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 13954471.0
+          },
+          {
+            "iso3": "PNG",
+            "valor": 0.576,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10389635.0
+          },
+          {
+            "iso3": "TGO",
+            "valor": 0.571,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 8223850.0
+          },
+          {
+            "iso3": "SYR",
+            "valor": 0.564,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 23594623.0
+          },
+          {
+            "iso3": "MRT",
+            "valor": 0.563,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5022441.0
+          },
+          {
+            "iso3": "NGA",
+            "valor": 0.56,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 227882945.0
+          },
+          {
+            "iso3": "TZA",
+            "valor": 0.555,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 66617606.0
+          },
+          {
+            "iso3": "HTI",
+            "valor": 0.554,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 11637398.0
+          },
+          {
+            "iso3": "LSO",
+            "valor": 0.55,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2311472.0
+          },
+          {
+            "iso3": "PAK",
+            "valor": 0.544,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 247504495.0
+          },
+          {
+            "iso3": "SEN",
+            "valor": 0.53,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 18077573.0
+          },
+          {
+            "iso3": "GMB",
+            "valor": 0.524,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2697845.0
+          },
+          {
+            "iso3": "COD",
+            "valor": 0.522,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 105789731.0
+          },
+          {
+            "iso3": "MWI",
+            "valor": 0.517,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 21104482.0
+          },
+          {
+            "iso3": "BEN",
+            "valor": 0.515,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 14111034.0
+          },
+          {
+            "iso3": "GNB",
+            "valor": 0.514,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2153339.0
+          },
+          {
+            "iso3": "DJI",
+            "valor": 0.513,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1152944.0
+          },
+          {
+            "iso3": "SDN",
+            "valor": 0.511,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 50042791.0
+          },
+          {
+            "iso3": "LBR",
+            "valor": 0.51,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5493031.0
+          },
+          {
+            "iso3": "ERI",
+            "valor": 0.503,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 3470390.0
+          },
+          {
+            "iso3": "GIN",
+            "valor": 0.5,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 14405468.0
+          },
+          {
+            "iso3": "ETH",
+            "valor": 0.497,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 128691692.0
+          },
+          {
+            "iso3": "AFG",
+            "valor": 0.496,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 41454761.0
+          },
+          {
+            "iso3": "MOZ",
+            "valor": 0.493,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 33635160.0
+          },
+          {
+            "iso3": "MDG",
+            "valor": 0.487,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 31195932.0
+          },
+          {
+            "iso3": "YEM",
+            "valor": 0.47,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 39390799.0
+          },
+          {
+            "iso3": "SLE",
+            "valor": 0.467,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 8460512.0
+          },
+          {
+            "iso3": "BFA",
+            "valor": 0.459,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 23025776.0
+          },
+          {
+            "iso3": "BDI",
+            "valor": 0.439,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 13689450.0
+          },
+          {
+            "iso3": "MLI",
+            "valor": 0.419,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 23769127.0
+          },
+          {
+            "iso3": "NER",
+            "valor": 0.419,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 26159867.0
+          },
+          {
+            "iso3": "TCD",
+            "valor": 0.416,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 19319064.0
+          },
+          {
+            "iso3": "CAF",
+            "valor": 0.414,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5152421.0
+          },
+          {
+            "iso3": "SOM",
+            "valor": 0.404,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 18358615.0
+          },
+          {
+            "iso3": "SSD",
+            "valor": 0.388,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 11483374.0
+          }
+        ],
+        "faltantes": [
+          {
+            "iso3": "ABW",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "ASM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "BMU",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "CHI",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "CUW",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "CYM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "FRO",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GIB",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GRL",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "GUM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "HKG",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "IMN",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MAC",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MAF",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MCO",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MHL",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MLT",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "MNP",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "NCL",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "NRU",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PLW",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PRI",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PRK",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PYF",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "SMR",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "SXM",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "TCA",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "VGB",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "VIR",
+            "motivo": "sin_datos"
+          }
+        ]
+      },
+      "tamano_parecido": {
+        "anio": 2023,
+        "total": 66,
+        "puesto": 6,
+        "anterior": {
+          "iso3": "FIN",
+          "valor": 0.948
+        },
+        "siguiente": {
           "iso3": "SGP",
-          "valor": 0.946,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5917648.0
-        },
-        {
-          "iso3": "ARE",
-          "valor": 0.94,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10483751.0
-        },
-        {
-          "iso3": "CAN",
-          "valor": 0.939,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 40049088.0
-        },
-        {
-          "iso3": "LIE",
-          "valor": 0.938,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 39846.0
-        },
-        {
-          "iso3": "NZL",
-          "valor": 0.938,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5200000.0
-        },
-        {
-          "iso3": "USA",
-          "valor": 0.938,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 336755052.0
-        },
-        {
-          "iso3": "KOR",
-          "valor": 0.937,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 51712619.0
-        },
-        {
-          "iso3": "SVN",
-          "valor": 0.931,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2120461.0
-        },
-        {
-          "iso3": "AUT",
-          "valor": 0.93,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 9131761.0
-        },
-        {
-          "iso3": "JPN",
-          "valor": 0.925,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 124516650.0
-        },
-        {
-          "iso3": "LUX",
-          "valor": 0.922,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 666430.0
-        },
-        {
-          "iso3": "FRA",
-          "valor": 0.92,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 68372286.0
-        },
-        {
-          "iso3": "ISR",
-          "valor": 0.919,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 9849000.0
-        },
-        {
-          "iso3": "ESP",
-          "valor": 0.918,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 48352528.0
-        },
-        {
-          "iso3": "CZE",
-          "valor": 0.915,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10864042.0
-        },
-        {
-          "iso3": "ITA",
-          "valor": 0.915,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 58984216.0
-        },
-        {
-          "iso3": "AND",
-          "valor": 0.913,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 80856.0
-        },
-        {
-          "iso3": "CYP",
-          "valor": 0.913,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1344976.0
-        },
-        {
-          "iso3": "GRC",
-          "valor": 0.908,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10407351.0
-        },
-        {
-          "iso3": "POL",
-          "valor": 0.906,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 36687353.0
-        },
-        {
-          "iso3": "EST",
-          "valor": 0.905,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1370286.0
-        },
-        {
-          "iso3": "SAU",
-          "valor": 0.9,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 33702731.0
-        },
-        {
-          "iso3": "BHR",
-          "valor": 0.899,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1577059.0
-        },
-        {
-          "iso3": "LTU",
-          "valor": 0.895,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2871585.0
-        },
-        {
-          "iso3": "PRT",
-          "valor": 0.89,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10578174.0
-        },
-        {
-          "iso3": "HRV",
-          "valor": 0.889,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 3859686.0
-        },
-        {
-          "iso3": "LVA",
-          "valor": 0.889,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1883710.0
-        },
-        {
-          "iso3": "QAT",
-          "valor": 0.886,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2656032.0
-        },
-        {
-          "iso3": "SVK",
-          "valor": 0.88,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5426740.0
-        },
-        {
-          "iso3": "CHL",
-          "valor": 0.878,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 19658835.0
-        },
-        {
-          "iso3": "HUN",
-          "valor": 0.87,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 9592186.0
-        },
-        {
-          "iso3": "ARG",
-          "valor": 0.865,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 45538401.0
-        },
-        {
-          "iso3": "MNE",
-          "valor": 0.862,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 623529.0
-        },
-        {
-          "iso3": "URY",
-          "valor": 0.862,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 3388081.0
-        },
-        {
-          "iso3": "OMN",
-          "valor": 0.858,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5049269.0
-        },
-        {
-          "iso3": "TUR",
-          "valor": 0.853,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 85325965.0
-        },
-        {
-          "iso3": "KWT",
-          "valor": 0.852,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 4853420.0
-        },
-        {
-          "iso3": "ATG",
-          "valor": 0.851,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 93316.0
-        },
-        {
-          "iso3": "SYC",
-          "valor": 0.848,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 119773.0
-        },
-        {
-          "iso3": "BGR",
-          "valor": 0.845,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 6446596.0
-        },
-        {
-          "iso3": "ROU",
-          "valor": 0.845,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 19061062.0
-        },
-        {
-          "iso3": "GEO",
-          "valor": 0.844,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 3715483.0
-        },
-        {
-          "iso3": "KNA",
-          "valor": 0.84,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 46758.0
-        },
-        {
-          "iso3": "PAN",
-          "valor": 0.839,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 4458759.0
-        },
-        {
-          "iso3": "BRN",
-          "valor": 0.837,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 458949.0
-        },
-        {
-          "iso3": "KAZ",
-          "valor": 0.837,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 20330104.0
-        },
-        {
-          "iso3": "CRI",
-          "valor": 0.833,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5105525.0
-        },
-        {
-          "iso3": "SRB",
-          "valor": 0.833,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 6623183.0
-        },
-        {
-          "iso3": "RUS",
-          "valor": 0.832,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 143826130.0
-        },
-        {
-          "iso3": "BLR",
-          "valor": 0.824,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 9178298.0
-        },
-        {
-          "iso3": "BHS",
-          "valor": 0.82,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 399440.0
-        },
-        {
-          "iso3": "MYS",
-          "valor": 0.819,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 35126298.0
-        },
-        {
-          "iso3": "MKD",
-          "valor": 0.815,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1827816.0
-        },
-        {
-          "iso3": "ARM",
-          "valor": 0.811,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2964300.0
-        },
-        {
-          "iso3": "BRB",
-          "valor": 0.811,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 282336.0
-        },
-        {
-          "iso3": "ALB",
-          "valor": 0.81,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2411658.0
-        },
-        {
-          "iso3": "TTO",
-          "valor": 0.807,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1367510.0
-        },
-        {
-          "iso3": "MUS",
-          "valor": 0.806,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1248647.0
-        },
-        {
-          "iso3": "BIH",
-          "valor": 0.804,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 3185073.0
-        },
-        {
-          "iso3": "IRN",
-          "valor": 0.799,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 90608707.0
-        },
-        {
-          "iso3": "THA",
-          "valor": 0.798,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 71702435.0
-        },
-        {
-          "iso3": "VCT",
-          "valor": 0.798,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 101323.0
-        },
-        {
-          "iso3": "CHN",
-          "valor": 0.797,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1410710000.0
-        },
-        {
-          "iso3": "XKX",
-          "valor": 0.797,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1682668.0
-        },
-        {
-          "iso3": "PER",
-          "valor": 0.794,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 33845617.0
-        },
-        {
-          "iso3": "GRD",
-          "valor": 0.791,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 117081.0
-        },
-        {
-          "iso3": "AZE",
-          "valor": 0.789,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10153958.0
-        },
-        {
-          "iso3": "MEX",
-          "valor": 0.789,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 129739759.0
-        },
-        {
-          "iso3": "COL",
-          "valor": 0.788,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 52321152.0
-        },
-        {
-          "iso3": "BRA",
-          "valor": 0.786,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 211140729.0
-        },
-        {
-          "iso3": "MDA",
-          "valor": 0.785,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2457783.0
-        },
-        {
-          "iso3": "UKR",
-          "valor": 0.779,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 37732836.0
-        },
-        {
-          "iso3": "ECU",
-          "valor": 0.777,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 17980083.0
-        },
-        {
-          "iso3": "DOM",
-          "valor": 0.776,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 11331265.0
-        },
-        {
-          "iso3": "GUY",
-          "valor": 0.776,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 826353.0
-        },
-        {
-          "iso3": "LKA",
-          "valor": 0.776,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 22037000.0
-        },
-        {
-          "iso3": "TON",
-          "valor": 0.769,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 104597.0
-        },
-        {
-          "iso3": "MDV",
-          "valor": 0.766,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 525994.0
-        },
-        {
-          "iso3": "VNM",
-          "valor": 0.766,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 100352192.0
-        },
-        {
-          "iso3": "TKM",
-          "valor": 0.764,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 7364438.0
-        },
-        {
-          "iso3": "DZA",
-          "valor": 0.763,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 46164219.0
-        },
-        {
-          "iso3": "CUB",
-          "valor": 0.762,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 11019931.0
-        },
-        {
-          "iso3": "DMA",
-          "valor": 0.761,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 66510.0
-        },
-        {
-          "iso3": "PRY",
-          "valor": 0.756,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 6844146.0
-        },
-        {
-          "iso3": "EGY",
-          "valor": 0.754,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 114535772.0
-        },
-        {
-          "iso3": "JOR",
-          "valor": 0.754,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 11439213.0
-        },
-        {
-          "iso3": "LBN",
-          "valor": 0.752,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5773493.0
-        },
-        {
-          "iso3": "LCA",
-          "valor": 0.748,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 179285.0
-        },
-        {
-          "iso3": "MNG",
-          "valor": 0.747,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 3481145.0
-        },
-        {
-          "iso3": "TUN",
-          "valor": 0.746,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 12200431.0
-        },
-        {
-          "iso3": "ZAF",
-          "valor": 0.741,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 63212384.0
-        },
-        {
-          "iso3": "UZB",
-          "valor": 0.74,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 35652307.0
-        },
-        {
-          "iso3": "BOL",
-          "valor": 0.733,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 12244159.0
-        },
-        {
-          "iso3": "GAB",
-          "valor": 0.733,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2484789.0
-        },
-        {
-          "iso3": "BWA",
-          "valor": 0.731,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2480244.0
-        },
-        {
-          "iso3": "FJI",
-          "valor": 0.731,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 924145.0
-        },
-        {
-          "iso3": "IDN",
-          "valor": 0.728,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 281190067.0
-        },
-        {
-          "iso3": "SUR",
-          "valor": 0.722,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 628886.0
-        },
-        {
-          "iso3": "BLZ",
-          "valor": 0.721,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 411106.0
-        },
-        {
-          "iso3": "LBY",
-          "valor": 0.721,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 7305659.0
-        },
-        {
-          "iso3": "JAM",
-          "valor": 0.72,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2839786.0
-        },
-        {
-          "iso3": "KGZ",
-          "valor": 0.72,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 7099750.0
-        },
-        {
-          "iso3": "PHL",
-          "valor": 0.72,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 114891199.0
-        },
-        {
-          "iso3": "MAR",
-          "valor": 0.71,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 37712505.0
-        },
-        {
-          "iso3": "VEN",
-          "valor": 0.709,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 28300854.0
-        },
-        {
-          "iso3": "WSM",
-          "valor": 0.708,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 216663.0
-        },
-        {
-          "iso3": "NIC",
-          "valor": 0.706,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 6823613.0
-        },
-        {
-          "iso3": "BTN",
-          "valor": 0.698,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 786385.0
-        },
-        {
-          "iso3": "IRQ",
-          "valor": 0.695,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 45074049.0
-        },
-        {
-          "iso3": "SWZ",
-          "valor": 0.695,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1230506.0
-        },
-        {
-          "iso3": "TJK",
-          "valor": 0.691,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10389799.0
-        },
-        {
-          "iso3": "TUV",
-          "valor": 0.689,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 9816.0
-        },
-        {
-          "iso3": "BGD",
-          "valor": 0.685,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 171466990.0
-        },
-        {
-          "iso3": "IND",
-          "valor": 0.685,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1438069596.0
-        },
-        {
-          "iso3": "SLV",
-          "valor": 0.678,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 6309624.0
-        },
-        {
-          "iso3": "GNQ",
-          "valor": 0.674,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1847549.0
-        },
-        {
-          "iso3": "PSE",
-          "valor": 0.674,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5165775.0
-        },
-        {
-          "iso3": "CPV",
-          "valor": 0.668,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 522331.0
-        },
-        {
-          "iso3": "NAM",
-          "valor": 0.665,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2963095.0
-        },
-        {
-          "iso3": "GTM",
-          "valor": 0.662,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 18124838.0
-        },
-        {
-          "iso3": "COG",
-          "valor": 0.649,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 6182885.0
-        },
-        {
-          "iso3": "HND",
-          "valor": 0.645,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10644851.0
-        },
-        {
-          "iso3": "KIR",
-          "valor": 0.644,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 132530.0
-        },
-        {
-          "iso3": "STP",
-          "valor": 0.637,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 230871.0
-        },
-        {
-          "iso3": "TLS",
-          "valor": 0.634,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1384286.0
-        },
-        {
-          "iso3": "GHA",
-          "valor": 0.628,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 33787914.0
-        },
-        {
-          "iso3": "KEN",
-          "valor": 0.628,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 55339003.0
-        },
-        {
-          "iso3": "NPL",
-          "valor": 0.622,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 29694614.0
-        },
-        {
-          "iso3": "VUT",
-          "valor": 0.621,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 320409.0
-        },
-        {
-          "iso3": "LAO",
-          "valor": 0.617,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 7664993.0
-        },
-        {
-          "iso3": "AGO",
-          "valor": 0.616,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 36749906.0
-        },
-        {
-          "iso3": "FSM",
-          "valor": 0.615,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 112630.0
-        },
-        {
-          "iso3": "MMR",
-          "valor": 0.609,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 54133798.0
-        },
-        {
-          "iso3": "KHM",
-          "valor": 0.606,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 17423880.0
-        },
-        {
-          "iso3": "COM",
-          "valor": 0.603,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 850387.0
-        },
-        {
-          "iso3": "ZWE",
-          "valor": 0.598,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 16340822.0
-        },
-        {
-          "iso3": "ZMB",
-          "valor": 0.595,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 20723965.0
-        },
-        {
-          "iso3": "CMR",
-          "valor": 0.588,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 28372687.0
-        },
-        {
-          "iso3": "SLB",
-          "valor": 0.584,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 800005.0
-        },
-        {
-          "iso3": "CIV",
-          "valor": 0.582,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 31165654.0
-        },
-        {
-          "iso3": "UGA",
-          "valor": 0.582,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 48656601.0
-        },
-        {
-          "iso3": "RWA",
-          "valor": 0.578,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 13954471.0
-        },
-        {
-          "iso3": "PNG",
-          "valor": 0.576,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10389635.0
-        },
-        {
-          "iso3": "TGO",
-          "valor": 0.571,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 8223850.0
-        },
-        {
-          "iso3": "SYR",
-          "valor": 0.564,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 23594623.0
-        },
-        {
-          "iso3": "MRT",
-          "valor": 0.563,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5022441.0
-        },
-        {
-          "iso3": "NGA",
-          "valor": 0.56,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 227882945.0
-        },
-        {
-          "iso3": "TZA",
-          "valor": 0.555,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 66617606.0
-        },
-        {
-          "iso3": "HTI",
-          "valor": 0.554,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 11637398.0
-        },
-        {
-          "iso3": "LSO",
-          "valor": 0.55,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2311472.0
-        },
-        {
-          "iso3": "PAK",
-          "valor": 0.544,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 247504495.0
-        },
-        {
-          "iso3": "SEN",
-          "valor": 0.53,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 18077573.0
-        },
-        {
-          "iso3": "GMB",
-          "valor": 0.524,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2697845.0
-        },
-        {
-          "iso3": "COD",
-          "valor": 0.522,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 105789731.0
-        },
-        {
-          "iso3": "MWI",
-          "valor": 0.517,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 21104482.0
-        },
-        {
-          "iso3": "BEN",
-          "valor": 0.515,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 14111034.0
-        },
-        {
-          "iso3": "GNB",
-          "valor": 0.514,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2153339.0
-        },
-        {
-          "iso3": "DJI",
-          "valor": 0.513,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1152944.0
-        },
-        {
-          "iso3": "SDN",
-          "valor": 0.511,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 50042791.0
-        },
-        {
-          "iso3": "LBR",
-          "valor": 0.51,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5493031.0
-        },
-        {
-          "iso3": "ERI",
-          "valor": 0.503,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 3470390.0
-        },
-        {
-          "iso3": "GIN",
-          "valor": 0.5,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 14405468.0
-        },
-        {
-          "iso3": "ETH",
-          "valor": 0.497,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 128691692.0
-        },
-        {
-          "iso3": "AFG",
-          "valor": 0.496,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 41454761.0
-        },
-        {
-          "iso3": "MOZ",
-          "valor": 0.493,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 33635160.0
-        },
-        {
-          "iso3": "MDG",
-          "valor": 0.487,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 31195932.0
-        },
-        {
-          "iso3": "YEM",
-          "valor": 0.47,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 39390799.0
-        },
-        {
-          "iso3": "SLE",
-          "valor": 0.467,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 8460512.0
-        },
-        {
-          "iso3": "BFA",
-          "valor": 0.459,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 23025776.0
-        },
-        {
-          "iso3": "BDI",
-          "valor": 0.439,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 13689450.0
-        },
-        {
-          "iso3": "MLI",
-          "valor": 0.419,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 23769127.0
-        },
-        {
-          "iso3": "NER",
-          "valor": 0.419,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 26159867.0
-        },
-        {
-          "iso3": "TCD",
-          "valor": 0.416,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 19319064.0
-        },
-        {
-          "iso3": "CAF",
-          "valor": 0.414,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5152421.0
-        },
-        {
-          "iso3": "SOM",
-          "valor": 0.404,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 18358615.0
-        },
-        {
-          "iso3": "SSD",
-          "valor": 0.388,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 11483374.0
-        }
-      ]
+          "valor": 0.946
+        },
+        "empatados": [],
+        "paises": [
+          {
+            "iso3": "CHE",
+            "valor": 0.97,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 8888822.0
+          },
+          {
+            "iso3": "NOR",
+            "valor": 0.97,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5519601.0
+          },
+          {
+            "iso3": "DNK",
+            "valor": 0.962,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5946952.0
+          },
+          {
+            "iso3": "IRL",
+            "valor": 0.949,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5311538.0
+          },
+          {
+            "iso3": "FIN",
+            "valor": 0.948,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5583911.0
+          },
+          {
+            "iso3": "ES21",
+            "valor": 0.947,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": true,
+            "poblacion": null
+          },
+          {
+            "iso3": "SGP",
+            "valor": 0.946,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5917648.0
+          },
+          {
+            "iso3": "NZL",
+            "valor": 0.938,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5200000.0
+          },
+          {
+            "iso3": "SVN",
+            "valor": 0.931,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2120461.0
+          },
+          {
+            "iso3": "AUT",
+            "valor": 0.93,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9131761.0
+          },
+          {
+            "iso3": "ISR",
+            "valor": 0.919,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9849000.0
+          },
+          {
+            "iso3": "ESP",
+            "valor": 0.918,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 48352528.0
+          },
+          {
+            "iso3": "CYP",
+            "valor": 0.913,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1344976.0
+          },
+          {
+            "iso3": "EST",
+            "valor": 0.905,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1370286.0
+          },
+          {
+            "iso3": "BHR",
+            "valor": 0.899,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1577059.0
+          },
+          {
+            "iso3": "LTU",
+            "valor": 0.895,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2871585.0
+          },
+          {
+            "iso3": "HRV",
+            "valor": 0.889,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 3859686.0
+          },
+          {
+            "iso3": "LVA",
+            "valor": 0.889,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1883710.0
+          },
+          {
+            "iso3": "QAT",
+            "valor": 0.886,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2656032.0
+          },
+          {
+            "iso3": "SVK",
+            "valor": 0.88,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5426740.0
+          },
+          {
+            "iso3": "HUN",
+            "valor": 0.87,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9592186.0
+          },
+          {
+            "iso3": "URY",
+            "valor": 0.862,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 3388081.0
+          },
+          {
+            "iso3": "OMN",
+            "valor": 0.858,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5049269.0
+          },
+          {
+            "iso3": "KWT",
+            "valor": 0.852,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 4853420.0
+          },
+          {
+            "iso3": "BGR",
+            "valor": 0.845,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 6446596.0
+          },
+          {
+            "iso3": "GEO",
+            "valor": 0.844,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 3715483.0
+          },
+          {
+            "iso3": "PAN",
+            "valor": 0.839,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 4458759.0
+          },
+          {
+            "iso3": "CRI",
+            "valor": 0.833,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5105525.0
+          },
+          {
+            "iso3": "SRB",
+            "valor": 0.833,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 6623183.0
+          },
+          {
+            "iso3": "BLR",
+            "valor": 0.824,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9178298.0
+          },
+          {
+            "iso3": "MKD",
+            "valor": 0.815,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1827816.0
+          },
+          {
+            "iso3": "ARM",
+            "valor": 0.811,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2964300.0
+          },
+          {
+            "iso3": "ALB",
+            "valor": 0.81,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2411658.0
+          },
+          {
+            "iso3": "TTO",
+            "valor": 0.807,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1367510.0
+          },
+          {
+            "iso3": "MUS",
+            "valor": 0.806,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1248647.0
+          },
+          {
+            "iso3": "BIH",
+            "valor": 0.804,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 3185073.0
+          },
+          {
+            "iso3": "XKX",
+            "valor": 0.797,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1682668.0
+          },
+          {
+            "iso3": "MDA",
+            "valor": 0.785,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2457783.0
+          },
+          {
+            "iso3": "TKM",
+            "valor": 0.764,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 7364438.0
+          },
+          {
+            "iso3": "PRY",
+            "valor": 0.756,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 6844146.0
+          },
+          {
+            "iso3": "LBN",
+            "valor": 0.752,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5773493.0
+          },
+          {
+            "iso3": "MNG",
+            "valor": 0.747,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 3481145.0
+          },
+          {
+            "iso3": "GAB",
+            "valor": 0.733,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2484789.0
+          },
+          {
+            "iso3": "BWA",
+            "valor": 0.731,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2480244.0
+          },
+          {
+            "iso3": "LBY",
+            "valor": 0.721,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 7305659.0
+          },
+          {
+            "iso3": "JAM",
+            "valor": 0.72,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2839786.0
+          },
+          {
+            "iso3": "KGZ",
+            "valor": 0.72,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 7099750.0
+          },
+          {
+            "iso3": "NIC",
+            "valor": 0.706,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 6823613.0
+          },
+          {
+            "iso3": "SWZ",
+            "valor": 0.695,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1230506.0
+          },
+          {
+            "iso3": "SLV",
+            "valor": 0.678,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 6309624.0
+          },
+          {
+            "iso3": "GNQ",
+            "valor": 0.674,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1847549.0
+          },
+          {
+            "iso3": "PSE",
+            "valor": 0.674,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5165775.0
+          },
+          {
+            "iso3": "NAM",
+            "valor": 0.665,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2963095.0
+          },
+          {
+            "iso3": "COG",
+            "valor": 0.649,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 6182885.0
+          },
+          {
+            "iso3": "TLS",
+            "valor": 0.634,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1384286.0
+          },
+          {
+            "iso3": "LAO",
+            "valor": 0.617,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 7664993.0
+          },
+          {
+            "iso3": "TGO",
+            "valor": 0.571,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 8223850.0
+          },
+          {
+            "iso3": "MRT",
+            "valor": 0.563,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5022441.0
+          },
+          {
+            "iso3": "LSO",
+            "valor": 0.55,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2311472.0
+          },
+          {
+            "iso3": "GMB",
+            "valor": 0.524,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2697845.0
+          },
+          {
+            "iso3": "GNB",
+            "valor": 0.514,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2153339.0
+          },
+          {
+            "iso3": "DJI",
+            "valor": 0.513,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1152944.0
+          },
+          {
+            "iso3": "LBR",
+            "valor": 0.51,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5493031.0
+          },
+          {
+            "iso3": "ERI",
+            "valor": 0.503,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 3470390.0
+          },
+          {
+            "iso3": "SLE",
+            "valor": 0.467,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 8460512.0
+          },
+          {
+            "iso3": "CAF",
+            "valor": 0.414,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5152421.0
+          }
+        ],
+        "faltantes": [
+          {
+            "iso3": "HKG",
+            "motivo": "sin_datos"
+          },
+          {
+            "iso3": "PRI",
+            "motivo": "sin_datos"
+          }
+        ]
+      }
     },
     "ue27": {
-      "anio": 2023,
-      "total": 27,
-      "puesto": 8,
-      "anterior": {
-        "iso3": "FIN",
-        "valor": 0.948
-      },
-      "siguiente": {
-        "iso3": "SVN",
-        "valor": 0.931
-      },
-      "empatados": [],
-      "paises": [
-        {
-          "iso3": "DNK",
-          "valor": 0.962,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5946952.0
-        },
-        {
-          "iso3": "DEU",
-          "valor": 0.959,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 83287273.0
-        },
-        {
-          "iso3": "SWE",
-          "valor": 0.959,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10536632.0
-        },
-        {
-          "iso3": "NLD",
-          "valor": 0.955,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 17877117.0
-        },
-        {
-          "iso3": "BEL",
-          "valor": 0.951,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 11779946.0
-        },
-        {
-          "iso3": "IRL",
-          "valor": 0.949,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5311538.0
-        },
-        {
+      "completo": {
+        "anio": 2023,
+        "total": 27,
+        "puesto": 8,
+        "anterior": {
           "iso3": "FIN",
-          "valor": 0.948,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5583911.0
+          "valor": 0.948
         },
-        {
-          "iso3": "ES21",
-          "valor": 0.947,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": true,
-          "poblacion": null
-        },
-        {
+        "siguiente": {
           "iso3": "SVN",
-          "valor": 0.931,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2120461.0
+          "valor": 0.931
         },
-        {
-          "iso3": "AUT",
-          "valor": 0.93,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 9131761.0
+        "empatados": [],
+        "paises": [
+          {
+            "iso3": "DNK",
+            "valor": 0.962,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5946952.0
+          },
+          {
+            "iso3": "DEU",
+            "valor": 0.959,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 83287273.0
+          },
+          {
+            "iso3": "SWE",
+            "valor": 0.959,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10536632.0
+          },
+          {
+            "iso3": "NLD",
+            "valor": 0.955,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 17877117.0
+          },
+          {
+            "iso3": "BEL",
+            "valor": 0.951,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 11779946.0
+          },
+          {
+            "iso3": "IRL",
+            "valor": 0.949,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5311538.0
+          },
+          {
+            "iso3": "FIN",
+            "valor": 0.948,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5583911.0
+          },
+          {
+            "iso3": "ES21",
+            "valor": 0.947,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": true,
+            "poblacion": null
+          },
+          {
+            "iso3": "SVN",
+            "valor": 0.931,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2120461.0
+          },
+          {
+            "iso3": "AUT",
+            "valor": 0.93,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9131761.0
+          },
+          {
+            "iso3": "LUX",
+            "valor": 0.922,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 666430.0
+          },
+          {
+            "iso3": "FRA",
+            "valor": 0.92,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 68372286.0
+          },
+          {
+            "iso3": "ESP",
+            "valor": 0.918,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 48352528.0
+          },
+          {
+            "iso3": "CZE",
+            "valor": 0.915,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10864042.0
+          },
+          {
+            "iso3": "ITA",
+            "valor": 0.915,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 58984216.0
+          },
+          {
+            "iso3": "CYP",
+            "valor": 0.913,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1344976.0
+          },
+          {
+            "iso3": "GRC",
+            "valor": 0.908,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10407351.0
+          },
+          {
+            "iso3": "POL",
+            "valor": 0.906,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 36687353.0
+          },
+          {
+            "iso3": "EST",
+            "valor": 0.905,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1370286.0
+          },
+          {
+            "iso3": "LTU",
+            "valor": 0.895,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2871585.0
+          },
+          {
+            "iso3": "PRT",
+            "valor": 0.89,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10578174.0
+          },
+          {
+            "iso3": "HRV",
+            "valor": 0.889,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 3859686.0
+          },
+          {
+            "iso3": "LVA",
+            "valor": 0.889,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1883710.0
+          },
+          {
+            "iso3": "SVK",
+            "valor": 0.88,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5426740.0
+          },
+          {
+            "iso3": "HUN",
+            "valor": 0.87,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9592186.0
+          },
+          {
+            "iso3": "BGR",
+            "valor": 0.845,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 6446596.0
+          },
+          {
+            "iso3": "ROU",
+            "valor": 0.845,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 19061062.0
+          }
+        ],
+        "faltantes": [
+          {
+            "iso3": "MLT",
+            "motivo": "sin_datos"
+          }
+        ]
+      },
+      "tamano_parecido": {
+        "anio": 2023,
+        "total": 15,
+        "puesto": 4,
+        "anterior": {
+          "iso3": "FIN",
+          "valor": 0.948
         },
-        {
-          "iso3": "LUX",
-          "valor": 0.922,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 666430.0
+        "siguiente": {
+          "iso3": "SVN",
+          "valor": 0.931
         },
-        {
-          "iso3": "FRA",
-          "valor": 0.92,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 68372286.0
-        },
-        {
-          "iso3": "ESP",
-          "valor": 0.918,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 48352528.0
-        },
-        {
-          "iso3": "CZE",
-          "valor": 0.915,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10864042.0
-        },
-        {
-          "iso3": "ITA",
-          "valor": 0.915,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 58984216.0
-        },
-        {
-          "iso3": "CYP",
-          "valor": 0.913,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1344976.0
-        },
-        {
-          "iso3": "GRC",
-          "valor": 0.908,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10407351.0
-        },
-        {
-          "iso3": "POL",
-          "valor": 0.906,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 36687353.0
-        },
-        {
-          "iso3": "EST",
-          "valor": 0.905,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1370286.0
-        },
-        {
-          "iso3": "LTU",
-          "valor": 0.895,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2871585.0
-        },
-        {
-          "iso3": "PRT",
-          "valor": 0.89,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10578174.0
-        },
-        {
-          "iso3": "HRV",
-          "valor": 0.889,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 3859686.0
-        },
-        {
-          "iso3": "LVA",
-          "valor": 0.889,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1883710.0
-        },
-        {
-          "iso3": "SVK",
-          "valor": 0.88,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5426740.0
-        },
-        {
-          "iso3": "HUN",
-          "valor": 0.87,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 9592186.0
-        },
-        {
-          "iso3": "BGR",
-          "valor": 0.845,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 6446596.0
-        },
-        {
-          "iso3": "ROU",
-          "valor": 0.845,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 19061062.0
-        }
-      ]
+        "empatados": [],
+        "paises": [
+          {
+            "iso3": "DNK",
+            "valor": 0.962,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5946952.0
+          },
+          {
+            "iso3": "IRL",
+            "valor": 0.949,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5311538.0
+          },
+          {
+            "iso3": "FIN",
+            "valor": 0.948,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5583911.0
+          },
+          {
+            "iso3": "ES21",
+            "valor": 0.947,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": true,
+            "poblacion": null
+          },
+          {
+            "iso3": "SVN",
+            "valor": 0.931,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2120461.0
+          },
+          {
+            "iso3": "AUT",
+            "valor": 0.93,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9131761.0
+          },
+          {
+            "iso3": "ESP",
+            "valor": 0.918,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 48352528.0
+          },
+          {
+            "iso3": "CYP",
+            "valor": 0.913,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1344976.0
+          },
+          {
+            "iso3": "EST",
+            "valor": 0.905,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1370286.0
+          },
+          {
+            "iso3": "LTU",
+            "valor": 0.895,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2871585.0
+          },
+          {
+            "iso3": "HRV",
+            "valor": 0.889,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 3859686.0
+          },
+          {
+            "iso3": "LVA",
+            "valor": 0.889,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1883710.0
+          },
+          {
+            "iso3": "SVK",
+            "valor": 0.88,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5426740.0
+          },
+          {
+            "iso3": "HUN",
+            "valor": 0.87,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9592186.0
+          },
+          {
+            "iso3": "BGR",
+            "valor": 0.845,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 6446596.0
+          }
+        ],
+        "faltantes": []
+      }
     },
     "ocde": {
-      "anio": 2023,
-      "total": 39,
-      "puesto": 12,
-      "anterior": {
-        "iso3": "FIN",
-        "valor": 0.948
-      },
-      "siguiente": {
-        "iso3": "GBR",
-        "valor": 0.946
-      },
-      "empatados": [],
-      "paises": [
-        {
-          "iso3": "ISL",
-          "valor": 0.972,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 385663.0
-        },
-        {
-          "iso3": "CHE",
-          "valor": 0.97,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 8888822.0
-        },
-        {
-          "iso3": "NOR",
-          "valor": 0.97,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5519601.0
-        },
-        {
-          "iso3": "DNK",
-          "valor": 0.962,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5946952.0
-        },
-        {
-          "iso3": "DEU",
-          "valor": 0.959,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 83287273.0
-        },
-        {
-          "iso3": "SWE",
-          "valor": 0.959,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10536632.0
-        },
-        {
-          "iso3": "AUS",
-          "valor": 0.958,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 26659922.0
-        },
-        {
-          "iso3": "NLD",
-          "valor": 0.955,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 17877117.0
-        },
-        {
-          "iso3": "BEL",
-          "valor": 0.951,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 11779946.0
-        },
-        {
-          "iso3": "IRL",
-          "valor": 0.949,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5311538.0
-        },
-        {
+      "completo": {
+        "anio": 2023,
+        "total": 39,
+        "puesto": 12,
+        "anterior": {
           "iso3": "FIN",
-          "valor": 0.948,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5583911.0
+          "valor": 0.948
         },
-        {
-          "iso3": "ES21",
-          "valor": 0.947,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": true,
-          "poblacion": null
-        },
-        {
+        "siguiente": {
           "iso3": "GBR",
-          "valor": 0.946,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 68526000.0
+          "valor": 0.946
         },
-        {
-          "iso3": "CAN",
-          "valor": 0.939,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 40049088.0
+        "empatados": [],
+        "paises": [
+          {
+            "iso3": "ISL",
+            "valor": 0.972,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 385663.0
+          },
+          {
+            "iso3": "CHE",
+            "valor": 0.97,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 8888822.0
+          },
+          {
+            "iso3": "NOR",
+            "valor": 0.97,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5519601.0
+          },
+          {
+            "iso3": "DNK",
+            "valor": 0.962,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5946952.0
+          },
+          {
+            "iso3": "DEU",
+            "valor": 0.959,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 83287273.0
+          },
+          {
+            "iso3": "SWE",
+            "valor": 0.959,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10536632.0
+          },
+          {
+            "iso3": "AUS",
+            "valor": 0.958,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 26659922.0
+          },
+          {
+            "iso3": "NLD",
+            "valor": 0.955,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 17877117.0
+          },
+          {
+            "iso3": "BEL",
+            "valor": 0.951,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 11779946.0
+          },
+          {
+            "iso3": "IRL",
+            "valor": 0.949,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5311538.0
+          },
+          {
+            "iso3": "FIN",
+            "valor": 0.948,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5583911.0
+          },
+          {
+            "iso3": "ES21",
+            "valor": 0.947,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": true,
+            "poblacion": null
+          },
+          {
+            "iso3": "GBR",
+            "valor": 0.946,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 68526000.0
+          },
+          {
+            "iso3": "CAN",
+            "valor": 0.939,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 40049088.0
+          },
+          {
+            "iso3": "NZL",
+            "valor": 0.938,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5200000.0
+          },
+          {
+            "iso3": "USA",
+            "valor": 0.938,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 336755052.0
+          },
+          {
+            "iso3": "KOR",
+            "valor": 0.937,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 51712619.0
+          },
+          {
+            "iso3": "SVN",
+            "valor": 0.931,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2120461.0
+          },
+          {
+            "iso3": "AUT",
+            "valor": 0.93,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9131761.0
+          },
+          {
+            "iso3": "JPN",
+            "valor": 0.925,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 124516650.0
+          },
+          {
+            "iso3": "LUX",
+            "valor": 0.922,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 666430.0
+          },
+          {
+            "iso3": "FRA",
+            "valor": 0.92,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 68372286.0
+          },
+          {
+            "iso3": "ISR",
+            "valor": 0.919,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9849000.0
+          },
+          {
+            "iso3": "ESP",
+            "valor": 0.918,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 48352528.0
+          },
+          {
+            "iso3": "CZE",
+            "valor": 0.915,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10864042.0
+          },
+          {
+            "iso3": "ITA",
+            "valor": 0.915,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 58984216.0
+          },
+          {
+            "iso3": "GRC",
+            "valor": 0.908,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10407351.0
+          },
+          {
+            "iso3": "POL",
+            "valor": 0.906,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 36687353.0
+          },
+          {
+            "iso3": "EST",
+            "valor": 0.905,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1370286.0
+          },
+          {
+            "iso3": "LTU",
+            "valor": 0.895,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2871585.0
+          },
+          {
+            "iso3": "PRT",
+            "valor": 0.89,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 10578174.0
+          },
+          {
+            "iso3": "LVA",
+            "valor": 0.889,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1883710.0
+          },
+          {
+            "iso3": "SVK",
+            "valor": 0.88,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5426740.0
+          },
+          {
+            "iso3": "CHL",
+            "valor": 0.878,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 19658835.0
+          },
+          {
+            "iso3": "HUN",
+            "valor": 0.87,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9592186.0
+          },
+          {
+            "iso3": "TUR",
+            "valor": 0.853,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 85325965.0
+          },
+          {
+            "iso3": "CRI",
+            "valor": 0.833,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5105525.0
+          },
+          {
+            "iso3": "MEX",
+            "valor": 0.789,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 129739759.0
+          },
+          {
+            "iso3": "COL",
+            "valor": 0.788,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 52321152.0
+          }
+        ],
+        "faltantes": []
+      },
+      "tamano_parecido": {
+        "anio": 2023,
+        "total": 17,
+        "puesto": 6,
+        "anterior": {
+          "iso3": "FIN",
+          "valor": 0.948
         },
-        {
+        "siguiente": {
           "iso3": "NZL",
-          "valor": 0.938,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5200000.0
+          "valor": 0.938
         },
-        {
-          "iso3": "USA",
-          "valor": 0.938,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 336755052.0
-        },
-        {
-          "iso3": "KOR",
-          "valor": 0.937,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 51712619.0
-        },
-        {
-          "iso3": "SVN",
-          "valor": 0.931,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2120461.0
-        },
-        {
-          "iso3": "AUT",
-          "valor": 0.93,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 9131761.0
-        },
-        {
-          "iso3": "JPN",
-          "valor": 0.925,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 124516650.0
-        },
-        {
-          "iso3": "LUX",
-          "valor": 0.922,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 666430.0
-        },
-        {
-          "iso3": "FRA",
-          "valor": 0.92,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 68372286.0
-        },
-        {
-          "iso3": "ISR",
-          "valor": 0.919,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 9849000.0
-        },
-        {
-          "iso3": "ESP",
-          "valor": 0.918,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 48352528.0
-        },
-        {
-          "iso3": "CZE",
-          "valor": 0.915,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10864042.0
-        },
-        {
-          "iso3": "ITA",
-          "valor": 0.915,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 58984216.0
-        },
-        {
-          "iso3": "GRC",
-          "valor": 0.908,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10407351.0
-        },
-        {
-          "iso3": "POL",
-          "valor": 0.906,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 36687353.0
-        },
-        {
-          "iso3": "EST",
-          "valor": 0.905,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1370286.0
-        },
-        {
-          "iso3": "LTU",
-          "valor": 0.895,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 2871585.0
-        },
-        {
-          "iso3": "PRT",
-          "valor": 0.89,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 10578174.0
-        },
-        {
-          "iso3": "LVA",
-          "valor": 0.889,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 1883710.0
-        },
-        {
-          "iso3": "SVK",
-          "valor": 0.88,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5426740.0
-        },
-        {
-          "iso3": "CHL",
-          "valor": 0.878,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 19658835.0
-        },
-        {
-          "iso3": "HUN",
-          "valor": 0.87,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 9592186.0
-        },
-        {
-          "iso3": "TUR",
-          "valor": 0.853,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 85325965.0
-        },
-        {
-          "iso3": "CRI",
-          "valor": 0.833,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 5105525.0
-        },
-        {
-          "iso3": "MEX",
-          "valor": 0.789,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 129739759.0
-        },
-        {
-          "iso3": "COL",
-          "valor": 0.788,
-          "anio": 2023,
-          "anio_sustituto": false,
-          "es_euskadi": false,
-          "poblacion": 52321152.0
-        }
-      ]
+        "empatados": [],
+        "paises": [
+          {
+            "iso3": "CHE",
+            "valor": 0.97,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 8888822.0
+          },
+          {
+            "iso3": "NOR",
+            "valor": 0.97,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5519601.0
+          },
+          {
+            "iso3": "DNK",
+            "valor": 0.962,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5946952.0
+          },
+          {
+            "iso3": "IRL",
+            "valor": 0.949,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5311538.0
+          },
+          {
+            "iso3": "FIN",
+            "valor": 0.948,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5583911.0
+          },
+          {
+            "iso3": "ES21",
+            "valor": 0.947,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": true,
+            "poblacion": null
+          },
+          {
+            "iso3": "NZL",
+            "valor": 0.938,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5200000.0
+          },
+          {
+            "iso3": "SVN",
+            "valor": 0.931,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2120461.0
+          },
+          {
+            "iso3": "AUT",
+            "valor": 0.93,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9131761.0
+          },
+          {
+            "iso3": "ISR",
+            "valor": 0.919,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9849000.0
+          },
+          {
+            "iso3": "ESP",
+            "valor": 0.918,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 48352528.0
+          },
+          {
+            "iso3": "EST",
+            "valor": 0.905,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1370286.0
+          },
+          {
+            "iso3": "LTU",
+            "valor": 0.895,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 2871585.0
+          },
+          {
+            "iso3": "LVA",
+            "valor": 0.889,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 1883710.0
+          },
+          {
+            "iso3": "SVK",
+            "valor": 0.88,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5426740.0
+          },
+          {
+            "iso3": "HUN",
+            "valor": 0.87,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 9592186.0
+          },
+          {
+            "iso3": "CRI",
+            "valor": 0.833,
+            "anio": 2023,
+            "anio_sustituto": false,
+            "es_euskadi": false,
+            "poblacion": 5105525.0
+          }
+        ],
+        "faltantes": []
+      }
     }
   },
-  "serie_puesto": [
-    {
-      "anio": 1990,
-      "universo": "mundo",
-      "puesto": 19,
-      "total": 138
-    },
-    {
-      "anio": 1991,
-      "universo": "mundo",
-      "puesto": 19,
-      "total": 139
-    },
-    {
-      "anio": 1992,
-      "universo": "mundo",
-      "puesto": 19,
-      "total": 139
-    },
-    {
-      "anio": 1993,
-      "universo": "mundo",
-      "puesto": 18,
-      "total": 141
-    },
-    {
-      "anio": 1994,
-      "universo": "mundo",
-      "puesto": 19,
-      "total": 141
-    },
-    {
-      "anio": 1995,
-      "universo": "mundo",
-      "puesto": 19,
-      "total": 148
-    },
-    {
-      "anio": 1996,
-      "universo": "mundo",
-      "puesto": 19,
-      "total": 148
-    },
-    {
-      "anio": 1997,
-      "universo": "mundo",
-      "puesto": 19,
-      "total": 148
-    },
-    {
-      "anio": 1998,
-      "universo": "mundo",
-      "puesto": 20,
-      "total": 148
-    },
-    {
-      "anio": 1999,
-      "universo": "mundo",
-      "puesto": 21,
-      "total": 152
-    },
-    {
-      "anio": 2000,
-      "universo": "mundo",
-      "puesto": 20,
-      "total": 167
-    },
-    {
-      "anio": 2001,
-      "universo": "mundo",
-      "puesto": 20,
-      "total": 167
-    },
-    {
-      "anio": 2002,
-      "universo": "mundo",
-      "puesto": 20,
-      "total": 169
-    },
-    {
-      "anio": 2003,
-      "universo": "mundo",
-      "puesto": 20,
-      "total": 170
-    },
-    {
-      "anio": 2004,
-      "universo": "mundo",
-      "puesto": 20,
-      "total": 172
-    },
-    {
-      "anio": 2005,
-      "universo": "mundo",
-      "puesto": 20,
-      "total": 182
-    },
-    {
-      "anio": 2006,
-      "universo": "mundo",
-      "puesto": 20,
-      "total": 182
-    },
-    {
-      "anio": 2007,
-      "universo": "mundo",
-      "puesto": 20,
-      "total": 183
-    },
-    {
-      "anio": 2008,
-      "universo": "mundo",
-      "puesto": 20,
-      "total": 184
-    },
-    {
-      "anio": 2009,
-      "universo": "mundo",
-      "puesto": 21,
-      "total": 184
-    },
-    {
-      "anio": 2010,
-      "universo": "mundo",
-      "puesto": 19,
-      "total": 187
-    },
-    {
-      "anio": 2011,
-      "universo": "mundo",
-      "puesto": 17,
-      "total": 187
-    },
-    {
-      "anio": 2012,
-      "universo": "mundo",
-      "puesto": 15,
-      "total": 187
-    },
-    {
-      "anio": 2013,
-      "universo": "mundo",
-      "puesto": 16,
-      "total": 187
-    },
-    {
-      "anio": 2014,
-      "universo": "mundo",
-      "puesto": 16,
-      "total": 187
-    },
-    {
-      "anio": 2015,
-      "universo": "mundo",
-      "puesto": 16,
-      "total": 187
-    },
-    {
-      "anio": 2016,
-      "universo": "mundo",
-      "puesto": 16,
-      "total": 187
-    },
-    {
-      "anio": 2017,
-      "universo": "mundo",
-      "puesto": 14,
-      "total": 188
-    },
-    {
-      "anio": 2018,
-      "universo": "mundo",
-      "puesto": 14,
-      "total": 188
-    },
-    {
-      "anio": 2019,
-      "universo": "mundo",
-      "puesto": 14,
-      "total": 188
-    },
-    {
-      "anio": 2020,
-      "universo": "mundo",
-      "puesto": 14,
-      "total": 188
-    },
-    {
-      "anio": 2021,
-      "universo": "mundo",
-      "puesto": 13,
-      "total": 188
-    },
-    {
-      "anio": 2022,
-      "universo": "mundo",
-      "puesto": 14,
-      "total": 189
-    },
-    {
-      "anio": 2023,
-      "universo": "mundo",
-      "puesto": 12,
-      "total": 189
-    },
-    {
-      "anio": 1990,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 26
-    },
-    {
-      "anio": 1991,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 26
-    },
-    {
-      "anio": 1992,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 26
-    },
-    {
-      "anio": 1993,
-      "universo": "ue27",
-      "puesto": 8,
-      "total": 26
-    },
-    {
-      "anio": 1994,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 26
-    },
-    {
-      "anio": 1995,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 27
-    },
-    {
-      "anio": 1996,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 27
-    },
-    {
-      "anio": 1997,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 27
-    },
-    {
-      "anio": 1998,
-      "universo": "ue27",
-      "puesto": 10,
-      "total": 27
-    },
-    {
-      "anio": 1999,
-      "universo": "ue27",
-      "puesto": 11,
-      "total": 27
-    },
-    {
-      "anio": 2000,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 27
-    },
-    {
-      "anio": 2001,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 27
-    },
-    {
-      "anio": 2002,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 27
-    },
-    {
-      "anio": 2003,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 27
-    },
-    {
-      "anio": 2004,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 27
-    },
-    {
-      "anio": 2005,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 27
-    },
-    {
-      "anio": 2006,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 27
-    },
-    {
-      "anio": 2007,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 27
-    },
-    {
-      "anio": 2008,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 27
-    },
-    {
-      "anio": 2009,
-      "universo": "ue27",
-      "puesto": 10,
-      "total": 27
-    },
-    {
-      "anio": 2010,
-      "universo": "ue27",
-      "puesto": 9,
-      "total": 27
-    },
-    {
-      "anio": 2011,
-      "universo": "ue27",
-      "puesto": 7,
-      "total": 27
-    },
-    {
-      "anio": 2012,
-      "universo": "ue27",
-      "puesto": 7,
-      "total": 27
-    },
-    {
-      "anio": 2013,
-      "universo": "ue27",
-      "puesto": 7,
-      "total": 27
-    },
-    {
-      "anio": 2014,
-      "universo": "ue27",
-      "puesto": 7,
-      "total": 27
-    },
-    {
-      "anio": 2015,
-      "universo": "ue27",
-      "puesto": 8,
-      "total": 27
-    },
-    {
-      "anio": 2016,
-      "universo": "ue27",
-      "puesto": 8,
-      "total": 27
-    },
-    {
-      "anio": 2017,
-      "universo": "ue27",
-      "puesto": 8,
-      "total": 27
-    },
-    {
-      "anio": 2018,
-      "universo": "ue27",
-      "puesto": 8,
-      "total": 27
-    },
-    {
-      "anio": 2019,
-      "universo": "ue27",
-      "puesto": 8,
-      "total": 27
-    },
-    {
-      "anio": 2020,
-      "universo": "ue27",
-      "puesto": 8,
-      "total": 27
-    },
-    {
-      "anio": 2021,
-      "universo": "ue27",
-      "puesto": 8,
-      "total": 27
-    },
-    {
-      "anio": 2022,
-      "universo": "ue27",
-      "puesto": 8,
-      "total": 27
-    },
-    {
-      "anio": 2023,
-      "universo": "ue27",
-      "puesto": 8,
-      "total": 27
-    },
-    {
-      "anio": 1990,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 1991,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 1992,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 1993,
-      "universo": "ocde",
-      "puesto": 17,
-      "total": 39
-    },
-    {
-      "anio": 1994,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 1995,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 1996,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 1997,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 1998,
-      "universo": "ocde",
-      "puesto": 19,
-      "total": 39
-    },
-    {
-      "anio": 1999,
-      "universo": "ocde",
-      "puesto": 20,
-      "total": 39
-    },
-    {
-      "anio": 2000,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 2001,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 2002,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 2003,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 2004,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 2005,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 2006,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 2007,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 2008,
-      "universo": "ocde",
-      "puesto": 18,
-      "total": 39
-    },
-    {
-      "anio": 2009,
-      "universo": "ocde",
-      "puesto": 19,
-      "total": 39
-    },
-    {
-      "anio": 2010,
-      "universo": "ocde",
-      "puesto": 17,
-      "total": 39
-    },
-    {
-      "anio": 2011,
-      "universo": "ocde",
-      "puesto": 15,
-      "total": 39
-    },
-    {
-      "anio": 2012,
-      "universo": "ocde",
-      "puesto": 14,
-      "total": 39
-    },
-    {
-      "anio": 2013,
-      "universo": "ocde",
-      "puesto": 15,
-      "total": 39
-    },
-    {
-      "anio": 2014,
-      "universo": "ocde",
-      "puesto": 15,
-      "total": 39
-    },
-    {
-      "anio": 2015,
-      "universo": "ocde",
-      "puesto": 15,
-      "total": 39
-    },
-    {
-      "anio": 2016,
-      "universo": "ocde",
-      "puesto": 15,
-      "total": 39
-    },
-    {
-      "anio": 2017,
-      "universo": "ocde",
-      "puesto": 14,
-      "total": 39
-    },
-    {
-      "anio": 2018,
-      "universo": "ocde",
-      "puesto": 13,
-      "total": 39
-    },
-    {
-      "anio": 2019,
-      "universo": "ocde",
-      "puesto": 13,
-      "total": 39
-    },
-    {
-      "anio": 2020,
-      "universo": "ocde",
-      "puesto": 13,
-      "total": 39
-    },
-    {
-      "anio": 2021,
-      "universo": "ocde",
-      "puesto": 12,
-      "total": 39
-    },
-    {
-      "anio": 2022,
-      "universo": "ocde",
-      "puesto": 13,
-      "total": 39
-    },
-    {
-      "anio": 2023,
-      "universo": "ocde",
-      "puesto": 12,
-      "total": 39
-    }
-  ],
+  "serie_puesto": {
+    "completo": [
+      {
+        "anio": 1990,
+        "universo": "mundo",
+        "puesto": 19,
+        "total": 138
+      },
+      {
+        "anio": 1991,
+        "universo": "mundo",
+        "puesto": 19,
+        "total": 139
+      },
+      {
+        "anio": 1992,
+        "universo": "mundo",
+        "puesto": 19,
+        "total": 139
+      },
+      {
+        "anio": 1993,
+        "universo": "mundo",
+        "puesto": 18,
+        "total": 141
+      },
+      {
+        "anio": 1994,
+        "universo": "mundo",
+        "puesto": 19,
+        "total": 141
+      },
+      {
+        "anio": 1995,
+        "universo": "mundo",
+        "puesto": 19,
+        "total": 148
+      },
+      {
+        "anio": 1996,
+        "universo": "mundo",
+        "puesto": 19,
+        "total": 148
+      },
+      {
+        "anio": 1997,
+        "universo": "mundo",
+        "puesto": 19,
+        "total": 148
+      },
+      {
+        "anio": 1998,
+        "universo": "mundo",
+        "puesto": 20,
+        "total": 148
+      },
+      {
+        "anio": 1999,
+        "universo": "mundo",
+        "puesto": 21,
+        "total": 152
+      },
+      {
+        "anio": 2000,
+        "universo": "mundo",
+        "puesto": 20,
+        "total": 167
+      },
+      {
+        "anio": 2001,
+        "universo": "mundo",
+        "puesto": 20,
+        "total": 167
+      },
+      {
+        "anio": 2002,
+        "universo": "mundo",
+        "puesto": 20,
+        "total": 169
+      },
+      {
+        "anio": 2003,
+        "universo": "mundo",
+        "puesto": 20,
+        "total": 170
+      },
+      {
+        "anio": 2004,
+        "universo": "mundo",
+        "puesto": 20,
+        "total": 172
+      },
+      {
+        "anio": 2005,
+        "universo": "mundo",
+        "puesto": 20,
+        "total": 182
+      },
+      {
+        "anio": 2006,
+        "universo": "mundo",
+        "puesto": 20,
+        "total": 182
+      },
+      {
+        "anio": 2007,
+        "universo": "mundo",
+        "puesto": 20,
+        "total": 183
+      },
+      {
+        "anio": 2008,
+        "universo": "mundo",
+        "puesto": 20,
+        "total": 184
+      },
+      {
+        "anio": 2009,
+        "universo": "mundo",
+        "puesto": 21,
+        "total": 184
+      },
+      {
+        "anio": 2010,
+        "universo": "mundo",
+        "puesto": 19,
+        "total": 187
+      },
+      {
+        "anio": 2011,
+        "universo": "mundo",
+        "puesto": 17,
+        "total": 187
+      },
+      {
+        "anio": 2012,
+        "universo": "mundo",
+        "puesto": 15,
+        "total": 187
+      },
+      {
+        "anio": 2013,
+        "universo": "mundo",
+        "puesto": 16,
+        "total": 187
+      },
+      {
+        "anio": 2014,
+        "universo": "mundo",
+        "puesto": 16,
+        "total": 187
+      },
+      {
+        "anio": 2015,
+        "universo": "mundo",
+        "puesto": 16,
+        "total": 187
+      },
+      {
+        "anio": 2016,
+        "universo": "mundo",
+        "puesto": 16,
+        "total": 187
+      },
+      {
+        "anio": 2017,
+        "universo": "mundo",
+        "puesto": 14,
+        "total": 188
+      },
+      {
+        "anio": 2018,
+        "universo": "mundo",
+        "puesto": 14,
+        "total": 188
+      },
+      {
+        "anio": 2019,
+        "universo": "mundo",
+        "puesto": 14,
+        "total": 188
+      },
+      {
+        "anio": 2020,
+        "universo": "mundo",
+        "puesto": 14,
+        "total": 188
+      },
+      {
+        "anio": 2021,
+        "universo": "mundo",
+        "puesto": 13,
+        "total": 188
+      },
+      {
+        "anio": 2022,
+        "universo": "mundo",
+        "puesto": 14,
+        "total": 189
+      },
+      {
+        "anio": 2023,
+        "universo": "mundo",
+        "puesto": 12,
+        "total": 189
+      },
+      {
+        "anio": 1990,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 26
+      },
+      {
+        "anio": 1991,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 26
+      },
+      {
+        "anio": 1992,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 26
+      },
+      {
+        "anio": 1993,
+        "universo": "ue27",
+        "puesto": 8,
+        "total": 26
+      },
+      {
+        "anio": 1994,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 26
+      },
+      {
+        "anio": 1995,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 27
+      },
+      {
+        "anio": 1996,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 27
+      },
+      {
+        "anio": 1997,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 27
+      },
+      {
+        "anio": 1998,
+        "universo": "ue27",
+        "puesto": 10,
+        "total": 27
+      },
+      {
+        "anio": 1999,
+        "universo": "ue27",
+        "puesto": 11,
+        "total": 27
+      },
+      {
+        "anio": 2000,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 27
+      },
+      {
+        "anio": 2001,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 27
+      },
+      {
+        "anio": 2002,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 27
+      },
+      {
+        "anio": 2003,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 27
+      },
+      {
+        "anio": 2004,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 27
+      },
+      {
+        "anio": 2005,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 27
+      },
+      {
+        "anio": 2006,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 27
+      },
+      {
+        "anio": 2007,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 27
+      },
+      {
+        "anio": 2008,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 27
+      },
+      {
+        "anio": 2009,
+        "universo": "ue27",
+        "puesto": 10,
+        "total": 27
+      },
+      {
+        "anio": 2010,
+        "universo": "ue27",
+        "puesto": 9,
+        "total": 27
+      },
+      {
+        "anio": 2011,
+        "universo": "ue27",
+        "puesto": 7,
+        "total": 27
+      },
+      {
+        "anio": 2012,
+        "universo": "ue27",
+        "puesto": 7,
+        "total": 27
+      },
+      {
+        "anio": 2013,
+        "universo": "ue27",
+        "puesto": 7,
+        "total": 27
+      },
+      {
+        "anio": 2014,
+        "universo": "ue27",
+        "puesto": 7,
+        "total": 27
+      },
+      {
+        "anio": 2015,
+        "universo": "ue27",
+        "puesto": 8,
+        "total": 27
+      },
+      {
+        "anio": 2016,
+        "universo": "ue27",
+        "puesto": 8,
+        "total": 27
+      },
+      {
+        "anio": 2017,
+        "universo": "ue27",
+        "puesto": 8,
+        "total": 27
+      },
+      {
+        "anio": 2018,
+        "universo": "ue27",
+        "puesto": 8,
+        "total": 27
+      },
+      {
+        "anio": 2019,
+        "universo": "ue27",
+        "puesto": 8,
+        "total": 27
+      },
+      {
+        "anio": 2020,
+        "universo": "ue27",
+        "puesto": 8,
+        "total": 27
+      },
+      {
+        "anio": 2021,
+        "universo": "ue27",
+        "puesto": 8,
+        "total": 27
+      },
+      {
+        "anio": 2022,
+        "universo": "ue27",
+        "puesto": 8,
+        "total": 27
+      },
+      {
+        "anio": 2023,
+        "universo": "ue27",
+        "puesto": 8,
+        "total": 27
+      },
+      {
+        "anio": 1990,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 1991,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 1992,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 1993,
+        "universo": "ocde",
+        "puesto": 17,
+        "total": 39
+      },
+      {
+        "anio": 1994,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 1995,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 1996,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 1997,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 1998,
+        "universo": "ocde",
+        "puesto": 19,
+        "total": 39
+      },
+      {
+        "anio": 1999,
+        "universo": "ocde",
+        "puesto": 20,
+        "total": 39
+      },
+      {
+        "anio": 2000,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 2001,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 2002,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 2003,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 2004,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 2005,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 2006,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 2007,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 2008,
+        "universo": "ocde",
+        "puesto": 18,
+        "total": 39
+      },
+      {
+        "anio": 2009,
+        "universo": "ocde",
+        "puesto": 19,
+        "total": 39
+      },
+      {
+        "anio": 2010,
+        "universo": "ocde",
+        "puesto": 17,
+        "total": 39
+      },
+      {
+        "anio": 2011,
+        "universo": "ocde",
+        "puesto": 15,
+        "total": 39
+      },
+      {
+        "anio": 2012,
+        "universo": "ocde",
+        "puesto": 14,
+        "total": 39
+      },
+      {
+        "anio": 2013,
+        "universo": "ocde",
+        "puesto": 15,
+        "total": 39
+      },
+      {
+        "anio": 2014,
+        "universo": "ocde",
+        "puesto": 15,
+        "total": 39
+      },
+      {
+        "anio": 2015,
+        "universo": "ocde",
+        "puesto": 15,
+        "total": 39
+      },
+      {
+        "anio": 2016,
+        "universo": "ocde",
+        "puesto": 15,
+        "total": 39
+      },
+      {
+        "anio": 2017,
+        "universo": "ocde",
+        "puesto": 14,
+        "total": 39
+      },
+      {
+        "anio": 2018,
+        "universo": "ocde",
+        "puesto": 13,
+        "total": 39
+      },
+      {
+        "anio": 2019,
+        "universo": "ocde",
+        "puesto": 13,
+        "total": 39
+      },
+      {
+        "anio": 2020,
+        "universo": "ocde",
+        "puesto": 13,
+        "total": 39
+      },
+      {
+        "anio": 2021,
+        "universo": "ocde",
+        "puesto": 12,
+        "total": 39
+      },
+      {
+        "anio": 2022,
+        "universo": "ocde",
+        "puesto": 13,
+        "total": 39
+      },
+      {
+        "anio": 2023,
+        "universo": "ocde",
+        "puesto": 12,
+        "total": 39
+      }
+    ],
+    "tamano_parecido": [
+      {
+        "anio": 1990,
+        "universo": "mundo",
+        "puesto": 10,
+        "total": 63
+      },
+      {
+        "anio": 1991,
+        "universo": "mundo",
+        "puesto": 9,
+        "total": 64
+      },
+      {
+        "anio": 1992,
+        "universo": "mundo",
+        "puesto": 9,
+        "total": 63
+      },
+      {
+        "anio": 1993,
+        "universo": "mundo",
+        "puesto": 9,
+        "total": 64
+      },
+      {
+        "anio": 1994,
+        "universo": "mundo",
+        "puesto": 9,
+        "total": 63
+      },
+      {
+        "anio": 1995,
+        "universo": "mundo",
+        "puesto": 9,
+        "total": 64
+      },
+      {
+        "anio": 1996,
+        "universo": "mundo",
+        "puesto": 9,
+        "total": 63
+      },
+      {
+        "anio": 1997,
+        "universo": "mundo",
+        "puesto": 9,
+        "total": 64
+      },
+      {
+        "anio": 1998,
+        "universo": "mundo",
+        "puesto": 10,
+        "total": 64
+      },
+      {
+        "anio": 1999,
+        "universo": "mundo",
+        "puesto": 10,
+        "total": 65
+      },
+      {
+        "anio": 2000,
+        "universo": "mundo",
+        "puesto": 10,
+        "total": 69
+      },
+      {
+        "anio": 2001,
+        "universo": "mundo",
+        "puesto": 10,
+        "total": 68
+      },
+      {
+        "anio": 2002,
+        "universo": "mundo",
+        "puesto": 10,
+        "total": 68
+      },
+      {
+        "anio": 2003,
+        "universo": "mundo",
+        "puesto": 10,
+        "total": 67
+      },
+      {
+        "anio": 2004,
+        "universo": "mundo",
+        "puesto": 10,
+        "total": 69
+      },
+      {
+        "anio": 2005,
+        "universo": "mundo",
+        "puesto": 10,
+        "total": 73
+      },
+      {
+        "anio": 2006,
+        "universo": "mundo",
+        "puesto": 10,
+        "total": 73
+      },
+      {
+        "anio": 2007,
+        "universo": "mundo",
+        "puesto": 10,
+        "total": 77
+      },
+      {
+        "anio": 2008,
+        "universo": "mundo",
+        "puesto": 10,
+        "total": 77
+      },
+      {
+        "anio": 2009,
+        "universo": "mundo",
+        "puesto": 10,
+        "total": 74
+      },
+      {
+        "anio": 2010,
+        "universo": "mundo",
+        "puesto": 10,
+        "total": 75
+      },
+      {
+        "anio": 2011,
+        "universo": "mundo",
+        "puesto": 8,
+        "total": 74
+      },
+      {
+        "anio": 2012,
+        "universo": "mundo",
+        "puesto": 8,
+        "total": 71
+      },
+      {
+        "anio": 2013,
+        "universo": "mundo",
+        "puesto": 8,
+        "total": 71
+      },
+      {
+        "anio": 2014,
+        "universo": "mundo",
+        "puesto": 8,
+        "total": 72
+      },
+      {
+        "anio": 2015,
+        "universo": "mundo",
+        "puesto": 9,
+        "total": 72
+      },
+      {
+        "anio": 2016,
+        "universo": "mundo",
+        "puesto": 9,
+        "total": 71
+      },
+      {
+        "anio": 2017,
+        "universo": "mundo",
+        "puesto": 7,
+        "total": 71
+      },
+      {
+        "anio": 2018,
+        "universo": "mundo",
+        "puesto": 8,
+        "total": 71
+      },
+      {
+        "anio": 2019,
+        "universo": "mundo",
+        "puesto": 7,
+        "total": 70
+      },
+      {
+        "anio": 2020,
+        "universo": "mundo",
+        "puesto": 8,
+        "total": 69
+      },
+      {
+        "anio": 2021,
+        "universo": "mundo",
+        "puesto": 7,
+        "total": 68
+      },
+      {
+        "anio": 2022,
+        "universo": "mundo",
+        "puesto": 7,
+        "total": 66
+      },
+      {
+        "anio": 2023,
+        "universo": "mundo",
+        "puesto": 6,
+        "total": 66
+      },
+      {
+        "anio": 1990,
+        "universo": "ue27",
+        "puesto": 6,
+        "total": 15
+      },
+      {
+        "anio": 1991,
+        "universo": "ue27",
+        "puesto": 5,
+        "total": 14
+      },
+      {
+        "anio": 1992,
+        "universo": "ue27",
+        "puesto": 5,
+        "total": 14
+      },
+      {
+        "anio": 1993,
+        "universo": "ue27",
+        "puesto": 5,
+        "total": 14
+      },
+      {
+        "anio": 1994,
+        "universo": "ue27",
+        "puesto": 5,
+        "total": 14
+      },
+      {
+        "anio": 1995,
+        "universo": "ue27",
+        "puesto": 5,
+        "total": 14
+      },
+      {
+        "anio": 1996,
+        "universo": "ue27",
+        "puesto": 5,
+        "total": 14
+      },
+      {
+        "anio": 1997,
+        "universo": "ue27",
+        "puesto": 5,
+        "total": 14
+      },
+      {
+        "anio": 1998,
+        "universo": "ue27",
+        "puesto": 6,
+        "total": 14
+      },
+      {
+        "anio": 1999,
+        "universo": "ue27",
+        "puesto": 6,
+        "total": 14
+      },
+      {
+        "anio": 2000,
+        "universo": "ue27",
+        "puesto": 6,
+        "total": 14
+      },
+      {
+        "anio": 2001,
+        "universo": "ue27",
+        "puesto": 6,
+        "total": 14
+      },
+      {
+        "anio": 2002,
+        "universo": "ue27",
+        "puesto": 6,
+        "total": 14
+      },
+      {
+        "anio": 2003,
+        "universo": "ue27",
+        "puesto": 6,
+        "total": 14
+      },
+      {
+        "anio": 2004,
+        "universo": "ue27",
+        "puesto": 6,
+        "total": 15
+      },
+      {
+        "anio": 2005,
+        "universo": "ue27",
+        "puesto": 6,
+        "total": 15
+      },
+      {
+        "anio": 2006,
+        "universo": "ue27",
+        "puesto": 6,
+        "total": 15
+      },
+      {
+        "anio": 2007,
+        "universo": "ue27",
+        "puesto": 6,
+        "total": 15
+      },
+      {
+        "anio": 2008,
+        "universo": "ue27",
+        "puesto": 6,
+        "total": 15
+      },
+      {
+        "anio": 2009,
+        "universo": "ue27",
+        "puesto": 6,
+        "total": 15
+      },
+      {
+        "anio": 2010,
+        "universo": "ue27",
+        "puesto": 6,
+        "total": 15
+      },
+      {
+        "anio": 2011,
+        "universo": "ue27",
+        "puesto": 4,
+        "total": 16
+      },
+      {
+        "anio": 2012,
+        "universo": "ue27",
+        "puesto": 4,
+        "total": 16
+      },
+      {
+        "anio": 2013,
+        "universo": "ue27",
+        "puesto": 4,
+        "total": 16
+      },
+      {
+        "anio": 2014,
+        "universo": "ue27",
+        "puesto": 4,
+        "total": 16
+      },
+      {
+        "anio": 2015,
+        "universo": "ue27",
+        "puesto": 5,
+        "total": 16
+      },
+      {
+        "anio": 2016,
+        "universo": "ue27",
+        "puesto": 5,
+        "total": 16
+      },
+      {
+        "anio": 2017,
+        "universo": "ue27",
+        "puesto": 4,
+        "total": 15
+      },
+      {
+        "anio": 2018,
+        "universo": "ue27",
+        "puesto": 4,
+        "total": 15
+      },
+      {
+        "anio": 2019,
+        "universo": "ue27",
+        "puesto": 4,
+        "total": 15
+      },
+      {
+        "anio": 2020,
+        "universo": "ue27",
+        "puesto": 4,
+        "total": 15
+      },
+      {
+        "anio": 2021,
+        "universo": "ue27",
+        "puesto": 4,
+        "total": 15
+      },
+      {
+        "anio": 2022,
+        "universo": "ue27",
+        "puesto": 4,
+        "total": 15
+      },
+      {
+        "anio": 2023,
+        "universo": "ue27",
+        "puesto": 4,
+        "total": 15
+      },
+      {
+        "anio": 1990,
+        "universo": "ocde",
+        "puesto": 9,
+        "total": 19
+      },
+      {
+        "anio": 1991,
+        "universo": "ocde",
+        "puesto": 8,
+        "total": 18
+      },
+      {
+        "anio": 1992,
+        "universo": "ocde",
+        "puesto": 8,
+        "total": 18
+      },
+      {
+        "anio": 1993,
+        "universo": "ocde",
+        "puesto": 8,
+        "total": 18
+      },
+      {
+        "anio": 1994,
+        "universo": "ocde",
+        "puesto": 8,
+        "total": 18
+      },
+      {
+        "anio": 1995,
+        "universo": "ocde",
+        "puesto": 8,
+        "total": 17
+      },
+      {
+        "anio": 1996,
+        "universo": "ocde",
+        "puesto": 8,
+        "total": 17
+      },
+      {
+        "anio": 1997,
+        "universo": "ocde",
+        "puesto": 8,
+        "total": 17
+      },
+      {
+        "anio": 1998,
+        "universo": "ocde",
+        "puesto": 9,
+        "total": 17
+      },
+      {
+        "anio": 1999,
+        "universo": "ocde",
+        "puesto": 9,
+        "total": 17
+      },
+      {
+        "anio": 2000,
+        "universo": "ocde",
+        "puesto": 9,
+        "total": 17
+      },
+      {
+        "anio": 2001,
+        "universo": "ocde",
+        "puesto": 9,
+        "total": 17
+      },
+      {
+        "anio": 2002,
+        "universo": "ocde",
+        "puesto": 9,
+        "total": 17
+      },
+      {
+        "anio": 2003,
+        "universo": "ocde",
+        "puesto": 9,
+        "total": 17
+      },
+      {
+        "anio": 2004,
+        "universo": "ocde",
+        "puesto": 9,
+        "total": 17
+      },
+      {
+        "anio": 2005,
+        "universo": "ocde",
+        "puesto": 9,
+        "total": 17
+      },
+      {
+        "anio": 2006,
+        "universo": "ocde",
+        "puesto": 9,
+        "total": 17
+      },
+      {
+        "anio": 2007,
+        "universo": "ocde",
+        "puesto": 9,
+        "total": 17
+      },
+      {
+        "anio": 2008,
+        "universo": "ocde",
+        "puesto": 9,
+        "total": 17
+      },
+      {
+        "anio": 2009,
+        "universo": "ocde",
+        "puesto": 9,
+        "total": 17
+      },
+      {
+        "anio": 2010,
+        "universo": "ocde",
+        "puesto": 9,
+        "total": 17
+      },
+      {
+        "anio": 2011,
+        "universo": "ocde",
+        "puesto": 7,
+        "total": 18
+      },
+      {
+        "anio": 2012,
+        "universo": "ocde",
+        "puesto": 7,
+        "total": 18
+      },
+      {
+        "anio": 2013,
+        "universo": "ocde",
+        "puesto": 7,
+        "total": 18
+      },
+      {
+        "anio": 2014,
+        "universo": "ocde",
+        "puesto": 7,
+        "total": 18
+      },
+      {
+        "anio": 2015,
+        "universo": "ocde",
+        "puesto": 8,
+        "total": 18
+      },
+      {
+        "anio": 2016,
+        "universo": "ocde",
+        "puesto": 8,
+        "total": 18
+      },
+      {
+        "anio": 2017,
+        "universo": "ocde",
+        "puesto": 7,
+        "total": 17
+      },
+      {
+        "anio": 2018,
+        "universo": "ocde",
+        "puesto": 7,
+        "total": 17
+      },
+      {
+        "anio": 2019,
+        "universo": "ocde",
+        "puesto": 6,
+        "total": 17
+      },
+      {
+        "anio": 2020,
+        "universo": "ocde",
+        "puesto": 7,
+        "total": 17
+      },
+      {
+        "anio": 2021,
+        "universo": "ocde",
+        "puesto": 6,
+        "total": 17
+      },
+      {
+        "anio": 2022,
+        "universo": "ocde",
+        "puesto": 6,
+        "total": 17
+      },
+      {
+        "anio": 2023,
+        "universo": "ocde",
+        "puesto": 6,
+        "total": 17
+      }
+    ]
+  },
   "advertencias": [
     {
       "es": "El IDH regional se calcula con el mismo método que el oficial del PNUD para los países.",
