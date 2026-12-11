@@ -26,6 +26,8 @@ GEO_ESPANA = "ESP"
 SENTIDOS = frozenset({"mas_es_mejor", "menos_es_mejor", "neutral"})
 SUSTITUTOS_MAXIMOS = 2
 UMBRAL_INICIO_SERIE_PCT = 50
+MARGEN_FRANJA = 3
+MAX_FILAS_FRANJA = 15
 
 Poblacion = Mapping[int, Mapping[str, float]]
 
@@ -122,6 +124,8 @@ class PuntoSerie:
     porcentaje_por_detras: int = 0
     escalera: list[Escalon] = field(default_factory=list)
     inicio: InicioSerie | None = None
+    franja_desde: int = 1
+    franja_hasta: int = 0
 
 
 def _redondear(valor: float, decimales: int) -> float:
@@ -268,10 +272,8 @@ def _parecido(elementos: list[Pais], euskadi: Pais) -> Parecido | None:
     )
 
 
-def _escalera(elementos: list[Pais], indice_euskadi: int) -> list[Escalon]:
-    """Cinco países por encima y cinco por debajo de Euskadi."""
-    desde = max(0, indice_euskadi - 5)
-    hasta = min(len(elementos), indice_euskadi + 6)
+def _escalera(elementos: list[Pais], desde: int, hasta: int) -> list[Escalon]:
+    """Países cuyo puesto cae dentro de la franja fija de la escalera."""
     return [
         Escalon(
             iso3=pais.iso3,
@@ -279,8 +281,26 @@ def _escalera(elementos: list[Pais], indice_euskadi: int) -> list[Escalon]:
             valor=pais.valor,
             es_euskadi=pais.es_euskadi,
         )
-        for pais in elementos[desde:hasta]
+        for pais in elementos
+        if desde <= pais.puesto <= hasta
     ]
+
+
+def _franja(mejor: int, peor: int, total: int, puesto: int) -> tuple[int, int]:
+    """Franja de puestos de la escalera.
+
+    Si la serie cabe en 15 filas, la franja es fija: desde el mejor puesto de
+    Euskadi menos 3 hasta el peor más 3. Si no, se usa una ventana de 15 filas
+    centrada en el puesto de Euskadi de cada año.
+    """
+    desde = max(1, mejor - MARGEN_FRANJA)
+    hasta = min(total, peor + MARGEN_FRANJA)
+    if hasta - desde + 1 <= MAX_FILAS_FRANJA:
+        return desde, hasta
+    desde = max(1, puesto - MAX_FILAS_FRANJA // 2)
+    hasta = min(total, desde + MAX_FILAS_FRANJA - 1)
+    desde = max(1, hasta - MAX_FILAS_FRANJA + 1)
+    return desde, hasta
 
 
 def construir_universo(
@@ -486,10 +506,12 @@ def serie_puesto(
             total_reciente=total_reciente,
             umbral_pct=UMBRAL_INICIO_SERIE_PCT,
         )
+        mejor = min(resultado.puesto for _, resultado in seleccion)
+        peor = max(resultado.puesto for _, resultado in seleccion)
+        total_maximo = max(resultado.total for _, resultado in seleccion)
         for anio, resultado in seleccion:
-            indice_euskadi = next(
-                indice for indice, pais in enumerate(resultado.paises) if pais.es_euskadi
-            )
+            desde, hasta = _franja(mejor, peor, total_maximo, resultado.puesto)
+            hasta = min(hasta, resultado.total)
             puntos.append(
                 PuntoSerie(
                     anio=anio,
@@ -497,8 +519,10 @@ def serie_puesto(
                     puesto=resultado.puesto,
                     total=resultado.total,
                     porcentaje_por_detras=resultado.porcentaje_por_detras,
-                    escalera=_escalera(resultado.paises, indice_euskadi),
+                    escalera=_escalera(resultado.paises, desde, hasta),
                     inicio=metadatos,
+                    franja_desde=desde,
+                    franja_hasta=hasta,
                 )
             )
     return puntos

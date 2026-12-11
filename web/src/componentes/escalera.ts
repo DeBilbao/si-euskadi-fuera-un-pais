@@ -37,24 +37,50 @@ function rangoValores(puntos: PuntoSerie[]): Rango {
   return Number.isFinite(minimo) ? { minimo, maximo } : { minimo: 0, maximo: 0 };
 }
 
-function filas(punto: PuntoSerie, datos: DatosEscalera, rango: Rango): string {
+function filaEscalon(
+  escalon: PuntoSerie["escalera"][number],
+  datos: DatosEscalera,
+  rango: Rango,
+): string {
   const amplitud = rango.maximo - rango.minimo;
-  return punto.escalera
-    .map((escalon) => {
-      const nombre = nombrePais(escalon.iso3, datos.locale, datos.paises);
-      const ancho =
-        amplitud > 0
-          ? Math.max(0, Math.min(100, ((escalon.valor - rango.minimo) / amplitud) * 100))
-          : 0;
-      const valor = formatearValor(escalon.valor, datos.decimales, datos.locale);
-      return `<li class="escalon${escalon.es_euskadi ? " escalon--euskadi" : ""}">
-        <span class="escalon__puesto">${escalon.puesto}</span>
-        <span class="escalon__pais">${bandera(escalon.iso3, datos.paises)}<span class="escalon__nombre" title="${escapar(nombre)}">${escapar(nombre)}</span></span>
-        <span class="escalon__barra" aria-hidden="true"><span style="width: ${ancho}%"></span></span>
-        <span class="escalon__valor">${escapar(valor)}</span>
-      </li>`;
-    })
-    .join("");
+  const nombre = nombrePais(escalon.iso3, datos.locale, datos.paises);
+  const ancho =
+    amplitud > 0
+      ? Math.max(0, Math.min(100, ((escalon.valor - rango.minimo) / amplitud) * 100))
+      : 0;
+  const valor = formatearValor(escalon.valor, datos.decimales, datos.locale);
+  return `<li class="escalon${escalon.es_euskadi ? " escalon--euskadi" : ""}" data-iso3="${escapar(
+    escalon.iso3,
+  )}">
+    <span class="escalon__puesto">${escalon.puesto}</span>
+    <span class="escalon__pais">${bandera(escalon.iso3, datos.paises)}<span class="escalon__nombre" title="${escapar(nombre)}">${escapar(nombre)}</span></span>
+    <span class="escalon__barra" aria-hidden="true"><span style="width: ${ancho}%"></span></span>
+    <span class="escalon__valor">${escapar(valor)}</span>
+  </li>`;
+}
+
+function filas(punto: PuntoSerie, datos: DatosEscalera, rango: Rango): string {
+  const porPuesto = new Map<number, PuntoSerie["escalera"]>();
+  for (const escalon of punto.escalera) {
+    const grupo = porPuesto.get(escalon.puesto) ?? [];
+    grupo.push(escalon);
+    porPuesto.set(escalon.puesto, grupo);
+  }
+  const salida: string[] = [];
+  for (let puesto = punto.franja_desde; puesto <= punto.franja_hasta; puesto += 1) {
+    const grupo = porPuesto.get(puesto);
+    if (grupo) {
+      salida.push(...grupo.map((escalon) => filaEscalon(escalon, datos, rango)));
+    } else {
+      salida.push(`<li class="escalon escalon--vacio" aria-hidden="true">
+        <span class="escalon__puesto">${puesto}</span>
+        <span class="escalon__pais"></span>
+        <span class="escalon__barra"><span></span></span>
+        <span class="escalon__valor"></span>
+      </li>`);
+    }
+  }
+  return salida.join("");
 }
 
 function resumen(punto: PuntoSerie, datos: DatosEscalera): string {
@@ -135,7 +161,23 @@ export function montarEscalera(contenedor: HTMLElement, datos: DatosEscalera): (
     if (!punto) return;
     anioEl.textContent = String(punto.anio);
     resumenEl.textContent = resumen(punto, datos);
+    const posiciones = new Map<string, number>();
+    for (const fila of filasEl.querySelectorAll<HTMLElement>("[data-iso3]")) {
+      if (fila.dataset.iso3) posiciones.set(fila.dataset.iso3, fila.getBoundingClientRect().top);
+    }
     filasEl.innerHTML = filas(punto, datos, rango);
+    if (!reducido) {
+      for (const fila of filasEl.querySelectorAll<HTMLElement>("[data-iso3]")) {
+        const anterior = fila.dataset.iso3 ? posiciones.get(fila.dataset.iso3) : undefined;
+        if (anterior === undefined) continue;
+        const desplazamiento = anterior - fila.getBoundingClientRect().top;
+        if (Math.abs(desplazamiento) < 0.5) continue;
+        fila.animate(
+          [{ transform: `translateY(${desplazamiento}px)` }, { transform: "translateY(0)" }],
+          { duration: 180, easing: "ease-out" },
+        );
+      }
+    }
     controlRango.value = String(indice);
   };
 

@@ -3879,7 +3879,21 @@
         "puesto": 19,
         "total": 138,
         "porcentaje_por_detras": 87,
+        "franja_desde": 12,
+        "franja_hasta": 26,
         "escalera": [
+          {
+            "iso3": "BEL",
+            "puesto": 12,
+            "valor": 0.824,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 13,
+            "valor": 0.823,
+            "es_euskadi": false
+          },
           {
             "iso3": "SGP",
             "puesto": 14,
@@ -3945,6 +3959,18 @@
             "puesto": 24,
             "valor": 0.776,
             "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 25,
+            "valor": 0.77,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "QAT",
+            "puesto": 26,
+            "valor": 0.767,
+            "es_euskadi": false
           }
         ]
       },
@@ -3954,7 +3980,21 @@
         "puesto": 19,
         "total": 139,
         "porcentaje_por_detras": 87,
+        "franja_desde": 12,
+        "franja_hasta": 26,
         "escalera": [
+          {
+            "iso3": "BEL",
+            "puesto": 12,
+            "valor": 0.829,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 13,
+            "valor": 0.827,
+            "es_euskadi": false
+          },
           {
             "iso3": "SGP",
             "puesto": 14,
@@ -4020,6 +4060,18 @@
             "puesto": 24,
             "valor": 0.78,
             "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 24,
+            "valor": 0.78,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 26,
+            "valor": 0.774,
+            "es_euskadi": false
           }
         ]
       },
@@ -4029,7 +4081,21 @@
         "puesto": 19,
         "total": 139,
         "porcentaje_por_detras": 87,
+        "franja_desde": 12,
+        "franja_hasta": 26,
         "escalera": [
+          {
+            "iso3": "AUT",
+            "puesto": 12,
+            "valor": 0.841,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 13,
+            "valor": 0.833,
+            "es_euskadi": false
+          },
           {
             "iso3": "SGP",
             "puesto": 13,
@@ -4095,6 +4161,18 @@
             "puesto": 24,
             "valor": 0.782,
             "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 24,
+            "valor": 0.782,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 26,
+            "valor": 0.781,
+            "es_euskadi": false
           }
         ]
       },
@@ -4104,7 +4182,21 @@
         "puesto": 18,
         "total": 141,
         "porcentaje_por_detras": 87,
+        "franja_desde": 11,
+        "franja_hasta": 25,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 11,
+            "valor": 0.853,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SWE",
+            "puesto": 12,
+            "valor": 0.85,
+            "es_euskadi": false
+          },
           {
             "iso3": "AUT",
             "puesto": 13,
@@ -4170,6 +4262,18 @@
             "puesto": 23,
             "valor": 0.794,
             "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 24,
+            "valor": 0.789,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 25,
+            "valor": 0.784,
+            "es_euskadi": false
           }
         ]
       },
@@ -4179,7 +4283,21 @@
         "puesto": 19,
         "total": 141,
         "porcentaje_por_detras": 87,
+        "franja_desde": 12,
+        "franja_hasta": 26,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 12,
+            "valor": 0.859,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "NZL",
+            "puesto": 13,
+            "valor": 0.852,
+            "es_euskadi": false
+          },
           {
             "iso3": "AUT",
             "puesto": 14,
@@ -4245,6 +4363,18 @@
             "puesto": 24,
             "valor": 0.798,
             "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 25,
+            "valor": 0.79,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "QAT",
+            "puesto": 26,
+            "valor": 0.784,
+            "es_euskadi": false
           }
         ]
       },
@@ -4254,7 +4384,21 @@
         "puesto": 19,
         "total": 148,
         "porcentaje_por_detras": 88,
+        "franja_desde": 12,
+        "franja_hasta": 26,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 12,
+            "valor": 0.862,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "NZL",
+            "puesto": 13,
+            "valor": 0.858,
+            "es_euskadi": false
+          },
           {
             "iso3": "AUT",
             "puesto": 14,
@@ -4320,6 +4464,18 @@
             "puesto": 24,
             "valor": 0.804,
             "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 25,
+            "valor": 0.792,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 26,
+            "valor": 0.789,
+            "es_euskadi": false
           }
         ]
       },
@@ -4329,7 +4485,21 @@
         "puesto": 19,
         "total": 148,
         "porcentaje_por_detras": 88,
+        "franja_desde": 12,
+        "franja_hasta": 26,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 12,
+            "valor": 0.87,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 13,
+            "valor": 0.863,
+            "es_euskadi": false
+          },
           {
             "iso3": "NZL",
             "puesto": 14,
@@ -4395,6 +4565,18 @@
             "puesto": 24,
             "valor": 0.811,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 25,
+            "valor": 0.801,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 26,
+            "valor": 0.796,
+            "es_euskadi": false
           }
         ]
       },
@@ -4404,7 +4586,21 @@
         "puesto": 19,
         "total": 148,
         "porcentaje_por_detras": 88,
+        "franja_desde": 12,
+        "franja_hasta": 26,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 12,
+            "valor": 0.876,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 13,
+            "valor": 0.871,
+            "es_euskadi": false
+          },
           {
             "iso3": "NZL",
             "puesto": 13,
@@ -4470,6 +4666,18 @@
             "puesto": 24,
             "valor": 0.816,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 25,
+            "valor": 0.812,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 26,
+            "valor": 0.803,
+            "es_euskadi": false
           }
         ]
       },
@@ -4479,7 +4687,21 @@
         "puesto": 20,
         "total": 148,
         "porcentaje_por_detras": 87,
+        "franja_desde": 13,
+        "franja_hasta": 27,
         "escalera": [
+          {
+            "iso3": "NZL",
+            "puesto": 13,
+            "valor": 0.881,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 14,
+            "valor": 0.88,
+            "es_euskadi": false
+          },
           {
             "iso3": "AUT",
             "puesto": 15,
@@ -4545,6 +4767,24 @@
             "puesto": 25,
             "valor": 0.813,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 26,
+            "valor": 0.809,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CZE",
+            "puesto": 27,
+            "valor": 0.802,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 27,
+            "valor": 0.802,
+            "es_euskadi": false
           }
         ]
       },
@@ -4554,7 +4794,21 @@
         "puesto": 21,
         "total": 152,
         "porcentaje_por_detras": 87,
+        "franja_desde": 14,
+        "franja_hasta": 28,
         "escalera": [
+          {
+            "iso3": "JPN",
+            "puesto": 14,
+            "valor": 0.885,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SGP",
+            "puesto": 15,
+            "valor": 0.875,
+            "es_euskadi": false
+          },
           {
             "iso3": "AUT",
             "puesto": 16,
@@ -4620,6 +4874,18 @@
             "puesto": 26,
             "valor": 0.82,
             "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 27,
+            "valor": 0.816,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CZE",
+            "puesto": 28,
+            "valor": 0.806,
+            "es_euskadi": false
           }
         ]
       },
@@ -4629,7 +4895,21 @@
         "puesto": 20,
         "total": 167,
         "porcentaje_por_detras": 89,
+        "franja_desde": 13,
+        "franja_hasta": 27,
         "escalera": [
+          {
+            "iso3": "CHE",
+            "puesto": 13,
+            "valor": 0.892,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "JPN",
+            "puesto": 14,
+            "valor": 0.889,
+            "es_euskadi": false
+          },
           {
             "iso3": "LIE",
             "puesto": 15,
@@ -4695,6 +4975,18 @@
             "puesto": 25,
             "valor": 0.833,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 26,
+            "valor": 0.83,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 27,
+            "valor": 0.829,
+            "es_euskadi": false
           }
         ]
       },
@@ -4704,7 +4996,21 @@
         "puesto": 20,
         "total": 167,
         "porcentaje_por_detras": 89,
+        "franja_desde": 13,
+        "franja_hasta": 27,
         "escalera": [
+          {
+            "iso3": "CHE",
+            "puesto": 13,
+            "valor": 0.895,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "JPN",
+            "puesto": 14,
+            "valor": 0.892,
+            "es_euskadi": false
+          },
           {
             "iso3": "LIE",
             "puesto": 15,
@@ -4770,6 +5076,18 @@
             "puesto": 25,
             "valor": 0.841,
             "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 26,
+            "valor": 0.839,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 27,
+            "valor": 0.838,
+            "es_euskadi": false
           }
         ]
       },
@@ -4779,7 +5097,21 @@
         "puesto": 20,
         "total": 169,
         "porcentaje_por_detras": 89,
+        "franja_desde": 13,
+        "franja_hasta": 27,
         "escalera": [
+          {
+            "iso3": "CHE",
+            "puesto": 13,
+            "valor": 0.896,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "JPN",
+            "puesto": 14,
+            "valor": 0.894,
+            "es_euskadi": false
+          },
           {
             "iso3": "LIE",
             "puesto": 15,
@@ -4845,6 +5177,18 @@
             "puesto": 25,
             "valor": 0.846,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 25,
+            "valor": 0.846,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 27,
+            "valor": 0.844,
+            "es_euskadi": false
           }
         ]
       },
@@ -4854,7 +5198,21 @@
         "puesto": 20,
         "total": 170,
         "porcentaje_por_detras": 89,
+        "franja_desde": 13,
+        "franja_hasta": 27,
         "escalera": [
+          {
+            "iso3": "USA",
+            "puesto": 13,
+            "valor": 0.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LIE",
+            "puesto": 14,
+            "valor": 0.897,
+            "es_euskadi": false
+          },
           {
             "iso3": "SGP",
             "puesto": 14,
@@ -4920,6 +5278,18 @@
             "puesto": 25,
             "valor": 0.852,
             "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 26,
+            "valor": 0.847,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 27,
+            "valor": 0.846,
+            "es_euskadi": false
           }
         ]
       },
@@ -4929,7 +5299,15 @@
         "puesto": 20,
         "total": 172,
         "porcentaje_por_detras": 89,
+        "franja_desde": 13,
+        "franja_hasta": 27,
         "escalera": [
+          {
+            "iso3": "LIE",
+            "puesto": 14,
+            "valor": 0.904,
+            "es_euskadi": false
+          },
           {
             "iso3": "NLD",
             "puesto": 14,
@@ -4995,6 +5373,18 @@
             "puesto": 25,
             "valor": 0.859,
             "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 26,
+            "valor": 0.852,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 27,
+            "valor": 0.851,
+            "es_euskadi": false
           }
         ]
       },
@@ -5004,7 +5394,21 @@
         "puesto": 20,
         "total": 182,
         "porcentaje_por_detras": 90,
+        "franja_desde": 13,
+        "franja_hasta": 27,
         "escalera": [
+          {
+            "iso3": "NLD",
+            "puesto": 13,
+            "valor": 0.907,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "USA",
+            "puesto": 13,
+            "valor": 0.907,
+            "es_euskadi": false
+          },
           {
             "iso3": "IRL",
             "puesto": 15,
@@ -5070,6 +5474,18 @@
             "puesto": 25,
             "valor": 0.866,
             "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 26,
+            "valor": 0.863,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 27,
+            "valor": 0.858,
+            "es_euskadi": false
           }
         ]
       },
@@ -5079,7 +5495,21 @@
         "puesto": 20,
         "total": 182,
         "porcentaje_por_detras": 90,
+        "franja_desde": 13,
+        "franja_hasta": 27,
         "escalera": [
+          {
+            "iso3": "SGP",
+            "puesto": 13,
+            "valor": 0.911,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "USA",
+            "puesto": 13,
+            "valor": 0.911,
+            "es_euskadi": false
+          },
           {
             "iso3": "IRL",
             "puesto": 15,
@@ -5145,6 +5575,18 @@
             "puesto": 25,
             "valor": 0.871,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 25,
+            "valor": 0.871,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 27,
+            "valor": 0.867,
+            "es_euskadi": false
           }
         ]
       },
@@ -5154,6 +5596,8 @@
         "puesto": 20,
         "total": 183,
         "porcentaje_por_detras": 90,
+        "franja_desde": 13,
+        "franja_hasta": 27,
         "escalera": [
           {
             "iso3": "IRL",
@@ -5220,6 +5664,18 @@
             "puesto": 25,
             "valor": 0.878,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 26,
+            "valor": 0.876,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CZE",
+            "puesto": 27,
+            "valor": 0.87,
+            "es_euskadi": false
           }
         ]
       },
@@ -5229,7 +5685,21 @@
         "puesto": 20,
         "total": 184,
         "porcentaje_por_detras": 90,
+        "franja_desde": 13,
+        "franja_hasta": 27,
         "escalera": [
+          {
+            "iso3": "USA",
+            "puesto": 13,
+            "valor": 0.914,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SWE",
+            "puesto": 14,
+            "valor": 0.913,
+            "es_euskadi": false
+          },
           {
             "iso3": "LIE",
             "puesto": 15,
@@ -5295,6 +5765,18 @@
             "puesto": 25,
             "valor": 0.878,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 25,
+            "valor": 0.878,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CZE",
+            "puesto": 27,
+            "valor": 0.873,
+            "es_euskadi": false
           }
         ]
       },
@@ -5304,7 +5786,15 @@
         "puesto": 21,
         "total": 184,
         "porcentaje_por_detras": 89,
+        "franja_desde": 14,
+        "franja_hasta": 28,
         "escalera": [
+          {
+            "iso3": "LIE",
+            "puesto": 15,
+            "valor": 0.913,
+            "es_euskadi": false
+          },
           {
             "iso3": "SWE",
             "puesto": 16,
@@ -5370,6 +5860,18 @@
             "puesto": 26,
             "valor": 0.881,
             "es_euskadi": false
+          },
+          {
+            "iso3": "CZE",
+            "puesto": 27,
+            "valor": 0.875,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 28,
+            "valor": 0.874,
+            "es_euskadi": false
           }
         ]
       },
@@ -5379,7 +5881,15 @@
         "puesto": 19,
         "total": 187,
         "porcentaje_por_detras": 90,
+        "franja_desde": 12,
+        "franja_hasta": 26,
         "escalera": [
+          {
+            "iso3": "USA",
+            "puesto": 13,
+            "valor": 0.919,
+            "es_euskadi": false
+          },
           {
             "iso3": "CAN",
             "puesto": 14,
@@ -5445,6 +5955,18 @@
             "puesto": 24,
             "valor": 0.889,
             "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 25,
+            "valor": 0.888,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 26,
+            "valor": 0.887,
+            "es_euskadi": false
           }
         ]
       },
@@ -5454,7 +5976,27 @@
         "puesto": 17,
         "total": 187,
         "porcentaje_por_detras": 91,
+        "franja_desde": 10,
+        "franja_hasta": 24,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 10,
+            "valor": 0.924,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 11,
+            "valor": 0.923,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CAN",
+            "puesto": 12,
+            "valor": 0.921,
+            "es_euskadi": false
+          },
           {
             "iso3": "SWE",
             "puesto": 13,
@@ -5520,6 +6062,18 @@
             "puesto": 23,
             "valor": 0.897,
             "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 24,
+            "valor": 0.892,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 24,
+            "valor": 0.892,
+            "es_euskadi": false
           }
         ]
       },
@@ -5529,7 +6083,21 @@
         "puesto": 15,
         "total": 187,
         "porcentaje_por_detras": 92,
+        "franja_desde": 8,
+        "franja_hasta": 22,
         "escalera": [
+          {
+            "iso3": "SGP",
+            "puesto": 8,
+            "valor": 0.933,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "NZL",
+            "puesto": 9,
+            "valor": 0.929,
+            "es_euskadi": false
+          },
           {
             "iso3": "CAN",
             "puesto": 10,
@@ -5595,6 +6163,18 @@
             "puesto": 20,
             "valor": 0.911,
             "es_euskadi": false
+          },
+          {
+            "iso3": "JPN",
+            "puesto": 21,
+            "valor": 0.909,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 22,
+            "valor": 0.901,
+            "es_euskadi": false
           }
         ]
       },
@@ -5604,7 +6184,21 @@
         "puesto": 16,
         "total": 187,
         "porcentaje_por_detras": 92,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 9,
+            "valor": 0.934,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SGP",
+            "puesto": 9,
+            "valor": 0.934,
+            "es_euskadi": false
+          },
           {
             "iso3": "NZL",
             "puesto": 11,
@@ -5670,6 +6264,18 @@
             "puesto": 21,
             "valor": 0.912,
             "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 22,
+            "valor": 0.907,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 23,
+            "valor": 0.905,
+            "es_euskadi": false
           }
         ]
       },
@@ -5679,7 +6285,21 @@
         "puesto": 16,
         "total": 187,
         "porcentaje_por_detras": 91,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 9,
+            "valor": 0.936,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SGP",
+            "puesto": 10,
+            "valor": 0.934,
+            "es_euskadi": false
+          },
           {
             "iso3": "CAN",
             "puesto": 11,
@@ -5745,6 +6365,18 @@
             "puesto": 21,
             "valor": 0.914,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 22,
+            "valor": 0.91,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 23,
+            "valor": 0.907,
+            "es_euskadi": false
           }
         ]
       },
@@ -5754,7 +6386,15 @@
         "puesto": 16,
         "total": 187,
         "porcentaje_por_detras": 91,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "SGP",
+            "puesto": 10,
+            "valor": 0.935,
+            "es_euskadi": false
+          },
           {
             "iso3": "NZL",
             "puesto": 11,
@@ -5820,6 +6460,18 @@
             "puesto": 21,
             "valor": 0.914,
             "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 22,
+            "valor": 0.913,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 23,
+            "valor": 0.909,
+            "es_euskadi": false
           }
         ]
       },
@@ -5829,7 +6481,21 @@
         "puesto": 16,
         "total": 187,
         "porcentaje_por_detras": 92,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "AUS",
+            "puesto": 9,
+            "valor": 0.939,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "NZL",
+            "puesto": 10,
+            "valor": 0.938,
+            "es_euskadi": false
+          },
           {
             "iso3": "BEL",
             "puesto": 11,
@@ -5895,6 +6561,18 @@
             "puesto": 20,
             "valor": 0.918,
             "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 22,
+            "valor": 0.916,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 23,
+            "valor": 0.914,
+            "es_euskadi": false
           }
         ]
       },
@@ -5904,7 +6582,27 @@
         "puesto": 14,
         "total": 188,
         "porcentaje_por_detras": 92,
+        "franja_desde": 7,
+        "franja_hasta": 21,
         "escalera": [
+          {
+            "iso3": "NLD",
+            "puesto": 7,
+            "valor": 0.945,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 8,
+            "valor": 0.942,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 9,
+            "valor": 0.941,
+            "es_euskadi": false
+          },
           {
             "iso3": "AUS",
             "puesto": 10,
@@ -5970,6 +6668,12 @@
             "puesto": 19,
             "valor": 0.922,
             "es_euskadi": false
+          },
+          {
+            "iso3": "JPN",
+            "puesto": 21,
+            "valor": 0.92,
+            "es_euskadi": false
           }
         ]
       },
@@ -5979,7 +6683,21 @@
         "puesto": 14,
         "total": 188,
         "porcentaje_por_detras": 93,
+        "franja_desde": 7,
+        "franja_hasta": 21,
         "escalera": [
+          {
+            "iso3": "NLD",
+            "puesto": 7,
+            "valor": 0.947,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUS",
+            "puesto": 8,
+            "valor": 0.945,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 8,
@@ -6045,6 +6763,18 @@
             "puesto": 19,
             "valor": 0.925,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 20,
+            "valor": 0.924,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 21,
+            "valor": 0.922,
+            "es_euskadi": false
           }
         ]
       },
@@ -6054,7 +6784,21 @@
         "puesto": 14,
         "total": 188,
         "porcentaje_por_detras": 93,
+        "franja_desde": 7,
+        "franja_hasta": 21,
         "escalera": [
+          {
+            "iso3": "NLD",
+            "puesto": 7,
+            "valor": 0.95,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUS",
+            "puesto": 8,
+            "valor": 0.947,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 8,
@@ -6120,6 +6864,18 @@
             "puesto": 19,
             "valor": 0.928,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 20,
+            "valor": 0.927,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 21,
+            "valor": 0.923,
+            "es_euskadi": false
           }
         ]
       },
@@ -6129,7 +6885,21 @@
         "puesto": 14,
         "total": 188,
         "porcentaje_por_detras": 93,
+        "franja_desde": 7,
+        "franja_hasta": 21,
         "escalera": [
+          {
+            "iso3": "AUS",
+            "puesto": 7,
+            "valor": 0.95,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 8,
+            "valor": 0.948,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 9,
@@ -6195,6 +6965,18 @@
             "puesto": 19,
             "valor": 0.925,
             "es_euskadi": false
+          },
+          {
+            "iso3": "USA",
+            "puesto": 19,
+            "valor": 0.925,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "JPN",
+            "puesto": 21,
+            "valor": 0.922,
+            "es_euskadi": false
           }
         ]
       },
@@ -6204,7 +6986,15 @@
         "puesto": 13,
         "total": 188,
         "porcentaje_por_detras": 94,
+        "franja_desde": 6,
+        "franja_hasta": 20,
         "escalera": [
+          {
+            "iso3": "AUS",
+            "puesto": 7,
+            "valor": 0.954,
+            "es_euskadi": false
+          },
           {
             "iso3": "NLD",
             "puesto": 8,
@@ -6270,6 +7060,18 @@
             "puesto": 17,
             "valor": 0.933,
             "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 19,
+            "valor": 0.93,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 20,
+            "valor": 0.924,
+            "es_euskadi": false
           }
         ]
       },
@@ -6279,7 +7081,21 @@
         "puesto": 14,
         "total": 189,
         "porcentaje_por_detras": 93,
+        "franja_desde": 7,
+        "franja_hasta": 21,
         "escalera": [
+          {
+            "iso3": "NLD",
+            "puesto": 7,
+            "valor": 0.953,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUS",
+            "puesto": 8,
+            "valor": 0.952,
+            "es_euskadi": false
+          },
           {
             "iso3": "IRL",
             "puesto": 9,
@@ -6345,6 +7161,18 @@
             "puesto": 19,
             "valor": 0.928,
             "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 20,
+            "valor": 0.927,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 21,
+            "valor": 0.926,
+            "es_euskadi": false
           }
         ]
       },
@@ -6354,7 +7182,21 @@
         "puesto": 12,
         "total": 189,
         "porcentaje_por_detras": 94,
+        "franja_desde": 5,
+        "franja_hasta": 19,
         "escalera": [
+          {
+            "iso3": "DEU",
+            "puesto": 5,
+            "valor": 0.959,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SWE",
+            "puesto": 5,
+            "valor": 0.959,
+            "es_euskadi": false
+          },
           {
             "iso3": "AUS",
             "puesto": 7,
@@ -6420,6 +7262,18 @@
             "puesto": 17,
             "valor": 0.938,
             "es_euskadi": false
+          },
+          {
+            "iso3": "NZL",
+            "puesto": 17,
+            "valor": 0.938,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "USA",
+            "puesto": 17,
+            "valor": 0.938,
+            "es_euskadi": false
           }
         ]
       },
@@ -6429,6 +7283,8 @@
         "puesto": 9,
         "total": 26,
         "porcentaje_por_detras": 68,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "AUT",
@@ -6504,6 +7360,8 @@
         "puesto": 9,
         "total": 26,
         "porcentaje_por_detras": 68,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "AUT",
@@ -6579,6 +7437,8 @@
         "puesto": 9,
         "total": 26,
         "porcentaje_por_detras": 68,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "BEL",
@@ -6654,13 +7514,9 @@
         "puesto": 8,
         "total": 26,
         "porcentaje_por_detras": 68,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
-          {
-            "iso3": "DEU",
-            "puesto": 3,
-            "valor": 0.859,
-            "es_euskadi": false
-          },
           {
             "iso3": "DNK",
             "puesto": 4,
@@ -6720,6 +7576,12 @@
             "puesto": 13,
             "valor": 0.789,
             "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 14,
+            "valor": 0.784,
+            "es_euskadi": false
           }
         ]
       },
@@ -6729,6 +7591,8 @@
         "puesto": 9,
         "total": 26,
         "porcentaje_por_detras": 68,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "SWE",
@@ -6804,6 +7668,8 @@
         "puesto": 9,
         "total": 27,
         "porcentaje_por_detras": 69,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "SWE",
@@ -6879,6 +7745,8 @@
         "puesto": 9,
         "total": 27,
         "porcentaje_por_detras": 69,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "DEU",
@@ -6954,6 +7822,8 @@
         "puesto": 9,
         "total": 27,
         "porcentaje_por_detras": 69,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "DEU",
@@ -7029,7 +7899,15 @@
         "puesto": 10,
         "total": 27,
         "porcentaje_por_detras": 65,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
+          {
+            "iso3": "BEL",
+            "puesto": 4,
+            "valor": 0.886,
+            "es_euskadi": false
+          },
           {
             "iso3": "DNK",
             "puesto": 5,
@@ -7089,12 +7967,6 @@
             "puesto": 14,
             "valor": 0.813,
             "es_euskadi": false
-          },
-          {
-            "iso3": "CZE",
-            "puesto": 15,
-            "valor": 0.802,
-            "es_euskadi": false
           }
         ]
       },
@@ -7104,7 +7976,21 @@
         "puesto": 11,
         "total": 27,
         "porcentaje_por_detras": 62,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
+          {
+            "iso3": "DEU",
+            "puesto": 4,
+            "valor": 0.892,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 5,
+            "valor": 0.889,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 5,
@@ -7158,18 +8044,6 @@
             "puesto": 14,
             "valor": 0.82,
             "es_euskadi": false
-          },
-          {
-            "iso3": "GRC",
-            "puesto": 15,
-            "valor": 0.816,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "CZE",
-            "puesto": 16,
-            "valor": 0.806,
-            "es_euskadi": false
           }
         ]
       },
@@ -7179,6 +8053,8 @@
         "puesto": 9,
         "total": 27,
         "porcentaje_por_detras": 69,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "DEU",
@@ -7254,6 +8130,8 @@
         "puesto": 9,
         "total": 27,
         "porcentaje_por_detras": 69,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "DNK",
@@ -7329,6 +8207,8 @@
         "puesto": 9,
         "total": 27,
         "porcentaje_por_detras": 69,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "DNK",
@@ -7404,6 +8284,8 @@
         "puesto": 9,
         "total": 27,
         "porcentaje_por_detras": 69,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "DNK",
@@ -7479,6 +8361,8 @@
         "puesto": 9,
         "total": 27,
         "porcentaje_por_detras": 69,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "BEL",
@@ -7554,6 +8438,8 @@
         "puesto": 9,
         "total": 27,
         "porcentaje_por_detras": 69,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "BEL",
@@ -7629,6 +8515,8 @@
         "puesto": 9,
         "total": 27,
         "porcentaje_por_detras": 69,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "SWE",
@@ -7704,6 +8592,8 @@
         "puesto": 9,
         "total": 27,
         "porcentaje_por_detras": 69,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "DNK",
@@ -7779,6 +8669,8 @@
         "puesto": 9,
         "total": 27,
         "porcentaje_por_detras": 69,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "NLD",
@@ -7854,7 +8746,15 @@
         "puesto": 10,
         "total": 27,
         "porcentaje_por_detras": 65,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 4,
+            "valor": 0.916,
+            "es_euskadi": false
+          },
           {
             "iso3": "DNK",
             "puesto": 5,
@@ -7914,12 +8814,6 @@
             "puesto": 14,
             "valor": 0.875,
             "es_euskadi": false
-          },
-          {
-            "iso3": "GRC",
-            "puesto": 15,
-            "valor": 0.874,
-            "es_euskadi": false
           }
         ]
       },
@@ -7929,6 +8823,8 @@
         "puesto": 9,
         "total": 27,
         "porcentaje_por_detras": 69,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
           {
             "iso3": "DNK",
@@ -8004,13 +8900,9 @@
         "puesto": 7,
         "total": 27,
         "porcentaje_por_detras": 73,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
-          {
-            "iso3": "DNK",
-            "puesto": 3,
-            "valor": 0.934,
-            "es_euskadi": false
-          },
           {
             "iso3": "FIN",
             "puesto": 4,
@@ -8070,6 +8962,12 @@
             "puesto": 13,
             "valor": 0.89,
             "es_euskadi": false
+          },
+          {
+            "iso3": "CZE",
+            "puesto": 14,
+            "valor": 0.883,
+            "es_euskadi": false
           }
         ]
       },
@@ -8079,19 +8977,9 @@
         "puesto": 7,
         "total": 27,
         "porcentaje_por_detras": 77,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
-          {
-            "iso3": "DNK",
-            "puesto": 2,
-            "valor": 0.938,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "NLD",
-            "puesto": 3,
-            "valor": 0.935,
-            "es_euskadi": false
-          },
           {
             "iso3": "FIN",
             "puesto": 4,
@@ -8145,6 +9033,18 @@
             "puesto": 12,
             "valor": 0.893,
             "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 13,
+            "valor": 0.887,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CZE",
+            "puesto": 14,
+            "valor": 0.885,
+            "es_euskadi": false
           }
         ]
       },
@@ -8154,19 +9054,9 @@
         "puesto": 7,
         "total": 27,
         "porcentaje_por_detras": 77,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
-          {
-            "iso3": "DNK",
-            "puesto": 2,
-            "valor": 0.941,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "SWE",
-            "puesto": 3,
-            "valor": 0.94,
-            "es_euskadi": false
-          },
           {
             "iso3": "NLD",
             "puesto": 4,
@@ -8220,6 +9110,24 @@
             "puesto": 12,
             "valor": 0.896,
             "es_euskadi": false
+          },
+          {
+            "iso3": "CZE",
+            "puesto": 13,
+            "valor": 0.892,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "EST",
+            "puesto": 14,
+            "valor": 0.887,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 14,
+            "valor": 0.887,
+            "es_euskadi": false
           }
         ]
       },
@@ -8229,25 +9137,9 @@
         "puesto": 7,
         "total": 27,
         "porcentaje_por_detras": 73,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
-          {
-            "iso3": "SWE",
-            "puesto": 2,
-            "valor": 0.943,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "DNK",
-            "puesto": 3,
-            "valor": 0.939,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "NLD",
-            "puesto": 3,
-            "valor": 0.939,
-            "es_euskadi": false
-          },
           {
             "iso3": "FIN",
             "puesto": 5,
@@ -8295,6 +9187,24 @@
             "puesto": 12,
             "valor": 0.9,
             "es_euskadi": false
+          },
+          {
+            "iso3": "CZE",
+            "puesto": 13,
+            "valor": 0.898,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 14,
+            "valor": 0.89,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 14,
+            "valor": 0.89,
+            "es_euskadi": false
           }
         ]
       },
@@ -8304,13 +9214,9 @@
         "puesto": 8,
         "total": 27,
         "porcentaje_por_detras": 73,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
-          {
-            "iso3": "DNK",
-            "puesto": 3,
-            "valor": 0.943,
-            "es_euskadi": false
-          },
           {
             "iso3": "NLD",
             "puesto": 4,
@@ -8370,6 +9276,12 @@
             "puesto": 13,
             "valor": 0.9,
             "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 14,
+            "valor": 0.895,
+            "es_euskadi": false
           }
         ]
       },
@@ -8379,13 +9291,9 @@
         "puesto": 8,
         "total": 27,
         "porcentaje_por_detras": 73,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
-          {
-            "iso3": "SWE",
-            "puesto": 3,
-            "valor": 0.947,
-            "es_euskadi": false
-          },
           {
             "iso3": "NLD",
             "puesto": 4,
@@ -8445,6 +9353,12 @@
             "puesto": 13,
             "valor": 0.902,
             "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 14,
+            "valor": 0.9,
+            "es_euskadi": false
           }
         ]
       },
@@ -8454,13 +9368,9 @@
         "puesto": 8,
         "total": 27,
         "porcentaje_por_detras": 73,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
-          {
-            "iso3": "SWE",
-            "puesto": 3,
-            "valor": 0.949,
-            "es_euskadi": false
-          },
           {
             "iso3": "NLD",
             "puesto": 4,
@@ -8520,6 +9430,12 @@
             "puesto": 13,
             "valor": 0.904,
             "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 14,
+            "valor": 0.902,
+            "es_euskadi": false
           }
         ]
       },
@@ -8529,13 +9445,9 @@
         "puesto": 8,
         "total": 27,
         "porcentaje_por_detras": 73,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
-          {
-            "iso3": "SWE",
-            "puesto": 2,
-            "valor": 0.95,
-            "es_euskadi": false
-          },
           {
             "iso3": "NLD",
             "puesto": 4,
@@ -8595,6 +9507,18 @@
             "puesto": 13,
             "valor": 0.905,
             "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 14,
+            "valor": 0.902,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 14,
+            "valor": 0.902,
+            "es_euskadi": false
           }
         ]
       },
@@ -8604,13 +9528,9 @@
         "puesto": 8,
         "total": 27,
         "porcentaje_por_detras": 73,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
-          {
-            "iso3": "DNK",
-            "puesto": 3,
-            "valor": 0.953,
-            "es_euskadi": false
-          },
           {
             "iso3": "NLD",
             "puesto": 4,
@@ -8670,6 +9590,12 @@
             "puesto": 13,
             "valor": 0.91,
             "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 14,
+            "valor": 0.907,
+            "es_euskadi": false
           }
         ]
       },
@@ -8679,13 +9605,9 @@
         "puesto": 8,
         "total": 27,
         "porcentaje_por_detras": 73,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
-          {
-            "iso3": "SWE",
-            "puesto": 3,
-            "valor": 0.951,
-            "es_euskadi": false
-          },
           {
             "iso3": "IRL",
             "puesto": 4,
@@ -8745,6 +9667,18 @@
             "puesto": 13,
             "valor": 0.905,
             "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 14,
+            "valor": 0.901,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "EST",
+            "puesto": 14,
+            "valor": 0.901,
+            "es_euskadi": false
           }
         ]
       },
@@ -8754,13 +9688,9 @@
         "puesto": 8,
         "total": 27,
         "porcentaje_por_detras": 73,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
-          {
-            "iso3": "SWE",
-            "puesto": 1,
-            "valor": 0.958,
-            "es_euskadi": false
-          },
           {
             "iso3": "NLD",
             "puesto": 4,
@@ -8820,6 +9750,12 @@
             "puesto": 13,
             "valor": 0.912,
             "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 14,
+            "valor": 0.908,
+            "es_euskadi": false
           }
         ]
       },
@@ -8829,13 +9765,9 @@
         "puesto": 8,
         "total": 27,
         "porcentaje_por_detras": 73,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
-          {
-            "iso3": "DEU",
-            "puesto": 3,
-            "valor": 0.955,
-            "es_euskadi": false
-          },
           {
             "iso3": "NLD",
             "puesto": 4,
@@ -8895,6 +9827,12 @@
             "puesto": 13,
             "valor": 0.911,
             "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 13,
+            "valor": 0.911,
+            "es_euskadi": false
           }
         ]
       },
@@ -8904,13 +9842,9 @@
         "puesto": 8,
         "total": 27,
         "porcentaje_por_detras": 73,
+        "franja_desde": 4,
+        "franja_hasta": 14,
         "escalera": [
-          {
-            "iso3": "SWE",
-            "puesto": 2,
-            "valor": 0.959,
-            "es_euskadi": false
-          },
           {
             "iso3": "NLD",
             "puesto": 4,
@@ -8970,6 +9904,18 @@
             "puesto": 13,
             "valor": 0.918,
             "es_euskadi": false
+          },
+          {
+            "iso3": "CZE",
+            "puesto": 14,
+            "valor": 0.915,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 14,
+            "valor": 0.915,
+            "es_euskadi": false
           }
         ]
       },
@@ -8979,7 +9925,33 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "ISL",
+            "puesto": 9,
+            "valor": 0.841,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DEU",
+            "puesto": 10,
+            "valor": 0.834,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 11,
+            "valor": 0.832,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 12,
+            "valor": 0.824,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 13,
@@ -9054,7 +10026,33 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 9,
+            "valor": 0.848,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DEU",
+            "puesto": 10,
+            "valor": 0.841,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 11,
+            "valor": 0.835,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 12,
+            "valor": 0.829,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 13,
@@ -9129,7 +10127,33 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 9,
+            "valor": 0.85,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DEU",
+            "puesto": 10,
+            "valor": 0.849,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 11,
+            "valor": 0.845,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 12,
+            "valor": 0.841,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 13,
@@ -9204,7 +10228,27 @@
         "puesto": 17,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "BEL",
+            "puesto": 9,
+            "valor": 0.86,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DEU",
+            "puesto": 10,
+            "valor": 0.859,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DNK",
+            "puesto": 11,
+            "valor": 0.853,
+            "es_euskadi": false
+          },
           {
             "iso3": "SWE",
             "puesto": 12,
@@ -9270,6 +10314,12 @@
             "puesto": 22,
             "valor": 0.794,
             "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 23,
+            "valor": 0.789,
+            "es_euskadi": false
           }
         ]
       },
@@ -9279,7 +10329,27 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "DEU",
+            "puesto": 10,
+            "valor": 0.865,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SWE",
+            "puesto": 11,
+            "valor": 0.862,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DNK",
+            "puesto": 12,
+            "valor": 0.859,
+            "es_euskadi": false
+          },
           {
             "iso3": "NZL",
             "puesto": 13,
@@ -9354,7 +10424,33 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "DEU",
+            "puesto": 9,
+            "valor": 0.87,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SWE",
+            "puesto": 10,
+            "valor": 0.869,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISL",
+            "puesto": 11,
+            "valor": 0.863,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DNK",
+            "puesto": 12,
+            "valor": 0.862,
+            "es_euskadi": false
+          },
           {
             "iso3": "NZL",
             "puesto": 13,
@@ -9429,7 +10525,33 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "CHE",
+            "puesto": 9,
+            "valor": 0.875,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DEU",
+            "puesto": 9,
+            "valor": 0.875,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISL",
+            "puesto": 11,
+            "valor": 0.873,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DNK",
+            "puesto": 12,
+            "valor": 0.87,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 13,
@@ -9504,7 +10626,33 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "DEU",
+            "puesto": 9,
+            "valor": 0.881,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISL",
+            "puesto": 9,
+            "valor": 0.881,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CHE",
+            "puesto": 11,
+            "valor": 0.88,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DNK",
+            "puesto": 12,
+            "valor": 0.876,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 13,
@@ -9579,7 +10727,33 @@
         "puesto": 19,
         "total": 39,
         "porcentaje_por_detras": 53,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "JPN",
+            "puesto": 10,
+            "valor": 0.884,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CAN",
+            "puesto": 11,
+            "valor": 0.883,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DNK",
+            "puesto": 11,
+            "valor": 0.883,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "NZL",
+            "puesto": 13,
+            "valor": 0.881,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 14,
@@ -9639,12 +10813,6 @@
             "puesto": 23,
             "valor": 0.821,
             "es_euskadi": false
-          },
-          {
-            "iso3": "GRC",
-            "puesto": 24,
-            "valor": 0.813,
-            "es_euskadi": false
           }
         ]
       },
@@ -9654,7 +10822,45 @@
         "puesto": 20,
         "total": 39,
         "porcentaje_por_detras": 50,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "BEL",
+            "puesto": 9,
+            "valor": 0.889,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CHE",
+            "puesto": 9,
+            "valor": 0.889,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 9,
+            "valor": 0.889,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CAN",
+            "puesto": 12,
+            "valor": 0.888,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "NZL",
+            "puesto": 13,
+            "valor": 0.886,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "JPN",
+            "puesto": 14,
+            "valor": 0.885,
+            "es_euskadi": false
+          },
           {
             "iso3": "AUT",
             "puesto": 15,
@@ -9708,18 +10914,6 @@
             "puesto": 23,
             "valor": 0.825,
             "es_euskadi": false
-          },
-          {
-            "iso3": "KOR",
-            "puesto": 24,
-            "valor": 0.821,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "SVN",
-            "puesto": 25,
-            "valor": 0.82,
-            "es_euskadi": false
           }
         ]
       },
@@ -9729,7 +10923,27 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "USA",
+            "puesto": 10,
+            "valor": 0.895,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 11,
+            "valor": 0.894,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CAN",
+            "puesto": 11,
+            "valor": 0.894,
+            "es_euskadi": false
+          },
           {
             "iso3": "CHE",
             "puesto": 13,
@@ -9804,7 +11018,33 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "AUS",
+            "puesto": 9,
+            "valor": 0.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 10,
+            "valor": 0.899,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CAN",
+            "puesto": 11,
+            "valor": 0.897,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "USA",
+            "puesto": 11,
+            "valor": 0.897,
+            "es_euskadi": false
+          },
           {
             "iso3": "CHE",
             "puesto": 13,
@@ -9879,7 +11119,33 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "BEL",
+            "puesto": 9,
+            "valor": 0.901,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CAN",
+            "puesto": 10,
+            "valor": 0.899,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "NLD",
+            "puesto": 11,
+            "valor": 0.898,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "USA",
+            "puesto": 11,
+            "valor": 0.898,
+            "es_euskadi": false
+          },
           {
             "iso3": "CHE",
             "puesto": 13,
@@ -9945,6 +11211,12 @@
             "puesto": 23,
             "valor": 0.846,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 23,
+            "valor": 0.846,
+            "es_euskadi": false
           }
         ]
       },
@@ -9954,7 +11226,33 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "BEL",
+            "puesto": 9,
+            "valor": 0.903,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CAN",
+            "puesto": 10,
+            "valor": 0.902,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CHE",
+            "puesto": 11,
+            "valor": 0.901,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "NLD",
+            "puesto": 11,
+            "valor": 0.901,
+            "es_euskadi": false
+          },
           {
             "iso3": "USA",
             "puesto": 13,
@@ -10029,7 +11327,33 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "SWE",
+            "puesto": 9,
+            "valor": 0.908,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CAN",
+            "puesto": 10,
+            "valor": 0.906,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CHE",
+            "puesto": 10,
+            "valor": 0.906,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "USA",
+            "puesto": 12,
+            "valor": 0.905,
+            "es_euskadi": false
+          },
           {
             "iso3": "NLD",
             "puesto": 13,
@@ -10104,7 +11428,27 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "CAN",
+            "puesto": 10,
+            "valor": 0.909,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CHE",
+            "puesto": 10,
+            "valor": 0.909,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "NLD",
+            "puesto": 12,
+            "valor": 0.907,
+            "es_euskadi": false
+          },
           {
             "iso3": "USA",
             "puesto": 12,
@@ -10179,7 +11523,33 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "SWE",
+            "puesto": 9,
+            "valor": 0.915,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "NLD",
+            "puesto": 10,
+            "valor": 0.914,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 11,
+            "valor": 0.913,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CAN",
+            "puesto": 11,
+            "valor": 0.913,
+            "es_euskadi": false
+          },
           {
             "iso3": "USA",
             "puesto": 13,
@@ -10245,6 +11615,12 @@
             "puesto": 23,
             "valor": 0.871,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 23,
+            "valor": 0.871,
+            "es_euskadi": false
           }
         ]
       },
@@ -10254,7 +11630,33 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 9,
+            "valor": 0.918,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SWE",
+            "puesto": 10,
+            "valor": 0.917,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 11,
+            "valor": 0.916,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CAN",
+            "puesto": 12,
+            "valor": 0.914,
+            "es_euskadi": false
+          },
           {
             "iso3": "USA",
             "puesto": 12,
@@ -10329,7 +11731,27 @@
         "puesto": 18,
         "total": 39,
         "porcentaje_por_detras": 55,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "BEL",
+            "puesto": 10,
+            "valor": 0.917,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CAN",
+            "puesto": 11,
+            "valor": 0.916,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "USA",
+            "puesto": 12,
+            "valor": 0.914,
+            "es_euskadi": false
+          },
           {
             "iso3": "SWE",
             "puesto": 13,
@@ -10395,6 +11817,12 @@
             "puesto": 23,
             "valor": 0.878,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 23,
+            "valor": 0.878,
+            "es_euskadi": false
           }
         ]
       },
@@ -10404,7 +11832,39 @@
         "puesto": 19,
         "total": 39,
         "porcentaje_por_detras": 53,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 9,
+            "valor": 0.916,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CAN",
+            "puesto": 10,
+            "valor": 0.915,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DNK",
+            "puesto": 10,
+            "valor": 0.915,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GBR",
+            "puesto": 10,
+            "valor": 0.915,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "USA",
+            "puesto": 10,
+            "valor": 0.915,
+            "es_euskadi": false
+          },
           {
             "iso3": "SWE",
             "puesto": 14,
@@ -10464,12 +11924,6 @@
             "puesto": 23,
             "valor": 0.883,
             "es_euskadi": false
-          },
-          {
-            "iso3": "KOR",
-            "puesto": 24,
-            "valor": 0.881,
-            "es_euskadi": false
           }
         ]
       },
@@ -10479,7 +11933,21 @@
         "puesto": 17,
         "total": 39,
         "porcentaje_por_detras": 58,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 10,
+            "valor": 0.92,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 10,
+            "valor": 0.92,
+            "es_euskadi": false
+          },
           {
             "iso3": "USA",
             "puesto": 12,
@@ -10545,6 +12013,12 @@
             "puesto": 22,
             "valor": 0.889,
             "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 23,
+            "valor": 0.888,
+            "es_euskadi": false
           }
         ]
       },
@@ -10554,7 +12028,21 @@
         "puesto": 15,
         "total": 39,
         "porcentaje_por_detras": 61,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 9,
+            "valor": 0.924,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 10,
+            "valor": 0.923,
+            "es_euskadi": false
+          },
           {
             "iso3": "CAN",
             "puesto": 11,
@@ -10620,6 +12108,18 @@
             "puesto": 21,
             "valor": 0.897,
             "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 22,
+            "valor": 0.892,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 22,
+            "valor": 0.892,
+            "es_euskadi": false
           }
         ]
       },
@@ -10629,6 +12129,8 @@
         "puesto": 14,
         "total": 39,
         "porcentaje_por_detras": 66,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
           {
             "iso3": "CAN",
@@ -10695,6 +12197,30 @@
             "puesto": 19,
             "valor": 0.909,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 20,
+            "valor": 0.901,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 21,
+            "valor": 0.897,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 22,
+            "valor": 0.893,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 22,
+            "valor": 0.893,
+            "es_euskadi": false
           }
         ]
       },
@@ -10704,7 +12230,15 @@
         "puesto": 15,
         "total": 39,
         "porcentaje_por_detras": 63,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 9,
+            "valor": 0.934,
+            "es_euskadi": false
+          },
           {
             "iso3": "NZL",
             "puesto": 10,
@@ -10770,6 +12304,24 @@
             "puesto": 20,
             "valor": 0.907,
             "es_euskadi": false
+          },
+          {
+            "iso3": "KOR",
+            "puesto": 21,
+            "valor": 0.905,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 22,
+            "valor": 0.899,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 23,
+            "valor": 0.896,
+            "es_euskadi": false
           }
         ]
       },
@@ -10779,7 +12331,15 @@
         "puesto": 15,
         "total": 39,
         "porcentaje_por_detras": 61,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 9,
+            "valor": 0.936,
+            "es_euskadi": false
+          },
           {
             "iso3": "CAN",
             "puesto": 10,
@@ -10845,6 +12405,24 @@
             "puesto": 20,
             "valor": 0.91,
             "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 21,
+            "valor": 0.907,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 22,
+            "valor": 0.902,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 23,
+            "valor": 0.9,
+            "es_euskadi": false
           }
         ]
       },
@@ -10854,6 +12432,8 @@
         "puesto": 15,
         "total": 39,
         "porcentaje_por_detras": 61,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
           {
             "iso3": "NZL",
@@ -10920,6 +12500,24 @@
             "puesto": 20,
             "valor": 0.913,
             "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 21,
+            "valor": 0.909,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 22,
+            "valor": 0.902,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 23,
+            "valor": 0.901,
+            "es_euskadi": false
           }
         ]
       },
@@ -10929,7 +12527,15 @@
         "puesto": 15,
         "total": 39,
         "porcentaje_por_detras": 63,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "AUS",
+            "puesto": 9,
+            "valor": 0.939,
+            "es_euskadi": false
+          },
           {
             "iso3": "NZL",
             "puesto": 10,
@@ -10995,6 +12601,24 @@
             "puesto": 20,
             "valor": 0.916,
             "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 21,
+            "valor": 0.914,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 22,
+            "valor": 0.905,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 22,
+            "valor": 0.905,
+            "es_euskadi": false
           }
         ]
       },
@@ -11004,7 +12628,15 @@
         "puesto": 14,
         "total": 39,
         "porcentaje_por_detras": 63,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
+          {
+            "iso3": "IRL",
+            "puesto": 9,
+            "valor": 0.941,
+            "es_euskadi": false
+          },
           {
             "iso3": "AUS",
             "puesto": 10,
@@ -11070,6 +12702,24 @@
             "puesto": 20,
             "valor": 0.918,
             "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 21,
+            "valor": 0.913,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 22,
+            "valor": 0.908,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 22,
+            "valor": 0.908,
+            "es_euskadi": false
           }
         ]
       },
@@ -11079,19 +12729,9 @@
         "puesto": 13,
         "total": 39,
         "porcentaje_por_detras": 66,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
-          {
-            "iso3": "AUS",
-            "puesto": 8,
-            "valor": 0.945,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "FIN",
-            "puesto": 8,
-            "valor": 0.945,
-            "es_euskadi": false
-          },
           {
             "iso3": "IRL",
             "puesto": 10,
@@ -11145,6 +12785,36 @@
             "puesto": 18,
             "valor": 0.924,
             "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 19,
+            "valor": 0.922,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "JPN",
+            "puesto": 20,
+            "valor": 0.921,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 21,
+            "valor": 0.915,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 22,
+            "valor": 0.911,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 22,
+            "valor": 0.911,
+            "es_euskadi": false
           }
         ]
       },
@@ -11154,25 +12824,9 @@
         "puesto": 13,
         "total": 39,
         "porcentaje_por_detras": 68,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
-          {
-            "iso3": "AUS",
-            "puesto": 8,
-            "valor": 0.947,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "FIN",
-            "puesto": 8,
-            "valor": 0.947,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "IRL",
-            "puesto": 8,
-            "valor": 0.947,
-            "es_euskadi": false
-          },
           {
             "iso3": "BEL",
             "puesto": 11,
@@ -11220,6 +12874,36 @@
             "puesto": 18,
             "valor": 0.927,
             "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 19,
+            "valor": 0.923,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "JPN",
+            "puesto": 20,
+            "valor": 0.922,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 21,
+            "valor": 0.916,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 22,
+            "valor": 0.914,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 23,
+            "valor": 0.913,
+            "es_euskadi": false
           }
         ]
       },
@@ -11229,13 +12913,9 @@
         "puesto": 13,
         "total": 39,
         "porcentaje_por_detras": 68,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
-          {
-            "iso3": "IRL",
-            "puesto": 8,
-            "valor": 0.948,
-            "es_euskadi": false
-          },
           {
             "iso3": "FIN",
             "puesto": 9,
@@ -11295,6 +12975,36 @@
             "puesto": 17,
             "valor": 0.925,
             "es_euskadi": false
+          },
+          {
+            "iso3": "JPN",
+            "puesto": 19,
+            "valor": 0.922,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 20,
+            "valor": 0.918,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 21,
+            "valor": 0.916,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 22,
+            "valor": 0.912,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 23,
+            "valor": 0.909,
+            "es_euskadi": false
           }
         ]
       },
@@ -11304,19 +13014,9 @@
         "puesto": 12,
         "total": 39,
         "porcentaje_por_detras": 71,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
-          {
-            "iso3": "AUS",
-            "puesto": 7,
-            "valor": 0.954,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "NLD",
-            "puesto": 8,
-            "valor": 0.951,
-            "es_euskadi": false
-          },
           {
             "iso3": "FIN",
             "puesto": 9,
@@ -11370,6 +13070,42 @@
             "puesto": 17,
             "valor": 0.93,
             "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 18,
+            "valor": 0.924,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "JPN",
+            "puesto": 19,
+            "valor": 0.922,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "USA",
+            "puesto": 20,
+            "valor": 0.921,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 21,
+            "valor": 0.918,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 21,
+            "valor": 0.918,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 23,
+            "valor": 0.915,
+            "es_euskadi": false
           }
         ]
       },
@@ -11379,13 +13115,9 @@
         "puesto": 13,
         "total": 39,
         "porcentaje_por_detras": 68,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
-          {
-            "iso3": "AUS",
-            "puesto": 8,
-            "valor": 0.952,
-            "es_euskadi": false
-          },
           {
             "iso3": "IRL",
             "puesto": 9,
@@ -11445,6 +13177,36 @@
             "puesto": 18,
             "valor": 0.927,
             "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 19,
+            "valor": 0.926,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 20,
+            "valor": 0.922,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 21,
+            "valor": 0.921,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "JPN",
+            "puesto": 21,
+            "valor": 0.921,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 23,
+            "valor": 0.916,
+            "es_euskadi": false
           }
         ]
       },
@@ -11454,19 +13216,9 @@
         "puesto": 12,
         "total": 39,
         "porcentaje_por_detras": 71,
+        "franja_desde": 9,
+        "franja_hasta": 23,
         "escalera": [
-          {
-            "iso3": "AUS",
-            "puesto": 7,
-            "valor": 0.958,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "NLD",
-            "puesto": 8,
-            "valor": 0.955,
-            "es_euskadi": false
-          },
           {
             "iso3": "BEL",
             "puesto": 9,
@@ -11520,6 +13272,42 @@
             "puesto": 17,
             "valor": 0.937,
             "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 18,
+            "valor": 0.931,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 19,
+            "valor": 0.93,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "JPN",
+            "puesto": 20,
+            "valor": 0.925,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 21,
+            "valor": 0.922,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 22,
+            "valor": 0.92,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ISR",
+            "puesto": 23,
+            "valor": 0.919,
+            "es_euskadi": false
           }
         ]
       }
@@ -11531,7 +13319,21 @@
         "puesto": 10,
         "total": 63,
         "porcentaje_por_detras": 85,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 3,
+            "valor": 0.844,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 4,
+            "valor": 0.832,
+            "es_euskadi": false
+          },
           {
             "iso3": "BEL",
             "puesto": 5,
@@ -11585,18 +13387,6 @@
             "puesto": 13,
             "valor": 0.766,
             "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 14,
-            "valor": 0.745,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 15,
-            "valor": 0.738,
-            "es_euskadi": false
           }
         ]
       },
@@ -11606,7 +13396,15 @@
         "puesto": 9,
         "total": 64,
         "porcentaje_por_detras": 87,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 3,
+            "valor": 0.848,
+            "es_euskadi": false
+          },
           {
             "iso3": "AUT",
             "puesto": 4,
@@ -11666,12 +13464,6 @@
             "puesto": 13,
             "valor": 0.738,
             "es_euskadi": false
-          },
-          {
-            "iso3": "SVN",
-            "puesto": 14,
-            "valor": 0.736,
-            "es_euskadi": false
           }
         ]
       },
@@ -11681,7 +13473,15 @@
         "puesto": 9,
         "total": 63,
         "porcentaje_por_detras": 87,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 3,
+            "valor": 0.85,
+            "es_euskadi": false
+          },
           {
             "iso3": "AUT",
             "puesto": 4,
@@ -11741,12 +13541,6 @@
             "puesto": 13,
             "valor": 0.741,
             "es_euskadi": false
-          },
-          {
-            "iso3": "PRT",
-            "puesto": 14,
-            "valor": 0.735,
-            "es_euskadi": false
           }
         ]
       },
@@ -11756,7 +13550,15 @@
         "puesto": 9,
         "total": 64,
         "porcentaje_por_detras": 87,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 3,
+            "valor": 0.853,
+            "es_euskadi": false
+          },
           {
             "iso3": "SWE",
             "puesto": 4,
@@ -11816,12 +13618,6 @@
             "puesto": 13,
             "valor": 0.751,
             "es_euskadi": false
-          },
-          {
-            "iso3": "SVN",
-            "puesto": 14,
-            "valor": 0.746,
-            "es_euskadi": false
           }
         ]
       },
@@ -11831,7 +13627,15 @@
         "puesto": 9,
         "total": 63,
         "porcentaje_por_detras": 87,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "SWE",
+            "puesto": 3,
+            "valor": 0.862,
+            "es_euskadi": false
+          },
           {
             "iso3": "DNK",
             "puesto": 4,
@@ -11891,12 +13695,6 @@
             "puesto": 13,
             "valor": 0.765,
             "es_euskadi": false
-          },
-          {
-            "iso3": "SVN",
-            "puesto": 14,
-            "valor": 0.756,
-            "es_euskadi": false
           }
         ]
       },
@@ -11906,7 +13704,15 @@
         "puesto": 9,
         "total": 64,
         "porcentaje_por_detras": 87,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "SWE",
+            "puesto": 3,
+            "valor": 0.869,
+            "es_euskadi": false
+          },
           {
             "iso3": "DNK",
             "puesto": 4,
@@ -11966,12 +13772,6 @@
             "puesto": 13,
             "valor": 0.768,
             "es_euskadi": false
-          },
-          {
-            "iso3": "KWT",
-            "puesto": 14,
-            "valor": 0.763,
-            "es_euskadi": false
           }
         ]
       },
@@ -11981,7 +13781,15 @@
         "puesto": 9,
         "total": 63,
         "porcentaje_por_detras": 87,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "CHE",
+            "puesto": 3,
+            "valor": 0.875,
+            "es_euskadi": false
+          },
           {
             "iso3": "DNK",
             "puesto": 4,
@@ -12041,12 +13849,6 @@
             "puesto": 13,
             "valor": 0.778,
             "es_euskadi": false
-          },
-          {
-            "iso3": "KWT",
-            "puesto": 14,
-            "valor": 0.769,
-            "es_euskadi": false
           }
         ]
       },
@@ -12056,7 +13858,15 @@
         "puesto": 9,
         "total": 64,
         "porcentaje_por_detras": 87,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "CHE",
+            "puesto": 3,
+            "valor": 0.88,
+            "es_euskadi": false
+          },
           {
             "iso3": "DNK",
             "puesto": 4,
@@ -12116,12 +13926,6 @@
             "puesto": 13,
             "valor": 0.789,
             "es_euskadi": false
-          },
-          {
-            "iso3": "KWT",
-            "puesto": 14,
-            "valor": 0.765,
-            "es_euskadi": false
           }
         ]
       },
@@ -12131,7 +13935,21 @@
         "puesto": 10,
         "total": 64,
         "porcentaje_por_detras": 86,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "CHE",
+            "puesto": 3,
+            "valor": 0.886,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DNK",
+            "puesto": 4,
+            "valor": 0.883,
+            "es_euskadi": false
+          },
           {
             "iso3": "NZL",
             "puesto": 5,
@@ -12185,18 +14003,6 @@
             "puesto": 13,
             "valor": 0.802,
             "es_euskadi": false
-          },
-          {
-            "iso3": "ARE",
-            "puesto": 14,
-            "valor": 0.77,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "KWT",
-            "puesto": 14,
-            "valor": 0.77,
-            "es_euskadi": false
           }
         ]
       },
@@ -12206,7 +14012,21 @@
         "puesto": 10,
         "total": 65,
         "porcentaje_por_detras": 86,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 3,
+            "valor": 0.894,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CHE",
+            "puesto": 4,
+            "valor": 0.889,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 4,
@@ -12260,18 +14080,6 @@
             "puesto": 13,
             "valor": 0.82,
             "es_euskadi": false
-          },
-          {
-            "iso3": "ARE",
-            "puesto": 14,
-            "valor": 0.78,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 15,
-            "valor": 0.776,
-            "es_euskadi": false
           }
         ]
       },
@@ -12281,7 +14089,21 @@
         "puesto": 10,
         "total": 69,
         "porcentaje_por_detras": 87,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 3,
+            "valor": 0.898,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DNK",
+            "puesto": 4,
+            "valor": 0.896,
+            "es_euskadi": false
+          },
           {
             "iso3": "NZL",
             "puesto": 4,
@@ -12335,18 +14157,6 @@
             "puesto": 13,
             "valor": 0.829,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 14,
-            "valor": 0.793,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "ARE",
-            "puesto": 15,
-            "valor": 0.79,
-            "es_euskadi": false
           }
         ]
       },
@@ -12356,7 +14166,21 @@
         "puesto": 10,
         "total": 68,
         "porcentaje_por_detras": 87,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 3,
+            "valor": 0.908,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DNK",
+            "puesto": 4,
+            "valor": 0.902,
+            "es_euskadi": false
+          },
           {
             "iso3": "NZL",
             "puesto": 4,
@@ -12410,18 +14234,6 @@
             "puesto": 13,
             "valor": 0.839,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 14,
-            "valor": 0.802,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "ARE",
-            "puesto": 15,
-            "valor": 0.798,
-            "es_euskadi": false
           }
         ]
       },
@@ -12431,7 +14243,21 @@
         "puesto": 10,
         "total": 68,
         "porcentaje_por_detras": 87,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 3,
+            "valor": 0.912,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "NZL",
+            "puesto": 4,
+            "valor": 0.905,
+            "es_euskadi": false
+          },
           {
             "iso3": "DNK",
             "puesto": 5,
@@ -12485,18 +14311,6 @@
             "puesto": 13,
             "valor": 0.844,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 14,
-            "valor": 0.813,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "ARE",
-            "puesto": 15,
-            "valor": 0.805,
-            "es_euskadi": false
           }
         ]
       },
@@ -12506,7 +14320,21 @@
         "puesto": 10,
         "total": 67,
         "porcentaje_por_detras": 86,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 3,
+            "valor": 0.915,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "NZL",
+            "puesto": 4,
+            "valor": 0.91,
+            "es_euskadi": false
+          },
           {
             "iso3": "DNK",
             "puesto": 5,
@@ -12560,18 +14388,6 @@
             "puesto": 13,
             "valor": 0.846,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 14,
-            "valor": 0.824,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 15,
-            "valor": 0.812,
-            "es_euskadi": false
           }
         ]
       },
@@ -12581,7 +14397,15 @@
         "puesto": 10,
         "total": 69,
         "porcentaje_por_detras": 87,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 4,
+            "valor": 0.911,
+            "es_euskadi": false
+          },
           {
             "iso3": "SWE",
             "puesto": 5,
@@ -12635,18 +14459,6 @@
             "puesto": 13,
             "valor": 0.85,
             "es_euskadi": false
-          },
-          {
-            "iso3": "CYP",
-            "puesto": 14,
-            "valor": 0.84,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 15,
-            "valor": 0.834,
-            "es_euskadi": false
           }
         ]
       },
@@ -12656,7 +14468,15 @@
         "puesto": 10,
         "total": 73,
         "porcentaje_por_detras": 88,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 4,
+            "valor": 0.914,
+            "es_euskadi": false
+          },
           {
             "iso3": "SGP",
             "puesto": 5,
@@ -12710,18 +14530,6 @@
             "puesto": 13,
             "valor": 0.857,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 14,
-            "valor": 0.847,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "CYP",
-            "puesto": 15,
-            "valor": 0.844,
-            "es_euskadi": false
           }
         ]
       },
@@ -12731,7 +14539,15 @@
         "puesto": 10,
         "total": 73,
         "porcentaje_por_detras": 88,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 4,
+            "valor": 0.917,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 4,
@@ -12785,18 +14601,6 @@
             "puesto": 13,
             "valor": 0.862,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 14,
-            "valor": 0.855,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "CYP",
-            "puesto": 15,
-            "valor": 0.85,
-            "es_euskadi": false
           }
         ]
       },
@@ -12806,7 +14610,21 @@
         "puesto": 10,
         "total": 77,
         "porcentaje_por_detras": 88,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "NZL",
+            "puesto": 3,
+            "valor": 0.921,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 4,
+            "valor": 0.92,
+            "es_euskadi": false
+          },
           {
             "iso3": "DNK",
             "puesto": 5,
@@ -12860,18 +14678,6 @@
             "puesto": 13,
             "valor": 0.864,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 14,
-            "valor": 0.859,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "CYP",
-            "puesto": 15,
-            "valor": 0.855,
-            "es_euskadi": false
           }
         ]
       },
@@ -12881,7 +14687,21 @@
         "puesto": 10,
         "total": 77,
         "porcentaje_por_detras": 88,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "SGP",
+            "puesto": 3,
+            "valor": 0.924,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DNK",
+            "puesto": 4,
+            "valor": 0.922,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 5,
@@ -12935,18 +14755,6 @@
             "puesto": 13,
             "valor": 0.865,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 14,
-            "valor": 0.864,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "CYP",
-            "puesto": 15,
-            "valor": 0.862,
-            "es_euskadi": false
           }
         ]
       },
@@ -12956,7 +14764,21 @@
         "puesto": 10,
         "total": 74,
         "porcentaje_por_detras": 88,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "SGP",
+            "puesto": 3,
+            "valor": 0.928,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "NZL",
+            "puesto": 4,
+            "valor": 0.923,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 5,
@@ -13016,12 +14838,6 @@
             "puesto": 13,
             "valor": 0.867,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 15,
-            "valor": 0.863,
-            "es_euskadi": false
           }
         ]
       },
@@ -13031,7 +14847,21 @@
         "puesto": 10,
         "total": 75,
         "porcentaje_por_detras": 88,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "SGP",
+            "puesto": 3,
+            "valor": 0.932,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "NZL",
+            "puesto": 4,
+            "valor": 0.926,
+            "es_euskadi": false
+          },
           {
             "iso3": "DNK",
             "puesto": 5,
@@ -13085,18 +14915,6 @@
             "puesto": 13,
             "valor": 0.875,
             "es_euskadi": false
-          },
-          {
-            "iso3": "CYP",
-            "puesto": 14,
-            "valor": 0.869,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 15,
-            "valor": 0.868,
-            "es_euskadi": false
           }
         ]
       },
@@ -13106,7 +14924,15 @@
         "puesto": 8,
         "total": 74,
         "porcentaje_por_detras": 89,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 3,
+            "valor": 0.934,
+            "es_euskadi": false
+          },
           {
             "iso3": "SGP",
             "puesto": 4,
@@ -13166,12 +14992,6 @@
             "puesto": 13,
             "valor": 0.879,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 14,
-            "valor": 0.877,
-            "es_euskadi": false
           }
         ]
       },
@@ -13181,6 +15001,8 @@
         "puesto": 8,
         "total": 71,
         "porcentaje_por_detras": 90,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
           {
             "iso3": "DNK",
@@ -13256,6 +15078,8 @@
         "puesto": 8,
         "total": 71,
         "porcentaje_por_detras": 90,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
           {
             "iso3": "DNK",
@@ -13331,6 +15155,8 @@
         "puesto": 8,
         "total": 72,
         "porcentaje_por_detras": 90,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
           {
             "iso3": "SWE",
@@ -13406,7 +15232,15 @@
         "puesto": 9,
         "total": 72,
         "porcentaje_por_detras": 89,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "SWE",
+            "puesto": 3,
+            "valor": 0.945,
+            "es_euskadi": false
+          },
           {
             "iso3": "DNK",
             "puesto": 4,
@@ -13466,12 +15300,6 @@
             "puesto": 13,
             "valor": 0.895,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 14,
-            "valor": 0.888,
-            "es_euskadi": false
           }
         ]
       },
@@ -13481,7 +15309,15 @@
         "puesto": 9,
         "total": 71,
         "porcentaje_por_detras": 89,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 3,
+            "valor": 0.951,
+            "es_euskadi": false
+          },
           {
             "iso3": "SWE",
             "puesto": 4,
@@ -13541,12 +15377,6 @@
             "puesto": 13,
             "valor": 0.9,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 14,
-            "valor": 0.89,
-            "es_euskadi": false
           }
         ]
       },
@@ -13556,13 +15386,9 @@
         "puesto": 7,
         "total": 71,
         "porcentaje_por_detras": 90,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
-          {
-            "iso3": "CHE",
-            "puesto": 2,
-            "valor": 0.96,
-            "es_euskadi": false
-          },
           {
             "iso3": "DNK",
             "puesto": 3,
@@ -13622,6 +15448,12 @@
             "puesto": 12,
             "valor": 0.902,
             "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 13,
+            "valor": 0.897,
+            "es_euskadi": false
           }
         ]
       },
@@ -13631,6 +15463,8 @@
         "puesto": 8,
         "total": 71,
         "porcentaje_por_detras": 90,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
           {
             "iso3": "DNK",
@@ -13706,13 +15540,9 @@
         "puesto": 7,
         "total": 70,
         "porcentaje_por_detras": 91,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
-          {
-            "iso3": "CHE",
-            "puesto": 2,
-            "valor": 0.965,
-            "es_euskadi": false
-          },
           {
             "iso3": "DNK",
             "puesto": 3,
@@ -13772,6 +15602,12 @@
             "puesto": 12,
             "valor": 0.913,
             "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 13,
+            "valor": 0.91,
+            "es_euskadi": false
           }
         ]
       },
@@ -13781,6 +15617,8 @@
         "puesto": 8,
         "total": 69,
         "porcentaje_por_detras": 90,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
           {
             "iso3": "DNK",
@@ -13856,13 +15694,9 @@
         "puesto": 7,
         "total": 68,
         "porcentaje_por_detras": 91,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
-          {
-            "iso3": "CHE",
-            "puesto": 2,
-            "valor": 0.968,
-            "es_euskadi": false
-          },
           {
             "iso3": "DNK",
             "puesto": 3,
@@ -13922,6 +15756,12 @@
             "puesto": 12,
             "valor": 0.912,
             "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 13,
+            "valor": 0.907,
+            "es_euskadi": false
           }
         ]
       },
@@ -13931,13 +15771,9 @@
         "puesto": 7,
         "total": 66,
         "porcentaje_por_detras": 91,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
-          {
-            "iso3": "CHE",
-            "puesto": 2,
-            "valor": 0.966,
-            "es_euskadi": false
-          },
           {
             "iso3": "DNK",
             "puesto": 3,
@@ -13997,6 +15833,12 @@
             "puesto": 12,
             "valor": 0.911,
             "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 13,
+            "valor": 0.908,
+            "es_euskadi": false
           }
         ]
       },
@@ -14006,19 +15848,9 @@
         "puesto": 6,
         "total": 66,
         "porcentaje_por_detras": 92,
+        "franja_desde": 3,
+        "franja_hasta": 13,
         "escalera": [
-          {
-            "iso3": "CHE",
-            "puesto": 1,
-            "valor": 0.97,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "NOR",
-            "puesto": 1,
-            "valor": 0.97,
-            "es_euskadi": false
-          },
           {
             "iso3": "DNK",
             "puesto": 3,
@@ -14072,6 +15904,18 @@
             "puesto": 11,
             "valor": 0.919,
             "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 12,
+            "valor": 0.918,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 13,
+            "valor": 0.913,
+            "es_euskadi": false
           }
         ]
       },
@@ -14081,6 +15925,8 @@
         "puesto": 6,
         "total": 15,
         "porcentaje_por_detras": 64,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -14135,18 +15981,6 @@
             "puesto": 9,
             "valor": 0.745,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 10,
-            "valor": 0.738,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LVA",
-            "puesto": 11,
-            "valor": 0.736,
-            "es_euskadi": false
           }
         ]
       },
@@ -14156,6 +15990,8 @@
         "puesto": 5,
         "total": 14,
         "porcentaje_por_detras": 69,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -14210,12 +16046,6 @@
             "puesto": 9,
             "valor": 0.736,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 10,
-            "valor": 0.734,
-            "es_euskadi": false
           }
         ]
       },
@@ -14225,6 +16055,8 @@
         "puesto": 5,
         "total": 14,
         "porcentaje_por_detras": 69,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -14279,12 +16111,6 @@
             "puesto": 9,
             "valor": 0.735,
             "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 10,
-            "valor": 0.723,
-            "es_euskadi": false
           }
         ]
       },
@@ -14294,6 +16120,8 @@
         "puesto": 5,
         "total": 14,
         "porcentaje_por_detras": 69,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -14348,12 +16176,6 @@
             "puesto": 9,
             "valor": 0.746,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 10,
-            "valor": 0.713,
-            "es_euskadi": false
           }
         ]
       },
@@ -14363,6 +16185,8 @@
         "puesto": 5,
         "total": 14,
         "porcentaje_por_detras": 69,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "SWE",
@@ -14417,12 +16241,6 @@
             "puesto": 9,
             "valor": 0.756,
             "es_euskadi": false
-          },
-          {
-            "iso3": "SVK",
-            "puesto": 10,
-            "valor": 0.72,
-            "es_euskadi": false
           }
         ]
       },
@@ -14432,6 +16250,8 @@
         "puesto": 5,
         "total": 14,
         "porcentaje_por_detras": 69,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "SWE",
@@ -14486,12 +16306,6 @@
             "puesto": 9,
             "valor": 0.729,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 10,
-            "valor": 0.725,
-            "es_euskadi": false
           }
         ]
       },
@@ -14501,6 +16315,8 @@
         "puesto": 5,
         "total": 14,
         "porcentaje_por_detras": 69,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "SWE",
@@ -14555,12 +16371,6 @@
             "puesto": 9,
             "valor": 0.746,
             "es_euskadi": false
-          },
-          {
-            "iso3": "SVK",
-            "puesto": 10,
-            "valor": 0.74,
-            "es_euskadi": false
           }
         ]
       },
@@ -14570,6 +16380,8 @@
         "puesto": 5,
         "total": 14,
         "porcentaje_por_detras": 69,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "SWE",
@@ -14624,12 +16436,6 @@
             "puesto": 9,
             "valor": 0.759,
             "es_euskadi": false
-          },
-          {
-            "iso3": "SVK",
-            "puesto": 10,
-            "valor": 0.747,
-            "es_euskadi": false
           }
         ]
       },
@@ -14639,6 +16445,8 @@
         "puesto": 6,
         "total": 14,
         "porcentaje_por_detras": 62,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "SWE",
@@ -14693,18 +16501,6 @@
             "puesto": 9,
             "valor": 0.767,
             "es_euskadi": false
-          },
-          {
-            "iso3": "SVK",
-            "puesto": 10,
-            "valor": 0.758,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 11,
-            "valor": 0.751,
-            "es_euskadi": false
           }
         ]
       },
@@ -14714,6 +16510,8 @@
         "puesto": 6,
         "total": 14,
         "porcentaje_por_detras": 62,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "SWE",
@@ -14768,18 +16566,6 @@
             "puesto": 9,
             "valor": 0.776,
             "es_euskadi": false
-          },
-          {
-            "iso3": "SVK",
-            "puesto": 10,
-            "valor": 0.765,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 11,
-            "valor": 0.762,
-            "es_euskadi": false
           }
         ]
       },
@@ -14789,6 +16575,8 @@
         "puesto": 6,
         "total": 14,
         "porcentaje_por_detras": 62,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "SWE",
@@ -14843,18 +16631,6 @@
             "puesto": 9,
             "valor": 0.793,
             "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 10,
-            "valor": 0.778,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "SVK",
-            "puesto": 11,
-            "valor": 0.774,
-            "es_euskadi": false
           }
         ]
       },
@@ -14864,6 +16640,8 @@
         "puesto": 6,
         "total": 14,
         "porcentaje_por_detras": 62,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "SWE",
@@ -14918,18 +16696,6 @@
             "puesto": 9,
             "valor": 0.802,
             "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 10,
-            "valor": 0.787,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "HRV",
-            "puesto": 11,
-            "valor": 0.785,
-            "es_euskadi": false
           }
         ]
       },
@@ -14939,6 +16705,8 @@
         "puesto": 6,
         "total": 14,
         "porcentaje_por_detras": 62,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "SWE",
@@ -14993,18 +16761,6 @@
             "puesto": 9,
             "valor": 0.813,
             "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 10,
-            "valor": 0.799,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "HRV",
-            "puesto": 11,
-            "valor": 0.792,
-            "es_euskadi": false
           }
         ]
       },
@@ -15014,6 +16770,8 @@
         "puesto": 6,
         "total": 14,
         "porcentaje_por_detras": 62,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "SWE",
@@ -15068,18 +16826,6 @@
             "puesto": 9,
             "valor": 0.824,
             "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 10,
-            "valor": 0.812,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "HRV",
-            "puesto": 11,
-            "valor": 0.798,
-            "es_euskadi": false
           }
         ]
       },
@@ -15089,6 +16835,8 @@
         "puesto": 6,
         "total": 15,
         "porcentaje_por_detras": 64,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -15143,18 +16891,6 @@
             "puesto": 9,
             "valor": 0.84,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 10,
-            "valor": 0.834,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 11,
-            "valor": 0.821,
-            "es_euskadi": false
           }
         ]
       },
@@ -15164,6 +16900,8 @@
         "puesto": 6,
         "total": 15,
         "porcentaje_por_detras": 64,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -15218,18 +16956,6 @@
             "puesto": 9,
             "valor": 0.847,
             "es_euskadi": false
-          },
-          {
-            "iso3": "CYP",
-            "puesto": 10,
-            "valor": 0.844,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 11,
-            "valor": 0.828,
-            "es_euskadi": false
           }
         ]
       },
@@ -15239,6 +16965,8 @@
         "puesto": 6,
         "total": 15,
         "porcentaje_por_detras": 64,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -15293,18 +17021,6 @@
             "puesto": 9,
             "valor": 0.855,
             "es_euskadi": false
-          },
-          {
-            "iso3": "CYP",
-            "puesto": 10,
-            "valor": 0.85,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 11,
-            "valor": 0.834,
-            "es_euskadi": false
           }
         ]
       },
@@ -15314,6 +17030,8 @@
         "puesto": 6,
         "total": 15,
         "porcentaje_por_detras": 64,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "FIN",
@@ -15368,18 +17086,6 @@
             "puesto": 9,
             "valor": 0.859,
             "es_euskadi": false
-          },
-          {
-            "iso3": "CYP",
-            "puesto": 10,
-            "valor": 0.855,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 11,
-            "valor": 0.839,
-            "es_euskadi": false
           }
         ]
       },
@@ -15389,6 +17095,8 @@
         "puesto": 6,
         "total": 15,
         "porcentaje_por_detras": 64,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -15443,18 +17151,6 @@
             "puesto": 9,
             "valor": 0.864,
             "es_euskadi": false
-          },
-          {
-            "iso3": "CYP",
-            "puesto": 10,
-            "valor": 0.862,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 11,
-            "valor": 0.849,
-            "es_euskadi": false
           }
         ]
       },
@@ -15464,6 +17160,8 @@
         "puesto": 6,
         "total": 15,
         "porcentaje_por_detras": 64,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "FIN",
@@ -15518,18 +17216,6 @@
             "puesto": 8,
             "valor": 0.867,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 10,
-            "valor": 0.863,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 11,
-            "valor": 0.851,
-            "es_euskadi": false
           }
         ]
       },
@@ -15539,6 +17225,8 @@
         "puesto": 6,
         "total": 15,
         "porcentaje_por_detras": 64,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -15593,18 +17281,6 @@
             "puesto": 9,
             "valor": 0.869,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 10,
-            "valor": 0.868,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 11,
-            "valor": 0.854,
-            "es_euskadi": false
           }
         ]
       },
@@ -15614,6 +17290,8 @@
         "puesto": 4,
         "total": 16,
         "porcentaje_por_detras": 73,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -15668,12 +17346,6 @@
             "puesto": 9,
             "valor": 0.877,
             "es_euskadi": false
-          },
-          {
-            "iso3": "CYP",
-            "puesto": 10,
-            "valor": 0.872,
-            "es_euskadi": false
           }
         ]
       },
@@ -15683,6 +17355,8 @@
         "puesto": 4,
         "total": 16,
         "porcentaje_por_detras": 80,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -15746,6 +17420,8 @@
         "puesto": 4,
         "total": 16,
         "porcentaje_por_detras": 80,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -15809,6 +17485,8 @@
         "puesto": 4,
         "total": 16,
         "porcentaje_por_detras": 80,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "SWE",
@@ -15872,6 +17550,8 @@
         "puesto": 5,
         "total": 16,
         "porcentaje_por_detras": 73,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "SWE",
@@ -15926,12 +17606,6 @@
             "puesto": 9,
             "valor": 0.888,
             "es_euskadi": false
-          },
-          {
-            "iso3": "CYP",
-            "puesto": 10,
-            "valor": 0.882,
-            "es_euskadi": false
           }
         ]
       },
@@ -15941,6 +17615,8 @@
         "puesto": 5,
         "total": 16,
         "porcentaje_por_detras": 73,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -15995,12 +17671,6 @@
             "puesto": 9,
             "valor": 0.89,
             "es_euskadi": false
-          },
-          {
-            "iso3": "CYP",
-            "puesto": 10,
-            "valor": 0.888,
-            "es_euskadi": false
           }
         ]
       },
@@ -16010,6 +17680,8 @@
         "puesto": 4,
         "total": 15,
         "porcentaje_por_detras": 79,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -16073,6 +17745,8 @@
         "puesto": 4,
         "total": 15,
         "porcentaje_por_detras": 79,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -16136,6 +17810,8 @@
         "puesto": 4,
         "total": 15,
         "porcentaje_por_detras": 79,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -16199,6 +17875,8 @@
         "puesto": 4,
         "total": 15,
         "porcentaje_por_detras": 79,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -16262,6 +17940,8 @@
         "puesto": 4,
         "total": 15,
         "porcentaje_por_detras": 79,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -16325,6 +18005,8 @@
         "puesto": 4,
         "total": 15,
         "porcentaje_por_detras": 79,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -16388,6 +18070,8 @@
         "puesto": 4,
         "total": 15,
         "porcentaje_por_detras": 79,
+        "franja_desde": 1,
+        "franja_hasta": 9,
         "escalera": [
           {
             "iso3": "DNK",
@@ -16451,7 +18135,15 @@
         "puesto": 9,
         "total": 19,
         "porcentaje_por_detras": 56,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 3,
+            "valor": 0.844,
+            "es_euskadi": false
+          },
           {
             "iso3": "AUT",
             "puesto": 4,
@@ -16505,18 +18197,6 @@
             "puesto": 12,
             "valor": 0.766,
             "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 13,
-            "valor": 0.745,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 14,
-            "valor": 0.738,
-            "es_euskadi": false
           }
         ]
       },
@@ -16526,6 +18206,8 @@
         "puesto": 8,
         "total": 18,
         "porcentaje_por_detras": 59,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
           {
             "iso3": "DNK",
@@ -16586,12 +18268,6 @@
             "puesto": 12,
             "valor": 0.738,
             "es_euskadi": false
-          },
-          {
-            "iso3": "SVN",
-            "puesto": 13,
-            "valor": 0.736,
-            "es_euskadi": false
           }
         ]
       },
@@ -16601,6 +18277,8 @@
         "puesto": 8,
         "total": 18,
         "porcentaje_por_detras": 59,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
           {
             "iso3": "DNK",
@@ -16661,12 +18339,6 @@
             "puesto": 12,
             "valor": 0.741,
             "es_euskadi": false
-          },
-          {
-            "iso3": "PRT",
-            "puesto": 13,
-            "valor": 0.735,
-            "es_euskadi": false
           }
         ]
       },
@@ -16676,6 +18348,8 @@
         "puesto": 8,
         "total": 18,
         "porcentaje_por_detras": 59,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
           {
             "iso3": "DNK",
@@ -16736,12 +18410,6 @@
             "puesto": 12,
             "valor": 0.751,
             "es_euskadi": false
-          },
-          {
-            "iso3": "SVN",
-            "puesto": 13,
-            "valor": 0.746,
-            "es_euskadi": false
           }
         ]
       },
@@ -16751,6 +18419,8 @@
         "puesto": 8,
         "total": 18,
         "porcentaje_por_detras": 59,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
           {
             "iso3": "SWE",
@@ -16811,12 +18481,6 @@
             "puesto": 12,
             "valor": 0.765,
             "es_euskadi": false
-          },
-          {
-            "iso3": "SVN",
-            "puesto": 13,
-            "valor": 0.756,
-            "es_euskadi": false
           }
         ]
       },
@@ -16826,6 +18490,8 @@
         "puesto": 8,
         "total": 17,
         "porcentaje_por_detras": 56,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
           {
             "iso3": "SWE",
@@ -16886,12 +18552,6 @@
             "puesto": 12,
             "valor": 0.768,
             "es_euskadi": false
-          },
-          {
-            "iso3": "SVK",
-            "puesto": 13,
-            "valor": 0.729,
-            "es_euskadi": false
           }
         ]
       },
@@ -16901,6 +18561,8 @@
         "puesto": 8,
         "total": 17,
         "porcentaje_por_detras": 56,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
           {
             "iso3": "CHE",
@@ -16961,12 +18623,6 @@
             "puesto": 12,
             "valor": 0.778,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.746,
-            "es_euskadi": false
           }
         ]
       },
@@ -16976,6 +18632,8 @@
         "puesto": 8,
         "total": 17,
         "porcentaje_por_detras": 56,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
           {
             "iso3": "CHE",
@@ -17036,12 +18694,6 @@
             "puesto": 12,
             "valor": 0.789,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.759,
-            "es_euskadi": false
           }
         ]
       },
@@ -17051,7 +18703,15 @@
         "puesto": 9,
         "total": 17,
         "porcentaje_por_detras": 50,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
+          {
+            "iso3": "CHE",
+            "puesto": 3,
+            "valor": 0.886,
+            "es_euskadi": false
+          },
           {
             "iso3": "DNK",
             "puesto": 4,
@@ -17105,18 +18765,6 @@
             "puesto": 12,
             "valor": 0.802,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.767,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "SVK",
-            "puesto": 14,
-            "valor": 0.758,
-            "es_euskadi": false
           }
         ]
       },
@@ -17126,7 +18774,15 @@
         "puesto": 9,
         "total": 17,
         "porcentaje_por_detras": 50,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 3,
+            "valor": 0.894,
+            "es_euskadi": false
+          },
           {
             "iso3": "CHE",
             "puesto": 4,
@@ -17180,18 +18836,6 @@
             "puesto": 12,
             "valor": 0.82,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.776,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "SVK",
-            "puesto": 14,
-            "valor": 0.765,
-            "es_euskadi": false
           }
         ]
       },
@@ -17201,7 +18845,15 @@
         "puesto": 9,
         "total": 17,
         "porcentaje_por_detras": 50,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 3,
+            "valor": 0.898,
+            "es_euskadi": false
+          },
           {
             "iso3": "DNK",
             "puesto": 4,
@@ -17255,18 +18907,6 @@
             "puesto": 12,
             "valor": 0.829,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.793,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 14,
-            "valor": 0.778,
-            "es_euskadi": false
           }
         ]
       },
@@ -17276,7 +18916,15 @@
         "puesto": 9,
         "total": 17,
         "porcentaje_por_detras": 50,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 3,
+            "valor": 0.908,
+            "es_euskadi": false
+          },
           {
             "iso3": "DNK",
             "puesto": 4,
@@ -17330,18 +18978,6 @@
             "puesto": 12,
             "valor": 0.839,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.802,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 14,
-            "valor": 0.787,
-            "es_euskadi": false
           }
         ]
       },
@@ -17351,7 +18987,15 @@
         "puesto": 9,
         "total": 17,
         "porcentaje_por_detras": 50,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 3,
+            "valor": 0.912,
+            "es_euskadi": false
+          },
           {
             "iso3": "NZL",
             "puesto": 4,
@@ -17405,18 +19049,6 @@
             "puesto": 12,
             "valor": 0.844,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.813,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 14,
-            "valor": 0.799,
-            "es_euskadi": false
           }
         ]
       },
@@ -17426,7 +19058,15 @@
         "puesto": 9,
         "total": 17,
         "porcentaje_por_detras": 50,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
+          {
+            "iso3": "FIN",
+            "puesto": 3,
+            "valor": 0.915,
+            "es_euskadi": false
+          },
           {
             "iso3": "NZL",
             "puesto": 4,
@@ -17480,18 +19120,6 @@
             "puesto": 12,
             "valor": 0.846,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.824,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 14,
-            "valor": 0.812,
-            "es_euskadi": false
           }
         ]
       },
@@ -17501,6 +19129,8 @@
         "puesto": 9,
         "total": 17,
         "porcentaje_por_detras": 50,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
           {
             "iso3": "FIN",
@@ -17555,18 +19185,6 @@
             "puesto": 12,
             "valor": 0.85,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.834,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 14,
-            "valor": 0.821,
-            "es_euskadi": false
           }
         ]
       },
@@ -17576,6 +19194,8 @@
         "puesto": 9,
         "total": 17,
         "porcentaje_por_detras": 50,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
           {
             "iso3": "FIN",
@@ -17630,18 +19250,6 @@
             "puesto": 12,
             "valor": 0.857,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.847,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 14,
-            "valor": 0.828,
-            "es_euskadi": false
           }
         ]
       },
@@ -17651,6 +19259,8 @@
         "puesto": 9,
         "total": 17,
         "porcentaje_por_detras": 50,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
           {
             "iso3": "DNK",
@@ -17705,18 +19315,6 @@
             "puesto": 12,
             "valor": 0.862,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.855,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 14,
-            "valor": 0.834,
-            "es_euskadi": false
           }
         ]
       },
@@ -17726,7 +19324,15 @@
         "puesto": 9,
         "total": 17,
         "porcentaje_por_detras": 50,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
+          {
+            "iso3": "NZL",
+            "puesto": 3,
+            "valor": 0.921,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 4,
@@ -17780,18 +19386,6 @@
             "puesto": 12,
             "valor": 0.864,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.859,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 14,
-            "valor": 0.839,
-            "es_euskadi": false
           }
         ]
       },
@@ -17801,7 +19395,15 @@
         "puesto": 9,
         "total": 17,
         "porcentaje_por_detras": 50,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
+          {
+            "iso3": "DNK",
+            "puesto": 3,
+            "valor": 0.922,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 4,
@@ -17855,18 +19457,6 @@
             "puesto": 12,
             "valor": 0.865,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.864,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 14,
-            "valor": 0.849,
-            "es_euskadi": false
           }
         ]
       },
@@ -17876,7 +19466,15 @@
         "puesto": 9,
         "total": 17,
         "porcentaje_por_detras": 50,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
+          {
+            "iso3": "NZL",
+            "puesto": 3,
+            "valor": 0.923,
+            "es_euskadi": false
+          },
           {
             "iso3": "FIN",
             "puesto": 4,
@@ -17930,18 +19528,6 @@
             "puesto": 12,
             "valor": 0.867,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.863,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 14,
-            "valor": 0.851,
-            "es_euskadi": false
           }
         ]
       },
@@ -17951,7 +19537,15 @@
         "puesto": 9,
         "total": 17,
         "porcentaje_por_detras": 50,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
+          {
+            "iso3": "NZL",
+            "puesto": 3,
+            "valor": 0.926,
+            "es_euskadi": false
+          },
           {
             "iso3": "DNK",
             "puesto": 4,
@@ -18005,18 +19599,6 @@
             "puesto": 12,
             "valor": 0.875,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.868,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "LTU",
-            "puesto": 14,
-            "valor": 0.854,
-            "es_euskadi": false
           }
         ]
       },
@@ -18026,6 +19608,8 @@
         "puesto": 7,
         "total": 18,
         "porcentaje_por_detras": 59,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
           {
             "iso3": "DNK",
@@ -18086,12 +19670,6 @@
             "puesto": 12,
             "valor": 0.879,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.877,
-            "es_euskadi": false
           }
         ]
       },
@@ -18101,13 +19679,9 @@
         "puesto": 7,
         "total": 18,
         "porcentaje_por_detras": 65,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
-          {
-            "iso3": "CHE",
-            "puesto": 2,
-            "valor": 0.949,
-            "es_euskadi": false
-          },
           {
             "iso3": "DNK",
             "puesto": 3,
@@ -18176,13 +19750,9 @@
         "puesto": 7,
         "total": 18,
         "porcentaje_por_detras": 65,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
-          {
-            "iso3": "CHE",
-            "puesto": 2,
-            "valor": 0.952,
-            "es_euskadi": false
-          },
           {
             "iso3": "DNK",
             "puesto": 3,
@@ -18251,13 +19821,9 @@
         "puesto": 7,
         "total": 18,
         "porcentaje_por_detras": 65,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
-          {
-            "iso3": "NOR",
-            "puesto": 1,
-            "valor": 0.956,
-            "es_euskadi": false
-          },
           {
             "iso3": "SWE",
             "puesto": 3,
@@ -18326,6 +19892,8 @@
         "puesto": 8,
         "total": 18,
         "porcentaje_por_detras": 59,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
           {
             "iso3": "SWE",
@@ -18386,12 +19954,6 @@
             "puesto": 12,
             "valor": 0.895,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.888,
-            "es_euskadi": false
           }
         ]
       },
@@ -18401,6 +19963,8 @@
         "puesto": 8,
         "total": 18,
         "porcentaje_por_detras": 59,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
           {
             "iso3": "DNK",
@@ -18461,12 +20025,6 @@
             "puesto": 12,
             "valor": 0.9,
             "es_euskadi": false
-          },
-          {
-            "iso3": "EST",
-            "puesto": 13,
-            "valor": 0.89,
-            "es_euskadi": false
           }
         ]
       },
@@ -18476,13 +20034,9 @@
         "puesto": 7,
         "total": 17,
         "porcentaje_por_detras": 62,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
-          {
-            "iso3": "CHE",
-            "puesto": 2,
-            "valor": 0.96,
-            "es_euskadi": false
-          },
           {
             "iso3": "DNK",
             "puesto": 3,
@@ -18551,13 +20105,9 @@
         "puesto": 7,
         "total": 17,
         "porcentaje_por_detras": 62,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
-          {
-            "iso3": "CHE",
-            "puesto": 2,
-            "valor": 0.962,
-            "es_euskadi": false
-          },
           {
             "iso3": "DNK",
             "puesto": 3,
@@ -18626,19 +20176,9 @@
         "puesto": 6,
         "total": 17,
         "porcentaje_por_detras": 69,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
-          {
-            "iso3": "NOR",
-            "puesto": 1,
-            "valor": 0.967,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "CHE",
-            "puesto": 2,
-            "valor": 0.965,
-            "es_euskadi": false
-          },
           {
             "iso3": "DNK",
             "puesto": 3,
@@ -18692,6 +20232,12 @@
             "puesto": 11,
             "valor": 0.91,
             "es_euskadi": false
+          },
+          {
+            "iso3": "EST",
+            "puesto": 12,
+            "valor": 0.901,
+            "es_euskadi": false
           }
         ]
       },
@@ -18701,13 +20247,9 @@
         "puesto": 7,
         "total": 17,
         "porcentaje_por_detras": 62,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
-          {
-            "iso3": "CHE",
-            "puesto": 2,
-            "valor": 0.963,
-            "es_euskadi": false
-          },
           {
             "iso3": "DNK",
             "puesto": 3,
@@ -18776,19 +20318,9 @@
         "puesto": 6,
         "total": 17,
         "porcentaje_por_detras": 69,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
-          {
-            "iso3": "NOR",
-            "puesto": 1,
-            "valor": 0.969,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "CHE",
-            "puesto": 2,
-            "valor": 0.968,
-            "es_euskadi": false
-          },
           {
             "iso3": "DNK",
             "puesto": 3,
@@ -18842,6 +20374,12 @@
             "puesto": 11,
             "valor": 0.912,
             "es_euskadi": false
+          },
+          {
+            "iso3": "EST",
+            "puesto": 12,
+            "valor": 0.899,
+            "es_euskadi": false
           }
         ]
       },
@@ -18851,19 +20389,9 @@
         "puesto": 6,
         "total": 17,
         "porcentaje_por_detras": 69,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
-          {
-            "iso3": "NOR",
-            "puesto": 1,
-            "valor": 0.967,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "CHE",
-            "puesto": 2,
-            "valor": 0.966,
-            "es_euskadi": false
-          },
           {
             "iso3": "DNK",
             "puesto": 3,
@@ -18917,6 +20445,12 @@
             "puesto": 11,
             "valor": 0.911,
             "es_euskadi": false
+          },
+          {
+            "iso3": "EST",
+            "puesto": 12,
+            "valor": 0.902,
+            "es_euskadi": false
           }
         ]
       },
@@ -18926,19 +20460,9 @@
         "puesto": 6,
         "total": 17,
         "porcentaje_por_detras": 69,
+        "franja_desde": 3,
+        "franja_hasta": 12,
         "escalera": [
-          {
-            "iso3": "CHE",
-            "puesto": 1,
-            "valor": 0.97,
-            "es_euskadi": false
-          },
-          {
-            "iso3": "NOR",
-            "puesto": 1,
-            "valor": 0.97,
-            "es_euskadi": false
-          },
           {
             "iso3": "DNK",
             "puesto": 3,
@@ -18991,6 +20515,12 @@
             "iso3": "ESP",
             "puesto": 11,
             "valor": 0.918,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "EST",
+            "puesto": 12,
+            "valor": 0.905,
             "es_euskadi": false
           }
         ]

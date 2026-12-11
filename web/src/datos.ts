@@ -87,6 +87,8 @@ export interface PuntoSerie {
   puesto: number;
   total: number;
   porcentaje_por_detras: number;
+  franja_desde: number;
+  franja_hasta: number;
   escalera: Escalon[];
 }
 

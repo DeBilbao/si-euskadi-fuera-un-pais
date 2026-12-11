@@ -168,6 +168,8 @@ class SeriePuestoModel(BaseModel):
     puesto: int
     total: int
     porcentaje_por_detras: int
+    franja_desde: int
+    franja_hasta: int
     escalera: list[EscalonModel]
 
 
@@ -493,6 +495,8 @@ def _serie(puntos: Iterable[PuntoSerie]) -> list[dict[str, object]]:
             "puesto": punto.puesto,
             "total": punto.total,
             "porcentaje_por_detras": punto.porcentaje_por_detras,
+            "franja_desde": punto.franja_desde,
+            "franja_hasta": punto.franja_hasta,
             "escalera": [
                 {
                     "iso3": escalon.iso3,

@@ -744,6 +744,11 @@ button[data-accion="compartir"] {
   white-space: nowrap;
 }
 
+.escalon--vacio {
+  min-height: 1.55rem;
+  color: var(--tenue);
+}
+
 .escalon--euskadi {
   background: color-mix(in srgb, var(--acento) 14%, transparent);
   font-weight: 700;

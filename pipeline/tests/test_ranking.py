@@ -199,7 +199,7 @@ def test_porcentaje_por_detras_en_primero_y_ultimo() -> None:
     assert ultimo.posicion_pct == 0.0
 
 
-def test_escalera_cinco_por_encima_y_cinco_por_debajo() -> None:
+def test_escalera_filtra_por_la_franja_de_puestos() -> None:
     elementos = [
         ranking.Pais(
             iso3=f"P{indice:02d}",
@@ -211,13 +211,23 @@ def test_escalera_cinco_por_encima_y_cinco_por_debajo() -> None:
         )
         for indice in range(15)
     ]
-    escalera = ranking._escalera(elementos, 7)
+    escalera = ranking._escalera(elementos, 3, 13)
 
     assert [escalon.puesto for escalon in escalera] == list(range(3, 14))
     assert [escalon.valor for escalon in escalera] == [
         float(100 - indice) for indice in range(2, 13)
     ]
     assert sum(escalon.es_euskadi for escalon in escalera) == 1
+
+
+def test_franja_fija_con_margen_de_tres() -> None:
+    assert ranking._franja(mejor=8, peor=12, total=200, puesto=10) == (5, 15)
+
+
+def test_franja_de_quince_filas_centrada_en_euskadi() -> None:
+    desde, hasta = ranking._franja(mejor=2, peor=40, total=200, puesto=20)
+    assert (desde, hasta) == (13, 27)
+    assert hasta - desde + 1 == 15
 
 
 def test_ranking_menos_es_mejor() -> None:
@@ -613,7 +623,8 @@ def test_serie_puesto_empieza_al_alcanzar_el_50_por_ciento_del_total_reciente() 
     assert puntos[0].inicio.total_reciente == 10
     assert puntos[0].inicio.umbral_pct == 50
     assert all(punto.inicio == puntos[0].inicio for punto in puntos)
-    assert len(puntos[0].escalera) == 7  # 1 por encima, Euskadi y 5 por debajo
+    assert len(puntos[0].escalera) == 5  # puestos 1 a 5: el margen de 3 no cabe entero
+    assert (puntos[0].franja_desde, puntos[0].franja_hasta) == (1, 5)
 
 
 def test_serie_puesto_se_omite_si_tras_el_umbral_quedan_menos_de_cinco_anios() -> None:
