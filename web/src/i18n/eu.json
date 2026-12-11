@@ -11,6 +11,7 @@
     "cargando": "Kargatzen…",
     "error": "Ezin izan dira datuak kargatu.",
     "reintentar": "Saiatu berriro",
+    "actualizado": "Datuak eguneratuta: {fecha}",
     "pie": "Datu ofizialak, iturria, urtea eta metodoa adierazita."
   },
   "inicio": {
@@ -23,7 +24,10 @@
     "verIndicador": "Adierazlea ikusi",
     "puesto": "{puesto}. postua {total}tik",
     "entre": "{anterior} eta {siguiente} artean",
+    "porDelanteDe": "{pais} aurretik",
+    "porDetrasDe": "{pais} atzetik",
     "empatada": "{paises} herrialdeekin berdinduta",
+    "anio": "Urtea {anio}",
     "sinDatos": "Daturik ez"
   },
   "indicador": {

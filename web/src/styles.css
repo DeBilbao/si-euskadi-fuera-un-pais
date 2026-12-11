@@ -62,8 +62,92 @@ nav {
   font-size: 0.875rem;
 }
 
-.estado {
+.estado,
+.actualizado {
   color: var(--tenue);
+}
+
+.actualizado {
+  font-size: 0.875rem;
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin: 1.5rem 0;
+}
+
+.selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.selector button {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--texto) 25%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+.selector button[aria-pressed="true"] {
+  border-color: var(--acento);
+  background: var(--acento);
+  color: var(--fondo);
+}
+
+.filtro {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.9375rem;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta {
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--texto) 15%, transparent);
+  border-radius: 0.75rem;
+}
+
+.tarjeta h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+.tarjeta--no-disponible {
+  opacity: 0.8;
+}
+
+.valor {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.unidad {
+  color: var(--tenue);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.puesto,
+.vecinos,
+.anio {
+  margin: 0.25rem 0;
+  color: var(--tenue);
+  font-size: 0.875rem;
 }
 
 a {

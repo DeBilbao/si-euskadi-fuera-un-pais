@@ -1,6 +1,8 @@
 import "./styles.css";
-import { cargarIndicador, cargarManifest } from "./datos";
+import { cargarIndicador, cargarManifest, cargarPaises, cargarResumen } from "./datos";
+import { escapar } from "./html";
 import { formatear, type Locale, locales, textos } from "./i18n";
+import { conectarInicio, htmlInicio, leerEstadoInicio } from "./paginas/inicio";
 import { iniciarRouter, parsearRuta, rutaEnIdioma, type Ruta, urlRuta } from "./router";
 
 const app = document.querySelector<HTMLDivElement>("#app");
@@ -8,14 +10,6 @@ if (!app) {
   throw new Error("Falta el contenedor #app en index.html");
 }
 const raiz = app;
-
-function escapar(valor: string): string {
-  return valor
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
 
 function ponerMeta(nombre: string, contenido: string, propiedad = false): void {
   const atributo = propiedad ? "property" : "name";
@@ -80,22 +74,22 @@ interface Pagina {
 async function contenido(ruta: Ruta): Promise<Pagina> {
   const t = textos(ruta.locale);
   if (ruta.tipo === "inicio") {
-    const manifest = await cargarManifest();
-    const lista = manifest.indicadores
-      .map(
-        (indicador) =>
-          `<li><a href="${escapar(urlRuta({ tipo: "indicador", locale: ruta.locale, id: indicador.id }))}">${escapar(indicador.nombre[ruta.locale])}</a></li>`,
-      )
-      .join("");
+    const [manifest, resumen, paises] = await Promise.all([
+      cargarManifest(),
+      cargarResumen(),
+      cargarPaises(),
+    ]);
     return {
       titulo: t.comun.titulo,
       descripcion: t.inicio.descripcion,
       tipo: "website",
-      html: `
-        <h1>${escapar(t.inicio.titular)}</h1>
-        <p class="subtitulo">${escapar(t.inicio.descripcion)}</p>
-        <ul class="lista-indicadores">${lista}</ul>
-      `,
+      html: `<div id="inicio">${htmlInicio(
+        ruta,
+        leerEstadoInicio(),
+        resumen,
+        paises,
+        manifest.actualizado,
+      )}</div>`,
     };
   }
   if (ruta.tipo === "indicador") {
@@ -155,6 +149,11 @@ function pintar(ruta: Ruta, html: string): void {
     <main>${html}</main>
     <footer class="pie">${escapar(t.comun.pie)}</footer>
   `;
+  const main = raiz.querySelector("main");
+  if (main) {
+    main.onclick = null;
+    main.onchange = null;
+  }
 }
 
 let token = 0;
@@ -176,6 +175,9 @@ async function render(): Promise<void> {
     if (actual !== token) return;
     actualizarMeta(ruta.locale, pagina.titulo, pagina.descripcion, pagina.tipo);
     pintar(ruta, pagina.html);
+    if (ruta.tipo === "inicio") {
+      conectarInicio(ruta);
+    }
   } catch {
     if (actual !== token) return;
     actualizarMeta(ruta.locale, `${t.comun.error} · ${t.comun.titulo}`, t.comun.error, "website");

@@ -3,6 +3,13 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Estado de la portada en la URL
+
+- **Decisión**: el universo y el filtro de tamaño se guardan en la URL (`?universo=ue27&tamano=1`) y la portada consume `resumen.json` y los rankings precalculados. Los indicadores que no admiten el universo elegido no desaparecen: muestran «Disponible solo en…».
+- **Motivo**: los enlaces son compartibles y la web no filtra ni recalcula nada en el navegador.
+- **Afecta a**: `web/src/paginas/inicio.ts`, `router.ts` y `resumen.json`.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Datos copiados al build, sin duplicarlos en git
 
 - **Decisión**: `web/scripts/copiar-datos.mjs` copia `data/public` a `web/public/data` en `predev` y `prebuild`. `web/public/data` está en `.gitignore` y `.prettierignore`; la única copia versionada es `data/public`.

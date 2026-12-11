@@ -43,7 +43,7 @@
 - [x] Sistema de idiomas (`es`, `eu`) con rutas `/es/...` y `/eu/...` y selector visible.
 - [x] Generar en el build un HTML por ruta, con título y Open Graph, para que cada URL responda 200.
 - [x] Carga de `manifest.json` y de cada indicador bajo demanda.
-- [ ] Página de inicio: titular, selector de universo, rejilla de tarjetas (SPECS §4.1).
+- [x] Página de inicio: titular, selector de universo, rejilla de tarjetas (SPECS §4.1).
 - [ ] Componente de frase resumen generada con la plantilla.
 - [ ] Gráfico de ranking (tira de puntos) con Euskadi y España resaltadas, tooltip y tabla equivalente accesible.
 - [ ] Página de indicador completa (SPECS §4.2): vecinos, evolución, ficha técnica, descargas, compartir.
