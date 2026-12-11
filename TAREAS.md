@@ -1,0 +1,65 @@
+# TAREAS — Plan por fases
+
+> El agente trabaja de arriba abajo, una casilla cada vez, y marca `[x]` al terminar.
+> Al acabar cada fase, se detiene y pide conformidad antes de seguir.
+
+## Fase 0 — Arranque del proyecto
+
+- [ ] Añadir a `docs/DECISIONES.md` una entrada con la pila técnica concreta (versiones de Python, Node y librerías principales).
+- [ ] Crear `pipeline/` con `pyproject.toml` (paquete `sieuskadi`, Python 3.12, dependencias: httpx, pandas, pydantic, pyyaml, typer; desarrollo: pytest, ruff) y un CLI vacío con los comandos `verificar` y `actualizar`.
+- [ ] Crear `web/` con Vite + TypeScript estricto, Observable Plot y Prettier; página "Hola" en `/es/` y `/eu/`.
+- [ ] Crear `data/public/.gitkeep`, `data/raw/` y `data/interim/` (estas dos ignoradas por git).
+- [ ] Workflow `.github/workflows/ci.yml`: `ruff`, `pytest`, `npm run check`, `npm run build` en cada *push* y *pull request*.
+- [ ] Comprobar que todo pasa en local y en CI.
+
+## Fase 1 — Verificar fuentes
+
+- [ ] Módulo `geo.py`: conversión Eurostat (2 letras, con `EL` para Grecia) ↔ ISO3, y lista de economías del Banco Mundial excluyendo agregados.
+- [ ] Cliente Eurostat (`fuentes/eurostat.py`) con lector JSON-stat 2.0 y caché en `data/raw/`.
+- [ ] Cliente Banco Mundial (`fuentes/worldbank.py`) con paginación y caché.
+- [ ] Lector Global Data Lab SHDI (`fuentes/gdl.py`). Si la descarga requiere registro o aceptación de condiciones, **parar y pedirlo a la persona**.
+- [ ] Comando `sieuskadi verificar`: para cada indicador de fase 1, comprueba dataset, filtros y existencia de dato para `ES21` y `ES` (o `ESP`), e informa del último año disponible en cada fuente.
+- [ ] Corregir en `config/indicadores.yaml` los códigos o filtros que no funcionen y marcar `verificado: true`. Anotar cada cambio en DECISIONES.
+- [ ] Verificar `config/universos.yaml` (UE-27 y OCDE actuales) y marcar fecha.
+- [ ] Guardar respuestas reales recortadas como *fixtures* en `pipeline/tests/fixtures/`.
+- [ ] Entregar a la persona una tabla resumen: indicador · fuente regional · fuente mundial · último año común · estado.
+
+## Fase 2 — Proceso de datos
+
+- [ ] `transformar.py`: todo a tabla larga `geo_iso3 | anio | valor | estado | fuente`.
+- [ ] `ajustar.py`: métodos `ninguno`, `ratio`, `diferencia` (METODOLOGIA §2), con pruebas de cada uno usando cifras inventadas.
+- [ ] Control de coherencia (METODOLOGIA §4) con estados `ok`, `aviso`, `bloqueo`, `no_aplica`.
+- [ ] `ranking.py`: universos, filtro de tamaño parecido, año de referencia y año sustituto, sentido, empates y vecinos (METODOLOGIA §3, §5, §6). Pruebas de cada regla.
+- [ ] Serie histórica del puesto de Euskadi (si hay al menos 5 años comparables).
+- [ ] `exportar.py`: un JSON por indicador con el esquema de SPECS §5.5, un CSV equivalente y `manifest.json`. Validación con modelos `pydantic`.
+- [ ] Comando `sieuskadi actualizar` de principio a fin.
+- [ ] Ejecutarlo con datos reales, revisar a mano 3 indicadores contra la web de la fuente y anotar la comprobación en DECISIONES.
+- [ ] Presentar a la persona un resumen con el puesto de Euskadi por indicador y universo, **antes** de construir la web.
+
+## Fase 3 — Web
+
+- [ ] Sistema de idiomas (`es`, `eu`) con rutas `/es/...` y `/eu/...` y selector visible.
+- [ ] Carga de `manifest.json` y de cada indicador bajo demanda.
+- [ ] Página de inicio: titular, selector de universo, rejilla de tarjetas (SPECS §4.1).
+- [ ] Componente de frase resumen generada con la plantilla.
+- [ ] Gráfico de ranking (tira de puntos) con Euskadi y España resaltadas, tooltip y tabla equivalente accesible.
+- [ ] Página de indicador completa (SPECS §4.2): vecinos, evolución, ficha técnica, descargas, compartir.
+- [ ] Página "Cómo lo calculamos" a partir de `docs/METODOLOGIA.md` en lenguaje llano.
+- [ ] Diseño móvil primero; revisar a 360 px, 768 px y 1280 px.
+- [ ] Accesibilidad: teclado, contraste, `lang` correcto por página.
+
+## Fase 4 — Publicación y automatización
+
+- [ ] Workflow `desplegar.yml`: en cada *push* a `main`, compila la web y publica en GitHub Pages.
+- [ ] Workflow `actualizar-datos.yml`: el día 5 de cada mes (y manual), ejecuta `sieuskadi actualizar`; si `data/public/` cambia, abre una *pull request* con el resumen de cambios de puesto.
+- [ ] Imágenes Open Graph por indicador generadas en el *build*.
+- [ ] Lighthouse ≥ 90 en rendimiento y accesibilidad (anotar resultado en DECISIONES).
+- [ ] Ejecutar manualmente el workflow de datos una vez y comprobar el resultado.
+
+## Fase 5 — Revisión y lanzamiento
+
+- [ ] Revisión del euskera por una persona; quitar marcas `_revisar` y anotar en DECISIONES quién y cuándo.
+- [ ] Revisión de la metodología por una segunda persona (idealmente con perfil estadístico).
+- [ ] README final con capturas, enlace a la web y cómo citar los datos.
+- [ ] Elegir licencia del código y de los datos derivados (pendiente de decisión).
+- [ ] Etiqueta `v1.0.0` y nota de publicación.

@@ -1,0 +1,86 @@
+# Universos de comparación (códigos ISO 3166-1 alfa-3)
+#
+# VERIFICAR en la fase 1:
+#   - UE-27: lista oficial actual de Estados miembros.
+#   - OCDE: lista oficial actual de miembros (hay países en proceso de adhesión;
+#     comprobar en https://www.oecd.org/en/about/members-partners.html si alguno se ha incorporado).
+# Anotar la fecha de verificación y cualquier cambio en docs/DECISIONES.md.
+#
+# Ojo con Eurostat: usa códigos de 2 letras y algunos difieren de ISO
+# (Grecia = EL, no GR). La conversión vive en pipeline/src/sieuskadi/geo.py.
+
+verificado: false
+fecha_verificacion: null
+
+ue27:
+  - AUT
+  - BEL
+  - BGR
+  - HRV
+  - CYP
+  - CZE
+  - DNK
+  - EST
+  - FIN
+  - FRA
+  - DEU
+  - GRC
+  - HUN
+  - IRL
+  - ITA
+  - LVA
+  - LTU
+  - LUX
+  - MLT
+  - NLD
+  - POL
+  - PRT
+  - ROU
+  - SVK
+  - SVN
+  - ESP
+  - SWE
+
+ocde:
+  - AUS
+  - AUT
+  - BEL
+  - CAN
+  - CHL
+  - COL
+  - CRI
+  - CZE
+  - DNK
+  - EST
+  - FIN
+  - FRA
+  - DEU
+  - GRC
+  - HUN
+  - ISL
+  - IRL
+  - ISR
+  - ITA
+  - JPN
+  - KOR
+  - LVA
+  - LTU
+  - LUX
+  - MEX
+  - NLD
+  - NZL
+  - NOR
+  - POL
+  - PRT
+  - SVK
+  - SVN
+  - ESP
+  - SWE
+  - CHE
+  - TUR
+  - GBR
+  - USA
+
+tamano_parecido:
+  poblacion_min: 1000000
+  poblacion_max: 10000000

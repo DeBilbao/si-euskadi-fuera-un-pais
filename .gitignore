@@ -1,0 +1,27 @@
+# Datos intermedios (se regeneran con el proceso)
+data/raw/
+data/interim/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / web
+node_modules/
+web/dist/
+.vite/
+
+# Entorno y sistema
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Configuración local de agentes
+.claude/settings.local.json

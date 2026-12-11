@@ -1,0 +1,221 @@
+# Catálogo de indicadores — Si Euskadi fuera un país
+#
+# IMPORTANTE: los códigos de dataset y los filtros son CANDIDATOS.
+# En la fase 1 (TAREAS.md) cada uno se verifica contra la API real:
+#   - que el dataset existe,
+#   - que tiene dato para geo=ES21 y geo=ES,
+#   - que los filtros de dimensiones son los correctos,
+# y se cambia `verificado: false` por `verificado: true`, anotando cualquier cambio en docs/DECISIONES.md.
+#
+# Campos:
+#   id               identificador estable (se usa en URLs y nombres de fichero)
+#   nombre, unidad   textos es/eu (el euskera debe revisarlo una persona)
+#   sentido          mas_es_mejor | menos_es_mejor | neutral
+#   decimales        precisión publicada (el ranking usa el valor redondeado)
+#   regional         fuente para Euskadi (ES21) y España (ES)
+#   mundial          fuente para los países
+#   ajuste           ninguno | ratio | diferencia   (ver docs/METODOLOGIA.md §2)
+#   universos        mundo | ue27 | ocde
+#   coherencia       umbrales en % (opcional; por defecto 5 y 15)
+#   fase             1 = v1; 2 = ampliación
+
+version: 1
+
+indicadores:
+
+  - id: idh
+    nombre: { es: "Índice de Desarrollo Humano", eu: "Giza Garapenaren Indizea" }
+    unidad: { es: "índice (0–1)", eu: "indizea (0–1)" }
+    sentido: mas_es_mejor
+    decimales: 3
+    regional:
+      fuente: globaldatalab_shdi
+      nota: "Fichero SHDI de Global Data Lab; Euskadi aparece como región de España. Buscar el código de región (GDLcode) del País Vasco."
+    mundial:
+      fuente: globaldatalab_shdi
+      nota: "Mismo fichero, valores nacionales (coinciden con el IDH del PNUD)."
+    ajuste: ninguno
+    universos: [mundo, ue27, ocde]
+    fase: 1
+    verificado: false
+    advertencias:
+      es: "El IDH regional se calcula con el mismo método que el oficial del PNUD para los países."
+      eu: "PENDIENTE DE TRADUCCIÓN"
+
+  - id: pib_pc_ppa
+    nombre: { es: "PIB por habitante (paridad de poder adquisitivo)", eu: "BPG biztanleko (erosahalmen-parekotasuna)" }
+    unidad: { es: "dólares internacionales PPA", eu: "nazioarteko dolarrak (EAP)" }
+    sentido: mas_es_mejor
+    decimales: 0
+    regional:
+      fuente: eurostat
+      dataset: nama_10r_2gdp
+      filtros: { unit: PPS_EU27_2020_HAB }
+    mundial:
+      fuente: worldbank
+      indicador: NY.GDP.PCAP.PP.CD
+    ajuste: ratio
+    universos: [mundo, ue27, ocde]
+    fase: 1
+    verificado: false
+    advertencias:
+      es: "Valor de Euskadi estimado con el método de ancla nacional: su distancia con España en Eurostat aplicada al dato de España del Banco Mundial."
+      eu: "PENDIENTE DE TRADUCCIÓN"
+
+  - id: esperanza_vida
+    nombre: { es: "Esperanza de vida al nacer", eu: "Jaiotzean bizi-itxaropena" }
+    unidad: { es: "años", eu: "urte" }
+    sentido: mas_es_mejor
+    decimales: 1
+    regional:
+      fuente: eurostat
+      dataset: demo_r_mlifexp
+      filtros: { sex: T, age: Y_LT1, unit: YR }
+    mundial:
+      fuente: worldbank
+      indicador: SP.DYN.LE00.IN
+    ajuste: ninguno
+    universos: [mundo, ue27, ocde]
+    fase: 1
+    verificado: false
+
+  - id: tasa_paro
+    nombre: { es: "Tasa de paro", eu: "Langabezia-tasa" }
+    unidad: { es: "% de la población activa", eu: "biztanle aktiboaren %" }
+    sentido: menos_es_mejor
+    decimales: 1
+    regional:
+      fuente: eurostat
+      dataset: lfst_r_lfu3rt
+      filtros: { sex: T, age: Y15-74, isced11: TOTAL, unit: PC }
+    mundial:
+      fuente: worldbank
+      indicador: SL.UEM.TOTL.ZS
+      nota: "Estimación modelizada de la OIT (15+ años)."
+    ajuste: diferencia
+    universos: [mundo, ue27, ocde]
+    fase: 1
+    verificado: false
+
+  - id: gasto_id
+    nombre: { es: "Gasto en I+D sobre el PIB", eu: "I+G gastua BPGaren gainean" }
+    unidad: { es: "% del PIB", eu: "BPGaren %" }
+    sentido: mas_es_mejor
+    decimales: 2
+    regional:
+      fuente: eurostat
+      dataset: rd_e_gerdreg
+      filtros: { sectperf: TOTAL, unit: PC_GDP }
+    mundial:
+      fuente: worldbank
+      indicador: GB.XPD.RSDV.GD.ZS
+    ajuste: ninguno
+    universos: [mundo, ue27, ocde]
+    fase: 1
+    verificado: false
+
+  - id: estudios_superiores
+    nombre: { es: "Población de 25 a 64 años con estudios superiores", eu: "Goi-mailako ikasketak dituzten 25-64 urteko biztanleak" }
+    unidad: { es: "%", eu: "%" }
+    sentido: mas_es_mejor
+    decimales: 1
+    regional:
+      fuente: eurostat
+      dataset: edat_lfse_04
+      filtros: { sex: T, age: Y25-64, isced11: ED5-8, unit: PC }
+    mundial:
+      fuente: eurostat
+      dataset: edat_lfse_04
+      nota: "Mismo dataset, valores nacionales: solo universo UE (y países europeos de la OCDE si están)."
+    ajuste: ninguno
+    universos: [ue27]
+    fase: 1
+    verificado: false
+
+  - id: riesgo_pobreza
+    nombre: { es: "Población en riesgo de pobreza o exclusión social (AROPE)", eu: "Pobrezia edo gizarte-bazterketa arriskuan dauden biztanleak (AROPE)" }
+    unidad: { es: "% de la población", eu: "biztanleriaren %" }
+    sentido: menos_es_mejor
+    decimales: 1
+    regional:
+      fuente: eurostat
+      dataset: ilc_peps11n
+      filtros: { unit: PC }
+    mundial:
+      fuente: eurostat
+      dataset: ilc_peps01n
+      filtros: { unit: PC, age: TOTAL, sex: T }
+      nota: "Indicador europeo: solo universo UE."
+    ajuste: ninguno
+    universos: [ue27]
+    fase: 1
+    verificado: false
+
+  - id: fecundidad
+    nombre: { es: "Hijos por mujer", eu: "Seme-alabak emakumeko" }
+    unidad: { es: "hijos por mujer", eu: "seme-alaba emakumeko" }
+    sentido: neutral
+    decimales: 2
+    regional:
+      fuente: eurostat
+      dataset: demo_r_find2
+      filtros: { indic_de: TOTFERRT }
+      nota: "Comprobar el dataset regional correcto de indicadores de fecundidad NUTS 2."
+    mundial:
+      fuente: worldbank
+      indicador: SP.DYN.TFRT.IN
+    ajuste: ninguno
+    universos: [mundo, ue27, ocde]
+    fase: 1
+    verificado: false
+
+  - id: poblacion
+    nombre: { es: "Población", eu: "Biztanleria" }
+    unidad: { es: "habitantes", eu: "biztanle" }
+    sentido: neutral
+    decimales: 0
+    regional:
+      fuente: eurostat
+      dataset: demo_r_d2jan
+      filtros: { sex: T, age: TOTAL }
+    mundial:
+      fuente: worldbank
+      indicador: SP.POP.TOTL
+    ajuste: ninguno
+    universos: [mundo, ue27, ocde]
+    fase: 1
+    verificado: false
+    coherencia: { aviso: 2, bloqueo: 5 }
+
+  - id: tasa_empleo
+    nombre: { es: "Tasa de empleo (20 a 64 años)", eu: "Enplegu-tasa (20-64 urte)" }
+    unidad: { es: "%", eu: "%" }
+    sentido: mas_es_mejor
+    decimales: 1
+    regional:
+      fuente: eurostat
+      dataset: lfst_r_lfe2emprt
+      filtros: { sex: T, age: Y20-64, unit: PC }
+    mundial:
+      fuente: eurostat
+      dataset: lfsi_emp_a
+      filtros: { sex: T, age: Y20-64, indic_em: EMP_LFS, unit: PC_POP }
+      nota: "Definición europea (objetivo UE 2030): solo universo UE."
+    ajuste: ninguno
+    universos: [ue27]
+    fase: 1
+    verificado: false
+
+  # ---------- Fase 2 (no implementar en la v1) ----------
+
+  - id: pisa_matematicas
+    nombre: { es: "PISA: competencia matemática", eu: "PISA: matematika-gaitasuna" }
+    unidad: { es: "puntos", eu: "puntu" }
+    sentido: mas_es_mejor
+    decimales: 0
+    regional: { fuente: oecd_pisa, nota: "Euskadi tiene muestra propia en PISA." }
+    mundial: { fuente: oecd_pisa }
+    ajuste: ninguno
+    universos: [mundo, ue27, ocde]
+    fase: 2
+    verificado: false
