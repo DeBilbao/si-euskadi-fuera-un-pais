@@ -7,3 +7,6 @@
  * y de la metodología) se cambia a `false` y desaparecen ambos.
  */
 export const NOINDEX = true;
+
+/** URL pública del sitio, con barra final. */
+export const SITIO = "https://debilbao.github.io/si-euskadi-fuera-un-pais/";

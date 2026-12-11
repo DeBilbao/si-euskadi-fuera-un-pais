@@ -3,6 +3,16 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-12 · Imágenes Open Graph generadas en el build
+
+- **Decisión**: el *build* genera imágenes PNG de 1200 × 630 para la portada, la metodología y cada indicador, en castellano y euskera. Llevan la marca de la barra con el punto, el nombre del sitio, el nombre del indicador, el puesto, el valor con su unidad y el año con el universo. Usan `web/src/marca/skyline-capitales.svg` (Guggenheim, Peine del Viento y torre de Santa María) sin modificar el dibujo.
+- **Datos**: el nombre, el puesto, el valor, la unidad y el año salen de `data/public/`. El universo es `mundo` si el indicador lo admite y, si no, el primero disponible. No hay cifras escritas a mano.
+- **Metadatos**: cada página añade `og:image`, `og:image:width`, `og:image:height`, `og:image:alt`, `og:url` absoluto y `canonical`, con la URL pública `https://debilbao.github.io/si-euskadi-fuera-un-pais/`.
+- **Dependencia**: `sharp` `^0.35.6` como dependencia de desarrollo. Solo se usa en el *build*; no llega al navegador.
+- **Comprobado**: `npm run check` y `npm run build` en verde; se generan 24 PNG (inicio, metodología y 10 indicadores × 2 idiomas), todas de 1200 × 630, y el HTML apunta a la imagen y a la URL absoluta correctas. Revisadas visualmente `indicador-idh-es.png`, `indicador-riesgo_pobreza-eu.png` e `inicio-es.png`.
+- **Afecta a**: `web/scripts/og.ts`, `rutas-html.ts`, `src/config-publicacion.ts`, `src/i18n/{es,eu}.json`, `web/package.json`, `web/package-lock.json`, `web/tsconfig.json`, `web/src/marca/LEEME.md` y `TAREAS.md`.
+- **Decide**: José Ramón.
+
 ## 2026-12-12 · Bloqueo de indexación hasta cerrar la fase 5
 
 - **Decisión**: mientras no estén revisados el euskera y la metodología, todas las páginas llevan `<meta name="robots" content="noindex">` y el *build* genera un `robots.txt` con `Disallow: /`. El único interruptor es `NOINDEX` en `web/src/config-publicacion.ts`: al ponerlo en `false` se retiran la meta y el bloqueo del `robots.txt` a la vez.

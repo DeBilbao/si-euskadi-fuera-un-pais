@@ -192,6 +192,12 @@
       }
     ]
   },
+  "og": {
+    "puesto": "{puesto}. postua {total}tik",
+    "valor": "{valor} {unidad}",
+    "anioUniverso": "Urtea {anio} · {universo}",
+    "sinDatos": "Datu ofizialak, herrialdez herrialde"
+  },
   "errores": {
     "noEncontrado": "Ez dugu orri hau aurkitu.",
     "volver": "Hasierara itzuli"
