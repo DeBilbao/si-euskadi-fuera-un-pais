@@ -3,6 +3,14 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-12 · Comprobación de Lighthouse de la fase 4
+
+- **Entorno**: `npm run preview -- --port 4173` con la base `/si-euskadi-fuera-un-pais/`, Chromium de Playwright en modo headless y Lighthouse en su configuración móvil por defecto.
+- **Resultados**: portada ES **100 rendimiento / 100 accesibilidad**; portada EU **100 / 100**; ficha del IDH **96 / 100**. En escritorio, portada ES **100 / 100**.
+- **Nota**: la primera ejecución en frío de la portada dio 81 de rendimiento por una tarea larga no atribuible de 771 ms; las ejecuciones siguientes dieron 100. Se anota para no confundir esa variación con una regresión del sitio.
+- **Pendiente**: repetir la comprobación sobre la URL publicada en GitHub Pages cuando esté activo el despliegue.
+- **Decide**: José Ramón.
+
 ## 2026-12-12 · Imágenes Open Graph generadas en el build
 
 - **Decisión**: el *build* genera imágenes PNG de 1200 × 630 para la portada, la metodología y cada indicador, en castellano y euskera. Llevan la marca de la barra con el punto, el nombre del sitio, el nombre del indicador, el puesto, el valor con su unidad y el año con el universo. Usan `web/src/marca/skyline-capitales.svg` (Guggenheim, Peine del Viento y torre de Santa María) sin modificar el dibujo.
