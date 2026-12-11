@@ -10,7 +10,7 @@ puesto y los vecinos saltan los valores iguales (METODOLOGIA §6).
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
@@ -25,6 +25,9 @@ GEO_ESPANA = "ESP"
 
 SENTIDOS = frozenset({"mas_es_mejor", "menos_es_mejor", "neutral"})
 SUSTITUTOS_MAXIMOS = 2
+UMBRAL_INICIO_SERIE_PCT = 50
+MARGEN_FRANJA = 3
+MAX_FILAS_FRANJA = 15
 
 Poblacion = Mapping[int, Mapping[str, float]]
 
@@ -39,6 +42,8 @@ class Pais:
     anio_sustituto: bool
     es_euskadi: bool = False
     poblacion: float | None = None
+    puesto: int = 0
+    posicion_pct: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -47,6 +52,36 @@ class Vecino:
 
     iso3: str
     valor: float
+
+
+@dataclass(frozen=True)
+class Parecido:
+    """País con el valor más cercano a Euskadi, sin juicio de similitud."""
+
+    iso3: str
+    valor: float
+    anio: int
+    anio_sustituto: bool
+
+
+@dataclass(frozen=True)
+class Escalon:
+    """Una fila de la escalera de puestos de un año."""
+
+    iso3: str
+    puesto: int
+    valor: float
+    es_euskadi: bool
+
+
+@dataclass(frozen=True)
+class InicioSerie:
+    """Primer año que cumple el umbral de cobertura de la serie."""
+
+    anio: int
+    total: int
+    total_reciente: int
+    umbral_pct: int
 
 
 @dataclass(frozen=True)
@@ -72,6 +107,10 @@ class ResultadoUniverso:
     ajuste: Ajuste
     control_coherencia: coherencia.ResultadoCoherencia
     faltantes: list[Faltante]
+    porcentaje_por_detras: int
+    posicion_pct: float
+    posicion_espana_pct: float | None
+    parecido: Parecido | None
 
 
 @dataclass(frozen=True)
@@ -82,6 +121,11 @@ class PuntoSerie:
     universo: str
     puesto: int
     total: int
+    porcentaje_por_detras: int = 0
+    escalera: list[Escalon] = field(default_factory=list)
+    inicio: InicioSerie | None = None
+    franja_desde: int = 1
+    franja_hasta: int = 0
 
 
 def _redondear(valor: float, decimales: int) -> float:
@@ -214,6 +258,51 @@ def _vecino(
     return Vecino(iso3=elegido.iso3, valor=elegido.valor)
 
 
+def _parecido(elementos: list[Pais], euskadi: Pais) -> Parecido | None:
+    """País con menor diferencia absoluta de valor; empate resuelto por ISO3."""
+    candidatos = [pais for pais in elementos if not pais.es_euskadi]
+    if not candidatos:
+        return None
+    elegido = min(candidatos, key=lambda pais: (abs(pais.valor - euskadi.valor), pais.iso3))
+    return Parecido(
+        iso3=elegido.iso3,
+        valor=elegido.valor,
+        anio=elegido.anio,
+        anio_sustituto=elegido.anio_sustituto,
+    )
+
+
+def _escalera(elementos: list[Pais], desde: int, hasta: int) -> list[Escalon]:
+    """Países cuyo puesto cae dentro de la franja fija de la escalera."""
+    return [
+        Escalon(
+            iso3=pais.iso3,
+            puesto=pais.puesto,
+            valor=pais.valor,
+            es_euskadi=pais.es_euskadi,
+        )
+        for pais in elementos
+        if desde <= pais.puesto <= hasta
+    ]
+
+
+def _franja(mejor: int, peor: int, total: int, puesto: int) -> tuple[int, int]:
+    """Franja de puestos de la escalera.
+
+    Si la serie cabe en 15 filas, la franja es fija: desde el mejor puesto de
+    Euskadi menos 3 hasta el peor más 3. Si no, se usa una ventana de 15 filas
+    centrada en el puesto de Euskadi de cada año.
+    """
+    desde = max(1, mejor - MARGEN_FRANJA)
+    hasta = min(total, peor + MARGEN_FRANJA)
+    if hasta - desde + 1 <= MAX_FILAS_FRANJA:
+        return desde, hasta
+    desde = max(1, puesto - MAX_FILAS_FRANJA // 2)
+    hasta = min(total, desde + MAX_FILAS_FRANJA - 1)
+    desde = max(1, hasta - MAX_FILAS_FRANJA + 1)
+    return desde, hasta
+
+
 def construir_universo(
     indicador: dict[str, Any],
     tabla: pd.DataFrame,
@@ -280,12 +369,26 @@ def construir_universo(
     descendente = sentido != "menos_es_mejor"
     elementos.sort(key=lambda pais: (-pais.valor if descendente else pais.valor, pais.iso3))
 
-    posiciones: dict[str, int] = {}
-    posicion_actual = 1
-    for indice, pais in enumerate(elementos):
-        if indice == 0 or pais.valor != elementos[indice - 1].valor:
-            posicion_actual = indice + 1
-        posiciones[pais.iso3] = posicion_actual
+    total = len(elementos)
+    indice = 0
+    while indice < total:
+        fin = indice
+        while fin + 1 < total and elementos[fin + 1].valor == elementos[indice].valor:
+            fin += 1
+        puesto = indice + 1
+        detras = total - fin - 1
+        posicion_pct = round(100 * detras / (total - 1), 2) if total > 1 else 0.0
+        for posicion in range(indice, fin + 1):
+            elementos[posicion] = replace(
+                elementos[posicion],
+                puesto=puesto,
+                posicion_pct=posicion_pct,
+            )
+        indice = fin + 1
+
+    euskadi = next(pais for pais in elementos if pais.es_euskadi)
+    espana = next((pais for pais in elementos if pais.iso3 == GEO_ESPANA), None)
+    porcentaje = int(round(euskadi.posicion_pct))
 
     empatados = [
         Vecino(iso3=pais.iso3, valor=pais.valor)
@@ -304,7 +407,7 @@ def construir_universo(
         universo=universo,
         anio=anio,
         total=len(elementos),
-        puesto=posiciones[GEO_EUSKADI],
+        puesto=euskadi.puesto,
         anterior=_vecino(elementos, euskadi.valor, descendente, anterior=True),
         siguiente=_vecino(elementos, euskadi.valor, descendente, anterior=False),
         empatados=empatados,
@@ -312,6 +415,10 @@ def construir_universo(
         ajuste=ajuste,
         control_coherencia=coherencia.evaluar_indicador_tabla(indicador, tabla, anio),
         faltantes=faltantes,
+        porcentaje_por_detras=porcentaje,
+        posicion_pct=euskadi.posicion_pct,
+        posicion_espana_pct=espana.posicion_pct if espana else None,
+        parecido=_parecido(elementos, euskadi),
     )
 
 
@@ -350,30 +457,72 @@ def serie_puesto(
     poblacion: Poblacion,
     tamano_parecido: bool = False,
 ) -> list[PuntoSerie]:
-    """Evolución del puesto de Euskadi, si hay al menos cinco años comparables."""
+    """Evolución del puesto de Euskadi, si hay al menos cinco años comparables.
+
+    La serie empieza en el primer año en que el total de países con dato alcanza
+    al menos el 50 % del total del año más reciente (METODOLOGIA §3.6). Así no se
+    comparan rankings formados por muy pocos países.
+    """
     anios = anios_comparables(indicador, tabla)
     if len(anios) < 5:
         return []
 
     puntos: list[PuntoSerie] = []
     for universo in indicador.get("universos", []):
-        for anio in anios:
-            resultado = construir_universo(
-                indicador,
-                tabla,
-                universo=universo,
-                paises_mundo=paises_mundo,
-                config_universos=config_universos,
-                poblacion=poblacion,
-                tamano_parecido=tamano_parecido,
-                anio=anio,
+        resultados = [
+            (
+                anio,
+                construir_universo(
+                    indicador,
+                    tabla,
+                    universo=universo,
+                    paises_mundo=paises_mundo,
+                    config_universos=config_universos,
+                    poblacion=poblacion,
+                    tamano_parecido=tamano_parecido,
+                    anio=anio,
+                ),
             )
+            for anio in anios
+        ]
+        total_reciente = resultados[-1][1].total
+        inicio = next(
+            (
+                (anio, resultado.total)
+                for anio, resultado in resultados
+                if 100 * resultado.total >= UMBRAL_INICIO_SERIE_PCT * total_reciente
+            ),
+            None,
+        )
+        if inicio is None:
+            continue
+        anio_inicio, total_inicio = inicio
+        seleccion = [(anio, resultado) for anio, resultado in resultados if anio >= anio_inicio]
+        if len(seleccion) < 5:
+            continue
+        metadatos = InicioSerie(
+            anio=anio_inicio,
+            total=total_inicio,
+            total_reciente=total_reciente,
+            umbral_pct=UMBRAL_INICIO_SERIE_PCT,
+        )
+        mejor = min(resultado.puesto for _, resultado in seleccion)
+        peor = max(resultado.puesto for _, resultado in seleccion)
+        total_maximo = max(resultado.total for _, resultado in seleccion)
+        for anio, resultado in seleccion:
+            desde, hasta = _franja(mejor, peor, total_maximo, resultado.puesto)
+            hasta = min(hasta, resultado.total)
             puntos.append(
                 PuntoSerie(
                     anio=anio,
                     universo=universo,
                     puesto=resultado.puesto,
                     total=resultado.total,
+                    porcentaje_por_detras=resultado.porcentaje_por_detras,
+                    escalera=_escalera(resultado.paises, desde, hasta),
+                    inicio=metadatos,
+                    franja_desde=desde,
+                    franja_hasta=hasta,
                 )
             )
     return puntos

@@ -22,7 +22,7 @@ from sieuskadi.fuentes import cache, gdl
 from sieuskadi.ranking import PuntoSerie, ResultadoUniverso
 from sieuskadi.transformar import etiqueta_fuente
 
-VERSION_METODO = "1.0"
+VERSION_METODO = "1.1"
 DIR_PUBLICO = Path(__file__).resolve().parents[3] / "data" / "public"
 
 Sentido = Literal["mas_es_mejor", "menos_es_mejor", "neutral"]
@@ -58,6 +58,19 @@ class PaisModel(BaseModel):
     anio_sustituto: bool
     es_euskadi: bool = False
     poblacion: float | None = None
+    puesto: int
+    posicion_pct: float
+
+
+class ParecidoModel(BaseModel):
+    """País con el valor más cercano a Euskadi."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    iso3: str
+    valor: float
+    anio: int
+    anio_sustituto: bool
 
 
 class FaltanteModel(BaseModel):
@@ -82,6 +95,10 @@ class UniversoModel(BaseModel):
     empatados: list[VecinoModel]
     paises: list[PaisModel]
     faltantes: list[FaltanteModel]
+    porcentaje_por_detras: int
+    posicion_pct: float
+    posicion_espana_pct: float | None
+    parecido: ParecidoModel | None
 
 
 class VariantesUniversoModel(BaseModel):
@@ -119,6 +136,28 @@ class ControlCoherenciaModel(BaseModel):
     detalle: str | None = None
 
 
+class EscalonModel(BaseModel):
+    """Fila de la escalera de puestos alrededor de Euskadi."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    iso3: str
+    puesto: int
+    valor: float
+    es_euskadi: bool
+
+
+class InicioSerieModel(BaseModel):
+    """Primer año de la serie y cobertura que lo justifica."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    anio: int
+    total: int
+    total_reciente: int
+    umbral_pct: int
+
+
 class SeriePuestoModel(BaseModel):
     """Punto de la serie histórica del puesto."""
 
@@ -128,6 +167,19 @@ class SeriePuestoModel(BaseModel):
     universo: str
     puesto: int
     total: int
+    porcentaje_por_detras: int
+    franja_desde: int
+    franja_hasta: int
+    escalera: list[EscalonModel]
+
+
+class VariantesInicioModel(BaseModel):
+    """Año de inicio por universo para cada variante."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    completo: dict[str, InicioSerieModel]
+    tamano_parecido: dict[str, InicioSerieModel]
 
 
 class VariantesSerieModel(BaseModel):
@@ -137,6 +189,7 @@ class VariantesSerieModel(BaseModel):
 
     completo: list[SeriePuestoModel]
     tamano_parecido: list[SeriePuestoModel]
+    inicio: VariantesInicioModel
 
 
 class FuenteModel(BaseModel):
@@ -164,14 +217,27 @@ class ContrasteModel(BaseModel):
     nota: Texto
 
 
+class TemaModel(BaseModel):
+    """Tema de portada al que pertenece un indicador."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    nombre: Texto
+
+
 class IndicadorModel(BaseModel):
     """Esquema de `data/public/indicadores/<id>.json` (SPECS §5.5)."""
 
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    tema: TemaModel | None = None
+    icono: str | None = None
     nombre: Texto
     unidad: Texto
+    unidad_frase: Texto
+    nombre_valor: Texto
     sentido: Sentido
     decimales: int
     metodo_ajuste: Metodo
@@ -185,6 +251,15 @@ class IndicadorModel(BaseModel):
     fuentes: list[FuenteModel]
 
 
+class ResumenPaisModel(BaseModel):
+    """Valor y puesto de un país en el resumen de tarjeta."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    valor: float
+    puesto: int
+
+
 class ResumenUniversoModel(BaseModel):
     """Datos mínimos de una tarjeta para un universo y variante."""
 
@@ -196,9 +271,13 @@ class ResumenUniversoModel(BaseModel):
     valor: float
     puesto: int
     total: int
+    espana: ResumenPaisModel | None
     anterior: VecinoModel | None
     siguiente: VecinoModel | None
     empatados: list[VecinoModel]
+    porcentaje_por_detras: int
+    posicion_pct: float
+    posicion_espana_pct: float | None
 
 
 class VariantesResumenModel(BaseModel):
@@ -216,6 +295,8 @@ class ResumenIndicadorModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str
+    tema: TemaModel | None = None
+    icono: str | None = None
     nombre: Texto
     unidad: Texto
     unidad_original: Texto
@@ -384,12 +465,27 @@ def _universo(resultado: ResultadoUniverso) -> dict[str, Any]:
                 "anio_sustituto": pais.anio_sustituto,
                 "es_euskadi": pais.es_euskadi,
                 "poblacion": pais.poblacion,
+                "puesto": pais.puesto,
+                "posicion_pct": pais.posicion_pct,
             }
             for pais in resultado.paises
         ],
         "faltantes": [
             {"iso3": faltante.iso3, "motivo": faltante.motivo} for faltante in resultado.faltantes
         ],
+        "porcentaje_por_detras": resultado.porcentaje_por_detras,
+        "posicion_pct": resultado.posicion_pct,
+        "posicion_espana_pct": resultado.posicion_espana_pct,
+        "parecido": (
+            {
+                "iso3": resultado.parecido.iso3,
+                "valor": resultado.parecido.valor,
+                "anio": resultado.parecido.anio,
+                "anio_sustituto": resultado.parecido.anio_sustituto,
+            }
+            if resultado.parecido
+            else None
+        ),
     }
 
 
@@ -400,9 +496,42 @@ def _serie(puntos: Iterable[PuntoSerie]) -> list[dict[str, object]]:
             "universo": punto.universo,
             "puesto": punto.puesto,
             "total": punto.total,
+            "porcentaje_por_detras": punto.porcentaje_por_detras,
+            "franja_desde": punto.franja_desde,
+            "franja_hasta": punto.franja_hasta,
+            "escalera": [
+                {
+                    "iso3": escalon.iso3,
+                    "puesto": escalon.puesto,
+                    "valor": escalon.valor,
+                    "es_euskadi": escalon.es_euskadi,
+                }
+                for escalon in punto.escalera
+            ],
         }
         for punto in puntos
     ]
+
+
+def _inicios(
+    series: Mapping[str, Iterable[PuntoSerie]],
+) -> dict[str, dict[str, dict[str, int]]]:
+    """Año de inicio de la serie por universo, tomado de sus puntos."""
+    inicios: dict[str, dict[str, dict[str, int]]] = {
+        "completo": {},
+        "tamano_parecido": {},
+    }
+    for variante, puntos in series.items():
+        for punto in puntos:
+            if punto.inicio is None or punto.universo in inicios.setdefault(variante, {}):
+                continue
+            inicios[variante][punto.universo] = {
+                "anio": punto.inicio.anio,
+                "total": punto.inicio.total,
+                "total_reciente": punto.inicio.total_reciente,
+                "umbral_pct": punto.inicio.umbral_pct,
+            }
+    return inicios
 
 
 def construir_indicador(
@@ -427,8 +556,12 @@ def construir_indicador(
 
     datos = {
         "id": indicador["id"],
+        "tema": indicador.get("tema"),
+        "icono": indicador.get("icono"),
         "nombre": indicador["nombre"],
         "unidad": indicador["unidad"],
+        "unidad_frase": indicador.get("unidad_frase") or indicador["unidad"],
+        "nombre_valor": indicador.get("nombre_valor") or indicador["nombre"],
         "sentido": indicador["sentido"],
         "decimales": decimales,
         "metodo_ajuste": indicador["ajuste"],
@@ -451,6 +584,7 @@ def construir_indicador(
         "serie_puesto": {
             "completo": _serie(series.get("completo", ())),
             "tamano_parecido": _serie(series.get("tamano_parecido", ())),
+            "inicio": _inicios(series),
         },
         "advertencias": _advertencias(indicador),
         "contrastes": list(indicador.get("contrastes") or []),
@@ -555,6 +689,7 @@ def _resumen_universo(valor_euskadi: float, resultado: ResultadoUniverso) -> dic
     anio_paises = (
         max(conteo_anios.items(), key=lambda item: (item[1], item[0]))[0] if conteo_anios else None
     )
+    espana = next((pais for pais in resultado.paises if pais.iso3 == "ESP"), None)
     return {
         "anio": resultado.anio,
         "anio_paises": anio_paises,
@@ -562,6 +697,9 @@ def _resumen_universo(valor_euskadi: float, resultado: ResultadoUniverso) -> dic
         "valor": valor_euskadi,
         "puesto": resultado.puesto,
         "total": resultado.total,
+        "espana": (
+            {"valor": espana.valor, "puesto": espana.puesto} if espana is not None else None
+        ),
         "anterior": (
             {"iso3": resultado.anterior.iso3, "valor": resultado.anterior.valor}
             if resultado.anterior
@@ -575,6 +713,9 @@ def _resumen_universo(valor_euskadi: float, resultado: ResultadoUniverso) -> dic
         "empatados": [
             {"iso3": vecino.iso3, "valor": vecino.valor} for vecino in resultado.empatados
         ],
+        "porcentaje_por_detras": resultado.porcentaje_por_detras,
+        "posicion_pct": resultado.posicion_pct,
+        "posicion_espana_pct": resultado.posicion_espana_pct,
     }
 
 
@@ -590,6 +731,8 @@ def construir_resumen(
         entradas.append(
             {
                 "id": modelo.id,
+                "tema": modelo.tema.model_dump() if modelo.tema else None,
+                "icono": modelo.icono,
                 "nombre": modelo.nombre.model_dump(),
                 "unidad": modelo.unidad.model_dump(),
                 "unidad_original": modelo.euskadi.unidad_original.model_dump(),

@@ -1,7 +1,9 @@
 import "./styles.css";
-import { montarEvolucion } from "./componentes/evolucion";
+import logoMarcaCabecera from "./marca/logo-marca-cabecera.svg";
+import { montarEscalera } from "./componentes/escalera";
 import { montarGrafico } from "./componentes/grafico";
 import {
+  cargarComparacion,
   cargarIndicador,
   cargarManifest,
   cargarPaises,
@@ -54,19 +56,32 @@ function cabecera(ruta: Ruta): string {
   const enlacesIdioma = locales
     .map((otro) => {
       const activo = otro === ruta.locale;
-      return `<a href="${escapar(rutaEnIdioma(ruta, otro))}" hreflang="${otro}" lang="${otro}"${
+      return `<a href="${escapar(rutaEnIdioma(ruta, otro))}" hreflang="${otro}" lang="${otro}" title="${escapar(
+        t.comun.idiomas[otro],
+      )}" aria-label="${escapar(`${t.comun.idiomasCortos[otro]}: ${t.comun.idiomas[otro]}`)}"${
         activo ? ' aria-current="page"' : ""
-      }>${escapar(t.comun.idiomas[otro])}</a>`;
+      }>${escapar(t.comun.idiomasCortos[otro])}</a>`;
     })
-    .join("");
+    .join('<span class="idiomas__separador" aria-hidden="true">|</span>');
 
   const inicio = ruta.tipo === "inicio" ? ' aria-current="page"' : "";
   const metodologia = ruta.tipo === "metodologia" ? ' aria-current="page"' : "";
+  const [antes = "", ...resto] = t.comun.titulo.split("Euskadi");
+  const textoMarca =
+    resto.length > 0
+      ? `${escapar(antes)}<strong class="marca__euskadi">Euskadi</strong>${escapar(
+          resto.join("Euskadi"),
+        )}`
+      : escapar(t.comun.titulo);
+  const etiquetaMarca = ruta.tipo === "inicio" ? "h1" : "span";
 
   return `
     <a class="salto" href="#contenido">${escapar(t.comun.saltar)}</a>
     <header class="cabecera">
-      <a class="marca" href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}">${escapar(t.comun.titulo)}</a>
+      <a class="marca" href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}">
+        <img class="marca__logo" src="${escapar(logoMarcaCabecera)}" alt="" width="54" height="18" />
+        <${etiquetaMarca} class="marca__texto">${textoMarca}</${etiquetaMarca}>
+      </a>
       <nav class="navegacion" aria-label="${escapar(t.comun.navegacion)}">
         <a href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}"${inicio}>${escapar(t.comun.inicio)}</a>
         <a href="${escapar(urlRuta({ tipo: "metodologia", locale: ruta.locale }))}"${metodologia}>${escapar(t.comun.metodologia)}</a>
@@ -94,16 +109,19 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
       cargarResumen(),
       cargarPaises(),
     ]);
+    const estado = leerEstadoInicio();
+    const comparacion = estado.compara ? await cargarComparacion(estado.compara) : undefined;
     return {
       titulo: t.comun.titulo,
       descripcion: t.inicio.descripcion,
       tipo: "website",
       html: `<div id="inicio">${htmlInicio(
         ruta,
-        leerEstadoInicio(),
+        estado,
         resumen,
         paises,
         manifest.actualizado,
+        comparacion,
       )}</div>`,
     };
   }
@@ -128,7 +146,6 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
         html: htmlIndicador(ruta, indicador, paises, estado),
         montar: async (contenedor) => {
           const divGrafico = contenedor.querySelector<HTMLElement>("#grafico-ranking");
-          const divEvolucion = contenedor.querySelector<HTMLElement>("#grafico-evolucion");
           const limpiarGrafico =
             divGrafico && datos
               ? await montarGrafico(
@@ -141,16 +158,22 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
                     decimales: indicador.decimales,
                     locale: ruta.locale,
                     universo: elegido,
+                    compara: estado.compara,
                   },
                   paises,
                 )
               : undefined;
-          const limpiarEvolucion =
-            divEvolucion && puntos.length > 0
-              ? await montarEvolucion(divEvolucion, {
+          const inicio = indicador.serie_puesto.inicio[variante]?.[elegido];
+          const limpiarEscalera =
+            puntos.length > 0
+              ? montarEscalera(contenedor, {
                   puntos,
+                  inicio,
                   locale: ruta.locale,
                   universo: elegido,
+                  paises,
+                  decimales: indicador.decimales,
+                  unidad: indicador.unidad[ruta.locale],
                 })
               : undefined;
           const limpiarControles = conectarIndicador(ruta, () => {
@@ -158,7 +181,7 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
           });
           return () => {
             limpiarGrafico?.();
-            limpiarEvolucion?.();
+            limpiarEscalera?.();
             limpiarControles();
           };
         },

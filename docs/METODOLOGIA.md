@@ -48,6 +48,7 @@ El ancla nacional supone que la diferencia entre Euskadi y España es la misma e
 3. Si a un país le falta ese año, se usa su dato de **hasta dos años antes** y se marca `anio_sustituto: true` (se muestra con un símbolo en el gráfico).
 4. Si tampoco hay dato, el país queda fuera de ese ranking. El total `M` del "puesto N de M" cuenta solo los países incluidos.
 5. Con ajuste `ratio` o `diferencia`, el dato de España en la fuente mundial debe ser del **mismo año** que el de referencia. Si no existe, se usa el último año común a las tres series (Euskadi, España regional, España mundial) y ese año pasa a ser el de referencia.
+6. **Inicio de la serie histórica**: para cada universo se calcula el total de países incluidos en cada año. La serie empieza en el **primer año en que ese total alcanza al menos el 50 % del total del año más reciente**. Los años anteriores se descartan para no comparar rankings formados por muy pocos países. El JSON guarda el año de inicio, el total de ese año, el total del año más reciente y el umbral en `serie_puesto.inicio`.
 
 ## 4. Control de coherencia
 

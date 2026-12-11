@@ -29,6 +29,11 @@ CLDR_VERSION = "46"
 CLDR_BASE = "https://raw.githubusercontent.com/unicode-org/cldr-json"
 CLDR_RUTA = "cldr-json/cldr-localenames-full/main/{locale}/territories.json"
 
+# El nombre `alt-short` de CLDR solo se usa cuando aporta un nombre legible
+# (Hong Kong, Macao, Palestina). Para otros territorios es una sigla («RU»,
+# «EE. UU.») y se prefiere el nombre completo.
+CORTOS_CLDR = {"HK", "MO", "PS"}
+
 # Códigos que CLDR no resuelve. Se revisan a mano antes de publicar.
 MANUALES: dict[str, dict[str, object]] = {
     # El Banco Mundial usa `CHI` para Channel Islands (iso2 `JG`), no para China.
@@ -57,8 +62,10 @@ def generar(tag: str, fecha: str) -> dict[str, object]:
     omitidos: list[str] = []
     for iso3, datos in sorted(paises.items()):
         iso2 = str(datos.get("iso2", "")).strip().upper()
-        if iso2 in es and iso2 in eu:
-            resultado[iso3] = {"es": es[iso2], "eu": eu[iso2]}
+        nombre_es = (es.get(f"{iso2}-alt-short") if iso2 in CORTOS_CLDR else None) or es.get(iso2)
+        nombre_eu = (eu.get(f"{iso2}-alt-short") if iso2 in CORTOS_CLDR else None) or eu.get(iso2)
+        if nombre_es and nombre_eu:
+            resultado[iso3] = {"es": nombre_es, "eu": nombre_eu}
         elif iso3 in MANUALES:
             resultado[iso3] = dict(MANUALES[iso3])
         else:
@@ -77,6 +84,7 @@ def generar(tag: str, fecha: str) -> dict[str, object]:
             "fuente": "Unicode CLDR (cldr-json)",
             "url": f"{CLDR_BASE}/{tag}",
             "licencia": "Unicode License V3",
+            "nombres": "alt-short de CLDR para Hong Kong, Macao y Palestina",
             "script": "scripts/generar-nombres-paises.py",
             "generado": fecha,
         },

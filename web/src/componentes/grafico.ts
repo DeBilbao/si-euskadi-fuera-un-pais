@@ -1,7 +1,7 @@
+import { bandera } from "../banderas";
 import { formatearValor, nombrePais, type Pais, type Paises, type UniversoId } from "../datos";
 import { escapar } from "../html";
 import { formatear, textos, type Locale } from "../i18n";
-import { posiciones } from "../posiciones";
 
 export interface DatosGrafico {
   paises: Pais[];
@@ -11,17 +11,17 @@ export interface DatosGrafico {
   decimales: number;
   locale: Locale;
   universo: UniversoId;
+  compara?: string | null;
 }
 
 function tablaEquivalente(datos: DatosGrafico, paises: Paises | undefined): string {
   const t = textos(datos.locale);
-  const puestos = posiciones(datos.paises);
   const filas = datos.paises
     .map((pais) => {
       const nombre = nombrePais(pais.iso3, datos.locale, paises);
       const valor = formatearValor(pais.valor, datos.decimales, datos.locale);
       return `<tr>
-        <td>${puestos.get(pais.iso3) ?? ""}</td>
+        <td>${pais.puesto}</td>
         <td>${escapar(nombre)}</td>
         <td>${escapar(valor)}${pais.anio_sustituto ? "*" : ""}</td>
         <td>${pais.anio}</td>
@@ -50,8 +50,19 @@ export function htmlGrafico(datos: DatosGrafico, paises: Paises | undefined): st
   const t = textos(datos.locale);
   const sustitutos = datos.paises.some((pais) => pais.anio_sustituto);
   const descripcion = formatear(t.grafico.descripcion, { total: datos.total });
+  const comparado =
+    datos.compara && datos.compara !== "ES21" && datos.compara !== "ESP"
+      ? `<span class="pais-con-bandera">${bandera(datos.compara, paises)}${escapar(
+          nombrePais(datos.compara, datos.locale, paises),
+        )}</span>`
+      : "";
   return `
     <figure class="grafico">
+      <p class="grafico-leyenda">
+        <span class="pais-con-bandera">${bandera("ES21", paises)}${escapar(t.inicio.euskadi)}</span>
+        <span class="pais-con-bandera">${bandera("ESP", paises)}${escapar(t.inicio.espana)}</span>
+        ${comparado}
+      </p>
       <div class="grafico-svg" aria-hidden="true"></div>
       <figcaption class="solo-lectores">${escapar(descripcion)}</figcaption>
       ${tablaEquivalente(datos, paises)}
@@ -60,12 +71,30 @@ export function htmlGrafico(datos: DatosGrafico, paises: Paises | undefined): st
   `;
 }
 
-function jitter(iso3: string): number {
-  let hash = 0;
-  for (const caracter of iso3) {
-    hash = (hash * 31 + caracter.charCodeAt(0)) | 0;
+interface Etiqueta {
+  pais: Pais;
+  dy: number;
+  anchor: "start" | "middle" | "end";
+}
+
+function etiquetas(datos: DatosGrafico): Etiqueta[] {
+  const valores = datos.paises.map((pais) => pais.valor);
+  const minimo = Math.min(...valores);
+  const maximo = Math.max(...valores);
+  const margen = Math.max((maximo - minimo) * 0.08, 0.0001);
+  const deseadas = ["ES21", "ESP", datos.compara ?? ""].filter(
+    (iso3, indice, lista) => iso3 && lista.indexOf(iso3) === indice,
+  );
+  const resultado: Etiqueta[] = [];
+  for (const iso3 of deseadas) {
+    const pais = datos.paises.find((elemento) => elemento.iso3 === iso3);
+    if (!pais) continue;
+    const anchor =
+      pais.valor >= maximo - margen ? "end" : pais.valor <= minimo + margen ? "start" : "middle";
+    const dy = resultado.length === 0 ? -24 : resultado.length === 1 ? 24 : 46;
+    resultado.push({ pais, dy, anchor });
   }
-  return (((hash % 1000) + 1000) % 1000) / 1000 - 0.5;
+  return resultado;
 }
 
 export async function montarGrafico(
@@ -95,12 +124,27 @@ export async function montarGrafico(
 
   const dibujar = (): void => {
     const ancho = lienzo.clientWidth || 720;
+    const marcas = etiquetas(datos).map((marca) =>
+      Plot.text([marca.pais], {
+        x: "valor",
+        y: 0,
+        text: (pais: Pais) => nombrePais(pais.iso3, datos.locale, paises),
+        textAnchor: marca.anchor,
+        dy: marca.dy,
+        fontSize: 12,
+        fontWeight: 600,
+        fill: texto,
+        stroke: fondo,
+        strokeWidth: 3,
+      }),
+    );
     const grafico = Plot.plot({
       width: ancho,
-      height: 200,
-      marginTop: 30,
-      marginLeft: 16,
-      marginRight: 90,
+      height: 190,
+      marginTop: 55,
+      marginBottom: 45,
+      marginLeft: 30,
+      marginRight: 40,
       style: { maxWidth: "100%", height: "auto" },
       x: {
         label: datos.unidad,
@@ -112,8 +156,8 @@ export async function montarGrafico(
         Plot.ruleY([0], { stroke: tenue, strokeOpacity: 0.35 }),
         Plot.dot(datos.paises, {
           x: "valor",
-          y: (pais: Pais) => jitter(pais.iso3),
-          r: (pais: Pais) => (pais.iso3 === "ES21" ? 6 : pais.iso3 === "ESP" ? 5 : 2.5),
+          y: 0,
+          r: (pais: Pais) => (pais.iso3 === "ES21" ? 5 : pais.iso3 === "ESP" ? 4 : 2.2),
           fill: (pais: Pais) =>
             pais.iso3 === "ES21" ? acento : pais.iso3 === "ESP" ? secundario : tenue,
           opacity: (pais: Pais) => (pais.iso3 === "ES21" || pais.iso3 === "ESP" ? 1 : 0.55),
@@ -125,38 +169,7 @@ export async function montarGrafico(
               datos.locale,
             )} ${datos.unidad} (${pais.anio}${pais.anio_sustituto ? "*" : ""})`,
         }),
-        Plot.text(
-          datos.paises.filter((pais) => pais.iso3 === "ES21"),
-          {
-            x: "valor",
-            y: (pais: Pais) => jitter(pais.iso3),
-            text: (pais: Pais) => nombrePais(pais.iso3, datos.locale, paises),
-            textAnchor: "end",
-            dx: -10,
-            dy: -14,
-            fontSize: 12,
-            fontWeight: 600,
-            fill: texto,
-            stroke: fondo,
-            strokeWidth: 3,
-          },
-        ),
-        Plot.text(
-          datos.paises.filter((pais) => pais.iso3 === "ESP"),
-          {
-            x: "valor",
-            y: (pais: Pais) => jitter(pais.iso3),
-            text: (pais: Pais) => nombrePais(pais.iso3, datos.locale, paises),
-            textAnchor: "end",
-            dx: -10,
-            dy: 16,
-            fontSize: 12,
-            fontWeight: 600,
-            fill: texto,
-            stroke: fondo,
-            strokeWidth: 3,
-          },
-        ),
+        ...marcas,
       ],
     });
     lienzo.replaceChildren(grafico);

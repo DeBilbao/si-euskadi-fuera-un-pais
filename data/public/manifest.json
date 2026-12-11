@@ -1,5 +1,5 @@
 {
-  "version_metodo": "1.0",
+  "version_metodo": "1.1",
   "actualizado": "2026-12-11",
   "resumen": "resumen.json",
   "paises": "paises.json",
@@ -25,6 +25,24 @@
       "csv": "indicadores/idh.csv"
     },
     {
+      "id": "riesgo_pobreza",
+      "nombre": {
+        "es": "Población en riesgo de pobreza o exclusión social (AROPE)",
+        "eu": "Pobrezia edo gizarte-bazterketa arriskuan dauden biztanleak (AROPE)"
+      },
+      "unidad": {
+        "es": "% de la población",
+        "eu": "biztanleriaren %"
+      },
+      "sentido": "menos_es_mejor",
+      "decimales": 1,
+      "universos": [
+        "ue27"
+      ],
+      "archivo": "indicadores/riesgo_pobreza.json",
+      "csv": "indicadores/riesgo_pobreza.csv"
+    },
+    {
       "id": "pib_pc_ppa",
       "nombre": {
         "es": "PIB por habitante (paridad de poder adquisitivo)",
@@ -43,46 +61,6 @@
       ],
       "archivo": "indicadores/pib_pc_ppa.json",
       "csv": "indicadores/pib_pc_ppa.csv"
-    },
-    {
-      "id": "esperanza_vida",
-      "nombre": {
-        "es": "Esperanza de vida al nacer",
-        "eu": "Jaiotzean bizi-itxaropena"
-      },
-      "unidad": {
-        "es": "años",
-        "eu": "urte"
-      },
-      "sentido": "mas_es_mejor",
-      "decimales": 1,
-      "universos": [
-        "mundo",
-        "ue27",
-        "ocde"
-      ],
-      "archivo": "indicadores/esperanza_vida.json",
-      "csv": "indicadores/esperanza_vida.csv"
-    },
-    {
-      "id": "tasa_paro",
-      "nombre": {
-        "es": "Tasa de paro",
-        "eu": "Langabezia-tasa"
-      },
-      "unidad": {
-        "es": "% de la población activa",
-        "eu": "biztanle aktiboaren %"
-      },
-      "sentido": "menos_es_mejor",
-      "decimales": 1,
-      "universos": [
-        "mundo",
-        "ue27",
-        "ocde"
-      ],
-      "archivo": "indicadores/tasa_paro.json",
-      "csv": "indicadores/tasa_paro.csv"
     },
     {
       "id": "gasto_id",
@@ -105,6 +83,64 @@
       "csv": "indicadores/gasto_id.csv"
     },
     {
+      "id": "tasa_empleo",
+      "nombre": {
+        "es": "Tasa de empleo (20 a 64 años)",
+        "eu": "Enplegu-tasa (20-64 urte)"
+      },
+      "unidad": {
+        "es": "%",
+        "eu": "%"
+      },
+      "sentido": "mas_es_mejor",
+      "decimales": 1,
+      "universos": [
+        "ue27"
+      ],
+      "archivo": "indicadores/tasa_empleo.json",
+      "csv": "indicadores/tasa_empleo.csv"
+    },
+    {
+      "id": "tasa_paro",
+      "nombre": {
+        "es": "Tasa de paro",
+        "eu": "Langabezia-tasa"
+      },
+      "unidad": {
+        "es": "% de la población activa",
+        "eu": "biztanle aktiboaren %"
+      },
+      "sentido": "menos_es_mejor",
+      "decimales": 1,
+      "universos": [
+        "mundo",
+        "ue27",
+        "ocde"
+      ],
+      "archivo": "indicadores/tasa_paro.json",
+      "csv": "indicadores/tasa_paro.csv"
+    },
+    {
+      "id": "esperanza_vida",
+      "nombre": {
+        "es": "Esperanza de vida al nacer",
+        "eu": "Jaiotzean bizi-itxaropena"
+      },
+      "unidad": {
+        "es": "años",
+        "eu": "urte"
+      },
+      "sentido": "mas_es_mejor",
+      "decimales": 1,
+      "universos": [
+        "mundo",
+        "ue27",
+        "ocde"
+      ],
+      "archivo": "indicadores/esperanza_vida.json",
+      "csv": "indicadores/esperanza_vida.csv"
+    },
+    {
       "id": "estudios_superiores",
       "nombre": {
         "es": "Población de 25 a 64 años con estudios superiores",
@@ -121,44 +157,6 @@
       ],
       "archivo": "indicadores/estudios_superiores.json",
       "csv": "indicadores/estudios_superiores.csv"
-    },
-    {
-      "id": "riesgo_pobreza",
-      "nombre": {
-        "es": "Población en riesgo de pobreza o exclusión social (AROPE)",
-        "eu": "Pobrezia edo gizarte-bazterketa arriskuan dauden biztanleak (AROPE)"
-      },
-      "unidad": {
-        "es": "% de la población",
-        "eu": "biztanleriaren %"
-      },
-      "sentido": "menos_es_mejor",
-      "decimales": 1,
-      "universos": [
-        "ue27"
-      ],
-      "archivo": "indicadores/riesgo_pobreza.json",
-      "csv": "indicadores/riesgo_pobreza.csv"
-    },
-    {
-      "id": "fecundidad",
-      "nombre": {
-        "es": "Hijos por mujer",
-        "eu": "Seme-alabak emakumeko"
-      },
-      "unidad": {
-        "es": "hijos por mujer",
-        "eu": "seme-alaba emakumeko"
-      },
-      "sentido": "neutral",
-      "decimales": 1,
-      "universos": [
-        "mundo",
-        "ue27",
-        "ocde"
-      ],
-      "archivo": "indicadores/fecundidad.json",
-      "csv": "indicadores/fecundidad.csv"
     },
     {
       "id": "poblacion",
@@ -181,22 +179,24 @@
       "csv": "indicadores/poblacion.csv"
     },
     {
-      "id": "tasa_empleo",
+      "id": "fecundidad",
       "nombre": {
-        "es": "Tasa de empleo (20 a 64 años)",
-        "eu": "Enplegu-tasa (20-64 urte)"
+        "es": "Hijos por mujer",
+        "eu": "Seme-alabak emakumeko"
       },
       "unidad": {
-        "es": "%",
-        "eu": "%"
+        "es": "hijos por mujer",
+        "eu": "seme-alaba emakumeko"
       },
-      "sentido": "mas_es_mejor",
+      "sentido": "neutral",
       "decimales": 1,
       "universos": [
-        "ue27"
+        "mundo",
+        "ue27",
+        "ocde"
       ],
-      "archivo": "indicadores/tasa_empleo.json",
-      "csv": "indicadores/tasa_empleo.csv"
+      "archivo": "indicadores/fecundidad.json",
+      "csv": "indicadores/fecundidad.csv"
     }
   ]
 }

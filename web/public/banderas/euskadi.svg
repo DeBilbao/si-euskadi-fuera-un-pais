@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 140" role="img" aria-label="Ikurriña">
+  <rect width="250" height="140" fill="#d52b1e"/>
+  <path d="M0 0 250 140M0 140 250 0" stroke="#009b48" stroke-width="30"/>
+  <path d="M125 0v140M0 70h250" stroke="#ffffff" stroke-width="30"/>
+</svg>

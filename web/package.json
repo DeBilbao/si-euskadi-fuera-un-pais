@@ -8,9 +8,11 @@
   },
   "scripts": {
     "datos": "node scripts/copiar-datos.mjs",
-    "predev": "node scripts/copiar-datos.mjs",
+    "banderas": "node scripts/copiar-banderas.mjs",
+    "marca": "node scripts/copiar-marca.mjs",
+    "predev": "node scripts/copiar-datos.mjs && node scripts/copiar-banderas.mjs && node scripts/copiar-marca.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/copiar-datos.mjs",
+    "prebuild": "node scripts/copiar-datos.mjs && node scripts/copiar-banderas.mjs && node scripts/copiar-marca.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "check": "tsc --noEmit && prettier --check .",
@@ -22,6 +24,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
+    "flag-icons": "^7.8.0",
     "prettier": "^3.6.2",
     "typescript": "^5.9.3",
     "vite": "^7.1.7",

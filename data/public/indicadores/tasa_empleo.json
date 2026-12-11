@@ -1,5 +1,13 @@
 {
   "id": "tasa_empleo",
+  "tema": {
+    "id": "trabajo",
+    "nombre": {
+      "es": "Trabajo",
+      "eu": "Lana"
+    }
+  },
+  "icono": "briefcase",
   "nombre": {
     "es": "Tasa de empleo (20 a 64 años)",
     "eu": "Enplegu-tasa (20-64 urte)"
@@ -7,6 +15,14 @@
   "unidad": {
     "es": "%",
     "eu": "%"
+  },
+  "unidad_frase": {
+    "es": "%",
+    "eu": "%"
+  },
+  "nombre_valor": {
+    "es": "una tasa de empleo",
+    "eu": "enplegu-tasa bat"
   },
   "sentido": "mas_es_mejor",
   "decimales": 1,
@@ -53,7 +69,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 579704.0
+            "poblacion": 579704.0,
+            "puesto": 1,
+            "posicion_pct": 100.0
           },
           {
             "iso3": "NLD",
@@ -61,7 +79,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 18087633.0
+            "poblacion": 18087633.0,
+            "puesto": 2,
+            "posicion_pct": 96.3
           },
           {
             "iso3": "CZE",
@@ -69,7 +89,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 10886878.0
+            "poblacion": 10886878.0,
+            "puesto": 3,
+            "posicion_pct": 92.59
           },
           {
             "iso3": "SWE",
@@ -77,7 +99,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 10596620.0
+            "poblacion": 10596620.0,
+            "puesto": 4,
+            "posicion_pct": 88.89
           },
           {
             "iso3": "EST",
@@ -85,7 +109,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 1366475.0
+            "poblacion": 1366475.0,
+            "puesto": 5,
+            "posicion_pct": 85.19
           },
           {
             "iso3": "CYP",
@@ -93,7 +119,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 1370754.0
+            "poblacion": 1370754.0,
+            "puesto": 6,
+            "posicion_pct": 81.48
           },
           {
             "iso3": "DEU",
@@ -101,7 +129,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 83491249.0
+            "poblacion": 83491249.0,
+            "puesto": 7,
+            "posicion_pct": 74.07
           },
           {
             "iso3": "HUN",
@@ -109,7 +139,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 9514251.0
+            "poblacion": 9514251.0,
+            "puesto": 7,
+            "posicion_pct": 74.07
           },
           {
             "iso3": "IRL",
@@ -117,7 +149,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 5484367.0
+            "poblacion": 5484367.0,
+            "puesto": 9,
+            "posicion_pct": 70.37
           },
           {
             "iso3": "LTU",
@@ -125,7 +159,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 2888774.0
+            "poblacion": 2888774.0,
+            "puesto": 10,
+            "posicion_pct": 66.67
           },
           {
             "iso3": "DNK",
@@ -133,7 +169,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 6009169.0
+            "poblacion": 6009169.0,
+            "puesto": 11,
+            "posicion_pct": 62.96
           },
           {
             "iso3": "PRT",
@@ -141,7 +179,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 10804871.0
+            "poblacion": 10804871.0,
+            "puesto": 12,
+            "posicion_pct": 59.26
           },
           {
             "iso3": "POL",
@@ -149,7 +189,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 36435861.0
+            "poblacion": 36435861.0,
+            "puesto": 13,
+            "posicion_pct": 55.56
           },
           {
             "iso3": "SVN",
@@ -157,7 +199,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 2130986.0
+            "poblacion": 2130986.0,
+            "puesto": 14,
+            "posicion_pct": 51.85
           },
           {
             "iso3": "LVA",
@@ -165,7 +209,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 1847785.0
+            "poblacion": 1847785.0,
+            "puesto": 15,
+            "posicion_pct": 48.15
           },
           {
             "iso3": "SVK",
@@ -173,7 +219,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 5413813.0
+            "poblacion": 5413813.0,
+            "puesto": 16,
+            "posicion_pct": 44.44
           },
           {
             "iso3": "AUT",
@@ -181,7 +229,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 9208163.0
+            "poblacion": 9208163.0,
+            "puesto": 17,
+            "posicion_pct": 40.74
           },
           {
             "iso3": "BGR",
@@ -189,7 +239,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 6433302.0
+            "poblacion": 6433302.0,
+            "puesto": 18,
+            "posicion_pct": 37.04
           },
           {
             "iso3": "FIN",
@@ -197,7 +249,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 5646436.0
+            "poblacion": 5646436.0,
+            "puesto": 19,
+            "posicion_pct": 33.33
           },
           {
             "iso3": "FRA",
@@ -205,7 +259,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 68720337.0
+            "poblacion": 68720337.0,
+            "puesto": 20,
+            "posicion_pct": 29.63
           },
           {
             "iso3": "ES21",
@@ -213,7 +269,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": true,
-            "poblacion": null
+            "poblacion": null,
+            "puesto": 21,
+            "posicion_pct": 25.93
           },
           {
             "iso3": "HRV",
@@ -221,7 +279,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 3876200.0
+            "poblacion": 3876200.0,
+            "puesto": 22,
+            "posicion_pct": 22.22
           },
           {
             "iso3": "LUX",
@@ -229,7 +289,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 686970.0
+            "poblacion": 686970.0,
+            "puesto": 23,
+            "posicion_pct": 18.52
           },
           {
             "iso3": "BEL",
@@ -237,7 +299,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 11941781.0
+            "poblacion": 11941781.0,
+            "puesto": 24,
+            "posicion_pct": 14.81
           },
           {
             "iso3": "ESP",
@@ -245,7 +309,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 49355143.0
+            "poblacion": 49355143.0,
+            "puesto": 25,
+            "posicion_pct": 11.11
           },
           {
             "iso3": "GRC",
@@ -253,7 +319,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 10413962.0
+            "poblacion": 10413962.0,
+            "puesto": 26,
+            "posicion_pct": 7.41
           },
           {
             "iso3": "ROU",
@@ -261,7 +329,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 19020271.0
+            "poblacion": 19020271.0,
+            "puesto": 27,
+            "posicion_pct": 3.7
           },
           {
             "iso3": "ITA",
@@ -269,10 +339,21 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 58915656.0
+            "poblacion": 58915656.0,
+            "puesto": 28,
+            "posicion_pct": 0.0
           }
         ],
-        "faltantes": []
+        "faltantes": [],
+        "porcentaje_por_detras": 26,
+        "posicion_pct": 25.93,
+        "posicion_espana_pct": 11.11,
+        "parecido": {
+          "iso3": "HRV",
+          "valor": 74.4,
+          "anio": 2025,
+          "anio_sustituto": false
+        }
       },
       "tamano_parecido": {
         "anio": 2025,
@@ -294,7 +375,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 1366475.0
+            "poblacion": 1366475.0,
+            "puesto": 1,
+            "posicion_pct": 100.0
           },
           {
             "iso3": "CYP",
@@ -302,7 +385,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 1370754.0
+            "poblacion": 1370754.0,
+            "puesto": 2,
+            "posicion_pct": 92.86
           },
           {
             "iso3": "HUN",
@@ -310,7 +395,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 9514251.0
+            "poblacion": 9514251.0,
+            "puesto": 3,
+            "posicion_pct": 85.71
           },
           {
             "iso3": "IRL",
@@ -318,7 +405,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 5484367.0
+            "poblacion": 5484367.0,
+            "puesto": 4,
+            "posicion_pct": 78.57
           },
           {
             "iso3": "LTU",
@@ -326,7 +415,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 2888774.0
+            "poblacion": 2888774.0,
+            "puesto": 5,
+            "posicion_pct": 71.43
           },
           {
             "iso3": "DNK",
@@ -334,7 +425,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 6009169.0
+            "poblacion": 6009169.0,
+            "puesto": 6,
+            "posicion_pct": 64.29
           },
           {
             "iso3": "SVN",
@@ -342,7 +435,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 2130986.0
+            "poblacion": 2130986.0,
+            "puesto": 7,
+            "posicion_pct": 57.14
           },
           {
             "iso3": "LVA",
@@ -350,7 +445,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 1847785.0
+            "poblacion": 1847785.0,
+            "puesto": 8,
+            "posicion_pct": 50.0
           },
           {
             "iso3": "SVK",
@@ -358,7 +455,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 5413813.0
+            "poblacion": 5413813.0,
+            "puesto": 9,
+            "posicion_pct": 42.86
           },
           {
             "iso3": "AUT",
@@ -366,7 +465,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 9208163.0
+            "poblacion": 9208163.0,
+            "puesto": 10,
+            "posicion_pct": 35.71
           },
           {
             "iso3": "BGR",
@@ -374,7 +475,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 6433302.0
+            "poblacion": 6433302.0,
+            "puesto": 11,
+            "posicion_pct": 28.57
           },
           {
             "iso3": "FIN",
@@ -382,7 +485,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 5646436.0
+            "poblacion": 5646436.0,
+            "puesto": 12,
+            "posicion_pct": 21.43
           },
           {
             "iso3": "ES21",
@@ -390,7 +495,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": true,
-            "poblacion": null
+            "poblacion": null,
+            "puesto": 13,
+            "posicion_pct": 14.29
           },
           {
             "iso3": "HRV",
@@ -398,7 +505,9 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 3876200.0
+            "poblacion": 3876200.0,
+            "puesto": 14,
+            "posicion_pct": 7.14
           },
           {
             "iso3": "ESP",
@@ -406,342 +515,3199 @@
             "anio": 2025,
             "anio_sustituto": false,
             "es_euskadi": false,
-            "poblacion": 49355143.0
+            "poblacion": 49355143.0,
+            "puesto": 15,
+            "posicion_pct": 0.0
           }
         ],
-        "faltantes": []
+        "faltantes": [],
+        "porcentaje_por_detras": 14,
+        "posicion_pct": 14.29,
+        "posicion_espana_pct": 0.0,
+        "parecido": {
+          "iso3": "HRV",
+          "valor": 74.4,
+          "anio": 2025,
+          "anio_sustituto": false
+        }
       }
     }
   },
   "serie_puesto": {
     "completo": [
       {
-        "anio": 1999,
-        "universo": "ue27",
-        "puesto": 1,
-        "total": 1
-      },
-      {
-        "anio": 2000,
-        "universo": "ue27",
-        "puesto": 1,
-        "total": 1
-      },
-      {
-        "anio": 2001,
-        "universo": "ue27",
-        "puesto": 1,
-        "total": 1
-      },
-      {
-        "anio": 2002,
-        "universo": "ue27",
-        "puesto": 1,
-        "total": 1
-      },
-      {
-        "anio": 2003,
-        "universo": "ue27",
-        "puesto": 2,
-        "total": 2
-      },
-      {
-        "anio": 2004,
-        "universo": "ue27",
-        "puesto": 2,
-        "total": 2
-      },
-      {
-        "anio": 2005,
-        "universo": "ue27",
-        "puesto": 3,
-        "total": 3
-      },
-      {
-        "anio": 2006,
-        "universo": "ue27",
-        "puesto": 2,
-        "total": 3
-      },
-      {
-        "anio": 2007,
-        "universo": "ue27",
-        "puesto": 2,
-        "total": 3
-      },
-      {
-        "anio": 2008,
-        "universo": "ue27",
-        "puesto": 2,
-        "total": 3
-      },
-      {
         "anio": 2009,
         "universo": "ue27",
         "puesto": 16,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 44,
+        "franja_desde": 9,
+        "franja_hasta": 23,
+        "escalera": [
+          {
+            "iso3": "CZE",
+            "puesto": 9,
+            "valor": 70.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "EST",
+            "puesto": 10,
+            "valor": 70.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 11,
+            "valor": 70.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 12,
+            "valor": 69.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 13,
+            "valor": 68.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 14,
+            "valor": 68.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 15,
+            "valor": 68.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 16,
+            "valor": 67.7,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "PRT",
+            "puesto": 17,
+            "valor": 67.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 18,
+            "valor": 67.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LTU",
+            "puesto": 19,
+            "valor": 67.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 20,
+            "valor": 66.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 21,
+            "valor": 65.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 22,
+            "valor": 64.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 23,
+            "valor": 64.0,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2010,
         "universo": "ue27",
         "puesto": 12,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 59,
+        "franja_desde": 5,
+        "franja_hasta": 19,
+        "escalera": [
+          {
+            "iso3": "DEU",
+            "puesto": 5,
+            "valor": 74.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 6,
+            "valor": 73.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 7,
+            "valor": 71.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 8,
+            "valor": 70.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CZE",
+            "puesto": 9,
+            "valor": 70.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 10,
+            "valor": 69.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 11,
+            "valor": 69.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 12,
+            "valor": 69.1,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 13,
+            "valor": 67.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "EST",
+            "puesto": 13,
+            "valor": 67.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "PRT",
+            "puesto": 15,
+            "valor": 66.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 16,
+            "valor": 66.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 17,
+            "valor": 65.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LTU",
+            "puesto": 18,
+            "valor": 64.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 19,
+            "valor": 64.1,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2011,
         "universo": "ue27",
         "puesto": 12,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 59,
+        "franja_desde": 5,
+        "franja_hasta": 19,
+        "escalera": [
+          {
+            "iso3": "AUT",
+            "puesto": 5,
+            "valor": 74.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 6,
+            "valor": 73.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 7,
+            "valor": 72.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "EST",
+            "puesto": 8,
+            "valor": 71.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CZE",
+            "puesto": 9,
+            "valor": 70.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 10,
+            "valor": 70.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 11,
+            "valor": 69.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 12,
+            "valor": 69.3,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 13,
+            "valor": 67.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 14,
+            "valor": 67.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LTU",
+            "puesto": 15,
+            "valor": 66.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 16,
+            "valor": 66.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "PRT",
+            "puesto": 17,
+            "valor": 66.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 18,
+            "valor": 66.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 19,
+            "valor": 64.5,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2012,
         "universo": "ue27",
         "puesto": 17,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 41,
+        "franja_desde": 10,
+        "franja_hasta": 24,
+        "escalera": [
+          {
+            "iso3": "CYP",
+            "puesto": 10,
+            "valor": 70.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 11,
+            "valor": 69.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LTU",
+            "puesto": 12,
+            "valor": 68.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 13,
+            "valor": 67.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 14,
+            "valor": 67.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 15,
+            "valor": 67.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 16,
+            "valor": 66.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 17,
+            "valor": 66.4,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 18,
+            "valor": 64.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "PRT",
+            "puesto": 19,
+            "valor": 64.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "MLT",
+            "puesto": 20,
+            "valor": 63.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HUN",
+            "puesto": 21,
+            "valor": 63.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "POL",
+            "puesto": 22,
+            "valor": 62.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 23,
+            "valor": 62.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 24,
+            "valor": 60.2,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2013,
         "universo": "ue27",
         "puesto": 19,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 33,
+        "franja_desde": 12,
+        "franja_hasta": 26,
+        "escalera": [
+          {
+            "iso3": "LVA",
+            "puesto": 12,
+            "valor": 69.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 13,
+            "valor": 67.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 13,
+            "valor": 67.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 15,
+            "valor": 66.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 16,
+            "valor": 66.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 17,
+            "valor": 66.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "MLT",
+            "puesto": 18,
+            "valor": 66.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 19,
+            "valor": 65.3,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "HUN",
+            "puesto": 20,
+            "valor": 65.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "PRT",
+            "puesto": 21,
+            "valor": 63.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "POL",
+            "puesto": 22,
+            "valor": 63.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 23,
+            "valor": 62.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 24,
+            "valor": 59.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 25,
+            "valor": 58.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 26,
+            "valor": 57.2,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2014,
         "universo": "ue27",
         "puesto": 21,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 26,
+        "franja_desde": 14,
+        "franja_hasta": 28,
+        "escalera": [
+          {
+            "iso3": "IRL",
+            "puesto": 14,
+            "valor": 68.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "MLT",
+            "puesto": 15,
+            "valor": 67.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 16,
+            "valor": 67.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 17,
+            "valor": 67.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 18,
+            "valor": 67.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 18,
+            "valor": 67.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "PRT",
+            "puesto": 20,
+            "valor": 66.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 21,
+            "valor": 65.7,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "POL",
+            "puesto": 22,
+            "valor": 64.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 23,
+            "valor": 64.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 24,
+            "valor": 59.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 25,
+            "valor": 59.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 26,
+            "valor": 59.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ROU",
+            "puesto": 27,
+            "valor": 58.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 28,
+            "valor": 53.1,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2015,
         "universo": "ue27",
         "puesto": 21,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 26,
+        "franja_desde": 14,
+        "franja_hasta": 28,
+        "escalera": [
+          {
+            "iso3": "IRL",
+            "puesto": 14,
+            "valor": 69.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 15,
+            "valor": 69.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "MLT",
+            "puesto": 16,
+            "valor": 69.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 17,
+            "valor": 68.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 18,
+            "valor": 67.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "PRT",
+            "puesto": 18,
+            "valor": 67.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 20,
+            "valor": 67.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 21,
+            "valor": 67.0,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 22,
+            "valor": 66.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "POL",
+            "puesto": 23,
+            "valor": 66.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 24,
+            "valor": 62.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 25,
+            "valor": 60.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 26,
+            "valor": 60.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ROU",
+            "puesto": 27,
+            "valor": 59.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 28,
+            "valor": 54.8,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2016,
         "universo": "ue27",
         "puesto": 17,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 41,
+        "franja_desde": 10,
+        "franja_hasta": 24,
+        "escalera": [
+          {
+            "iso3": "LVA",
+            "puesto": 10,
+            "valor": 73.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 11,
+            "valor": 72.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 12,
+            "valor": 71.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 13,
+            "valor": 71.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "MLT",
+            "puesto": 14,
+            "valor": 71.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 15,
+            "valor": 70.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 16,
+            "valor": 70.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 17,
+            "valor": 69.6,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "PRT",
+            "puesto": 18,
+            "valor": 69.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 18,
+            "valor": 69.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 20,
+            "valor": 68.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "POL",
+            "puesto": 21,
+            "valor": 68.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 22,
+            "valor": 67.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 23,
+            "valor": 67.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 24,
+            "valor": 63.9,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2017,
         "universo": "ue27",
         "puesto": 21,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 22,
+        "franja_desde": 14,
+        "franja_hasta": 28,
+        "escalera": [
+          {
+            "iso3": "IRL",
+            "puesto": 14,
+            "valor": 72.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 14,
+            "valor": 72.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "PRT",
+            "puesto": 16,
+            "valor": 72.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 17,
+            "valor": 71.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 18,
+            "valor": 71.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 19,
+            "valor": 70.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 20,
+            "valor": 70.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 21,
+            "valor": 70.0,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "POL",
+            "puesto": 21,
+            "valor": 70.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 23,
+            "valor": 68.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 24,
+            "valor": 65.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 25,
+            "valor": 63.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ROU",
+            "puesto": 26,
+            "valor": 62.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 27,
+            "valor": 62.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 28,
+            "valor": 57.4,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2018,
         "universo": "ue27",
         "puesto": 21,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 22,
+        "franja_desde": 14,
+        "franja_hasta": 28,
+        "escalera": [
+          {
+            "iso3": "PRT",
+            "puesto": 14,
+            "valor": 74.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 15,
+            "valor": 74.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 16,
+            "valor": 74.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 17,
+            "valor": 73.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 18,
+            "valor": 72.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 19,
+            "valor": 71.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 20,
+            "valor": 71.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 21,
+            "valor": 71.4,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "POL",
+            "puesto": 21,
+            "valor": 71.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 23,
+            "valor": 69.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 24,
+            "valor": 67.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 25,
+            "valor": 64.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ROU",
+            "puesto": 26,
+            "valor": 63.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 27,
+            "valor": 63.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 28,
+            "valor": 59.0,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2019,
         "universo": "ue27",
         "puesto": 21,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 26,
+        "franja_desde": 14,
+        "franja_hasta": 28,
+        "escalera": [
+          {
+            "iso3": "MLT",
+            "puesto": 14,
+            "valor": 75.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 14,
+            "valor": 75.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "PRT",
+            "puesto": 16,
+            "valor": 75.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 17,
+            "valor": 75.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 18,
+            "valor": 74.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 19,
+            "valor": 72.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "POL",
+            "puesto": 20,
+            "valor": 72.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 21,
+            "valor": 72.4,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 22,
+            "valor": 72.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 23,
+            "valor": 70.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 24,
+            "valor": 68.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 25,
+            "valor": 66.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ROU",
+            "puesto": 26,
+            "valor": 65.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 27,
+            "valor": 63.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 28,
+            "valor": 60.8,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2020,
         "universo": "ue27",
         "puesto": 22,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 22,
+        "franja_desde": 14,
+        "franja_hasta": 28,
+        "escalera": [
+          {
+            "iso3": "SVK",
+            "puesto": 15,
+            "valor": 74.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "PRT",
+            "puesto": 16,
+            "valor": 73.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "POL",
+            "puesto": 17,
+            "valor": 72.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 18,
+            "valor": 72.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 19,
+            "valor": 72.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 19,
+            "valor": 72.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 21,
+            "valor": 72.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 22,
+            "valor": 70.9,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 23,
+            "valor": 69.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 24,
+            "valor": 66.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 25,
+            "valor": 65.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ROU",
+            "puesto": 26,
+            "valor": 65.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 27,
+            "valor": 61.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 28,
+            "valor": 58.3,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2021,
         "universo": "ue27",
         "puesto": 22,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 22,
+        "franja_desde": 14,
+        "franja_hasta": 28,
+        "escalera": [
+          {
+            "iso3": "POL",
+            "puesto": 14,
+            "valor": 75.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "PRT",
+            "puesto": 14,
+            "valor": 75.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 16,
+            "valor": 75.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 17,
+            "valor": 74.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 18,
+            "valor": 74.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 19,
+            "valor": 74.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 20,
+            "valor": 73.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 21,
+            "valor": 73.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 22,
+            "valor": 71.8,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 23,
+            "valor": 70.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 24,
+            "valor": 68.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 25,
+            "valor": 67.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ROU",
+            "puesto": 26,
+            "valor": 67.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 27,
+            "valor": 62.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 28,
+            "valor": 62.6,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2022,
         "universo": "ue27",
         "puesto": 22,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 22,
+        "franja_desde": 14,
+        "franja_hasta": 28,
+        "escalera": [
+          {
+            "iso3": "AUT",
+            "puesto": 14,
+            "valor": 77.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "PRT",
+            "puesto": 15,
+            "valor": 77.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 16,
+            "valor": 77.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "POL",
+            "puesto": 17,
+            "valor": 76.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 17,
+            "valor": 76.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 19,
+            "valor": 75.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 20,
+            "valor": 74.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 21,
+            "valor": 74.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 22,
+            "valor": 73.3,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 23,
+            "valor": 71.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 24,
+            "valor": 70.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 25,
+            "valor": 69.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ROU",
+            "puesto": 26,
+            "valor": 68.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 27,
+            "valor": 66.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 28,
+            "valor": 64.8,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2023,
         "universo": "ue27",
         "puesto": 20,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 30,
+        "franja_desde": 13,
+        "franja_hasta": 27,
+        "escalera": [
+          {
+            "iso3": "PRT",
+            "puesto": 13,
+            "valor": 78.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "POL",
+            "puesto": 14,
+            "valor": 77.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 15,
+            "valor": 77.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 15,
+            "valor": 77.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 15,
+            "valor": 77.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 18,
+            "valor": 77.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 19,
+            "valor": 76.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 20,
+            "valor": 75.3,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 21,
+            "valor": 74.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 22,
+            "valor": 74.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 23,
+            "valor": 72.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 24,
+            "valor": 70.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 25,
+            "valor": 70.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ROU",
+            "puesto": 26,
+            "valor": 68.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 27,
+            "valor": 67.4,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2024,
         "universo": "ue27",
         "puesto": 21,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 22,
+        "franja_desde": 14,
+        "franja_hasta": 28,
+        "escalera": [
+          {
+            "iso3": "SVN",
+            "puesto": 14,
+            "valor": 78.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 15,
+            "valor": 78.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 16,
+            "valor": 77.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 16,
+            "valor": 77.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 18,
+            "valor": 77.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 19,
+            "valor": 76.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 20,
+            "valor": 75.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 21,
+            "valor": 74.2,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 21,
+            "valor": 74.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 23,
+            "valor": 73.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 24,
+            "valor": 72.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 25,
+            "valor": 71.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ROU",
+            "puesto": 26,
+            "valor": 69.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 27,
+            "valor": 69.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 28,
+            "valor": 67.1,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2025,
         "universo": "ue27",
         "puesto": 21,
-        "total": 28
+        "total": 28,
+        "porcentaje_por_detras": 26,
+        "franja_desde": 14,
+        "franja_hasta": 28,
+        "escalera": [
+          {
+            "iso3": "SVN",
+            "puesto": 14,
+            "valor": 78.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 15,
+            "valor": 78.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 16,
+            "valor": 78.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 17,
+            "valor": 77.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 18,
+            "valor": 77.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 19,
+            "valor": 76.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FRA",
+            "puesto": 20,
+            "valor": 75.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 21,
+            "valor": 74.7,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 22,
+            "valor": 74.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LUX",
+            "puesto": 23,
+            "valor": 73.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BEL",
+            "puesto": 24,
+            "valor": 72.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 25,
+            "valor": 72.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "GRC",
+            "puesto": 26,
+            "valor": 71.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ROU",
+            "puesto": 27,
+            "valor": 69.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ITA",
+            "puesto": 28,
+            "valor": 67.6,
+            "es_euskadi": false
+          }
+        ]
       }
     ],
     "tamano_parecido": [
       {
-        "anio": 1999,
-        "universo": "ue27",
-        "puesto": 1,
-        "total": 1
-      },
-      {
-        "anio": 2000,
-        "universo": "ue27",
-        "puesto": 1,
-        "total": 1
-      },
-      {
-        "anio": 2001,
-        "universo": "ue27",
-        "puesto": 1,
-        "total": 1
-      },
-      {
-        "anio": 2002,
-        "universo": "ue27",
-        "puesto": 1,
-        "total": 1
-      },
-      {
-        "anio": 2003,
-        "universo": "ue27",
-        "puesto": 1,
-        "total": 1
-      },
-      {
-        "anio": 2004,
-        "universo": "ue27",
-        "puesto": 1,
-        "total": 1
-      },
-      {
-        "anio": 2005,
-        "universo": "ue27",
-        "puesto": 2,
-        "total": 2
-      },
-      {
-        "anio": 2006,
-        "universo": "ue27",
-        "puesto": 2,
-        "total": 2
-      },
-      {
-        "anio": 2007,
-        "universo": "ue27",
-        "puesto": 2,
-        "total": 2
-      },
-      {
-        "anio": 2008,
-        "universo": "ue27",
-        "puesto": 2,
-        "total": 2
-      },
-      {
         "anio": 2009,
         "universo": "ue27",
         "puesto": 11,
-        "total": 15
+        "total": 15,
+        "porcentaje_por_detras": 29,
+        "franja_desde": 4,
+        "franja_hasta": 15,
+        "escalera": [
+          {
+            "iso3": "AUT",
+            "puesto": 4,
+            "valor": 73.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 5,
+            "valor": 72.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 6,
+            "valor": 71.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "EST",
+            "puesto": 7,
+            "valor": 70.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 8,
+            "valor": 68.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 9,
+            "valor": 68.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 10,
+            "valor": 68.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 11,
+            "valor": 67.7,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "LTU",
+            "puesto": 12,
+            "valor": 67.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 13,
+            "valor": 66.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 14,
+            "valor": 64.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 15,
+            "valor": 64.0,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2010,
         "universo": "ue27",
         "puesto": 7,
-        "total": 15
+        "total": 15,
+        "porcentaje_por_detras": 57,
+        "franja_desde": 4,
+        "franja_hasta": 15,
+        "escalera": [
+          {
+            "iso3": "AUT",
+            "puesto": 4,
+            "valor": 73.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 5,
+            "valor": 71.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 6,
+            "valor": 69.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 7,
+            "valor": 69.1,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "EST",
+            "puesto": 8,
+            "valor": 67.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 9,
+            "valor": 66.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 10,
+            "valor": 65.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LTU",
+            "puesto": 11,
+            "valor": 64.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 12,
+            "valor": 64.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 13,
+            "valor": 63.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 14,
+            "valor": 62.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 15,
+            "valor": 62.0,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2011,
         "universo": "ue27",
         "puesto": 7,
-        "total": 16
+        "total": 16,
+        "porcentaje_por_detras": 60,
+        "franja_desde": 4,
+        "franja_hasta": 16,
+        "escalera": [
+          {
+            "iso3": "CYP",
+            "puesto": 4,
+            "valor": 73.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 5,
+            "valor": 72.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "EST",
+            "puesto": 6,
+            "valor": 71.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 7,
+            "valor": 69.3,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 8,
+            "valor": 67.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LTU",
+            "puesto": 9,
+            "valor": 66.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 10,
+            "valor": 66.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 11,
+            "valor": 66.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 12,
+            "valor": 64.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HUN",
+            "puesto": 13,
+            "valor": 62.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 14,
+            "valor": 62.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 15,
+            "valor": 62.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 16,
+            "valor": 60.0,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2012,
         "universo": "ue27",
         "puesto": 11,
-        "total": 16
+        "total": 16,
+        "porcentaje_por_detras": 33,
+        "franja_desde": 4,
+        "franja_hasta": 16,
+        "escalera": [
+          {
+            "iso3": "EST",
+            "puesto": 4,
+            "valor": 73.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 5,
+            "valor": 73.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 6,
+            "valor": 70.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LTU",
+            "puesto": 7,
+            "valor": 68.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 8,
+            "valor": 67.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 9,
+            "valor": 67.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 10,
+            "valor": 66.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 11,
+            "valor": 66.4,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 12,
+            "valor": 64.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HUN",
+            "puesto": 13,
+            "valor": 63.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 14,
+            "valor": 62.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 15,
+            "valor": 59.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 16,
+            "valor": 58.1,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2013,
         "universo": "ue27",
         "puesto": 12,
-        "total": 16
+        "total": 16,
+        "porcentaje_por_detras": 27,
+        "franja_desde": 4,
+        "franja_hasta": 16,
+        "escalera": [
+          {
+            "iso3": "EST",
+            "puesto": 4,
+            "valor": 74.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 5,
+            "valor": 72.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LTU",
+            "puesto": 6,
+            "valor": 69.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 7,
+            "valor": 69.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 8,
+            "valor": 67.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 9,
+            "valor": 66.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 10,
+            "valor": 66.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 11,
+            "valor": 66.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 12,
+            "valor": 65.3,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "HUN",
+            "puesto": 13,
+            "valor": 65.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 14,
+            "valor": 62.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 15,
+            "valor": 58.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 16,
+            "valor": 57.2,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2014,
         "universo": "ue27",
         "puesto": 13,
-        "total": 16
+        "total": 16,
+        "porcentaje_por_detras": 20,
+        "franja_desde": 4,
+        "franja_hasta": 16,
+        "escalera": [
+          {
+            "iso3": "AUT",
+            "puesto": 4,
+            "valor": 74.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 5,
+            "valor": 72.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LTU",
+            "puesto": 6,
+            "valor": 71.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 7,
+            "valor": 70.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HUN",
+            "puesto": 8,
+            "valor": 68.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 9,
+            "valor": 68.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 10,
+            "valor": 67.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 11,
+            "valor": 67.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 12,
+            "valor": 67.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 13,
+            "valor": 65.7,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 14,
+            "valor": 64.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 15,
+            "valor": 59.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 16,
+            "valor": 59.1,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2015,
         "universo": "ue27",
         "puesto": 13,
-        "total": 16
+        "total": 16,
+        "porcentaje_por_detras": 20,
+        "franja_desde": 4,
+        "franja_hasta": 16,
+        "escalera": [
+          {
+            "iso3": "AUT",
+            "puesto": 4,
+            "valor": 74.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LTU",
+            "puesto": 5,
+            "valor": 73.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 6,
+            "valor": 72.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 7,
+            "valor": 71.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HUN",
+            "puesto": 8,
+            "valor": 70.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 9,
+            "valor": 69.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 10,
+            "valor": 69.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 11,
+            "valor": 68.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 12,
+            "valor": 67.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 13,
+            "valor": 67.0,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 14,
+            "valor": 66.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 15,
+            "valor": 62.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 16,
+            "valor": 60.5,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2016,
         "universo": "ue27",
         "puesto": 11,
-        "total": 16
+        "total": 16,
+        "porcentaje_por_detras": 33,
+        "franja_desde": 4,
+        "franja_hasta": 16,
+        "escalera": [
+          {
+            "iso3": "LTU",
+            "puesto": 4,
+            "valor": 75.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 5,
+            "valor": 74.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HUN",
+            "puesto": 6,
+            "valor": 73.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 7,
+            "valor": 73.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 8,
+            "valor": 72.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 9,
+            "valor": 71.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 10,
+            "valor": 71.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 11,
+            "valor": 69.6,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 12,
+            "valor": 69.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 13,
+            "valor": 68.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 14,
+            "valor": 67.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 15,
+            "valor": 63.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 16,
+            "valor": 61.3,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2017,
         "universo": "ue27",
         "puesto": 13,
-        "total": 15
+        "total": 15,
+        "porcentaje_por_detras": 14,
+        "franja_desde": 4,
+        "franja_hasta": 15,
+        "escalera": [
+          {
+            "iso3": "AUT",
+            "puesto": 4,
+            "valor": 75.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HUN",
+            "puesto": 4,
+            "valor": 75.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 6,
+            "valor": 74.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 7,
+            "valor": 73.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 7,
+            "valor": 73.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 9,
+            "valor": 72.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 9,
+            "valor": 72.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 11,
+            "valor": 70.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 12,
+            "valor": 70.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 13,
+            "valor": 70.0,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 14,
+            "valor": 65.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 15,
+            "valor": 63.2,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2018,
         "universo": "ue27",
         "puesto": 13,
-        "total": 15
+        "total": 15,
+        "porcentaje_por_detras": 14,
+        "franja_desde": 4,
+        "franja_hasta": 15,
+        "escalera": [
+          {
+            "iso3": "HUN",
+            "puesto": 4,
+            "valor": 76.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 4,
+            "valor": 76.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 6,
+            "valor": 76.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 7,
+            "valor": 75.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 8,
+            "valor": 74.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 9,
+            "valor": 74.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 10,
+            "valor": 74.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 11,
+            "valor": 73.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 12,
+            "valor": 71.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 13,
+            "valor": 71.4,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 14,
+            "valor": 67.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 15,
+            "valor": 64.9,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2019,
         "universo": "ue27",
         "puesto": 13,
-        "total": 15
+        "total": 15,
+        "porcentaje_por_detras": 14,
+        "franja_desde": 4,
+        "franja_hasta": 15,
+        "escalera": [
+          {
+            "iso3": "HUN",
+            "puesto": 4,
+            "valor": 77.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 5,
+            "valor": 77.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 6,
+            "valor": 76.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 7,
+            "valor": 76.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 8,
+            "valor": 75.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 9,
+            "valor": 75.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 10,
+            "valor": 75.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 11,
+            "valor": 75.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 12,
+            "valor": 74.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 13,
+            "valor": 72.4,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 14,
+            "valor": 68.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 15,
+            "valor": 66.4,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2020,
         "universo": "ue27",
         "puesto": 13,
-        "total": 15
+        "total": 15,
+        "porcentaje_por_detras": 14,
+        "franja_desde": 4,
+        "franja_hasta": 15,
+        "escalera": [
+          {
+            "iso3": "LVA",
+            "puesto": 4,
+            "valor": 76.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LTU",
+            "puesto": 5,
+            "valor": 76.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 6,
+            "valor": 75.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 7,
+            "valor": 75.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 8,
+            "valor": 74.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 8,
+            "valor": 74.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 10,
+            "valor": 74.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 11,
+            "valor": 72.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 12,
+            "valor": 72.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 13,
+            "valor": 70.9,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 14,
+            "valor": 66.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 15,
+            "valor": 65.7,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2021,
         "universo": "ue27",
         "puesto": 13,
-        "total": 15
+        "total": 15,
+        "porcentaje_por_detras": 14,
+        "franja_desde": 4,
+        "franja_hasta": 15,
+        "escalera": [
+          {
+            "iso3": "LTU",
+            "puesto": 4,
+            "valor": 77.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 5,
+            "valor": 76.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 6,
+            "valor": 76.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 7,
+            "valor": 76.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 8,
+            "valor": 75.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 9,
+            "valor": 75.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 10,
+            "valor": 74.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 11,
+            "valor": 74.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 12,
+            "valor": 73.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 13,
+            "valor": 71.8,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 14,
+            "valor": 68.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 15,
+            "valor": 67.5,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2022,
         "universo": "ue27",
         "puesto": 13,
-        "total": 15
+        "total": 15,
+        "porcentaje_por_detras": 14,
+        "franja_desde": 4,
+        "franja_hasta": 15,
+        "escalera": [
+          {
+            "iso3": "LTU",
+            "puesto": 4,
+            "valor": 79.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "CYP",
+            "puesto": 5,
+            "valor": 78.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 6,
+            "valor": 78.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 7,
+            "valor": 78.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 8,
+            "valor": 77.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 9,
+            "valor": 77.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 10,
+            "valor": 77.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 11,
+            "valor": 76.7,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 12,
+            "valor": 75.9,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 13,
+            "valor": 73.3,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 14,
+            "valor": 70.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 15,
+            "valor": 69.3,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2023,
         "universo": "ue27",
         "puesto": 13,
-        "total": 15
+        "total": 15,
+        "porcentaje_por_detras": 14,
+        "franja_desde": 4,
+        "franja_hasta": 15,
+        "escalera": [
+          {
+            "iso3": "IRL",
+            "puesto": 5,
+            "valor": 79.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LTU",
+            "puesto": 6,
+            "valor": 78.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 7,
+            "valor": 78.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 8,
+            "valor": 77.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 8,
+            "valor": 77.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 8,
+            "valor": 77.5,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 11,
+            "valor": 77.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 12,
+            "valor": 76.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 13,
+            "valor": 75.3,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 14,
+            "valor": 70.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 15,
+            "valor": 70.5,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2024,
         "universo": "ue27",
         "puesto": 13,
-        "total": 15
+        "total": 15,
+        "porcentaje_por_detras": 14,
+        "franja_desde": 4,
+        "franja_hasta": 15,
+        "escalera": [
+          {
+            "iso3": "CYP",
+            "puesto": 4,
+            "valor": 80.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "IRL",
+            "puesto": 5,
+            "valor": 79.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LTU",
+            "puesto": 6,
+            "valor": 79.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 7,
+            "valor": 78.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 8,
+            "valor": 78.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 9,
+            "valor": 77.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 9,
+            "valor": 77.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 11,
+            "valor": 77.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 12,
+            "valor": 76.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 13,
+            "valor": 74.2,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 14,
+            "valor": 73.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 15,
+            "valor": 71.4,
+            "es_euskadi": false
+          }
+        ]
       },
       {
         "anio": 2025,
         "universo": "ue27",
         "puesto": 13,
-        "total": 15
+        "total": 15,
+        "porcentaje_por_detras": 14,
+        "franja_desde": 4,
+        "franja_hasta": 15,
+        "escalera": [
+          {
+            "iso3": "IRL",
+            "puesto": 4,
+            "valor": 80.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LTU",
+            "puesto": 5,
+            "valor": 80.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "DNK",
+            "puesto": 6,
+            "valor": 79.8,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVN",
+            "puesto": 7,
+            "valor": 78.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "LVA",
+            "puesto": 8,
+            "valor": 78.2,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "SVK",
+            "puesto": 9,
+            "valor": 78.1,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "AUT",
+            "puesto": 10,
+            "valor": 77.6,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "BGR",
+            "puesto": 11,
+            "valor": 77.0,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "FIN",
+            "puesto": 12,
+            "valor": 76.3,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ES21",
+            "puesto": 13,
+            "valor": 74.7,
+            "es_euskadi": true
+          },
+          {
+            "iso3": "HRV",
+            "puesto": 14,
+            "valor": 74.4,
+            "es_euskadi": false
+          },
+          {
+            "iso3": "ESP",
+            "puesto": 15,
+            "valor": 72.4,
+            "es_euskadi": false
+          }
+        ]
       }
-    ]
+    ],
+    "inicio": {
+      "completo": {
+        "ue27": {
+          "anio": 2009,
+          "total": 28,
+          "total_reciente": 28,
+          "umbral_pct": 50
+        }
+      },
+      "tamano_parecido": {
+        "ue27": {
+          "anio": 2009,
+          "total": 15,
+          "total_reciente": 15,
+          "umbral_pct": 50
+        }
+      }
+    }
   },
   "advertencias": [],
   "contrastes": [],

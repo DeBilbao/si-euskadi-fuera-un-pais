@@ -3,6 +3,75 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Marcas de España y del país comparado fuera de la barra
+
+- **Decisión**: la marca de España se dibuja encima de la barra y la del país comparado debajo, en lugar de atravesarla o compartir el centro con el punto de Euskadi. Así las tres marcas se ven siempre, incluso cuando los tres valores están muy próximos (por ejemplo, la tasa de paro con Estonia).
+- **Afecta a**: `inicio.ts` y `styles.css`.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Evolución y escalera sincronizadas
+
+- **Decisión**: el gráfico de evolución del puesto se dibuja junto a la escalera (a la izquierda en escritorio y encima en móvil) con el puesto 1 arriba. Comparten un único estado: reproducir avanza el cursor del gráfico y la escalera; pulsar o activar con teclado un año del gráfico salta la escalera a ese año. El gráfico se dibuja como SVG propio para controlar el cursor, el foco y el clic sin recalcular la escala en el navegador.
+- **Movimiento**: la escalera mantiene fija la franja de puestos y anima el desplazamiento de los países con una transición breve; con `prefers-reduced-motion` no hay animación ni reproducción automática.
+- **Afecta a**: `escalera.ts` (sustituye a `evolucion.ts`), `indicador.ts`, `main.ts` y `styles.css`.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Portada por temas e iconos Lucide
+
+- **Decisión**: la portada agrupa las tarjetas por tema y el catálogo (`config/indicadores.yaml`) guarda para cada indicador el `tema` con su nombre en castellano y euskera. El orden del catálogo fija el orden de los grupos y de las tarjetas.
+- **Iconos**: se usa la colección libre **Lucide** (https://lucide.dev), licencia **ISC**, en su variante de línea de 24 × 24. Los SVG se copian en línea en `web/src/iconos.ts` para no añadir una dependencia en tiempo de ejecución; no se redibujan. Cada indicador declara su `icono` en el catálogo (`heart`, `hand-coins`, `banknote`, `flask-conical`, `briefcase`, `user-x`, `heart-pulse`, `graduation-cap`, `users`, `baby`) y la tarjeta lo muestra junto al título.
+- **Afecta a**: `config/indicadores.yaml`, `exportar.py`, `datos.ts`, `iconos.ts`, `inicio.ts`, `styles.css`, `i18n` y `data/public`.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Marca propia del proyecto
+
+- **Decisión**: la marca de «Si Euskadi fuera un país» es un **diseño propio del proyecto**, sin licencias de terceros. Los originales viven en `web/src/marca/`; no se redibujan ni se modifican. `logo-marca-cabecera.svg` se usa en la cabecera junto al nombre en HTML, con «Euskadi» en `#0E5A3A` y peso 700.
+- **Publicación**: en el *build* se copian a la raíz pública `favicon.ico`, `favicon.svg`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` y `manifest.webmanifest`. Se excluyen `vista-previa-marca.png` y `favicon-pequeno.svg`. El manifiesto usa rutas relativas para funcionar también bajo la base de GitHub Pages.
+- **Afecta a**: `main.ts`, `styles.css`, `index.html`, `scripts/copiar-marca.mjs`, `package.json`, `.gitignore` y `.prettierignore`.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Escala de barras de la escalera
+
+- **Decisión**: las barras de la escalera se normalizan entre el mínimo y el máximo de toda la serie, no desde cero, para que las diferencias se vean también en indicadores con valores muy próximos (IDH). Cada barra muestra su valor al final y una nota visible indica el valor en que empieza la escala («Barras desde 0,766 índice (0–1)»).
+- **Motivo**: una escala desde cero deja todas las barras casi llenas en el IDH y no permite leer la carrera anual.
+- **Afecta a**: `escalera.ts`, `styles.css`, `data/public/indicadores` (`valor` por escalón) y `DECISIONES.md`.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Correcciones de revisión de la fase 3b
+
+- **Portada**: tarjetas compactas con el puesto como dato principal («12.º de 189»), valor y unidad debajo; una fila de tres tarjetas cabe en 1280 × 800. Leyenda Euskadi/España una sola vez sobre la rejilla.
+- **Barra**: relleno verde firme, parte vacía muy clara, marcas de país sutiles y punto de Euskadi más grande. Sigue siendo un solo color.
+- **Nombres**: se usa `alt-short` de CLDR para Hong Kong, Macao y Palestina; para el resto se mantiene el nombre completo (evita siglas como «RU»).
+- **Frase**: el catálogo añade `nombre_valor` y `unidad_frase`; la frase queda «Con un IDH de 0,947 en 2023, Euskadi estaría en el puesto 8 de los 27 países de la UE con datos, entre Finlandia y Eslovenia».
+- **Parecido**: formato «Finlandia: 0,948 en 2023», sin paréntesis anidados.
+- **Escalera**: cada fila exporta su `valor` y dibuja una barra normalizada entre el mínimo y el máximo de la serie, para que la animación sea una carrera visible. Se quita la etiqueta «Euskadi» de la derecha.
+- **Ranking**: puntos en una sola línea, sin dispersión vertical; etiquetas de Euskadi, España y país comparado en carriles distintos.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Comprobaciones de la fase 3b
+
+- **Accesibilidad**: `axe-core` da **0 violaciones** en portada ES/EU, IDH UE-27 con comparación, gasto y metodología a 360 px. `lang` correcto en cada página.
+- **Rendimiento**: Lighthouse en local con Chromium headless: portada ES **99 rendimiento / 100 accesibilidad**, indicador IDH **100 / 100**, portada EU **99 / 100**.
+- **Peso**: JS inicial 60,1 KB (19,6 gzip), CSS 9,0 KB (2,5 gzip), `resumen.json` 2,9 KB gzip; cada indicador añade unos 5–7 KB gzip por la escalera. Las banderas se cargan bajo demanda.
+- **Movimiento reducido**: comprobado que el punto no anima y la escalera muestra directamente 2023 sin autoplay.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Banderas SVG y comparación
+
+- **Banderas**: SVG de `flag-icons` 7.8.0, licencia MIT (© Panayiotis Lipiridis), copiados desde `node_modules` en `predev`/`prebuild` a `web/public/banderas`. La ikurriña es un SVG propio de dominio público, con proporción 14:25. `JG` (Islas del Canal) no tiene bandera libre: se usa un cuadrado neutro, nunca una bandera inventada. No se usan emojis.
+- **Carga**: solo se piden las banderas visibles (`loading="lazy"`); no se incluyen en el JS inicial. En el gráfico de ranking se muestran en la leyenda de Euskadi, España y el país comparado, no en los 200 puntos.
+- **Comparación**: el selector vive en la URL (`?compara=ISO3`), aparece en portada y ficha, y muestra Euskadi y el país elegido lado a lado. La portada carga los JSON de indicador solo al elegir país y los cachea; no se crea un fichero de datos duplicado.
+- **Movimiento**: el punto de la escala y la escalera se desactivan con `prefers-reduced-motion: reduce`; la escalera no se reproduce automáticamente.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Escala de posición, país parecido y escalera
+
+- **Escala de tarjeta**: izquierda = último puesto, derecha = primero. El relleno nace en la izquierda y llega hasta el punto de Euskadi. `posicion_pct` y `posicion_espana_pct` son iguales al porcentaje de países estrictamente por detrás, sin contar empatados; así el relleno y el punto coinciden. En indicadores `neutral` no hay relleno ni frase de porcentaje; solo puesto y total.
+- **País parecido**: se elige por diferencia absoluta de valor en el universo y variante activos, con empate resuelto por ISO3. No se usa un índice compuesto ni se interpreta como similitud sustantiva.
+- **Escalera histórica**: cada año exporta 5 países por encima, Euskadi y 5 por debajo. La serie empieza en el primer año con al menos el 50 % del total de países del año más reciente (METODOLOGIA §3.6), para no comparar rankings con muy pocos países. El umbral se calcula en el pipeline y el JSON guarda `serie_puesto.inicio`.
+- **Afecta a**: `ranking.py`, `exportar.py`, `data/public`, `METODOLOGIA.md` y la web. El método sube a **1.1** porque cambia el inicio de la serie histórica.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Fechas en euskera con regla propia
 
 - **Decisión**: no se usa `Intl` para las fechas en euskera, porque devuelve la plantilla genérica «2026(e)ko abenduaren 11(a)». `formatearFechaEuskera` produce «2026ko abenduaren 11»: sufijo **`-eko`** cuando el año termina en 1 o 5, o en 10, 30, 50, 70 o 90 (2021eko, 2025eko, 2030eko); **`-ko`** en el resto (2020ko, 2024ko, 2026ko), incluidos los años terminados en **11, 31, 51, 71 o 91** («hamaika»: 2011ko, 2031ko, 2091ko). El día va sin sufijo.
