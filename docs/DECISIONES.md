@@ -3,6 +3,105 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Esperanza de vida 2023: la caché da 83,8 para España
+
+- **Comprobado**: `demo_r_mlifexp` (`sex=T`, `age=Y_LT1`, `unit=YR`), con datos actualizados el **2026-12-10**, da para 2023 **ES = 83,8** y **ES21 = 84,5**; para 2024, **ES = 84,0** y **ES21 = 84,7**. La misma consulta en SDMX-CSV devuelve exactamente lo mismo, y la tabla nacional `demo_mlexpec` (`sex=T`, `age=Y_LT1`) también da España **83,8 en 2023** y **84,0 en 2024**.
+- **Conclusión**: no hay revisión ni diferencia entre la tabla regional y la nacional. El **84,0** corresponde a **2024** (el dato que confirmamos juntos), no a 2023. Por tanto se mantiene la explicación del orden invertido: los 83,8 y 84,5 del sondeo inicial eran España y Euskadi en 2023, asignados al revés.
+- **Si en el navegador aparece 84,0 para 2023**: sería otra combinación de edad o sexo, u otra vintage del dataset; conviene anotar la URL exacta para compararla. Con la API actual no se reproduce.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Fecundidad: un decimal
+
+- **Decisión**: `fecundidad` publica **1 decimal** (antes 2), porque Eurostat y el Banco Mundial dan 2024 con un solo decimal (`1.1`). Publicar 1,10 sugeriría una precisión que la fuente no tiene.
+- **Efecto en el ranking**: los valores se redondean a 1 decimal antes de ordenar (METODOLOGIA §6), así que Euskadi, España y los países empatados a 1,1 comparten puesto.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Confirmación visual de los valores y origen del desajuste inicial
+
+- **Confirmado por la persona responsable** en el navegador de datos de Eurostat: esperanza de vida 2024 **ES21 = 84,7** y **ES = 84,0**; tasa de paro 2025 **ES21 = 7,3** y **ES = 10,5**. Coincide con el lector y con la respuesta SDMX-CSV.
+- **Qué falló en la comprobación inicial**: el primer sondeo leyó el vector plano suponiendo que el orden de los valores seguía el de la URL (`geo=ES21&geo=ES`). Eurostat ordena las categorías por código, así que `ES` ocupa la posición 0 y `ES21` la 1: los valores de 2023 estaban **intercambiados** en el informe (83,8 era España y 84,5 Euskadi). No había ningún error en los datos, sino en la lectura del sondeo.
+- **Por qué no afecta al pipeline**: el lector no usa el orden de la petición, sino `dimension.<dim>.category.index`, que dice qué posición ocupa cada código. El *fixture* real de `demo_r_mlifexp` tiene `ES: 0, ES21: 1` y las pruebas fijan ES21 = 84,7 y ES = 84,0.
+- **Cobertura nueva**: prueba `test_el_orden_de_las_categorias_manda_sobre_el_de_la_peticion`, con un dataset cuyo índice de `geo` va al revés que la URL.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Fecundidad: filtro de unidad y dimensiones abiertas
+
+- **Decisión**: `fecundidad` fija `unit: NR` (número). El dataset `demo_r_find2` tiene dos unidades (`NR` y `YR`) y solo `NR` trae datos para `TOTFERRT`; sin filtro, Eurostat decidía por nosotros.
+- **Valores 2024** (dos decimales del catálogo): Euskadi **1,10**, España regional **1,10**, España mundial **1,10**. Coinciden porque cada fuente publica 2024 con un decimal: Eurostat devuelve `1.1` para `ES21` y `ES`, y el Banco Mundial `1.1` para `ESP` (campo `decimal: 1`). En 2023 las series se separan —Eurostat `ES21 = 1,15` y `ES = 1,12`—, lo que confirma que son tres series independientes que redondean al mismo valor en 2024, no una copia.
+- **Fuentes**: Euskadi y España regional de `demo_r_find2` (`indic_de=TOTFERRT`, `unit=NR`, NUTS 2); España mundial de `SP.DYN.TFRT.IN` (Banco Mundial, estimación de población).
+- **Cobertura nueva**: `verificar` avisa si algún filtro deja una dimensión con más de una categoría (`eurostat.dimensiones_abiertas`). Se auditaron los 12 usos de datasets de Eurostat del catálogo y, tras añadir `unit: NR`, ninguno queda con dimensiones abiertas.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Filtros ausentes y aviso de coherencia en `verificar`
+
+- **Decisión 1**: la fuente mundial de `estudios_superiores` no declaraba filtros y Eurostat devolvía la primera categoría de cada dimensión (España 14,9 % en vez de 42,4 %). Se copian los filtros de la fuente regional (`sex=T`, `age=Y25-64`, `isced11=ED5-8`, `unit=PC`). Además, `pib_pc_ppa` declara `coherencia: { no_aplica: true }` porque la fuente regional está en PPS y la mundial en dólares internacionales.
+- **Decisión 2**: `sieuskadi verificar` añade un aviso **no bloqueante** cuando el valor de España en la fuente regional y en la mundial difieren más de los umbrales (5 % / 15 %) en el mismo año. No sustituye al control de METODOLOGIA §4, que se implementa en la fase 2.
+- **Motivo**: la primera versión de `verificar` solo comprobaba que existiera dato, y un filtro ausente pasaba desapercibido. El aviso lo habría detectado (184,6 % de diferencia).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Contraste del lector JSON-stat con Eurostat
+
+- **Decisión**: además de las pruebas sintéticas, el lector se contrasta con la misma consulta servida en **SDMX-CSV** (otra serialización de la misma fuente) para dos indicadores, y el contraste queda como prueba permanente con los dos ficheros guardados en `pipeline/tests/fixtures/eurostat/`.
+- **Esperanza de vida** (`demo_r_mlifexp`, `sex=T`, `age=Y_LT1`, `unit=YR`):
+  - Consulta SDMX-CSV: `https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_r_mlifexp/A.YR.T.Y_LT1.ES21+ES?startPeriod=2015&format=SDMX-CSV`
+  - Navegador de datos: `https://ec.europa.eu/eurostat/databrowser/view/demo_r_mlifexp/default/table?lang=en`
+  - Valores: **ES21 84,7** y **ES 84,0** en 2024. El lector JSON-stat da exactamente lo mismo en las 20 celdas desde 2015.
+- **Tasa de paro** (`lfst_r_lfu3rt`, `sex=T`, `age=Y15-74`, `isced11=TOTAL`, `unit=PC`):
+  - Consulta SDMX-CSV: `https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfst_r_lfu3rt/A.TOTAL.T.Y15-74.PC.ES21+ES?startPeriod=2015&format=SDMX-CSV`
+  - Navegador de datos: `https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfu3rt/default/table?lang=en`
+  - Valores: **ES21 7,3** y **ES 10,5** en 2025 (ambos con marca `d`). Coinciden en las 22 celdas desde 2015, incluida la marca de estado.
+- **Resultado**: cero discrepancias en las 42 celdas comparadas. Los dos ficheros de cada indicador (JSON-stat y SDMX-CSV) están en `pipeline/tests/fixtures/eurostat/` y una prueba falla si el lector deja de coincidir.
+- **Pendiente**: confirmación visual de esos cuatro valores en el navegador de datos por parte de la persona responsable (el navegador es una aplicación JavaScript y no se puede leer desde el pipeline).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Universos verificados (UE-27 y OCDE)
+
+- **Decisión**: se confirman las listas de `config/universos.yaml` y se marcan `verificado: true` con fecha 2026-12-11. No hubo cambios.
+- **Fuentes consultadas**: 27 Estados miembros según `https://european-union.europa.eu/principles-countries-history/eu-countries_en`; 38 miembros de la OCDE según `https://www.oecd.org/en/about/members-partners.html` (Costa Rica fue el último en incorporarse, 2021; los países en proceso de adhesión no cuentan como miembros).
+- **Motivo**: el universo `ue27` se usa en tres indicadores y el `ocde` en siete; un miembro de más o de menos cambia el total `M` y el puesto.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Verificación de los 10 indicadores de fase 1
+
+- **Decisión**: los códigos y filtros candidatos del catálogo se confirman contra las APIs y se marcan `verificado: true` (solo los de fase 1; el de PISA sigue en `false`). Ningún código hubo que cambiarlo.
+- **Resultado** (`uv run sieuskadi verificar`, 10 de 10 en `ok`; último año con dato):
+
+| Indicador | Regional | Mundial | ES21 | España reg. | España mund. | Año común |
+| --- | --- | --- | --- | --- | --- | --- |
+| idh | SHDI `ESPr104` | SHDI nacional | 2023 | 2023 | 2023 | 2023 |
+| pib_pc_ppa | `nama_10r_2gdp` | `NY.GDP.PCAP.PP.CD` | 2024 | 2024 | 2025 | 2024 |
+| esperanza_vida | `demo_r_mlifexp` | `SP.DYN.LE00.IN` | 2024 | 2024 | 2024 | 2024 |
+| tasa_paro | `lfst_r_lfu3rt` | `SL.UEM.TOTL.ZS` | 2025 | 2025 | 2025 | 2025 |
+| gasto_id | `rd_e_gerdreg` | `GB.XPD.RSDV.GD.ZS` | 2024 | 2025 | 2023 | 2023 |
+| estudios_superiores | `edat_lfse_04` | `edat_lfse_04` | 2025 | 2025 | 2025 | 2025 |
+| riesgo_pobreza | `ilc_peps11n` | `ilc_peps01n` | 2025 | 2025 | 2025 | 2025 |
+| fecundidad | `demo_r_find2` | `SP.DYN.TFRT.IN` | 2024 | 2024 | 2024 | 2024 |
+| poblacion | `demo_r_d2jan` | `SP.POP.TOTL` | 2025 | 2025 | 2025 | 2025 |
+| tasa_empleo | `lfst_r_lfe2emprt` | `lfsi_emp_a` | 2025 | 2025 | 2025 | 2025 |
+
+- **Etiquetas comprobadas**: los títulos de cada dataset de Eurostat coinciden con el indicador pedido (renta, esperanza de vida, paro por nivel educativo, I+D por sector, población por nivel educativo, AROPE, fecundidad, población y empleo), y cada filtro resuelve a la categoría prevista (`Total`, `From 15 to 74 years`, `Tertiary education (levels 5-8)`…).
+- **Observaciones para la fase 2**:
+  - `pib_pc_ppa`: la fuente regional está en PPS por habitante y la mundial en dólares internacionales; el control de coherencia será `no_aplica` (METODOLOGIA §4) y el ajuste por ratio cancela las unidades.
+  - `gasto_id`: España regional llega a 2025 pero la serie mundial solo a 2023; el año de referencia será 2023 (METODOLOGIA §3.5).
+  - `riesgo_pobreza`: los dos datasets existen para `ES21` y `ES`; al ser distintos, el control de coherencia se aplica.
+  - `fecundidad`: confirmado `demo_r_find2` con `indic_de=TOTFERRT`.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Global Data Lab: descarga manual y código de Euskadi
+
+- **Decisión**: el SHDI se descarga **a mano** desde la web de Global Data Lab (la descarga anónima devuelve HTTP 403) y se deja en `data/raw/gdl/`. El pipeline no lo descarga ni usa rutas alternativas. Versión usada: **10.2** (13 de mayo de 2026), DOI `https://doi.org/10.34973/qbpx-by38`.
+- **Código de Euskadi**: `ESPr104` («Pais Vasco», nivel `Subnat`); el nivel nacional de España es `ESPt`. Último año del fichero: **2023**. El `gdlcode` y el año se leen del propio CSV, no se escriben a mano.
+- **Motivo**: SPECS §5.1 obliga a parar si una fuente pide registro; la persona responsable ha descargado el fichero y lo ha puesto en la caché.
+- **Pendiente (fase 4)**: comprobar si desde el DOI se puede descargar sin registro para automatizar la actualización mensual.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Lector JSON-stat 2.0 propio
+
+- **Decisión**: el pipeline lee JSON-stat 2.0 con un módulo propio (`pipeline/src/sieuskadi/fuentes/eurostat.py`) en vez de añadir `pyjstat`. Convierte el vector plano a tabla larga, conserva las marcas de estado (`p`, `e`, `b`) y trata los huecos como ausencia de dato.
+- **Motivo**: evita una dependencia y permite controlar explícitamente el orden de dimensiones, los valores dispersos y las marcas. Cubierto con pruebas sobre una respuesta sintética y, en la casilla de *fixtures*, sobre respuestas reales.
+- **Verificación manual pendiente**: para al menos dos indicadores se comparará el valor del lector con el que muestra el navegador de datos de Eurostat para `ES21` y `ES`; la URL y el valor visto se anotarán aquí.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Pila técnica de la v1
 
 - **Decisión**: Python 3.12 gestionado con `uv`; Node 20; dependencias fijadas en `pipeline/pyproject.toml`:

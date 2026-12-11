@@ -14,15 +14,15 @@
 
 ## Fase 1 — Verificar fuentes
 
-- [ ] Módulo `geo.py`: conversión Eurostat (2 letras, con `EL` para Grecia) ↔ ISO3, y lista de economías del Banco Mundial excluyendo agregados.
-- [ ] Cliente Eurostat (`fuentes/eurostat.py`) con lector JSON-stat 2.0 y caché en `data/raw/`.
-- [ ] Cliente Banco Mundial (`fuentes/worldbank.py`) con paginación y caché.
-- [ ] Lector Global Data Lab SHDI (`fuentes/gdl.py`). Si la descarga requiere registro o aceptación de condiciones, **parar y pedirlo a la persona**.
-- [ ] Comando `sieuskadi verificar`: para cada indicador de fase 1, comprueba dataset, filtros y existencia de dato para `ES21` y `ES` (o `ESP`), e informa del último año disponible en cada fuente.
-- [ ] Corregir en `config/indicadores.yaml` los códigos o filtros que no funcionen y marcar `verificado: true`. Anotar cada cambio en DECISIONES.
-- [ ] Verificar `config/universos.yaml` (UE-27 y OCDE actuales) y marcar fecha.
-- [ ] Guardar respuestas reales recortadas como *fixtures* en `pipeline/tests/fixtures/`.
-- [ ] Entregar a la persona una tabla resumen: indicador · fuente regional · fuente mundial · último año común · estado.
+- [x] Módulo `geo.py`: conversión Eurostat (2 letras, con `EL` para Grecia) ↔ ISO3, y lista de economías del Banco Mundial excluyendo agregados.
+- [x] Cliente Eurostat (`fuentes/eurostat.py`) con lector JSON-stat 2.0 y caché en `data/raw/`.
+- [x] Cliente Banco Mundial (`fuentes/worldbank.py`) con paginación y caché.
+- [x] Lector Global Data Lab SHDI (`fuentes/gdl.py`). Si la descarga requiere registro o aceptación de condiciones, **parar y pedirlo a la persona**.
+- [x] Comando `sieuskadi verificar`: para cada indicador de fase 1, comprueba dataset, filtros y existencia de dato para `ES21` y `ES` (o `ESP`), e informa del último año disponible en cada fuente.
+- [x] Corregir en `config/indicadores.yaml` los códigos o filtros que no funcionen y marcar `verificado: true`. Anotar cada cambio en DECISIONES.
+- [x] Verificar `config/universos.yaml` (UE-27 y OCDE actuales) y marcar fecha.
+- [x] Guardar respuestas reales recortadas como *fixtures* en `pipeline/tests/fixtures/`.
+- [x] Entregar a la persona una tabla resumen: indicador · fuente regional · fuente mundial · último año común · estado.
 
 ## Fase 2 — Proceso de datos
 
