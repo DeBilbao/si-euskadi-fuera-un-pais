@@ -1,0 +1,8 @@
+{
+  "titulo": "Si Euskadi fuera un país",
+  "subtitulo": "Euskadi comparada con los países del mundo con datos oficiales.",
+  "hola": "Hola. Estamos construyendo esta web.",
+  "estado": "Fase 0: esqueleto del proyecto.",
+  "idioma": "Idioma",
+  "idiomas": { "es": "Castellano", "eu": "Euskera" }
+}
