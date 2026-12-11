@@ -5,6 +5,7 @@
     "subtitulo": "Euskadi comparada con los países del mundo con datos oficiales.",
     "idioma": "Idioma",
     "idiomas": { "es": "Castellano", "eu": "Euskera" },
+    "idiomasCortos": { "es": "ES", "eu": "EUS" },
     "inicio": "Inicio",
     "navegacion": "Navegación",
     "saltar": "Saltar al contenido",
@@ -16,7 +17,6 @@
     "pie": "Datos oficiales con fuente, año y método."
   },
   "inicio": {
-    "titular": "Si Euskadi fuera un país…",
     "descripcion": "Euskadi comparada con los países del mundo con datos oficiales.",
     "selectorUniverso": "Universo",
     "universos": { "mundo": "Mundo", "ue27": "UE-27", "ocde": "OCDE" },

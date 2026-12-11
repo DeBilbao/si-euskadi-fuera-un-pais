@@ -82,7 +82,20 @@ body {
 }
 
 .marca__texto {
+  margin: 0;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
   line-height: 1.2;
+}
+
+.idiomas {
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.idiomas__separador {
+  color: var(--tenue);
 }
 
 .marca__euskadi {

@@ -56,11 +56,13 @@ function cabecera(ruta: Ruta): string {
   const enlacesIdioma = locales
     .map((otro) => {
       const activo = otro === ruta.locale;
-      return `<a href="${escapar(rutaEnIdioma(ruta, otro))}" hreflang="${otro}" lang="${otro}"${
+      return `<a href="${escapar(rutaEnIdioma(ruta, otro))}" hreflang="${otro}" lang="${otro}" title="${escapar(
+        t.comun.idiomas[otro],
+      )}" aria-label="${escapar(`${t.comun.idiomasCortos[otro]}: ${t.comun.idiomas[otro]}`)}"${
         activo ? ' aria-current="page"' : ""
-      }>${escapar(t.comun.idiomas[otro])}</a>`;
+      }>${escapar(t.comun.idiomasCortos[otro])}</a>`;
     })
-    .join("");
+    .join('<span class="idiomas__separador" aria-hidden="true">|</span>');
 
   const inicio = ruta.tipo === "inicio" ? ' aria-current="page"' : "";
   const metodologia = ruta.tipo === "metodologia" ? ' aria-current="page"' : "";
@@ -71,13 +73,14 @@ function cabecera(ruta: Ruta): string {
           resto.join("Euskadi"),
         )}`
       : escapar(t.comun.titulo);
+  const etiquetaMarca = ruta.tipo === "inicio" ? "h1" : "span";
 
   return `
     <a class="salto" href="#contenido">${escapar(t.comun.saltar)}</a>
     <header class="cabecera">
       <a class="marca" href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}">
         <img class="marca__logo" src="${escapar(logoMarcaCabecera)}" alt="" width="54" height="18" />
-        <span class="marca__texto">${textoMarca}</span>
+        <${etiquetaMarca} class="marca__texto">${textoMarca}</${etiquetaMarca}>
       </a>
       <nav class="navegacion" aria-label="${escapar(t.comun.navegacion)}">
         <a href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}"${inicio}>${escapar(t.comun.inicio)}</a>

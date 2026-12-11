@@ -5,6 +5,7 @@
     "subtitulo": "Euskadi munduko herrialdeekin alderatuta, datu ofizialekin.",
     "idioma": "Hizkuntza",
     "idiomas": { "es": "Gaztelania", "eu": "Euskara" },
+    "idiomasCortos": { "es": "ES", "eu": "EUS" },
     "inicio": "Hasiera",
     "navegacion": "Nabigazioa",
     "saltar": "Edukira salto egin",
@@ -16,7 +17,6 @@
     "pie": "Datu ofizialak, iturria, urtea eta metodoa adierazita."
   },
   "inicio": {
-    "titular": "Euskadi herrialde bat balitz…",
     "descripcion": "Euskadi munduko herrialdeekin alderatuta, datu ofizialekin.",
     "selectorUniverso": "Unibertsoa",
     "universos": { "mundo": "Mundua", "ue27": "EB-27", "ocde": "ELGA" },

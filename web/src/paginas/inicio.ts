@@ -373,7 +373,6 @@ export function htmlInicio(
     .join("");
 
   return `
-    <h1>${escapar(t.inicio.titular)}</h1>
     <p class="subtitulo">${escapar(t.inicio.descripcion)}</p>
     <p class="actualizado">${escapar(
       formatear(t.comun.actualizado, {
