@@ -3,7 +3,7 @@
 # Uso: bash scripts/crear-repo.sh [nombre-del-repo]
 set -euo pipefail
 
-NOMBRE="${1:-si-euskadi-opencode}"
+NOMBRE="${1:-si-euskadi-fuera-un-pais}"
 DESCRIPCION="Si Euskadi fuera un país: Euskadi comparada con los países del mundo con datos oficiales abiertos"
 
 cd "$(dirname "$0")/.."

@@ -3,6 +3,14 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Renombrado del repositorio a `si-euskadi-fuera-un-pais`
+
+- **Decisión**: el repositorio pasa de `si-euskadi-opencode` a `DeBilbao/si-euskadi-fuera-un-pais`. Se actualizan las referencias del README y del script `scripts/crear-repo.sh` (nombre por defecto) y se fija `base: "/si-euskadi-fuera-un-pais/"` en `web/vite.config.ts`, porque la web se publicará en `https://debilbao.github.io/si-euskadi-fuera-un-pais/`.
+- **Motivo**: el nombre anterior aludía a la herramienta de desarrollo y no al producto. La base de Vite deriva del nombre del repositorio en GitHub Pages y las rutas de datos, banderas, marca y manifiesto ya usan `BASE_URL`.
+- **Comprobado**: `npm run check` y `npm run build` en verde; el HTML generado referencia `/si-euskadi-fuera-un-pais/` y cada ruta conserva su `index.html`.
+- **Afecta a**: `README.md`, `scripts/crear-repo.sh`, `web/vite.config.ts` y este registro.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Marcas de España y del país comparado fuera de la barra
 
 - **Decisión**: la marca de España se dibuja encima de la barra y la del país comparado debajo, en lugar de atravesarla o compartir el centro con el punto de Euskadi. Así las tres marcas se ven siempre, incluso cuando los tres valores están muy próximos (por ejemplo, la tasa de paro con Estonia).
