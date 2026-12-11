@@ -26,15 +26,15 @@
 
 ## Fase 2 — Proceso de datos
 
-- [ ] `transformar.py`: todo a tabla larga `geo_iso3 | anio | valor | estado | fuente`.
-- [ ] `ajustar.py`: métodos `ninguno`, `ratio`, `diferencia` (METODOLOGIA §2), con pruebas de cada uno usando cifras inventadas.
-- [ ] Control de coherencia (METODOLOGIA §4) con estados `ok`, `aviso`, `bloqueo`, `no_aplica`.
-- [ ] `ranking.py`: universos, filtro de tamaño parecido, año de referencia y año sustituto, sentido, empates y vecinos (METODOLOGIA §3, §5, §6). Pruebas de cada regla.
-- [ ] Serie histórica del puesto de Euskadi (si hay al menos 5 años comparables).
-- [ ] `exportar.py`: un JSON por indicador con el esquema de SPECS §5.5, un CSV equivalente y `manifest.json`. Validación con modelos `pydantic`.
-- [ ] Comando `sieuskadi actualizar` de principio a fin.
-- [ ] Ejecutarlo con datos reales, revisar a mano 3 indicadores contra la web de la fuente y anotar la comprobación en DECISIONES.
-- [ ] Presentar a la persona un resumen con el puesto de Euskadi por indicador y universo, **antes** de construir la web.
+- [x] `transformar.py`: todo a tabla larga `geo_iso3 | anio | valor | estado | fuente`.
+- [x] `ajustar.py`: métodos `ninguno`, `ratio`, `diferencia` (METODOLOGIA §2), con pruebas de cada uno usando cifras inventadas.
+- [x] Control de coherencia (METODOLOGIA §4) con estados `ok`, `aviso`, `bloqueo`, `no_aplica`.
+- [x] `ranking.py`: universos, filtro de tamaño parecido, año de referencia y año sustituto, sentido, empates y vecinos (METODOLOGIA §3, §5, §6). Pruebas de cada regla.
+- [x] Serie histórica del puesto de Euskadi (si hay al menos 5 años comparables).
+- [x] `exportar.py`: un JSON por indicador con el esquema de SPECS §5.5, un CSV equivalente y `manifest.json`. Validación con modelos `pydantic`.
+- [x] Comando `sieuskadi actualizar` de principio a fin.
+- [x] Ejecutarlo con datos reales, revisar a mano 3 indicadores contra la web de la fuente y anotar la comprobación en DECISIONES.
+- [x] Presentar a la persona un resumen con el puesto de Euskadi por indicador y universo, **antes** de construir la web.
 
 ## Fase 3 — Web
 

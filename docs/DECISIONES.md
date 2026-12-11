@@ -3,6 +3,138 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Comprobación manual de la ejecución real (fase 2)
+
+- **PIB per cápita PPA**: comprobados en Eurostat `nama_10r_2gdp` (2024) Euskadi **45.800** PPS/hab y España **36.400** PPS/hab, y en el Banco Mundial `NY.GDP.PCAP.PP.CD` España **58.064** USD PPA. El ratio da **73.058** USD PPA para Euskadi. Cuadra.
+- **IDH**: Euskadi **0,947** en 2023 comprobado en la tabla del SHDI de Global Data Lab; España **0,918** confirmado con el informe del PNUD. Eustat da **0,948** (contraste informativo, no fuente principal). Cuadra.
+- **`gasto_id`**: se mantiene la regla de §3.5 (año de referencia 2024, 99 en el mundo, 68 sustitutos). El control de coherencia se calcula en 2023 (0,43 %, `ok`).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Control de coherencia en el último año común
+
+- **Decisión**: si en el año de referencia falta el dato de España en la fuente mundial, el control de coherencia se calcula en el **último año común** a las dos fuentes (España regional y España mundial). El JSON indica ese año en `control_coherencia.anio` y lo explica en `detalle`. Si no hay ningún año común, se marca `no_aplica`.
+- **Motivo**: en `gasto_id` el año de referencia es 2024, pero la serie mundial de España termina en 2023. Marcar `no_aplica` ocultaba una comparación que sí se puede hacer con un año anterior; calcularla en 2023 da 0,43 % (`ok`) y deja claro qué año se ha usado.
+- **Afecta a**: METODOLOGIA §4, `coherencia.py`, `ranking.py`, `exportar.py`, el JSON de `gasto_id` y SPECS §5.5.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Año de referencia de `gasto_id`: se aplica la regla de §3.5
+
+- **Corrección**: la entrada «Año de referencia también con ajuste `ninguno`» extendía §3.5 a todos los métodos. No era lo que dice la metodología. Se revierte: con ajuste `ninguno`, el año de referencia es el **último año de Euskadi** (2024 para `gasto_id`) y los países usan años sustitutos si hace falta.
+- **Comparación de las dos opciones** (mundo / UE-27 / OCDE, con Euskadi incluida en el total):
+
+  | Opción | Mundo | Sustitutos mundo | UE-27 | Sustitutos UE-27 | OCDE | Sustitutos OCDE | Puesto |
+  | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+  | 2024 (regla actual) | 99 | 68 | 28 | 27 | 37 | 34 | 16 / 7 / 14 |
+  | 2023 (año común) | 103 | 18 | 28 | 0 | 38 | 2 | 16 / 7 / 14 |
+
+- **Decisión**: se aplica la regla tal como está (2024). La opción 2023 daría más países y menos sustitutos, pero exigiría un cambio de método y usaría un dato anterior de Euskadi sin alterar el puesto. No se adopta.
+- **Afecta a**: METODOLOGIA §3.5, `ranking.py` y el JSON de `gasto_id`.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Kosovo: GDL `XKO` se traduce a ISO3 `XKX`
+
+- **Decisión**: en `transformar.py`, el código `XKO` del SHDI se traduce a `XKX` mediante `geo.gdl_a_iso3`. Es el único código nacional del SHDI que no coincide con el ISO3 del Banco Mundial.
+- **Motivo**: el universo `mundo` se define con los metadatos del Banco Mundial (`XKX`); sin la traducción, Kosovo quedaba fuera y el total del `idh` era 188 (187 países + Euskadi) en vez de 189 (188 + Euskadi).
+- **Afecta a**: `geo.py`, `transformar.py` y el JSON del `idh`.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Población en el JSON para el filtro de tamaño
+
+- **Decisión**: cada entrada de `paises` incluye `poblacion`, la población del país en el año de referencia según el Banco Mundial. Euskadi lleva `null` porque el filtro de tamaño no la excluye nunca.
+- **Motivo**: el filtro de 1 a 10 millones de SPECS §4.1 se aplica en la web y necesita la población; sin este campo, el JSON no basta para reproducirlo.
+- **Afecta a**: `ranking.py`, `exportar.py`, SPECS §5.5 y el CSV público.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Formato de los ficheros públicos
+
+- **Decisión**:
+  - `advertencias` se exporta como lista de pares `{es, eu}`.
+  - Cada entrada de `paises` incluye `es_euskadi` para que la web destaque a Euskadi sin depender del código.
+  - El CSV de cada indicador es una tabla larga por universo y país, con columnas `universo, iso3, valor, anio, anio_sustituto, puesto, es_euskadi, poblacion`.
+  - `manifest.json` incluye `version_metodo`, `actualizado` y, por indicador, `id`, `nombre`, `unidad`, `sentido`, `universos`, `archivo` y `csv`.
+  - Las fuentes citan URL y fecha de consulta; la fecha sale de `data/raw/manifest.json` y, para el SHDI manual, de la fecha de ejecución.
+- **Motivo**: SPECS §5.5 no fijaba la forma de las advertencias ni del CSV; el manifiesto necesita rutas explícitas para que la web cargue cada indicador.
+- **Afecta a**: `exportar.py`, SPECS §5.5 y la web (fase 3).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Serie histórica sobre el universo completo
+
+- **Decisión**: `serie_puesto` se calcula para cada universo admitido y para todos los años comparables (Euskadi, España regional y España mundial), sobre el universo completo. El filtro de tamaño parecido no altera la serie histórica; es una vista del ranking actual.
+- **Motivo**: el esquema JSON tiene una serie por universo (`{anio, universo, puesto, total}`) y no distingue filtros; además, el filtro es una opción de lectura de la página, no del método.
+- **Afecta a**: `ranking.py` y `exportar.py` (fase 2).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Año de referencia también con ajuste `ninguno` · **sustituida**
+
+- **Sustituida** por la entrada «Año de referencia de `gasto_id`: se aplica la regla de §3.5».
+- **Decisión**: el año de referencia es el último año común a Euskadi, España regional y España mundial **para todos los métodos**, no solo para `ratio` y `diferencia`. Si la fuente mundial no llega al último año de Euskadi, se retrocede a ese año común.
+- **Motivo**: evita que, cuando la fuente mundial va por detrás, todos los países entren como año sustituto y se comparen años distintos. Es el caso de `gasto_id`, ya decidido en la fase 1: Euskadi llega a 2024, pero la serie mundial de España solo a 2023, así que el ranking se hace a 2023.
+- **Afecta a**: METODOLOGIA §3.5 y `ranking.py` (fase 2).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Redondeo del ranking: mitad hacia arriba
+
+- **Decisión**: los valores se redondean a los `decimales` publicados con `ROUND_HALF_UP` antes de ordenar y asignar puestos, tanto para Euskadi como para los países.
+- **Motivo**: el redondeo bancario de Python puede dar un resultado distinto al esperado en los empates; la mitad hacia arriba es la convención habitual y deja el puesto reproducible.
+- **Afecta a**: `ranking.py` y `exportar.py` (fase 2).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Filtro de tamaño parecido: España y Euskadi siempre
+
+- **Decisión**: el filtro de 1 a 10 millones de habitantes se aplica a los países del universo, pero **España y Euskadi se mantienen siempre** como referencias. Los países sin dato de población en el año de referencia quedan fuera del filtro.
+- **Motivo**: METODOLOGIA §5 dice que España siempre aparece en el ranking; Euskadi es el sujeto de la comparación. Sin ellos, el filtro dejaría la página sin referencia.
+- **Afecta a**: `ranking.py` (fase 2).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Contraste del IDH con Eustat
+
+- **Decisión**: se mantiene **Global Data Lab (SHDI)** como fuente principal del `idh`. Se añade un contraste informativo con **Eustat**: **0,948** para Euskadi en 2023 (**puesto 12**), frente al **0,947** del SHDI. El dato se guarda en `config/indicadores.yaml` (`contrastes`) con enlace a la nota del 27/05/2025 y se exportará en el JSON del indicador; no entra en el cálculo ni en el ranking.
+- **Comprobado**: España 2023 = **0,918**, confirmado con el informe del PNUD. Nota de Eustat: https://es.eustat.eus/elementos/ele0024400/la-ca/not0024470_c.html
+- **Motivo**: ofrecer a la web una referencia oficial vasca con la misma metodología, sin cambiar la fuente que garantiza la comparabilidad con los países.
+- **Nota**: es un valor externo citado, no calculado por el pipeline; por eso queda documentado aquí y en el YAML con su URL y fecha de consulta.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Euskadi en la tabla larga: código `ES21`
+
+- **Decisión**: en la tabla larga de `transformar.py`, Euskadi se identifica con `ES21` (NUTS 2) en la columna `geo_iso3`, porque no tiene ISO3 propio y usar `ESP` la confundiría con España. La columna `fuente` distingue la serie regional de la mundial cuando España aparece dos veces.
+- **Motivo**: TAREAS fija `geo_iso3` sin prever una región; `ES21` es el código oficial que ya usa el resto del pipeline.
+- **Afecta a**: `transformar.py`, `ranking.py` y `exportar.py` (fase 2).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Huellas SHA-256 de los CSV del SHDI
+
+- **Decisión**: se registran las huellas de los dos ficheros manuales que usa la fase 2, tal como están en `data/raw/gdl/`:
+  - `Subnational HDI Data v10.2.csv` · 13.464.984 bytes · `2013c5b766149873988684acabe72459e1c4525bfac80d17e10bb7bbb9a526d9`
+  - `Subnational HDI Labels v10.2.csv` · 4.832 bytes · `264a30e21a1c82c80e8f51a97d7ebd574762a5b7c2832069ee9bfd697014bdbb`
+- **Motivo**: el SHDI no se descarga desde el pipeline, así que no queda registrado en `data/raw/manifest.json`. Estas huellas hacen comprobable que la ejecución usa exactamente los ficheros acordados.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Vecinos con empate y lista `empatados`
+
+- **Decisión**: en el ranking, «anterior» y «siguiente» son el primer país por delante y por detrás **con un valor distinto** al de Euskadi. Los países que comparten puesto con Euskadi se publican en una lista `empatados` dentro de cada universo (`[{iso3, valor}]`), para que la frase resumen pueda decir «empatada con…». Si no hay vecino con valor distinto, el campo se omite.
+- **Motivo**: con empates, el país contiguo en la lista puede tener el mismo valor y la frase «entre X e Y» sería engañosa.
+- **Afecta a**: METODOLOGIA §6, esquema JSON de SPECS §5.5 y `ranking.py` (fase 2).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Orden de los indicadores neutrales
+
+- **Decisión**: `fecundidad` y `poblacion` se ordenan de mayor a menor valor para asignar el puesto, sin lenguaje de mejor o peor. Los empates siguen la regla general de METODOLOGIA §6.
+- **Motivo**: METODOLOGIA §6 dice «posición por tamaño» pero no fija el sentido; el descendente es el habitual en las tablas de población y permite leer la evolución entre años sin invertir el orden.
+- **Afecta a**: `ranking.py` (fase 2).
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Etiquetas del SHDI para documentar las columnas
+
+- **Decisión**: se conserva `Subnational HDI Labels v10.2.csv` junto al fichero de datos en `data/raw/gdl/` y se usa solo para documentar el significado de las columnas que lee el pipeline (`isocode3`, `country`, `year`, `gdlcode`, `level`, `region`, `shdi`, `lifexp`, `esch`, `lgnic`, `pop`). El pipeline no lo lee ni lo interpreta como dato.
+- **Motivo**: trazabilidad y comprensión del fichero; el CSV de datos no trae diccionario propio.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Node 20 fijado para la web
+
+- **Decisión**: `web/package.json` declara `engines.node = "20.x"` y `web/.nvmrc` fija `20`, la misma versión que usa la CI. El equipo local tiene Node 26; con `nvm use` dentro de `web/` se cambia a la esperada.
+- **Motivo**: dejar escrita la versión de referencia y evitar diferencias entre local y CI.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Esperanza de vida 2023: la caché da 83,8 para España
 
 - **Comprobado**: `demo_r_mlifexp` (`sex=T`, `age=Y_LT1`, `unit=YR`), con datos actualizados el **2026-12-10**, da para 2023 **ES = 83,8** y **ES21 = 84,5**; para 2024, **ES = 84,0** y **ES21 = 84,7**. La misma consulta en SDMX-CSV devuelve exactamente lo mismo, y la tabla nacional `demo_mlexpec` (`sex=T`, `age=Y_LT1`) también da España **83,8 en 2023** y **84,0 en 2024**.

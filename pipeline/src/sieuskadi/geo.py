@@ -55,6 +55,10 @@ EUROSTAT_A_ISO3: dict[str, str] = {
 
 ISO3_A_EUROSTAT: dict[str, str] = {iso3: codigo for codigo, iso3 in EUROSTAT_A_ISO3.items()}
 
+# Global Data Lab usa algún código propio que no es ISO3: Kosovo es `XKO`,
+# mientras que el Banco Mundial lo identifica como `XKX`.
+GDL_A_ISO3: dict[str, str] = {"XKO": "XKX"}
+
 # Agregados que Eurostat devuelve junto a los países y que nunca deben entrar en
 # un ranking (UE, eurozona, Espacio Económico Europeo, etc.).
 AGREGADOS_EUROSTAT: frozenset[str] = frozenset(
@@ -100,6 +104,15 @@ def iso3_a_eurostat(iso3: str) -> str:
         return ISO3_A_EUROSTAT[iso3]
     except KeyError as exc:
         raise KeyError(f"ISO3 sin equivalente en Eurostat: {iso3!r}") from exc
+
+
+def gdl_a_iso3(codigo: str) -> str:
+    """Convierte un código de país de Global Data Lab a ISO3.
+
+    Solo hay una diferencia conocida: Kosovo es `XKO` en GDL y `XKX` en ISO3.
+    """
+    normalizado = codigo.strip().upper()
+    return GDL_A_ISO3.get(normalizado, normalizado)
 
 
 def es_agregado_eurostat(codigo: str) -> bool:
