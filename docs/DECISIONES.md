@@ -3,6 +3,13 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Gráfico de ranking con Observable Plot
+
+- **Decisión**: el gráfico de ranking se carga solo en la página de indicador, con `import()` dinámico de Observable Plot. Es una tira horizontal de puntos con jitter determinista, Euskadi y España resaltadas, tooltip y una tabla equivalente oculta para lectores de pantalla.
+- **Motivo**: Plot pesa unos 131 KB gzip y no debe cargarse en la portada; la tabla oculta garantiza una alternativa accesible sin duplicar la vista visible.
+- **Afecta a**: `web/src/componentes/grafico.ts`, `main.ts` y `styles.css`.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Estado de la portada en la URL
 
 - **Decisión**: el universo y el filtro de tamaño se guardan en la URL (`?universo=ue27&tamano=1`) y la portada consume `resumen.json` y los rankings precalculados. Los indicadores que no admiten el universo elegido no desaparecen: muestran «Disponible solo en…».

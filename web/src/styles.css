@@ -4,6 +4,7 @@
   --fondo: #ffffff;
   --tenue: #5a5a5a;
   --acento: #0b5d3b;
+  --secundario: #b45309;
   font-family:
     system-ui,
     -apple-system,
@@ -19,6 +20,7 @@
     --fondo: #14181c;
     --tenue: #b6bcc2;
     --acento: #6fd3a4;
+    --secundario: #f0a35e;
   }
 }
 
@@ -75,6 +77,31 @@ nav {
   margin: 1rem 0;
   font-size: 1.125rem;
   line-height: 1.5;
+}
+
+.grafico {
+  margin: 1.5rem 0;
+}
+
+.grafico-svg {
+  width: 100%;
+}
+
+.nota {
+  color: var(--tenue);
+  font-size: 0.875rem;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .controles {

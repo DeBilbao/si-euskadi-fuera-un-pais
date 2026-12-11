@@ -52,6 +52,18 @@
     "porDetras": ", por detrás de {pais}.",
     "punto": "."
   },
+  "grafico": {
+    "descripcion": "Gráfico de puntos con {total} países; Euskadi y España resaltadas.",
+    "tabla": "Tabla de datos del gráfico",
+    "puesto": "Puesto",
+    "pais": "País",
+    "valor": "Valor",
+    "anio": "Año",
+    "sustituto": "Año sustituto",
+    "si": "Sí",
+    "no": "No",
+    "notaSustituto": "* Dato de un año anterior al de referencia."
+  },
   "metodologia": {
     "titulo": "Cómo lo calculamos",
     "descripcion": "Método, fuentes y límites de la comparación.",

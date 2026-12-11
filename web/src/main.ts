@@ -1,5 +1,6 @@
 import "./styles.css";
 import { fraseResumen } from "./componentes/frase";
+import { montarGrafico } from "./componentes/grafico";
 import {
   cargarIndicador,
   cargarManifest,
@@ -72,11 +73,14 @@ function cabecera(ruta: Ruta): string {
   `;
 }
 
+type Montaje = (raiz: HTMLElement) => Promise<(() => void) | void> | (() => void) | void;
+
 interface Pagina {
   html: string;
   titulo: string;
   descripcion: string;
   tipo: "website" | "article";
+  montar?: Montaje;
 }
 
 async function contenido(ruta: Ruta): Promise<Pagina> {
@@ -139,8 +143,26 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
           <h1>${escapar(nombre)}</h1>
           <p class="subtitulo">${escapar(indicador.unidad[ruta.locale])}</p>
           ${frase ? `<p class="frase">${escapar(frase)}</p>` : ""}
+          <div id="grafico-ranking"><p class="estado">${escapar(t.comun.cargando)}</p></div>
           <p class="estado">${escapar(t.indicador.enConstruccion)}</p>
         `,
+        montar: async (contenedor) => {
+          const div = contenedor.querySelector<HTMLElement>("#grafico-ranking");
+          if (!div || !elegido || !datos) return;
+          return montarGrafico(
+            div,
+            {
+              paises: datos.paises,
+              anio: datos.anio,
+              total: datos.total,
+              unidad: indicador.unidad[ruta.locale],
+              decimales: indicador.decimales,
+              locale: ruta.locale,
+              universo: elegido,
+            },
+            paises,
+          );
+        },
       };
     } catch {
       return {
@@ -192,9 +214,12 @@ function pintar(ruta: Ruta, html: string): void {
 }
 
 let token = 0;
+let limpiar: (() => void) | undefined;
 
 async function render(): Promise<void> {
   const actual = ++token;
+  limpiar?.();
+  limpiar = undefined;
   const ruta = parsearRuta(window.location.pathname);
   const t = textos(ruta.locale);
   actualizarMeta(
@@ -210,6 +235,13 @@ async function render(): Promise<void> {
     if (actual !== token) return;
     actualizarMeta(ruta.locale, pagina.titulo, pagina.descripcion, pagina.tipo);
     pintar(ruta, pagina.html);
+    try {
+      const resultado = await pagina.montar?.(raiz);
+      if (actual !== token) return;
+      limpiar = typeof resultado === "function" ? resultado : undefined;
+    } catch {
+      // La página sigue siendo válida aunque el gráfico no se pueda montar.
+    }
     if (ruta.tipo === "inicio") {
       conectarInicio(ruta);
     }

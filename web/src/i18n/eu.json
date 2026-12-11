@@ -52,6 +52,18 @@
     "porDetras": ", {pais} atzetik.",
     "punto": "."
   },
+  "grafico": {
+    "descripcion": "{total} herrialdeko puntu-grafikoa; Euskadi eta Espainia nabarmenduta.",
+    "tabla": "Grafikoko datuen taula",
+    "puesto": "Postua",
+    "pais": "Herrialdea",
+    "valor": "Balioa",
+    "anio": "Urtea",
+    "sustituto": "Urte ordezkoa",
+    "si": "Bai",
+    "no": "Ez",
+    "notaSustituto": "* Erreferentzia-urtearen aurreko datua."
+  },
   "metodologia": {
     "titulo": "Nola kalkulatzen dugun",
     "descripcion": "Metodoa, iturriak eta konparazioaren mugak.",
