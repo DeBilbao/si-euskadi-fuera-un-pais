@@ -33,6 +33,8 @@ class Resultado:
     anio_euskadi: int | None = None
     anio_espana_regional: int | None = None
     anio_espana_mundial: int | None = None
+    valor_espana_regional: float | None = None
+    valor_espana_mundial: float | None = None
     estado: str = OK
     detalle: str = ""
     avisos: list[str] = field(default_factory=list)
@@ -48,12 +50,21 @@ class Resultado:
         return min(candidatos) if len(candidatos) == 3 else None
 
 
-def _eurostat_serie(fuente: dict[str, Any], geo: list[str], refrescar: bool) -> dict[str, int]:
-    """Último año con dato por cada `geo` pedido."""
+def _eurostat_serie(
+    fuente: dict[str, Any], geo: list[str], refrescar: bool
+) -> dict[str, tuple[int, float | None]]:
+    """Último año con dato (y su valor) por cada `geo` pedido."""
     filtros: dict[str, Any] = dict(fuente.get("filtros") or {})
     filtros["geo"] = geo
     datos = eurostat.consulta(fuente["dataset"], filtros, refrescar=refrescar)
-    return {codigo: ultimo for codigo in geo if (ultimo := eurostat.ultimo_anio(datos, codigo))}
+    resultado: dict[str, tuple[int, float | None]] = {}
+    for codigo in geo:
+        anio = eurostat.ultimo_anio(datos, codigo)
+        if anio is None:
+            continue
+        fila = eurostat.valor(datos, codigo, anio)
+        resultado[codigo] = (anio, float(fila["valor"]) if fila else None)  # type: ignore[arg-type]
+    return resultado
 
 
 def _gdl_anios(refrescar: bool) -> tuple[int | None, int | None]:
@@ -67,18 +78,25 @@ def _gdl_anios(refrescar: bool) -> tuple[int | None, int | None]:
 def _verificar_eurostat(indicador: dict[str, Any], resultado: Resultado, refrescar: bool) -> None:
     regional = indicador["regional"]
     anios = _eurostat_serie(regional, ["ES21", "ES"], refrescar)
-    resultado.anio_euskadi = anios.get("ES21")
-    resultado.anio_espana_regional = anios.get("ES")
+    if "ES21" in anios:
+        resultado.anio_euskadi, _ = anios["ES21"]
+    if "ES" in anios:
+        resultado.anio_espana_regional, resultado.valor_espana_regional = anios["ES"]
 
     mundial = indicador["mundial"]
     if mundial.get("fuente") == "eurostat":
         anios_mundial = _eurostat_serie(mundial, ["ES"], refrescar)
-        resultado.anio_espana_mundial = anios_mundial.get("ES")
+        if "ES" in anios_mundial:
+            resultado.anio_espana_mundial, resultado.valor_espana_mundial = anios_mundial["ES"]
     elif mundial.get("fuente") == "worldbank":
         serie = worldbank.solo_pais(
             worldbank.serie(mundial["indicador"], refrescar=refrescar), "ESP"
         )
         resultado.anio_espana_mundial = worldbank.ultimo_anio(serie)
+        if resultado.anio_espana_mundial is not None:
+            resultado.valor_espana_mundial = worldbank.valor_en(
+                serie, resultado.anio_espana_mundial
+            )
     else:
         resultado.estado = SIN_FUENTE
         resultado.detalle = f"fuente mundial no soportada: {mundial.get('fuente')}"
@@ -113,6 +131,40 @@ def _verificar_gdl(indicador: dict[str, Any], resultado: Resultado, refrescar: b
         resultado.detalle = "sin dato nacional para ESP"
 
 
+def _preview_coherencia(indicador: dict[str, Any], resultado: Resultado) -> None:
+    """Aviso temprano si las dos Españas difieren mucho en el mismo año.
+
+    No sustituye al control de METODOLOGIA §4 (fase 2): sirve para detectar
+    filtros mal puestos al verificar las fuentes. Se omite cuando el dataset es
+    el mismo, cuando el indicador declara `no_aplica` o cuando los años no
+    coinciden.
+    """
+    coherencia = indicador.get("coherencia") or {}
+    if coherencia.get("no_aplica"):
+        return
+    regional, mundial = indicador["regional"], indicador["mundial"]
+    if regional.get("dataset") == mundial.get("dataset"):
+        return
+    if resultado.anio_espana_regional != resultado.anio_espana_mundial:
+        return
+    if not resultado.valor_espana_regional or not resultado.valor_espana_mundial:
+        return
+
+    diferencia = (
+        abs(resultado.valor_espana_regional - resultado.valor_espana_mundial)
+        / resultado.valor_espana_mundial
+        * 100
+    )
+    aviso = float(coherencia.get("aviso", 5))
+    bloqueo = float(coherencia.get("bloqueo", 15))
+    if diferencia > bloqueo:
+        resultado.avisos.append(
+            f"coherencia {diferencia:.1f} % (umbral {bloqueo:g} %): revisar filtros"
+        )
+    elif diferencia > aviso:
+        resultado.avisos.append(f"coherencia {diferencia:.1f} % (umbral {aviso:g} %)")
+
+
 def verificar_indicador(indicador: dict[str, Any], *, refrescar: bool = False) -> Resultado:
     """Verifica un indicador contra sus fuentes reales."""
     regional = indicador["regional"]
@@ -141,6 +193,9 @@ def verificar_indicador(indicador: dict[str, Any], *, refrescar: bool = False) -
         resultado.estado = ERROR
         resultado.detalle = str(error)
 
+    if resultado.estado == OK:
+        _preview_coherencia(indicador, resultado)
+
     return resultado
 
 
@@ -164,11 +219,15 @@ def formatear(resultados: list[Resultado]) -> str:
     )
     lineas = [cabecera, "-" * len(cabecera)]
     for resultado in resultados:
+        avisos = list(resultado.avisos)
+        if resultado.detalle:
+            avisos.insert(0, resultado.detalle)
+        sufijo = f" · {'; '.join(avisos)}" if avisos else ""
         lineas.append(
             f"{resultado.id:22} {resultado.regional:26} {resultado.mundial:26} "
             f"{_anio(resultado.anio_euskadi):>5} {_anio(resultado.anio_espana_regional):>6} "
             f"{_anio(resultado.anio_espana_mundial):>6} {_anio(resultado.anio_comun):>6}  "
-            f"{resultado.estado}{(' · ' + resultado.detalle) if resultado.detalle else ''}"
+            f"{resultado.estado}{sufijo}"
         )
     return "\n".join(lineas)
 

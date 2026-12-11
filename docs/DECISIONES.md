@@ -3,6 +3,13 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Filtros ausentes y aviso de coherencia en `verificar`
+
+- **Decisión 1**: la fuente mundial de `estudios_superiores` no declaraba filtros y Eurostat devolvía la primera categoría de cada dimensión (España 14,9 % en vez de 42,4 %). Se copian los filtros de la fuente regional (`sex=T`, `age=Y25-64`, `isced11=ED5-8`, `unit=PC`). Además, `pib_pc_ppa` declara `coherencia: { no_aplica: true }` porque la fuente regional está en PPS y la mundial en dólares internacionales.
+- **Decisión 2**: `sieuskadi verificar` añade un aviso **no bloqueante** cuando el valor de España en la fuente regional y en la mundial difieren más de los umbrales (5 % / 15 %) en el mismo año. No sustituye al control de METODOLOGIA §4, que se implementa en la fase 2.
+- **Motivo**: la primera versión de `verificar` solo comprobaba que existiera dato, y un filtro ausente pasaba desapercibido. El aviso lo habría detectado (184,6 % de diferencia).
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Contraste del lector JSON-stat con Eurostat
 
 - **Decisión**: además de las pruebas sintéticas, el lector se contrasta con la misma consulta servida en **SDMX-CSV** (otra serialización de la misma fuente) para dos indicadores, y el contraste queda como prueba permanente con los dos ficheros guardados en `pipeline/tests/fixtures/eurostat/`.

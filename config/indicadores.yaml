@@ -58,6 +58,7 @@ indicadores:
     universos: [mundo, ue27, ocde]
     fase: 1
     verificado: true
+    coherencia: { no_aplica: true }
     advertencias:
       es: "Valor de Euskadi estimado con el método de ancla nacional: su distancia con España en Eurostat aplicada al dato de España del Banco Mundial."
       eu: "PENDIENTE DE TRADUCCIÓN"
@@ -126,7 +127,8 @@ indicadores:
     mundial:
       fuente: eurostat
       dataset: edat_lfse_04
-      nota: "Mismo dataset, valores nacionales: solo universo UE (y países europeos de la OCDE si están)."
+      filtros: { sex: T, age: Y25-64, isced11: ED5-8, unit: PC }
+      nota: "Mismo dataset y filtros, valores nacionales: solo universo UE (y países europeos de la OCDE si están)."
     ajuste: ninguno
     universos: [ue27]
     fase: 1

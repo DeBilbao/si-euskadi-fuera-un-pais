@@ -34,7 +34,7 @@ def test_verificar_ok(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
         comprobacion,
         "_eurostat_serie",
-        lambda fuente, geo, refrescar: {"ES21": 2024, "ES": 2024},
+        lambda fuente, geo, refrescar: {"ES21": (2024, 84.7), "ES": (2024, 84.0)},
     )
     monkeypatch.setattr(comprobacion.worldbank, "serie", lambda indicador, refrescar=False: [])
     monkeypatch.setattr(comprobacion.worldbank, "solo_pais", lambda serie, iso3: [])
@@ -49,7 +49,7 @@ def test_verificar_sin_euskadi(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
         comprobacion,
         "_eurostat_serie",
-        lambda fuente, geo, refrescar: {"ES": 2024},
+        lambda fuente, geo, refrescar: {"ES": (2024, 84.0)},
     )
     monkeypatch.setattr(comprobacion.worldbank, "serie", lambda indicador, refrescar=False: [])
     monkeypatch.setattr(comprobacion.worldbank, "solo_pais", lambda serie, iso3: [])
@@ -71,6 +71,72 @@ def test_verificar_error_http(monkeypatch: pytest.MonkeyPatch) -> None:
     resultado = comprobacion.verificar_indicador(INDICADOR)
     assert resultado.estado == ERROR
     assert "HTTP 400" in resultado.detalle
+
+
+def _serie_por_dataset(valores: dict[str, dict[str, tuple[int, float]]]):
+    def serie(fuente, geo, refrescar):
+        return valores[fuente["dataset"]]
+
+    return serie
+
+
+def test_aviso_de_coherencia_si_las_dos_espana_difieren(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Un filtro mal puesto en la fuente mundial se detecta por el desnivel con España."""
+    indicador = {
+        "id": "x",
+        "regional": {"fuente": "eurostat", "dataset": "regional"},
+        "mundial": {"fuente": "eurostat", "dataset": "mundial"},
+    }
+    monkeypatch.setattr(
+        comprobacion,
+        "_eurostat_serie",
+        _serie_por_dataset(
+            {
+                "regional": {"ES21": (2025, 58.2), "ES": (2025, 42.4)},
+                "mundial": {"ES": (2025, 14.9)},
+            }
+        ),
+    )
+
+    resultado = comprobacion.verificar_indicador(indicador)
+    assert resultado.estado == OK
+    assert any("184.6" in aviso for aviso in resultado.avisos)
+
+
+def test_sin_aviso_cuando_la_coherencia_no_aplica(monkeypatch: pytest.MonkeyPatch) -> None:
+    indicador = {
+        "id": "x",
+        "regional": {"fuente": "eurostat", "dataset": "regional"},
+        "mundial": {"fuente": "eurostat", "dataset": "mundial"},
+        "coherencia": {"no_aplica": True},
+    }
+    monkeypatch.setattr(
+        comprobacion,
+        "_eurostat_serie",
+        _serie_por_dataset(
+            {
+                "regional": {"ES21": (2025, 58.2), "ES": (2025, 42.4)},
+                "mundial": {"ES": (2025, 14.9)},
+            }
+        ),
+    )
+
+    assert comprobacion.verificar_indicador(indicador).avisos == []
+
+
+def test_sin_aviso_cuando_el_dataset_es_el_mismo(monkeypatch: pytest.MonkeyPatch) -> None:
+    indicador = {
+        "id": "x",
+        "regional": {"fuente": "eurostat", "dataset": "mismo"},
+        "mundial": {"fuente": "eurostat", "dataset": "mismo"},
+    }
+    monkeypatch.setattr(
+        comprobacion,
+        "_eurostat_serie",
+        _serie_por_dataset({"mismo": {"ES21": (2025, 58.2), "ES": (2025, 42.4)}}),
+    )
+
+    assert comprobacion.verificar_indicador(indicador).avisos == []
 
 
 def test_formatear_incluye_todas_las_columnas() -> None:
