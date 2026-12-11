@@ -515,18 +515,16 @@ button[data-accion="compartir"] {
   background: var(--texto);
   color: var(--fondo);
   font-size: 0.75rem;
+  display: none;
   font-weight: 400;
   line-height: 1.35;
-  visibility: hidden;
-  opacity: 0;
   pointer-events: none;
 }
 
 .etiqueta:hover::after,
 .etiqueta:focus::after,
 .etiqueta:active::after {
-  visibility: visible;
-  opacity: 1;
+  display: block;
 }
 
 .vecinos-linea {
