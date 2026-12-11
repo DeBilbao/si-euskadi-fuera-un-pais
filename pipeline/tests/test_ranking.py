@@ -351,6 +351,123 @@ def test_universo_desconocido_falla() -> None:
         )
 
 
+def test_serie_puesto_con_cinco_anios() -> None:
+    filas = []
+    for anio in range(2019, 2024):
+        filas.extend(
+            [
+                _fila("ES21", anio, 10.0, REGIONAL),
+                _fila("ESP", anio, 9.0, REGIONAL),
+                _fila("ESP", anio, 9.0, MUNDIAL),
+                _fila("FRA", anio, 11.0, MUNDIAL),
+            ]
+        )
+    puntos = ranking.serie_puesto(
+        _indicador(),
+        _tabla(filas),
+        paises_mundo={"ESP", "FRA"},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+
+    assert len(puntos) == 5
+    assert [punto.anio for punto in puntos] == [2019, 2020, 2021, 2022, 2023]
+    assert all(punto.universo == "mundo" for punto in puntos)
+    assert all(punto.puesto == 2 and punto.total == 3 for punto in puntos)
+
+
+def test_serie_puesto_necesita_cinco_anios() -> None:
+    filas = []
+    for anio in range(2020, 2024):
+        filas.extend(
+            [
+                _fila("ES21", anio, 10.0, REGIONAL),
+                _fila("ESP", anio, 9.0, REGIONAL),
+                _fila("ESP", anio, 9.0, MUNDIAL),
+                _fila("FRA", anio, 11.0, MUNDIAL),
+            ]
+        )
+    assert (
+        ranking.serie_puesto(
+            _indicador(),
+            _tabla(filas),
+            paises_mundo={"ESP", "FRA"},
+            config_universos=UNIVERSOS,
+            poblacion={},
+        )
+        == []
+    )
+
+
+def test_serie_puesto_para_varios_universos() -> None:
+    filas = []
+    for anio in range(2019, 2024):
+        filas.extend(
+            [
+                _fila("ES21", anio, 10.0, REGIONAL),
+                _fila("ESP", anio, 9.0, REGIONAL),
+                _fila("ESP", anio, 9.0, MUNDIAL),
+                _fila("FRA", anio, 11.0, MUNDIAL),
+            ]
+        )
+    puntos = ranking.serie_puesto(
+        _indicador(universos=["mundo", "ue27"]),
+        _tabla(filas),
+        paises_mundo={"ESP", "FRA"},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+
+    assert len(puntos) == 10
+    assert {punto.universo for punto in puntos} == {"mundo", "ue27"}
+
+
+def test_serie_puesto_refleja_los_cambios_de_posicion() -> None:
+    filas = []
+    valores_francia = [11.0, 9.0, 11.0, 9.0, 11.0]
+    for anio, valor_francia in zip(range(2019, 2024), valores_francia, strict=True):
+        filas.extend(
+            [
+                _fila("ES21", anio, 10.0, REGIONAL),
+                _fila("ESP", anio, 9.0, REGIONAL),
+                _fila("ESP", anio, 9.0, MUNDIAL),
+                _fila("FRA", anio, valor_francia, MUNDIAL),
+            ]
+        )
+    puntos = ranking.serie_puesto(
+        _indicador(),
+        _tabla(filas),
+        paises_mundo={"ESP", "FRA"},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+
+    assert [punto.puesto for punto in puntos] == [2, 1, 2, 1, 2]
+
+
+def test_serie_puesto_solo_usa_anios_comparables() -> None:
+    filas = []
+    for anio in range(2018, 2024):
+        filas.extend(
+            [
+                _fila("ES21", anio, 10.0, REGIONAL),
+                _fila("ESP", anio, 9.0, REGIONAL),
+            ]
+        )
+    # La fuente mundial solo llega a 2022: quedan cinco años comparables.
+    for anio in range(2018, 2023):
+        filas.append(_fila("ESP", anio, 9.0, MUNDIAL))
+    puntos = ranking.serie_puesto(
+        _indicador(),
+        _tabla(filas),
+        paises_mundo={"ESP"},
+        config_universos=UNIVERSOS,
+        poblacion={},
+    )
+
+    assert [punto.anio for punto in puntos] == [2018, 2019, 2020, 2021, 2022]
+
+
 @pytest.mark.parametrize(
     ("valor", "esperado"),
     [(1.25, 1.3), (1.15, 1.2), (1.24, 1.2)],

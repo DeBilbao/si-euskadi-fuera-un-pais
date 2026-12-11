@@ -30,7 +30,7 @@
 - [x] `ajustar.py`: métodos `ninguno`, `ratio`, `diferencia` (METODOLOGIA §2), con pruebas de cada uno usando cifras inventadas.
 - [x] Control de coherencia (METODOLOGIA §4) con estados `ok`, `aviso`, `bloqueo`, `no_aplica`.
 - [x] `ranking.py`: universos, filtro de tamaño parecido, año de referencia y año sustituto, sentido, empates y vecinos (METODOLOGIA §3, §5, §6). Pruebas de cada regla.
-- [ ] Serie histórica del puesto de Euskadi (si hay al menos 5 años comparables).
+- [x] Serie histórica del puesto de Euskadi (si hay al menos 5 años comparables).
 - [ ] `exportar.py`: un JSON por indicador con el esquema de SPECS §5.5, un CSV equivalente y `manifest.json`. Validación con modelos `pydantic`.
 - [ ] Comando `sieuskadi actualizar` de principio a fin.
 - [ ] Ejecutarlo con datos reales, revisar a mano 3 indicadores contra la web de la fuente y anotar la comprobación en DECISIONES.

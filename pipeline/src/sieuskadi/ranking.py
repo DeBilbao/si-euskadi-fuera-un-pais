@@ -63,6 +63,16 @@ class ResultadoUniverso:
     ajuste: Ajuste
 
 
+@dataclass(frozen=True)
+class PuntoSerie:
+    """Puesto de Euskadi en un año y universo."""
+
+    anio: int
+    universo: str
+    puesto: int
+    total: int
+
+
 def _redondear(valor: float, decimales: int) -> float:
     """Redondeo a la precisión publicada, con la mitad hacia arriba."""
     cuantia = Decimal(1).scaleb(-decimales)
@@ -88,13 +98,8 @@ def _valor_en(tabla: pd.DataFrame, geo: str, fuente: str, anio: int) -> float | 
     return float(valores[0])
 
 
-def anio_referencia(indicador: dict[str, Any], tabla: pd.DataFrame) -> int:
-    """Último año con dato de Euskadi, España regional y España mundial.
-
-    Se exige también con ajuste `ninguno`: si la fuente mundial va por detrás,
-    se usa el último año común en vez de marcar a todos los países como
-    sustitutos (caso de `gasto_id`, decidido en la fase 1).
-    """
+def anios_comparables(indicador: dict[str, Any], tabla: pd.DataFrame) -> list[int]:
+    """Años con dato de Euskadi, España regional y España mundial."""
     regional = etiqueta_fuente(indicador["regional"])
     mundial = etiqueta_fuente(indicador["mundial"])
     comunes = (
@@ -102,12 +107,23 @@ def anio_referencia(indicador: dict[str, Any], tabla: pd.DataFrame) -> int:
         & _anios(tabla, GEO_ESPANA, regional)
         & _anios(tabla, GEO_ESPANA, mundial)
     )
-    if not comunes:
+    return sorted(comunes)
+
+
+def anio_referencia(indicador: dict[str, Any], tabla: pd.DataFrame) -> int:
+    """Último año con dato de Euskadi, España regional y España mundial.
+
+    Se exige también con ajuste `ninguno`: si la fuente mundial va por detrás,
+    se usa el último año común en vez de marcar a todos los países como
+    sustitutos (caso de `gasto_id`, decidido en la fase 1).
+    """
+    anios = anios_comparables(indicador, tabla)
+    if not anios:
         raise ValueError(
             f"{indicador['id']}: no hay ningún año común a Euskadi, España regional "
             "y España mundial"
         )
-    return max(comunes)
+    return anios[-1]
 
 
 def _valor_con_sustituto(
@@ -300,3 +316,44 @@ def construir_universos(
         )
         for universo in indicador.get("universos", [])
     }
+
+
+def serie_puesto(
+    indicador: dict[str, Any],
+    tabla: pd.DataFrame,
+    *,
+    paises_mundo: Mapping[str, Any],
+    config_universos: Mapping[str, Any],
+    poblacion: Poblacion,
+) -> list[PuntoSerie]:
+    """Evolución del puesto de Euskadi, si hay al menos cinco años comparables.
+
+    Se calcula sobre el universo completo: el filtro de tamaño parecido es una
+    vista del ranking actual y no cambia la serie histórica.
+    """
+    anios = anios_comparables(indicador, tabla)
+    if len(anios) < 5:
+        return []
+
+    puntos: list[PuntoSerie] = []
+    for universo in indicador.get("universos", []):
+        for anio in anios:
+            resultado = construir_universo(
+                indicador,
+                tabla,
+                universo=universo,
+                paises_mundo=paises_mundo,
+                config_universos=config_universos,
+                poblacion=poblacion,
+                tamano_parecido=False,
+                anio=anio,
+            )
+            puntos.append(
+                PuntoSerie(
+                    anio=anio,
+                    universo=universo,
+                    puesto=resultado.puesto,
+                    total=resultado.total,
+                )
+            )
+    return puntos

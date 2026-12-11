@@ -3,6 +3,13 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Serie histórica sobre el universo completo
+
+- **Decisión**: `serie_puesto` se calcula para cada universo admitido y para todos los años comparables (Euskadi, España regional y España mundial), sobre el universo completo. El filtro de tamaño parecido no altera la serie histórica; es una vista del ranking actual.
+- **Motivo**: el esquema JSON tiene una serie por universo (`{anio, universo, puesto, total}`) y no distingue filtros; además, el filtro es una opción de lectura de la página, no del método.
+- **Afecta a**: `ranking.py` y `exportar.py` (fase 2).
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Año de referencia también con ajuste `ninguno`
 
 - **Decisión**: el año de referencia es el último año común a Euskadi, España regional y España mundial **para todos los métodos**, no solo para `ratio` y `diferencia`. Si la fuente mundial no llega al último año de Euskadi, se retrocede a ese año común.
