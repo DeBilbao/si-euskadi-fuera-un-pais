@@ -238,6 +238,15 @@ class IndicadorModel(BaseModel):
     fuentes: list[FuenteModel]
 
 
+class ResumenPaisModel(BaseModel):
+    """Valor y puesto de un país en el resumen de tarjeta."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    valor: float
+    puesto: int
+
+
 class ResumenUniversoModel(BaseModel):
     """Datos mínimos de una tarjeta para un universo y variante."""
 
@@ -249,6 +258,7 @@ class ResumenUniversoModel(BaseModel):
     valor: float
     puesto: int
     total: int
+    espana: ResumenPaisModel | None
     anterior: VecinoModel | None
     siguiente: VecinoModel | None
     empatados: list[VecinoModel]
@@ -660,6 +670,7 @@ def _resumen_universo(valor_euskadi: float, resultado: ResultadoUniverso) -> dic
     anio_paises = (
         max(conteo_anios.items(), key=lambda item: (item[1], item[0]))[0] if conteo_anios else None
     )
+    espana = next((pais for pais in resultado.paises if pais.iso3 == "ESP"), None)
     return {
         "anio": resultado.anio,
         "anio_paises": anio_paises,
@@ -667,6 +678,9 @@ def _resumen_universo(valor_euskadi: float, resultado: ResultadoUniverso) -> dic
         "valor": valor_euskadi,
         "puesto": resultado.puesto,
         "total": resultado.total,
+        "espana": (
+            {"valor": espana.valor, "puesto": espana.puesto} if espana is not None else None
+        ),
         "anterior": (
             {"iso3": resultado.anterior.iso3, "valor": resultado.anterior.valor}
             if resultado.anterior

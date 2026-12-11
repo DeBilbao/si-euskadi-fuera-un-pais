@@ -44,8 +44,13 @@
     "euskadi": "Euskadi",
     "espana": "España",
     "anioEuskadiPaises": "Euskadi {euskadi} · países {paises}",
+    "paisesAnio": "Países {anio}",
     "conSustitutos": "{n} con año sustituto",
     "soloSustitutos": "{n} países con año sustituto",
+    "sustitutosAyuda": "Algunos países usan un dato de hasta dos años antes del año de referencia. La ficha técnica lo detalla.",
+    "porEncima": "Por encima",
+    "porDebajo": "Por debajo",
+    "tablaTarjeta": "Euskadi, España y país comparado",
     "sinDatos": "Sin datos"
   },
   "indicador": {

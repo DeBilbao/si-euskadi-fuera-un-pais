@@ -177,6 +177,7 @@ export interface ResumenUniverso {
   valor: number;
   puesto: number;
   total: number;
+  espana: { valor: number; puesto: number } | null;
   anterior: Vecino | null;
   siguiente: Vecino | null;
   empatados: Vecino[];

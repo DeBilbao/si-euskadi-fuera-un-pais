@@ -46,6 +46,11 @@
     "anioEuskadiPaises": "Euskadi {euskadi} · herrialdeak {paises}",
     "conSustitutos": "{n} urte ordezkoarekin",
     "soloSustitutos": "{n} herrialde urte ordezkoarekin",
+    "paisesAnio": "Herrialdeak {anio}",
+    "sustitutosAyuda": "Zenbat herrialdek erreferentzia-urtea baino bi urte lehenagoko datua erabiltzen dute. Fitxa teknikoak azaltzen du.",
+    "porEncima": "Gorago",
+    "porDebajo": "Beherago",
+    "tablaTarjeta": "Euskadi, Espainia eta alderatutako herrialdea",
     "sinDatos": "Daturik ez"
   },
   "indicador": {

@@ -73,21 +73,84 @@ function lineaVecinos(
   paises: Paises | undefined,
   t: ReturnType<typeof textos>,
 ): string {
-  const anterior = datos.anterior ? nombreConBandera(datos.anterior.iso3, locale, paises) : null;
-  const siguiente = datos.siguiente ? nombreConBandera(datos.siguiente.iso3, locale, paises) : null;
-  if (anterior && siguiente) {
-    return formatear(t.inicio.entre, { anterior, siguiente });
-  }
-  if (anterior) {
-    return formatear(t.inicio.porDetrasDe, { pais: anterior });
-  }
-  if (siguiente) {
-    return formatear(t.inicio.porDelanteDe, { pais: siguiente });
-  }
-  return "";
+  const items = [
+    datos.anterior
+      ? {
+          flecha: "↑",
+          iso3: datos.anterior.iso3,
+          etiqueta: t.inicio.porEncima,
+        }
+      : null,
+    datos.siguiente
+      ? {
+          flecha: "↓",
+          iso3: datos.siguiente.iso3,
+          etiqueta: t.inicio.porDebajo,
+        }
+      : null,
+  ].filter((item) => item !== null);
+  if (items.length === 0) return "";
+  const aria = items
+    .map((item) => `${item.etiqueta}: ${nombrePais(item.iso3, locale, paises)}`)
+    .join("; ");
+  return `<p class="vecinos-linea" aria-label="${escapar(aria)}">${items
+    .map(
+      (item) =>
+        `<span class="vecino"><span aria-hidden="true">${item.flecha}</span>${nombreConBandera(
+          item.iso3,
+          locale,
+          paises,
+        )}</span>`,
+    )
+    .join("")}</p>`;
 }
 
-function lineaComparacion(
+function etiqueta(texto: string, ayuda: string, id: string): string {
+  return `<span class="etiqueta" tabindex="0" role="note" aria-describedby="${escapar(
+    id,
+  )}" data-tooltip="${escapar(ayuda)}">${escapar(texto)}</span><span class="solo-lectores" id="${escapar(
+    id,
+  )}">${escapar(ayuda)}</span>`;
+}
+
+function etiquetasTarjeta(
+  indicador: ResumenIndicador,
+  estado: EstadoInicio,
+  valores: ResumenUniverso,
+  t: ReturnType<typeof textos>,
+): string {
+  const base = `tarjeta-${indicador.id}-${estado.universo}-${estado.tamano ? "p" : "c"}`;
+  const etiquetas: string[] = [];
+  if (indicador.metodo_ajuste !== "ninguno") {
+    const explicacion =
+      indicador.metodo_ajuste === "ratio" ? t.inicio.ajusteRatio : t.inicio.ajusteDiferencia;
+    etiquetas.push(etiqueta(t.inicio.valorAjustado, explicacion, `${base}-ajuste`));
+  }
+  if (valores.anio_paises !== null && valores.anio_paises !== valores.anio) {
+    etiquetas.push(
+      etiqueta(
+        formatear(t.inicio.paisesAnio, { anio: valores.anio_paises }),
+        formatear(t.inicio.anioEuskadiPaises, {
+          euskadi: valores.anio,
+          paises: valores.anio_paises,
+        }),
+        `${base}-paises`,
+      ),
+    );
+  }
+  if (valores.sustitutos_paises > 0) {
+    etiquetas.push(
+      etiqueta(
+        formatear(t.inicio.conSustitutos, { n: valores.sustitutos_paises }),
+        t.inicio.sustitutosAyuda,
+        `${base}-sustitutos`,
+      ),
+    );
+  }
+  return etiquetas.length > 0 ? `<div class="tarjeta__etiquetas">${etiquetas.join("")}</div>` : "";
+}
+
+function tablaTarjeta(
   indicador: ResumenIndicador,
   estado: EstadoInicio,
   valores: ResumenUniverso,
@@ -96,21 +159,40 @@ function lineaComparacion(
   comparacion: Comparacion | undefined,
   t: ReturnType<typeof textos>,
 ): string {
-  if (!estado.compara) return "";
-  const nombre = `<span class="pais-con-bandera">${bandera(
-    estado.compara,
-    paises,
-  )}${escapar(nombrePais(estado.compara, locale, paises))}</span>`;
   const variante = estado.tamano ? "tamano_parecido" : "completo";
-  const dato = comparacion?.[indicador.id]?.[estado.universo]?.[variante];
-  if (!dato) {
-    return `<p class="comparacion-carta">${nombre}: ${escapar(t.inicio.comparaSinDatos)}</p>`;
+  const filas = [{ iso3: "ES21", puesto: valores.puesto, valor: valores.valor }];
+  if (valores.espana) {
+    filas.push({ iso3: "ESP", puesto: valores.espana.puesto, valor: valores.espana.valor });
   }
-  const valor = formatearValor(dato.valor, indicador.decimales, locale);
-  const puesto = formatear(t.inicio.puesto, { puesto: dato.puesto, total: valores.total });
-  return `<p class="comparacion-carta">${nombre} ${escapar(valor)} ${escapar(
-    indicador.unidad[locale],
-  )} · ${escapar(puesto)}</p>`;
+  if (estado.compara && estado.compara !== "ESP" && estado.compara !== "ES21") {
+    const dato = comparacion?.[indicador.id]?.[estado.universo]?.[variante];
+    if (dato) {
+      filas.push({ iso3: estado.compara, puesto: dato.puesto, valor: dato.valor });
+    }
+  }
+  const cuerpo = filas
+    .map(
+      (fila) => `<tr${fila.iso3 === "ES21" ? ' class="fila-euskadi"' : ""}>
+        <td>${nombreConBandera(fila.iso3, locale, paises)}</td>
+        <td>${escapar(formatear(t.inicio.ordinal, { n: fila.puesto }))}</td>
+        <td>${escapar(formatearValor(fila.valor, indicador.decimales, locale))}</td>
+      </tr>`,
+    )
+    .join("");
+  return `
+    <table class="tabla-tarjeta">
+      <caption class="solo-lectores">${escapar(t.inicio.tablaTarjeta)}</caption>
+      <colgroup><col style="width: 54%"><col style="width: 21%"><col style="width: 25%"></colgroup>
+      <thead>
+        <tr>
+          <th scope="col">${escapar(t.grafico.pais)}</th>
+          <th scope="col">${escapar(t.grafico.puesto)}</th>
+          <th scope="col">${escapar(t.grafico.valor)}</th>
+        </tr>
+      </thead>
+      <tbody>${cuerpo}</tbody>
+    </table>
+  `;
 }
 
 function escalaPosicion(
@@ -196,39 +278,16 @@ function tarjeta(
   const ordinal = formatear(t.inicio.ordinal, { n: valores.puesto });
   const deTotal = formatear(t.inicio.deTotal, { total: valores.total });
   const vecinos = lineaVecinos(valores, ruta.locale, paises, t);
-  const empatados = valores.empatados
-    .map((vecino) => nombreConBandera(vecino.iso3, ruta.locale, paises))
-    .join(", ");
-  const lineaEmpate = empatados
-    ? `<p class="vecinos">${formatear(t.inicio.empatada, { paises: empatados })}</p>`
-    : "";
   const anio = formatear(t.inicio.anio, { anio: valores.anio });
-
-  const ajustado = indicador.metodo_ajuste !== "ninguno";
-  const explicacionAjuste =
-    indicador.metodo_ajuste === "ratio" ? t.inicio.ajusteRatio : t.inicio.ajusteDiferencia;
-  const lineaAjuste = ajustado
-    ? `<p class="ajuste"><strong>${escapar(t.inicio.valorAjustado)}</strong>. ${escapar(explicacionAjuste)}</p>`
-    : "";
-
-  let lineaAnios = "";
-  if (valores.anio_paises !== null && valores.anio_paises !== valores.anio) {
-    lineaAnios = formatear(t.inicio.anioEuskadiPaises, {
-      euskadi: valores.anio,
-      paises: valores.anio_paises,
-    });
-    if (valores.sustitutos_paises > 0) {
-      lineaAnios += ` · ${formatear(t.inicio.conSustitutos, { n: valores.sustitutos_paises })}`;
-    }
-  } else if (valores.sustitutos_paises > 0) {
-    lineaAnios = formatear(t.inicio.soloSustitutos, {
-      n: valores.sustitutos_paises,
-    });
-  }
+  const etiquetas = etiquetasTarjeta(indicador, estado, valores, t);
+  const tabla = tablaTarjeta(indicador, estado, valores, ruta.locale, paises, comparacion, t);
 
   return `
     <article class="tarjeta">
-      <h2><a href="${escapar(enlaceIndicador(ruta, indicador, estado))}">${nombre}</a></h2>
+      <div class="tarjeta__cabecera">
+        <h2><a href="${escapar(enlaceIndicador(ruta, indicador, estado))}">${nombre}</a></h2>
+        <span class="tarjeta__anio" aria-label="${escapar(anio)}">${valores.anio}</span>
+      </div>
       <div class="tarjeta__cifras">
         <p class="puesto-grande">
           <span class="puesto-grande__num">${escapar(ordinal)}</span>
@@ -238,14 +297,9 @@ function tarjeta(
         <p class="valor">${escapar(valor)} <span class="unidad">${unidad}</span></p>
       </div>
       ${escalaPosicion(indicador, valores, t, comparado)}
-      ${lineaComparacion(indicador, estado, valores, ruta.locale, paises, comparacion, t)}
-      <div class="tarjeta__detalle">
-        ${vecinos ? `<p class="vecinos">${vecinos}</p>` : ""}
-        ${lineaEmpate}
-        ${lineaAnios ? `<p class="anios">${escapar(lineaAnios)}</p>` : ""}
-        ${lineaAjuste}
-        <p class="anio">${escapar(anio)}</p>
-      </div>
+      ${etiquetas}
+      ${vecinos}
+      ${tabla}
     </article>
   `;
 }

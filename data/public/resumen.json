@@ -29,6 +29,10 @@
             "valor": 0.947,
             "puesto": 12,
             "total": 189,
+            "espana": {
+              "valor": 0.918,
+              "puesto": 27
+            },
             "anterior": {
               "iso3": "FIN",
               "valor": 0.948
@@ -39,8 +43,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 94,
-            "posicion_pct": 94.0,
-            "posicion_espana_pct": 86.0
+            "posicion_pct": 94.15,
+            "posicion_espana_pct": 86.17
           },
           "tamano_parecido": {
             "anio": 2023,
@@ -49,6 +53,10 @@
             "valor": 0.947,
             "puesto": 6,
             "total": 66,
+            "espana": {
+              "valor": 0.918,
+              "puesto": 12
+            },
             "anterior": {
               "iso3": "FIN",
               "valor": 0.948
@@ -59,8 +67,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 92,
-            "posicion_pct": 92.0,
-            "posicion_espana_pct": 83.0
+            "posicion_pct": 92.31,
+            "posicion_espana_pct": 83.08
           }
         },
         "ue27": {
@@ -71,6 +79,10 @@
             "valor": 0.947,
             "puesto": 8,
             "total": 27,
+            "espana": {
+              "valor": 0.918,
+              "puesto": 13
+            },
             "anterior": {
               "iso3": "FIN",
               "valor": 0.948
@@ -81,8 +93,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 73,
-            "posicion_pct": 73.0,
-            "posicion_espana_pct": 54.0
+            "posicion_pct": 73.08,
+            "posicion_espana_pct": 53.85
           },
           "tamano_parecido": {
             "anio": 2023,
@@ -91,6 +103,10 @@
             "valor": 0.947,
             "puesto": 4,
             "total": 15,
+            "espana": {
+              "valor": 0.918,
+              "puesto": 7
+            },
             "anterior": {
               "iso3": "FIN",
               "valor": 0.948
@@ -101,8 +117,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 79,
-            "posicion_pct": 79.0,
-            "posicion_espana_pct": 57.0
+            "posicion_pct": 78.57,
+            "posicion_espana_pct": 57.14
           }
         },
         "ocde": {
@@ -113,6 +129,10 @@
             "valor": 0.947,
             "puesto": 12,
             "total": 39,
+            "espana": {
+              "valor": 0.918,
+              "puesto": 24
+            },
             "anterior": {
               "iso3": "FIN",
               "valor": 0.948
@@ -123,8 +143,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 71,
-            "posicion_pct": 71.0,
-            "posicion_espana_pct": 39.0
+            "posicion_pct": 71.05,
+            "posicion_espana_pct": 39.47
           },
           "tamano_parecido": {
             "anio": 2023,
@@ -133,6 +153,10 @@
             "valor": 0.947,
             "puesto": 6,
             "total": 17,
+            "espana": {
+              "valor": 0.918,
+              "puesto": 11
+            },
             "anterior": {
               "iso3": "FIN",
               "valor": 0.948
@@ -143,8 +167,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 69,
-            "posicion_pct": 69.0,
-            "posicion_espana_pct": 38.0
+            "posicion_pct": 68.75,
+            "posicion_espana_pct": 37.5
           }
         }
       }
@@ -176,6 +200,10 @@
             "valor": 73058.0,
             "puesto": 25,
             "total": 200,
+            "espana": {
+              "valor": 58064.0,
+              "puesto": 38
+            },
             "anterior": {
               "iso3": "DEU",
               "valor": 73957.0
@@ -186,8 +214,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 88,
-            "posicion_pct": 88.0,
-            "posicion_espana_pct": 81.0
+            "posicion_pct": 87.94,
+            "posicion_espana_pct": 81.41
           },
           "tamano_parecido": {
             "anio": 2024,
@@ -196,6 +224,10 @@
             "valor": 73058.0,
             "puesto": 9,
             "total": 66,
+            "espana": {
+              "valor": 58064.0,
+              "puesto": 13
+            },
             "anterior": {
               "iso3": "HKG",
               "valor": 75342.0
@@ -206,8 +238,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 88,
-            "posicion_pct": 88.0,
-            "posicion_espana_pct": 82.0
+            "posicion_pct": 87.69,
+            "posicion_espana_pct": 81.54
           }
         },
         "ue27": {
@@ -218,6 +250,10 @@
             "valor": 73058.0,
             "puesto": 8,
             "total": 28,
+            "espana": {
+              "valor": 58064.0,
+              "puesto": 15
+            },
             "anterior": {
               "iso3": "DEU",
               "valor": 73957.0
@@ -228,8 +264,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 74,
-            "posicion_pct": 74.0,
-            "posicion_espana_pct": 48.0
+            "posicion_pct": 74.07,
+            "posicion_espana_pct": 48.15
           },
           "tamano_parecido": {
             "anio": 2024,
@@ -238,6 +274,10 @@
             "valor": 73058.0,
             "puesto": 4,
             "total": 15,
+            "espana": {
+              "valor": 58064.0,
+              "puesto": 7
+            },
             "anterior": {
               "iso3": "AUT",
               "valor": 75774.0
@@ -248,8 +288,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 79,
-            "posicion_pct": 79.0,
-            "posicion_espana_pct": 57.0
+            "posicion_pct": 78.57,
+            "posicion_espana_pct": 57.14
           }
         },
         "ocde": {
@@ -260,6 +300,10 @@
             "valor": 73058.0,
             "puesto": 12,
             "total": 39,
+            "espana": {
+              "valor": 58064.0,
+              "puesto": 21
+            },
             "anterior": {
               "iso3": "DEU",
               "valor": 73957.0
@@ -270,8 +314,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 71,
-            "posicion_pct": 71.0,
-            "posicion_espana_pct": 47.0
+            "posicion_pct": 71.05,
+            "posicion_espana_pct": 47.37
           },
           "tamano_parecido": {
             "anio": 2024,
@@ -280,6 +324,10 @@
             "valor": 73058.0,
             "puesto": 6,
             "total": 16,
+            "espana": {
+              "valor": 58064.0,
+              "puesto": 8
+            },
             "anterior": {
               "iso3": "AUT",
               "valor": 75774.0
@@ -290,8 +338,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 67,
-            "posicion_pct": 67.0,
-            "posicion_espana_pct": 53.0
+            "posicion_pct": 66.67,
+            "posicion_espana_pct": 53.33
           }
         }
       }
@@ -323,6 +371,10 @@
             "valor": 84.7,
             "puesto": 4,
             "total": 218,
+            "espana": {
+              "valor": 83.9,
+              "puesto": 13
+            },
             "anterior": {
               "iso3": "HKG",
               "valor": 85.4
@@ -333,8 +385,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 99,
-            "posicion_pct": 99.0,
-            "posicion_espana_pct": 94.0
+            "posicion_pct": 98.62,
+            "posicion_espana_pct": 94.47
           },
           "tamano_parecido": {
             "anio": 2024,
@@ -343,6 +395,10 @@
             "valor": 84.7,
             "puesto": 2,
             "total": 67,
+            "espana": {
+              "valor": 83.9,
+              "puesto": 5
+            },
             "anterior": {
               "iso3": "HKG",
               "valor": 85.4
@@ -353,8 +409,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 98,
-            "posicion_pct": 98.0,
-            "posicion_espana_pct": 94.0
+            "posicion_pct": 98.48,
+            "posicion_espana_pct": 93.94
           }
         },
         "ue27": {
@@ -365,6 +421,10 @@
             "valor": 84.7,
             "puesto": 1,
             "total": 28,
+            "espana": {
+              "valor": 83.9,
+              "puesto": 4
+            },
             "anterior": null,
             "siguiente": {
               "iso3": "SWE",
@@ -373,7 +433,7 @@
             "empatados": [],
             "porcentaje_por_detras": 100,
             "posicion_pct": 100.0,
-            "posicion_espana_pct": 89.0
+            "posicion_espana_pct": 88.89
           },
           "tamano_parecido": {
             "anio": 2024,
@@ -382,6 +442,10 @@
             "valor": 84.7,
             "puesto": 1,
             "total": 15,
+            "espana": {
+              "valor": 83.9,
+              "puesto": 2
+            },
             "anterior": null,
             "siguiente": {
               "iso3": "ESP",
@@ -390,7 +454,7 @@
             "empatados": [],
             "porcentaje_por_detras": 100,
             "posicion_pct": 100.0,
-            "posicion_espana_pct": 93.0
+            "posicion_espana_pct": 92.86
           }
         },
         "ocde": {
@@ -401,6 +465,10 @@
             "valor": 84.7,
             "puesto": 1,
             "total": 39,
+            "espana": {
+              "valor": 83.9,
+              "puesto": 6
+            },
             "anterior": null,
             "siguiente": {
               "iso3": "CHE",
@@ -409,7 +477,7 @@
             "empatados": [],
             "porcentaje_por_detras": 100,
             "posicion_pct": 100.0,
-            "posicion_espana_pct": 87.0
+            "posicion_espana_pct": 86.84
           },
           "tamano_parecido": {
             "anio": 2024,
@@ -418,6 +486,10 @@
             "valor": 84.7,
             "puesto": 1,
             "total": 16,
+            "espana": {
+              "valor": 83.9,
+              "puesto": 3
+            },
             "anterior": null,
             "siguiente": {
               "iso3": "CHE",
@@ -426,7 +498,7 @@
             "empatados": [],
             "porcentaje_por_detras": 100,
             "posicion_pct": 100.0,
-            "posicion_espana_pct": 87.0
+            "posicion_espana_pct": 86.67
           }
         }
       }
@@ -458,6 +530,10 @@
             "valor": 7.2,
             "puesto": 129,
             "total": 185,
+            "espana": {
+              "valor": 10.4,
+              "puesto": 150
+            },
             "anterior": {
               "iso3": "ARG",
               "valor": 7.1
@@ -468,8 +544,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 30,
-            "posicion_pct": 30.0,
-            "posicion_espana_pct": 19.0
+            "posicion_pct": 30.43,
+            "posicion_espana_pct": 19.02
           },
           "tamano_parecido": {
             "anio": 2025,
@@ -478,6 +554,10 @@
             "valor": 7.2,
             "puesto": 44,
             "total": 65,
+            "espana": {
+              "valor": 10.4,
+              "puesto": 51
+            },
             "anterior": {
               "iso3": "SRB",
               "valor": 7.1
@@ -488,8 +568,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 33,
-            "posicion_pct": 33.0,
-            "posicion_espana_pct": 22.0
+            "posicion_pct": 32.81,
+            "posicion_espana_pct": 21.88
           }
         },
         "ue27": {
@@ -500,6 +580,10 @@
             "valor": 7.2,
             "puesto": 22,
             "total": 28,
+            "espana": {
+              "valor": 10.4,
+              "puesto": 28
+            },
             "anterior": {
               "iso3": "LTU",
               "valor": 6.7
@@ -510,7 +594,7 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 22,
-            "posicion_pct": 22.0,
+            "posicion_pct": 22.22,
             "posicion_espana_pct": 0.0
           },
           "tamano_parecido": {
@@ -520,6 +604,10 @@
             "valor": 7.2,
             "puesto": 12,
             "total": 15,
+            "espana": {
+              "valor": 10.4,
+              "puesto": 15
+            },
             "anterior": {
               "iso3": "LTU",
               "valor": 6.7
@@ -530,7 +618,7 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 21,
-            "posicion_pct": 21.0,
+            "posicion_pct": 21.43,
             "posicion_espana_pct": 0.0
           }
         },
@@ -542,6 +630,10 @@
             "valor": 7.2,
             "puesto": 30,
             "total": 39,
+            "espana": {
+              "valor": 10.4,
+              "puesto": 39
+            },
             "anterior": {
               "iso3": "CAN",
               "valor": 6.9
@@ -552,7 +644,7 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 24,
-            "posicion_pct": 24.0,
+            "posicion_pct": 23.68,
             "posicion_espana_pct": 0.0
           },
           "tamano_parecido": {
@@ -562,6 +654,10 @@
             "valor": 7.2,
             "puesto": 13,
             "total": 16,
+            "espana": {
+              "valor": 10.4,
+              "puesto": 16
+            },
             "anterior": {
               "iso3": "CRI",
               "valor": 6.8
@@ -605,6 +701,10 @@
             "valor": 2.3,
             "puesto": 16,
             "total": 99,
+            "espana": {
+              "valor": 1.49,
+              "puesto": 29
+            },
             "anterior": {
               "iso3": "CHN",
               "valor": 2.58
@@ -615,8 +715,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 85,
-            "posicion_pct": 85.0,
-            "posicion_espana_pct": 70.0
+            "posicion_pct": 84.69,
+            "posicion_espana_pct": 70.41
           },
           "tamano_parecido": {
             "anio": 2024,
@@ -625,6 +725,10 @@
             "valor": 2.3,
             "puesto": 5,
             "total": 45,
+            "espana": {
+              "valor": 1.49,
+              "puesto": 12
+            },
             "anterior": {
               "iso3": "DNK",
               "valor": 3.05
@@ -635,7 +739,7 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 91,
-            "posicion_pct": 91.0,
+            "posicion_pct": 90.91,
             "posicion_espana_pct": 75.0
           }
         },
@@ -647,6 +751,10 @@
             "valor": 2.3,
             "puesto": 7,
             "total": 28,
+            "espana": {
+              "valor": 1.49,
+              "puesto": 16
+            },
             "anterior": {
               "iso3": "DNK",
               "valor": 3.05
@@ -657,8 +765,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 78,
-            "posicion_pct": 78.0,
-            "posicion_espana_pct": 41.0
+            "posicion_pct": 77.78,
+            "posicion_espana_pct": 40.74
           },
           "tamano_parecido": {
             "anio": 2024,
@@ -667,6 +775,10 @@
             "valor": 2.3,
             "puesto": 4,
             "total": 15,
+            "espana": {
+              "valor": 1.49,
+              "puesto": 8
+            },
             "anterior": {
               "iso3": "DNK",
               "valor": 3.05
@@ -677,7 +789,7 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 79,
-            "posicion_pct": 79.0,
+            "posicion_pct": 78.57,
             "posicion_espana_pct": 50.0
           }
         },
@@ -689,6 +801,10 @@
             "valor": 2.3,
             "puesto": 14,
             "total": 37,
+            "espana": {
+              "valor": 1.49,
+              "puesto": 26
+            },
             "anterior": {
               "iso3": "ISL",
               "valor": 2.64
@@ -699,8 +815,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 64,
-            "posicion_pct": 64.0,
-            "posicion_espana_pct": 28.0
+            "posicion_pct": 63.89,
+            "posicion_espana_pct": 27.78
           },
           "tamano_parecido": {
             "anio": 2024,
@@ -709,6 +825,10 @@
             "valor": 2.3,
             "puesto": 5,
             "total": 16,
+            "espana": {
+              "valor": 1.49,
+              "puesto": 11
+            },
             "anterior": {
               "iso3": "DNK",
               "valor": 3.05
@@ -719,8 +839,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 73,
-            "posicion_pct": 73.0,
-            "posicion_espana_pct": 33.0
+            "posicion_pct": 73.33,
+            "posicion_espana_pct": 33.33
           }
         }
       }
@@ -752,6 +872,10 @@
             "valor": 58.2,
             "puesto": 2,
             "total": 28,
+            "espana": {
+              "valor": 42.4,
+              "puesto": 12
+            },
             "anterior": {
               "iso3": "IRL",
               "valor": 58.7
@@ -762,8 +886,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 96,
-            "posicion_pct": 96.0,
-            "posicion_espana_pct": 59.0
+            "posicion_pct": 96.3,
+            "posicion_espana_pct": 59.26
           },
           "tamano_parecido": {
             "anio": 2025,
@@ -772,6 +896,10 @@
             "valor": 58.2,
             "puesto": 2,
             "total": 15,
+            "espana": {
+              "valor": 42.4,
+              "puesto": 7
+            },
             "anterior": {
               "iso3": "IRL",
               "valor": 58.7
@@ -782,8 +910,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 93,
-            "posicion_pct": 93.0,
-            "posicion_espana_pct": 57.0
+            "posicion_pct": 92.86,
+            "posicion_espana_pct": 57.14
           }
         }
       }
@@ -815,6 +943,10 @@
             "valor": 14.7,
             "puesto": 2,
             "total": 28,
+            "espana": {
+              "valor": 25.7,
+              "puesto": 24
+            },
             "anterior": {
               "iso3": "CZE",
               "valor": 11.5
@@ -825,8 +957,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 96,
-            "posicion_pct": 96.0,
-            "posicion_espana_pct": 15.0
+            "posicion_pct": 96.3,
+            "posicion_espana_pct": 14.81
           },
           "tamano_parecido": {
             "anio": 2025,
@@ -835,6 +967,10 @@
             "valor": 14.7,
             "puesto": 1,
             "total": 15,
+            "espana": {
+              "valor": 25.7,
+              "puesto": 13
+            },
             "anterior": null,
             "siguiente": {
               "iso3": "SVN",
@@ -843,7 +979,7 @@
             "empatados": [],
             "porcentaje_por_detras": 100,
             "posicion_pct": 100.0,
-            "posicion_espana_pct": 14.0
+            "posicion_espana_pct": 14.29
           }
         }
       }
@@ -875,6 +1011,10 @@
             "valor": 1.1,
             "puesto": 204,
             "total": 218,
+            "espana": {
+              "valor": 1.1,
+              "puesto": 204
+            },
             "anterior": {
               "iso3": "ARE",
               "valor": 1.2
@@ -906,8 +1046,8 @@
               }
             ],
             "porcentaje_por_detras": 4,
-            "posicion_pct": 4.0,
-            "posicion_espana_pct": 4.0
+            "posicion_pct": 4.15,
+            "posicion_espana_pct": 4.15
           },
           "tamano_parecido": {
             "anio": 2024,
@@ -916,6 +1056,10 @@
             "valor": 1.1,
             "puesto": 62,
             "total": 67,
+            "espana": {
+              "valor": 1.1,
+              "puesto": 62
+            },
             "anterior": {
               "iso3": "BLR",
               "valor": 1.2
@@ -935,8 +1079,8 @@
               }
             ],
             "porcentaje_por_detras": 5,
-            "posicion_pct": 5.0,
-            "posicion_espana_pct": 5.0
+            "posicion_pct": 4.55,
+            "posicion_espana_pct": 4.55
           }
         },
         "ue27": {
@@ -947,6 +1091,10 @@
             "valor": 1.1,
             "puesto": 24,
             "total": 28,
+            "espana": {
+              "valor": 1.1,
+              "puesto": 24
+            },
             "anterior": {
               "iso3": "EST",
               "valor": 1.2
@@ -970,8 +1118,8 @@
               }
             ],
             "porcentaje_por_detras": 4,
-            "posicion_pct": 4.0,
-            "posicion_espana_pct": 4.0
+            "posicion_pct": 3.7,
+            "posicion_espana_pct": 3.7
           },
           "tamano_parecido": {
             "anio": 2024,
@@ -980,6 +1128,10 @@
             "valor": 1.1,
             "puesto": 13,
             "total": 15,
+            "espana": {
+              "valor": 1.1,
+              "puesto": 13
+            },
             "anterior": {
               "iso3": "EST",
               "valor": 1.2
@@ -1008,6 +1160,10 @@
             "valor": 1.1,
             "puesto": 34,
             "total": 39,
+            "espana": {
+              "valor": 1.1,
+              "puesto": 34
+            },
             "anterior": {
               "iso3": "EST",
               "valor": 1.2
@@ -1035,8 +1191,8 @@
               }
             ],
             "porcentaje_por_detras": 3,
-            "posicion_pct": 3.0,
-            "posicion_espana_pct": 3.0
+            "posicion_pct": 2.63,
+            "posicion_espana_pct": 2.63
           },
           "tamano_parecido": {
             "anio": 2024,
@@ -1045,6 +1201,10 @@
             "valor": 1.1,
             "puesto": 14,
             "total": 16,
+            "espana": {
+              "valor": 1.1,
+              "puesto": 14
+            },
             "anterior": {
               "iso3": "EST",
               "valor": 1.2
@@ -1094,6 +1254,10 @@
             "valor": 2242343.0,
             "puesto": 148,
             "total": 218,
+            "espana": {
+              "valor": 49355143.0,
+              "puesto": 32
+            },
             "anterior": {
               "iso3": "GNB",
               "valor": 2249515.0
@@ -1104,8 +1268,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 32,
-            "posicion_pct": 32.0,
-            "posicion_espana_pct": 86.0
+            "posicion_pct": 32.26,
+            "posicion_espana_pct": 85.71
           },
           "tamano_parecido": {
             "anio": 2025,
@@ -1114,6 +1278,10 @@
             "valor": 2242343.0,
             "puesto": 54,
             "total": 67,
+            "espana": {
+              "valor": 49355143.0,
+              "puesto": 1
+            },
             "anterior": {
               "iso3": "GNB",
               "valor": 2249515.0
@@ -1124,7 +1292,7 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 20,
-            "posicion_pct": 20.0,
+            "posicion_pct": 19.7,
             "posicion_espana_pct": 100.0
           }
         },
@@ -1136,6 +1304,10 @@
             "valor": 2242343.0,
             "puesto": 22,
             "total": 28,
+            "espana": {
+              "valor": 49355143.0,
+              "puesto": 4
+            },
             "anterior": {
               "iso3": "LTU",
               "valor": 2888774.0
@@ -1146,8 +1318,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 22,
-            "posicion_pct": 22.0,
-            "posicion_espana_pct": 89.0
+            "posicion_pct": 22.22,
+            "posicion_espana_pct": 88.89
           },
           "tamano_parecido": {
             "anio": 2025,
@@ -1156,6 +1328,10 @@
             "valor": 2242343.0,
             "puesto": 11,
             "total": 15,
+            "espana": {
+              "valor": 49355143.0,
+              "puesto": 1
+            },
             "anterior": {
               "iso3": "LTU",
               "valor": 2888774.0
@@ -1166,7 +1342,7 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 29,
-            "posicion_pct": 29.0,
+            "posicion_pct": 28.57,
             "posicion_espana_pct": 100.0
           }
         },
@@ -1178,6 +1354,10 @@
             "valor": 2242343.0,
             "puesto": 34,
             "total": 39,
+            "espana": {
+              "valor": 49355143.0,
+              "puesto": 11
+            },
             "anterior": {
               "iso3": "LTU",
               "valor": 2888774.0
@@ -1188,8 +1368,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 13,
-            "posicion_pct": 13.0,
-            "posicion_espana_pct": 74.0
+            "posicion_pct": 13.16,
+            "posicion_espana_pct": 73.68
           },
           "tamano_parecido": {
             "anio": 2025,
@@ -1198,6 +1378,10 @@
             "valor": 2242343.0,
             "puesto": 13,
             "total": 16,
+            "espana": {
+              "valor": 49355143.0,
+              "puesto": 1
+            },
             "anterior": {
               "iso3": "LTU",
               "valor": 2888774.0
@@ -1241,6 +1425,10 @@
             "valor": 74.7,
             "puesto": 21,
             "total": 28,
+            "espana": {
+              "valor": 72.4,
+              "puesto": 25
+            },
             "anterior": {
               "iso3": "FRA",
               "valor": 75.4
@@ -1251,8 +1439,8 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 26,
-            "posicion_pct": 26.0,
-            "posicion_espana_pct": 11.0
+            "posicion_pct": 25.93,
+            "posicion_espana_pct": 11.11
           },
           "tamano_parecido": {
             "anio": 2025,
@@ -1261,6 +1449,10 @@
             "valor": 74.7,
             "puesto": 13,
             "total": 15,
+            "espana": {
+              "valor": 72.4,
+              "puesto": 15
+            },
             "anterior": {
               "iso3": "FIN",
               "valor": 76.3
@@ -1271,7 +1463,7 @@
             },
             "empatados": [],
             "porcentaje_por_detras": 14,
-            "posicion_pct": 14.0,
+            "posicion_pct": 14.29,
             "posicion_espana_pct": 0.0
           }
         }
