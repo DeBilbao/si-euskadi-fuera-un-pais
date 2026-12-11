@@ -8,6 +8,14 @@
     "es": "% de la población",
     "eu": "biztanleriaren %"
   },
+  "unidad_frase": {
+    "es": "% de la población",
+    "eu": "biztanleriaren %"
+  },
+  "nombre_valor": {
+    "es": "una tasa de riesgo de pobreza o exclusión social",
+    "eu": "pobrezia edo gizarte-bazterketa arriskuan dagoen biztanle-tasa bat"
+  },
   "sentido": "menos_es_mejor",
   "decimales": 1,
   "metodo_ajuste": "ninguno",

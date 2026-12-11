@@ -127,6 +127,8 @@ export interface Indicador {
   id: string;
   nombre: Texto;
   unidad: Texto;
+  unidad_frase: Texto;
+  nombre_valor: Texto;
   sentido: Sentido;
   decimales: number;
   metodo_ajuste: "ninguno" | "ratio" | "diferencia";

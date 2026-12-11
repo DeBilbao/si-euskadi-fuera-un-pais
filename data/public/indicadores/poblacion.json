@@ -8,6 +8,14 @@
     "es": "habitantes",
     "eu": "biztanle"
   },
+  "unidad_frase": {
+    "es": "habitantes",
+    "eu": "biztanle"
+  },
+  "nombre_valor": {
+    "es": "una población",
+    "eu": "biztanleria bat"
+  },
   "sentido": "neutral",
   "decimales": 0,
   "metodo_ajuste": "ninguno",

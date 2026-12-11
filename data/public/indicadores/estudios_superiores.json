@@ -8,6 +8,14 @@
     "es": "%",
     "eu": "%"
   },
+  "unidad_frase": {
+    "es": "%",
+    "eu": "%"
+  },
+  "nombre_valor": {
+    "es": "una proporción de población con estudios superiores",
+    "eu": "goi-mailako ikasketak dituen biztanle-proportzio bat"
+  },
   "sentido": "mas_es_mejor",
   "decimales": 1,
   "metodo_ajuste": "ninguno",

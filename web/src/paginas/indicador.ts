@@ -342,7 +342,11 @@ export function htmlIndicador(
   const frase = datos
     ? fraseResumen(
         ruta.locale,
-        { unidad: indicador.unidad, decimales: indicador.decimales },
+        {
+          unidad_frase: indicador.unidad_frase,
+          decimales: indicador.decimales,
+          nombre_valor: indicador.nombre_valor,
+        },
         {
           valor: indicador.euskadi.valor,
           anio: indicador.euskadi.anio,

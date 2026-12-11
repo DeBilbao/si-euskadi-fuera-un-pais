@@ -10,6 +10,8 @@
 # Campos:
 #   id               identificador estable (se usa en URLs y nombres de fichero)
 #   nombre, unidad   textos es/eu (el euskera debe revisarlo una persona)
+#   nombre_valor     cómo nombrar el valor en la frase ("un IDH", "una tasa de paro")
+#   unidad_frase     unidad que aparece en la frase; vacía si el nombre ya la incluye
 #   sentido          mas_es_mejor | menos_es_mejor | neutral
 #   decimales        precisión publicada (el ranking usa el valor redondeado)
 #   regional         fuente para Euskadi (ES21) y España (ES)
@@ -26,6 +28,8 @@ indicadores:
   - id: idh
     nombre: { es: "Índice de Desarrollo Humano", eu: "Giza Garapenaren Indizea" }
     unidad: { es: "índice (0–1)", eu: "indizea (0–1)" }
+    nombre_valor: { es: "un IDH", eu: "GGE bat" }
+    unidad_frase: { es: "", eu: "" }
     sentido: mas_es_mejor
     decimales: 3
     regional:
@@ -60,6 +64,7 @@ indicadores:
   - id: pib_pc_ppa
     nombre: { es: "PIB por habitante (paridad de poder adquisitivo)", eu: "BPG biztanleko (erosahalmen-parekotasuna)" }
     unidad: { es: "dólares internacionales PPA", eu: "nazioarteko dolarrak (EAP)" }
+    nombre_valor: { es: "un PIB por habitante", eu: "biztanleko BPG bat" }
     unidad_original: { es: "PPS por habitante", eu: "PPS biztanleko" }
     sentido: mas_es_mejor
     decimales: 0
@@ -82,6 +87,7 @@ indicadores:
   - id: esperanza_vida
     nombre: { es: "Esperanza de vida al nacer", eu: "Jaiotzean bizi-itxaropena" }
     unidad: { es: "años", eu: "urte" }
+    nombre_valor: { es: "una esperanza de vida", eu: "bizi-itxaropen bat" }
     sentido: mas_es_mejor
     decimales: 1
     regional:
@@ -99,6 +105,7 @@ indicadores:
   - id: tasa_paro
     nombre: { es: "Tasa de paro", eu: "Langabezia-tasa" }
     unidad: { es: "% de la población activa", eu: "biztanle aktiboaren %" }
+    nombre_valor: { es: "una tasa de paro", eu: "langabezia-tasa bat" }
     unidad_original: { es: "% de la población activa", eu: "biztanle aktiboaren %" }
     sentido: menos_es_mejor
     decimales: 1
@@ -121,6 +128,7 @@ indicadores:
   - id: gasto_id
     nombre: { es: "Gasto en I+D sobre el PIB", eu: "I+G gastua BPGaren gainean" }
     unidad: { es: "% del PIB", eu: "BPGaren %" }
+    nombre_valor: { es: "un gasto en I+D", eu: "I+G gastu bat" }
     sentido: mas_es_mejor
     decimales: 2
     regional:
@@ -141,6 +149,7 @@ indicadores:
   - id: estudios_superiores
     nombre: { es: "Población de 25 a 64 años con estudios superiores", eu: "Goi-mailako ikasketak dituzten 25-64 urteko biztanleak" }
     unidad: { es: "%", eu: "%" }
+    nombre_valor: { es: "una proporción de población con estudios superiores", eu: "goi-mailako ikasketak dituen biztanle-proportzio bat" }
     sentido: mas_es_mejor
     decimales: 1
     regional:
@@ -160,6 +169,7 @@ indicadores:
   - id: riesgo_pobreza
     nombre: { es: "Población en riesgo de pobreza o exclusión social (AROPE)", eu: "Pobrezia edo gizarte-bazterketa arriskuan dauden biztanleak (AROPE)" }
     unidad: { es: "% de la población", eu: "biztanleriaren %" }
+    nombre_valor: { es: "una tasa de riesgo de pobreza o exclusión social", eu: "pobrezia edo gizarte-bazterketa arriskuan dagoen biztanle-tasa bat" }
     sentido: menos_es_mejor
     decimales: 1
     regional:
@@ -179,6 +189,7 @@ indicadores:
   - id: fecundidad
     nombre: { es: "Hijos por mujer", eu: "Seme-alabak emakumeko" }
     unidad: { es: "hijos por mujer", eu: "seme-alaba emakumeko" }
+    nombre_valor: { es: "una fecundidad", eu: "emankortasun bat" }
     sentido: neutral
     decimales: 1
     regional:
@@ -197,6 +208,7 @@ indicadores:
   - id: poblacion
     nombre: { es: "Población", eu: "Biztanleria" }
     unidad: { es: "habitantes", eu: "biztanle" }
+    nombre_valor: { es: "una población", eu: "biztanleria bat" }
     sentido: neutral
     decimales: 0
     regional:
@@ -215,6 +227,7 @@ indicadores:
   - id: tasa_empleo
     nombre: { es: "Tasa de empleo (20 a 64 años)", eu: "Enplegu-tasa (20-64 urte)" }
     unidad: { es: "%", eu: "%" }
+    nombre_valor: { es: "una tasa de empleo", eu: "enplegu-tasa bat" }
     sentido: mas_es_mejor
     decimales: 1
     regional:

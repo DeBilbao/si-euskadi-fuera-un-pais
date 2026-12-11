@@ -80,7 +80,12 @@
     "metaDescripcion": "{nombre}: Euskadi munduko herrialdeekin alderatuta, datu ofizialekin."
   },
   "frase": {
-    "con": "{anio}an, Euskadik {valor} {unidad} izango luke eta {puesto}. postuan egongo litzateke {total} {universo} unibertsoan",
+    "con": "{anio}an, {nombre_valor} {valor_unidad} izanik, Euskadi {puesto}. postuan egongo litzateke {cobertura}",
+    "cobertura": {
+      "mundo": "datuak dituzten munduko {total} herrialdeetatik",
+      "ue27": "datuak dituzten EBko {total} herrialdeetatik",
+      "ocde": "datuak dituzten OCDEko {total} herrialdeetatik"
+    },
     "entre": ", {anterior} eta {siguiente} artean.",
     "empatada": ", {paises} herrialdeekin berdinduta.",
     "porDelante": ", {pais} aurretik.",

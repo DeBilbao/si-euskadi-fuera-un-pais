@@ -8,6 +8,14 @@
     "es": "hijos por mujer",
     "eu": "seme-alaba emakumeko"
   },
+  "unidad_frase": {
+    "es": "hijos por mujer",
+    "eu": "seme-alaba emakumeko"
+  },
+  "nombre_valor": {
+    "es": "una fecundidad",
+    "eu": "emankortasun bat"
+  },
   "sentido": "neutral",
   "decimales": 1,
   "metodo_ajuste": "ninguno",

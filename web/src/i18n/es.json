@@ -80,7 +80,12 @@
     "metaDescripcion": "{nombre}: Euskadi comparada con los países con datos oficiales."
   },
   "frase": {
-    "con": "Con {valor} {unidad} en {anio}, Euskadi estaría en el puesto {puesto} de {total} {universo}",
+    "con": "Con {nombre_valor} de {valor_unidad} en {anio}, Euskadi estaría en el puesto {puesto} {cobertura}",
+    "cobertura": {
+      "mundo": "de los {total} países del mundo con datos",
+      "ue27": "de los {total} países de la UE con datos",
+      "ocde": "de los {total} países de la OCDE con datos"
+    },
     "entre": ", entre {anterior} y {siguiente}.",
     "empatada": ", empatada con {paises}.",
     "porDelante": ", por delante de {pais}.",

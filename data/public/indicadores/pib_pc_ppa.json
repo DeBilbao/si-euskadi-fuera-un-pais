@@ -8,6 +8,14 @@
     "es": "dólares internacionales PPA",
     "eu": "nazioarteko dolarrak (EAP)"
   },
+  "unidad_frase": {
+    "es": "dólares internacionales PPA",
+    "eu": "nazioarteko dolarrak (EAP)"
+  },
+  "nombre_valor": {
+    "es": "un PIB por habitante",
+    "eu": "biztanleko BPG bat"
+  },
   "sentido": "mas_es_mejor",
   "decimales": 0,
   "metodo_ajuste": "ratio",

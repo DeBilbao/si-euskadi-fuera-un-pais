@@ -8,6 +8,14 @@
     "es": "% de la población activa",
     "eu": "biztanle aktiboaren %"
   },
+  "unidad_frase": {
+    "es": "% de la población activa",
+    "eu": "biztanle aktiboaren %"
+  },
+  "nombre_valor": {
+    "es": "una tasa de paro",
+    "eu": "langabezia-tasa bat"
+  },
   "sentido": "menos_es_mejor",
   "decimales": 1,
   "metodo_ajuste": "diferencia",

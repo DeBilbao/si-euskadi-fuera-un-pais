@@ -221,6 +221,8 @@ class IndicadorModel(BaseModel):
     id: str
     nombre: Texto
     unidad: Texto
+    unidad_frase: Texto
+    nombre_valor: Texto
     sentido: Sentido
     decimales: int
     metodo_ajuste: Metodo
@@ -525,6 +527,8 @@ def construir_indicador(
         "id": indicador["id"],
         "nombre": indicador["nombre"],
         "unidad": indicador["unidad"],
+        "unidad_frase": indicador.get("unidad_frase") or indicador["unidad"],
+        "nombre_valor": indicador.get("nombre_valor") or indicador["nombre"],
         "sentido": indicador["sentido"],
         "decimales": decimales,
         "metodo_ajuste": indicador["ajuste"],

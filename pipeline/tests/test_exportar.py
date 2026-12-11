@@ -48,6 +48,8 @@ def _indicador(**cambios: Any) -> dict[str, Any]:
         "id": "prueba",
         "nombre": {"es": "Indicador de prueba", "eu": "Proba adierazlea"},
         "unidad": {"es": "puntos", "eu": "puntu"},
+        "unidad_frase": {"es": "puntos", "eu": "puntu"},
+        "nombre_valor": {"es": "una puntuación", "eu": "puntuazio bat"},
         "sentido": "mas_es_mejor",
         "decimales": 1,
         "ajuste": "ninguno",

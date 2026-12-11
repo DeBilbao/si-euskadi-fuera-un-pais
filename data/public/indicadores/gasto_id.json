@@ -8,6 +8,14 @@
     "es": "% del PIB",
     "eu": "BPGaren %"
   },
+  "unidad_frase": {
+    "es": "% del PIB",
+    "eu": "BPGaren %"
+  },
+  "nombre_valor": {
+    "es": "un gasto en I+D",
+    "eu": "I+G gastu bat"
+  },
   "sentido": "mas_es_mejor",
   "decimales": 2,
   "metodo_ajuste": "ninguno",

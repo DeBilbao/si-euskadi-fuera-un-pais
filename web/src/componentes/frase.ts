@@ -20,19 +20,25 @@ export interface DatosFrase {
 
 export function fraseResumen(
   locale: Locale,
-  indicador: { unidad: Texto; decimales: number },
+  indicador: {
+    unidad_frase: Texto;
+    decimales: number;
+    nombre_valor: Texto;
+  },
   datos: DatosFrase,
   universo: UniversoId,
   paises: Paises | undefined,
 ): string {
   const t = textos(locale);
+  const cobertura = formatear(t.frase.cobertura[universo], { total: datos.total });
+  const valor = formatearValor(datos.valor, indicador.decimales, locale);
+  const unidad = indicador.unidad_frase[locale];
   const base = formatear(t.frase.con, {
-    valor: formatearValor(datos.valor, indicador.decimales, locale),
-    unidad: indicador.unidad[locale],
+    nombre_valor: indicador.nombre_valor[locale],
+    valor_unidad: unidad ? `${valor} ${unidad}` : valor,
     anio: datos.anio,
     puesto: datos.puesto,
-    total: datos.total,
-    universo: t.inicio.universos[universo],
+    cobertura,
   });
 
   const empatados = datos.empatados.map((vecino) => nombrePais(vecino.iso3, locale, paises));

@@ -8,6 +8,14 @@
     "es": "índice (0–1)",
     "eu": "indizea (0–1)"
   },
+  "unidad_frase": {
+    "es": "",
+    "eu": ""
+  },
+  "nombre_valor": {
+    "es": "un IDH",
+    "eu": "GGE bat"
+  },
   "sentido": "mas_es_mejor",
   "decimales": 3,
   "metodo_ajuste": "ninguno",

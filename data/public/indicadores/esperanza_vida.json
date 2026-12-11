@@ -8,6 +8,14 @@
     "es": "años",
     "eu": "urte"
   },
+  "unidad_frase": {
+    "es": "años",
+    "eu": "urte"
+  },
+  "nombre_valor": {
+    "es": "una esperanza de vida",
+    "eu": "bizi-itxaropen bat"
+  },
   "sentido": "mas_es_mejor",
   "decimales": 1,
   "metodo_ajuste": "ninguno",
