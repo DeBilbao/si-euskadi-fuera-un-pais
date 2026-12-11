@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="44" viewBox="0 0 132 44" role="img" aria-label="Si Euskadi fuera un país">
+  <rect x="2" y="17" width="128" height="10" rx="5" fill="#DCE7E1"/>
+  <rect x="2" y="17" width="94" height="10" rx="5" fill="#0E5A3A"/>
+  <circle cx="96" cy="22" r="15" fill="#0E5A3A" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="96" cy="22" r="5" fill="#FFFFFF"/>
+</svg>

@@ -3,6 +3,13 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Marca propia del proyecto
+
+- **Decisión**: la marca de «Si Euskadi fuera un país» es un **diseño propio del proyecto**, sin licencias de terceros. Los originales viven en `web/src/marca/`; no se redibujan ni se modifican. `logo-marca-cabecera.svg` se usa en la cabecera junto al nombre en HTML, con «Euskadi» en `#0E5A3A` y peso 700.
+- **Publicación**: en el *build* se copian a la raíz pública `favicon.ico`, `favicon.svg`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` y `manifest.webmanifest`. Se excluyen `vista-previa-marca.png` y `favicon-pequeno.svg`. El manifiesto usa rutas relativas para funcionar también bajo la base de GitHub Pages.
+- **Afecta a**: `main.ts`, `styles.css`, `index.html`, `scripts/copiar-marca.mjs`, `package.json`, `.gitignore` y `.prettierignore`.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Escala de barras de la escalera
 
 - **Decisión**: las barras de la escalera se normalizan entre el mínimo y el máximo de toda la serie, no desde cero, para que las diferencias se vean también en indicadores con valores muy próximos (IDH). Cada barra muestra su valor al final y una nota visible indica el valor en que empieza la escala («Barras desde 0,766 índice (0–1)»).

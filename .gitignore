@@ -17,6 +17,14 @@ web/public/data/
 web/public/banderas/*
 !web/public/banderas/euskadi.svg
 !web/public/banderas/LICENCIA.md
+web/public/favicon.ico
+web/public/favicon.svg
+web/public/favicon-16.png
+web/public/favicon-32.png
+web/public/apple-touch-icon.png
+web/public/icon-192.png
+web/public/icon-512.png
+web/public/manifest.webmanifest
 .vite/
 
 # Entorno y sistema

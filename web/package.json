@@ -9,9 +9,10 @@
   "scripts": {
     "datos": "node scripts/copiar-datos.mjs",
     "banderas": "node scripts/copiar-banderas.mjs",
-    "predev": "node scripts/copiar-datos.mjs && node scripts/copiar-banderas.mjs",
+    "marca": "node scripts/copiar-marca.mjs",
+    "predev": "node scripts/copiar-datos.mjs && node scripts/copiar-banderas.mjs && node scripts/copiar-marca.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/copiar-datos.mjs && node scripts/copiar-banderas.mjs",
+    "prebuild": "node scripts/copiar-datos.mjs && node scripts/copiar-banderas.mjs && node scripts/copiar-marca.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "check": "tsc --noEmit && prettier --check .",

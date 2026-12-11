@@ -1,4 +1,5 @@
 import "./styles.css";
+import logoMarcaCabecera from "./marca/logo-marca-cabecera.svg";
 import { montarEscalera } from "./componentes/escalera";
 import { montarEvolucion } from "./componentes/evolucion";
 import { montarGrafico } from "./componentes/grafico";
@@ -64,11 +65,21 @@ function cabecera(ruta: Ruta): string {
 
   const inicio = ruta.tipo === "inicio" ? ' aria-current="page"' : "";
   const metodologia = ruta.tipo === "metodologia" ? ' aria-current="page"' : "";
+  const [antes = "", ...resto] = t.comun.titulo.split("Euskadi");
+  const textoMarca =
+    resto.length > 0
+      ? `${escapar(antes)}<strong class="marca__euskadi">Euskadi</strong>${escapar(
+          resto.join("Euskadi"),
+        )}`
+      : escapar(t.comun.titulo);
 
   return `
     <a class="salto" href="#contenido">${escapar(t.comun.saltar)}</a>
     <header class="cabecera">
-      <a class="marca" href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}">${escapar(t.comun.titulo)}</a>
+      <a class="marca" href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}">
+        <img class="marca__logo" src="${escapar(logoMarcaCabecera)}" alt="" width="54" height="18" />
+        <span class="marca__texto">${textoMarca}</span>
+      </a>
       <nav class="navegacion" aria-label="${escapar(t.comun.navegacion)}">
         <a href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}"${inicio}>${escapar(t.comun.inicio)}</a>
         <a href="${escapar(urlRuta({ tipo: "metodologia", locale: ruta.locale }))}"${metodologia}>${escapar(t.comun.metodologia)}</a>

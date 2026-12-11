@@ -65,10 +65,29 @@ body {
 }
 
 .marca {
+  display: inline-flex;
+  gap: 0.55rem;
+  align-items: center;
   margin: 0;
-  font-weight: 600;
   color: var(--texto);
+  font-weight: 600;
   text-decoration: none;
+}
+
+.marca__logo {
+  display: block;
+  width: 54px;
+  height: 18px;
+  flex: none;
+}
+
+.marca__texto {
+  line-height: 1.2;
+}
+
+.marca__euskadi {
+  color: #0e5a3a;
+  font-weight: 700;
 }
 
 nav {
