@@ -24,7 +24,7 @@
 
 - `git` y la CLI de GitHub `gh`, con sesión iniciada (`gh auth login`).
 - Python 3.12 y [`uv`](https://docs.astral.sh/uv/).
-- Node.js 20 o superior.
+- Node.js 24.
 - OpenCode.
 
 ### 2. Crear el repositorio y subirlo a GitHub

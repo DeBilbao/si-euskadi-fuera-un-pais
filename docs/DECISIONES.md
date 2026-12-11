@@ -3,6 +3,14 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Node 24 para la web
+
+- **Decisión**: el proyecto pasa a **Node 24**. `web/.nvmrc` fija `24`, `web/package.json` declara `engines.node = "24.x"` y la CI usa `node-version: "24"`. El README pide Node.js 24.
+- **Motivo**: Node 20 dejó de tener soporte en abril de 2026. El equipo usa Node 24.24.0 mediante `nvm`; el Node 26 de Homebrew estaba roto y se ha retirado.
+- **Comprobado**: `npm install`, `npm run check` y `npm run build` pasan con Node 24.24.0 y npm 11.21.3.
+- **Sustituye a**: la entrada «Node 20 fijado para la web».
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Nombres de país desde CLDR 46
 
 - **Fuente**: Unicode CLDR, paquete `cldr-json`, etiqueta **`release-46`** (CLDR 46); ficheros `cldr-localenames-full/main/{es,eu}/territories.json`.
@@ -154,8 +162,9 @@
 - **Motivo**: trazabilidad y comprensión del fichero; el CSV de datos no trae diccionario propio.
 - **Decide**: José Ramón.
 
-## 2026-12-11 · Node 20 fijado para la web
+## 2026-12-11 · Node 20 fijado para la web · **sustituida**
 
+- **Sustituida** por la entrada «Node 24 para la web».
 - **Decisión**: `web/package.json` declara `engines.node = "20.x"` y `web/.nvmrc` fija `20`, la misma versión que usa la CI. El equipo local tiene Node 26; con `nvm use` dentro de `web/` se cambia a la esperada.
 - **Motivo**: dejar escrita la versión de referencia y evitar diferencias entre local y CI.
 - **Decide**: José Ramón.
