@@ -10,7 +10,7 @@
 - [x] Crear `web/` con Vite + TypeScript estricto, Observable Plot y Prettier; página "Hola" en `/es/` y `/eu/`.
 - [x] Crear `data/public/.gitkeep`, `data/raw/` y `data/interim/` (estas dos ignoradas por git).
 - [x] Workflow `.github/workflows/ci.yml`: `ruff`, `pytest`, `npm run check`, `npm run build` en cada *push* y *pull request*.
-- [ ] Comprobar que todo pasa en local y en CI.
+- [x] Comprobar que todo pasa en local y en CI.
 
 ## Fase 1 — Verificar fuentes
 
