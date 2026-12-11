@@ -7,6 +7,7 @@
       "eu": "Ekonomia eta berrikuntza"
     }
   },
+  "icono": "banknote",
   "nombre": {
     "es": "PIB por habitante (paridad de poder adquisitivo)",
     "eu": "BPG biztanleko (erosahalmen-parekotasuna)"

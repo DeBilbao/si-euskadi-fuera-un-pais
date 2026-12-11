@@ -7,6 +7,7 @@
       "eu": "Ekonomia eta berrikuntza"
     }
   },
+  "icono": "flask-conical",
   "nombre": {
     "es": "Gasto en I+D sobre el PIB",
     "eu": "I+G gastua BPGaren gainean"

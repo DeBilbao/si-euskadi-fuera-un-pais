@@ -17,7 +17,7 @@ import {
 import { bandera } from "../banderas";
 import { formatearFecha } from "../fechas";
 import { escapar } from "../html";
-import { iconoTema } from "../iconos";
+import { iconoIndicador } from "../iconos";
 import { formatear, textos, type Locale } from "../i18n";
 import { type Ruta, urlRuta } from "../router";
 
@@ -271,7 +271,7 @@ function tarjeta(
     })}?universo=${primerUniverso}`;
     return `
       <article class="tarjeta tarjeta--no-disponible">
-        <h2>${iconoTema(indicador.tema?.id)}<a href="${escapar(enlace)}">${nombre}</a></h2>
+        <h2>${iconoIndicador(indicador.icono)}<a href="${escapar(enlace)}">${nombre}</a></h2>
         <p class="estado">${escapar(formatear(t.inicio.disponibleSolo, { universo: disponibles }))}</p>
       </article>
     `;
@@ -293,7 +293,7 @@ function tarjeta(
   return `
     <article class="tarjeta">
       <div class="tarjeta__cabecera">
-        <h2>${iconoTema(indicador.tema?.id)}<a href="${escapar(enlaceIndicador(ruta, indicador, estado))}">${nombre}</a></h2>
+        <h2>${iconoIndicador(indicador.icono)}<a href="${escapar(enlaceIndicador(ruta, indicador, estado))}">${nombre}</a></h2>
         <span class="tarjeta__anio" aria-label="${escapar(anio)}">${valores.anio}</span>
       </div>
       <div class="tarjeta__cifras">

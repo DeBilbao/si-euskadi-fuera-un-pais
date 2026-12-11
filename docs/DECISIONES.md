@@ -19,8 +19,8 @@
 ## 2026-12-11 · Portada por temas e iconos Lucide
 
 - **Decisión**: la portada agrupa las tarjetas por tema y el catálogo (`config/indicadores.yaml`) guarda para cada indicador el `tema` con su nombre en castellano y euskera. El orden del catálogo fija el orden de los grupos y de las tarjetas.
-- **Iconos**: se usa la colección libre **Lucide** (https://lucide.dev), licencia **ISC**, en su variante de línea de 24 × 24. Los SVG se copian en línea en `web/src/iconos.ts` para no añadir una dependencia en tiempo de ejecución; no se redibujan. Cada tarjeta muestra el icono de su tema junto al título.
-- **Afecta a**: `config/indicadores.yaml`, `exportar.py`, `datos.ts`, `iconos.ts`, `inicio.ts`, `styles.css`, `i18n` y `data/public/resumen.json`.
+- **Iconos**: se usa la colección libre **Lucide** (https://lucide.dev), licencia **ISC**, en su variante de línea de 24 × 24. Los SVG se copian en línea en `web/src/iconos.ts` para no añadir una dependencia en tiempo de ejecución; no se redibujan. Cada indicador declara su `icono` en el catálogo (`heart`, `hand-coins`, `banknote`, `flask-conical`, `briefcase`, `user-x`, `heart-pulse`, `graduation-cap`, `users`, `baby`) y la tarjeta lo muestra junto al título.
+- **Afecta a**: `config/indicadores.yaml`, `exportar.py`, `datos.ts`, `iconos.ts`, `inicio.ts`, `styles.css`, `i18n` y `data/public`.
 - **Decide**: José Ramón.
 
 ## 2026-12-11 · Marca propia del proyecto

@@ -11,6 +11,7 @@
           "eu": "Ongizatea"
         }
       },
+      "icono": "heart",
       "nombre": {
         "es": "Índice de Desarrollo Humano",
         "eu": "Giza Garapenaren Indizea"
@@ -189,6 +190,7 @@
           "eu": "Ongizatea"
         }
       },
+      "icono": "hand-coins",
       "nombre": {
         "es": "Población en riesgo de pobreza o exclusión social (AROPE)",
         "eu": "Pobrezia edo gizarte-bazterketa arriskuan dauden biztanleak (AROPE)"
@@ -264,6 +266,7 @@
           "eu": "Ekonomia eta berrikuntza"
         }
       },
+      "icono": "banknote",
       "nombre": {
         "es": "PIB por habitante (paridad de poder adquisitivo)",
         "eu": "BPG biztanleko (erosahalmen-parekotasuna)"
@@ -442,6 +445,7 @@
           "eu": "Ekonomia eta berrikuntza"
         }
       },
+      "icono": "flask-conical",
       "nombre": {
         "es": "Gasto en I+D sobre el PIB",
         "eu": "I+G gastua BPGaren gainean"
@@ -620,6 +624,7 @@
           "eu": "Lana"
         }
       },
+      "icono": "briefcase",
       "nombre": {
         "es": "Tasa de empleo (20 a 64 años)",
         "eu": "Enplegu-tasa (20-64 urte)"
@@ -698,6 +703,7 @@
           "eu": "Lana"
         }
       },
+      "icono": "user-x",
       "nombre": {
         "es": "Tasa de paro",
         "eu": "Langabezia-tasa"
@@ -876,6 +882,7 @@
           "eu": "Osasuna eta hezkuntza"
         }
       },
+      "icono": "heart-pulse",
       "nombre": {
         "es": "Esperanza de vida al nacer",
         "eu": "Jaiotzean bizi-itxaropena"
@@ -1042,6 +1049,7 @@
           "eu": "Osasuna eta hezkuntza"
         }
       },
+      "icono": "graduation-cap",
       "nombre": {
         "es": "Población de 25 a 64 años con estudios superiores",
         "eu": "Goi-mailako ikasketak dituzten 25-64 urteko biztanleak"
@@ -1120,6 +1128,7 @@
           "eu": "Biztanleria"
         }
       },
+      "icono": "users",
       "nombre": {
         "es": "Población",
         "eu": "Biztanleria"
@@ -1298,6 +1307,7 @@
           "eu": "Biztanleria"
         }
       },
+      "icono": "baby",
       "nombre": {
         "es": "Hijos por mujer",
         "eu": "Seme-alabak emakumeko"

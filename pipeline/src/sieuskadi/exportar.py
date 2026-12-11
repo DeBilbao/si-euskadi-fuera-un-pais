@@ -233,6 +233,7 @@ class IndicadorModel(BaseModel):
 
     id: str
     tema: TemaModel | None = None
+    icono: str | None = None
     nombre: Texto
     unidad: Texto
     unidad_frase: Texto
@@ -295,6 +296,7 @@ class ResumenIndicadorModel(BaseModel):
 
     id: str
     tema: TemaModel | None = None
+    icono: str | None = None
     nombre: Texto
     unidad: Texto
     unidad_original: Texto
@@ -555,6 +557,7 @@ def construir_indicador(
     datos = {
         "id": indicador["id"],
         "tema": indicador.get("tema"),
+        "icono": indicador.get("icono"),
         "nombre": indicador["nombre"],
         "unidad": indicador["unidad"],
         "unidad_frase": indicador.get("unidad_frase") or indicador["unidad"],
@@ -729,6 +732,7 @@ def construir_resumen(
             {
                 "id": modelo.id,
                 "tema": modelo.tema.model_dump() if modelo.tema else None,
+                "icono": modelo.icono,
                 "nombre": modelo.nombre.model_dump(),
                 "unidad": modelo.unidad.model_dump(),
                 "unidad_original": modelo.euskadi.unidad_original.model_dump(),

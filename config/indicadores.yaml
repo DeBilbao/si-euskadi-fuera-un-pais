@@ -10,6 +10,7 @@
 # Campos:
 #   id               identificador estable (se usa en URLs y nombres de fichero)
 #   tema             grupo de la portada: id y nombre es/eu
+#   icono            nombre del icono de Lucide que acompaña a la tarjeta
 #   nombre, unidad   textos es/eu (el euskera debe revisarlo una persona)
 #   nombre_valor     cómo nombrar el valor en la frase ("un IDH", "una tasa de paro")
 #   unidad_frase     unidad que aparece en la frase; vacía si el nombre ya la incluye
@@ -30,6 +31,7 @@ indicadores:
     tema:
       id: bienestar
       nombre: { es: "Bienestar", eu: "Ongizatea" }
+    icono: heart
     nombre: { es: "Índice de Desarrollo Humano", eu: "Giza Garapenaren Indizea" }
     unidad: { es: "índice (0–1)", eu: "indizea (0–1)" }
     nombre_valor: { es: "un IDH", eu: "GGE bat" }
@@ -69,6 +71,7 @@ indicadores:
     tema:
       id: bienestar
       nombre: { es: "Bienestar", eu: "Ongizatea" }
+    icono: hand-coins
     nombre: { es: "Población en riesgo de pobreza o exclusión social (AROPE)", eu: "Pobrezia edo gizarte-bazterketa arriskuan dauden biztanleak (AROPE)" }
     unidad: { es: "% de la población", eu: "biztanleriaren %" }
     nombre_valor: { es: "una tasa de riesgo de pobreza o exclusión social", eu: "pobrezia edo gizarte-bazterketa arriskuan dagoen biztanle-tasa bat" }
@@ -92,6 +95,7 @@ indicadores:
     tema:
       id: economia
       nombre: { es: "Economía e innovación", eu: "Ekonomia eta berrikuntza" }
+    icono: banknote
     nombre: { es: "PIB por habitante (paridad de poder adquisitivo)", eu: "BPG biztanleko (erosahalmen-parekotasuna)" }
     unidad: { es: "dólares internacionales PPA", eu: "nazioarteko dolarrak (EAP)" }
     nombre_valor: { es: "un PIB por habitante", eu: "biztanleko BPG bat" }
@@ -118,6 +122,7 @@ indicadores:
     tema:
       id: economia
       nombre: { es: "Economía e innovación", eu: "Ekonomia eta berrikuntza" }
+    icono: flask-conical
     nombre: { es: "Gasto en I+D sobre el PIB", eu: "I+G gastua BPGaren gainean" }
     unidad: { es: "% del PIB", eu: "BPGaren %" }
     nombre_valor: { es: "un gasto en I+D", eu: "I+G gastu bat" }
@@ -142,6 +147,7 @@ indicadores:
     tema:
       id: trabajo
       nombre: { es: "Trabajo", eu: "Lana" }
+    icono: briefcase
     nombre: { es: "Tasa de empleo (20 a 64 años)", eu: "Enplegu-tasa (20-64 urte)" }
     unidad: { es: "%", eu: "%" }
     nombre_valor: { es: "una tasa de empleo", eu: "enplegu-tasa bat" }
@@ -167,6 +173,7 @@ indicadores:
     tema:
       id: trabajo
       nombre: { es: "Trabajo", eu: "Lana" }
+    icono: user-x
     nombre: { es: "Tasa de paro", eu: "Langabezia-tasa" }
     unidad: { es: "% de la población activa", eu: "biztanle aktiboaren %" }
     nombre_valor: { es: "una tasa de paro", eu: "langabezia-tasa bat" }
@@ -193,6 +200,7 @@ indicadores:
     tema:
       id: salud_educacion
       nombre: { es: "Salud y educación", eu: "Osasuna eta hezkuntza" }
+    icono: heart-pulse
     nombre: { es: "Esperanza de vida al nacer", eu: "Jaiotzean bizi-itxaropena" }
     unidad: { es: "años", eu: "urte" }
     nombre_valor: { es: "una esperanza de vida", eu: "bizi-itxaropen bat" }
@@ -214,6 +222,7 @@ indicadores:
     tema:
       id: salud_educacion
       nombre: { es: "Salud y educación", eu: "Osasuna eta hezkuntza" }
+    icono: graduation-cap
     nombre: { es: "Población de 25 a 64 años con estudios superiores", eu: "Goi-mailako ikasketak dituzten 25-64 urteko biztanleak" }
     unidad: { es: "%", eu: "%" }
     nombre_valor: { es: "una proporción de población con estudios superiores", eu: "goi-mailako ikasketak dituen biztanle-proportzio bat" }
@@ -237,6 +246,7 @@ indicadores:
     tema:
       id: poblacion
       nombre: { es: "Población", eu: "Biztanleria" }
+    icono: users
     nombre: { es: "Población", eu: "Biztanleria" }
     unidad: { es: "habitantes", eu: "biztanle" }
     nombre_valor: { es: "una población", eu: "biztanleria bat" }
@@ -259,6 +269,7 @@ indicadores:
     tema:
       id: poblacion
       nombre: { es: "Población", eu: "Biztanleria" }
+    icono: baby
     nombre: { es: "Hijos por mujer", eu: "Seme-alabak emakumeko" }
     unidad: { es: "hijos por mujer", eu: "seme-alaba emakumeko" }
     nombre_valor: { es: "una fecundidad", eu: "emankortasun bat" }
