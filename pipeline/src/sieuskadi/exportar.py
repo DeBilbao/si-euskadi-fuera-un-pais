@@ -73,6 +73,15 @@ class UniversoModel(BaseModel):
     paises: list[PaisModel]
 
 
+class VariantesUniversoModel(BaseModel):
+    """Ranking completo y con filtro de tamaño parecido."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    completo: UniversoModel
+    tamano_parecido: UniversoModel
+
+
 class EuskadiModel(BaseModel):
     """Valor de Euskadi y su valor original."""
 
@@ -109,6 +118,15 @@ class SeriePuestoModel(BaseModel):
     total: int
 
 
+class VariantesSerieModel(BaseModel):
+    """Serie histórica completa y con filtro de tamaño parecido."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    completo: list[SeriePuestoModel]
+    tamano_parecido: list[SeriePuestoModel]
+
+
 class FuenteModel(BaseModel):
     """Fuente citada en la ficha técnica."""
 
@@ -143,15 +161,62 @@ class IndicadorModel(BaseModel):
     nombre: Texto
     unidad: Texto
     sentido: Sentido
+    decimales: int
     metodo_ajuste: Metodo
     actualizado: str
     euskadi: EuskadiModel
     control_coherencia: ControlCoherenciaModel
-    universos: dict[str, UniversoModel]
-    serie_puesto: list[SeriePuestoModel]
+    universos: dict[str, VariantesUniversoModel]
+    serie_puesto: VariantesSerieModel
     advertencias: list[Texto] = Field(default_factory=list)
     contrastes: list[ContrasteModel] = Field(default_factory=list)
     fuentes: list[FuenteModel]
+
+
+class ResumenUniversoModel(BaseModel):
+    """Datos mínimos de una tarjeta para un universo y variante."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    anio: int
+    valor: float
+    puesto: int
+    total: int
+    anterior: VecinoModel | None
+    siguiente: VecinoModel | None
+    empatados: list[VecinoModel]
+
+
+class VariantesResumenModel(BaseModel):
+    """Resumen completo y con filtro de tamaño parecido."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    completo: ResumenUniversoModel
+    tamano_parecido: ResumenUniversoModel
+
+
+class ResumenIndicadorModel(BaseModel):
+    """Entrada de un indicador en `resumen.json`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    nombre: Texto
+    unidad: Texto
+    sentido: Sentido
+    decimales: int
+    universos: dict[str, VariantesResumenModel]
+
+
+class ResumenModel(BaseModel):
+    """Esquema de `data/public/resumen.json`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    version_metodo: str
+    actualizado: str
+    indicadores: list[ResumenIndicadorModel]
 
 
 class ManifestIndicadorModel(BaseModel):
@@ -163,6 +228,7 @@ class ManifestIndicadorModel(BaseModel):
     nombre: Texto
     unidad: Texto
     sentido: Sentido
+    decimales: int
     universos: list[str]
     archivo: str
     csv: str
@@ -175,6 +241,8 @@ class ManifestModel(BaseModel):
 
     version_metodo: str
     actualizado: str
+    resumen: str
+    paises: str
     indicadores: list[ManifestIndicadorModel]
 
 
@@ -305,10 +373,23 @@ def _universo(resultado: ResultadoUniverso) -> dict[str, Any]:
     }
 
 
+def _serie(puntos: Iterable[PuntoSerie]) -> list[dict[str, object]]:
+    return [
+        {
+            "anio": punto.anio,
+            "universo": punto.universo,
+            "puesto": punto.puesto,
+            "total": punto.total,
+        }
+        for punto in puntos
+    ]
+
+
 def construir_indicador(
     indicador: Mapping[str, Any],
     resultados: Mapping[str, ResultadoUniverso],
-    serie: Iterable[PuntoSerie] = (),
+    resultados_tamano_parecido: Mapping[str, ResultadoUniverso],
+    series: Mapping[str, Iterable[PuntoSerie]],
     *,
     actualizado: str | None = None,
 ) -> IndicadorModel:
@@ -316,6 +397,10 @@ def construir_indicador(
     actualizado = actualizado or _hoy()
     if not resultados:
         raise ValueError(f"{indicador['id']}: no hay ningún universo calculado")
+    if set(resultados) != set(resultados_tamano_parecido):
+        raise ValueError(
+            f"{indicador['id']}: los universos completo y de tamaño parecido no coinciden"
+        )
     primero = next(iter(resultados.values()))
     ajuste = primero.ajuste
     decimales = int(indicador.get("decimales", 2))
@@ -325,6 +410,7 @@ def construir_indicador(
         "nombre": indicador["nombre"],
         "unidad": indicador["unidad"],
         "sentido": indicador["sentido"],
+        "decimales": decimales,
         "metodo_ajuste": indicador["ajuste"],
         "actualizado": actualizado,
         "euskadi": {
@@ -334,16 +420,17 @@ def construir_indicador(
             "fuente": etiqueta_fuente(indicador["regional"]),
         },
         "control_coherencia": _control(indicador, primero).model_dump(),
-        "universos": {universo: _universo(resultado) for universo, resultado in resultados.items()},
-        "serie_puesto": [
-            {
-                "anio": punto.anio,
-                "universo": punto.universo,
-                "puesto": punto.puesto,
-                "total": punto.total,
+        "universos": {
+            universo: {
+                "completo": _universo(resultado),
+                "tamano_parecido": _universo(resultados_tamano_parecido[universo]),
             }
-            for punto in serie
-        ],
+            for universo, resultado in resultados.items()
+        },
+        "serie_puesto": {
+            "completo": _serie(series.get("completo", ())),
+            "tamano_parecido": _serie(series.get("tamano_parecido", ())),
+        },
         "advertencias": _advertencias(indicador),
         "contrastes": list(indicador.get("contrastes") or []),
         "fuentes": _fuentes(indicador, actualizado),
@@ -364,24 +451,30 @@ def _posiciones(resultado: ResultadoUniverso) -> dict[str, int]:
 
 def filas_csv(
     resultados: Mapping[str, ResultadoUniverso],
+    resultados_tamano_parecido: Mapping[str, ResultadoUniverso],
 ) -> list[dict[str, object]]:
-    """Tabla larga del CSV: una fila por país y universo, con su puesto."""
+    """Tabla larga del CSV: una fila por variante, universo y país."""
     filas: list[dict[str, object]] = []
-    for universo, resultado in resultados.items():
-        posiciones = _posiciones(resultado)
-        for pais in resultado.paises:
-            filas.append(
-                {
-                    "universo": universo,
-                    "iso3": pais.iso3,
-                    "valor": pais.valor,
-                    "anio": pais.anio,
-                    "anio_sustituto": pais.anio_sustituto,
-                    "puesto": posiciones[pais.iso3],
-                    "es_euskadi": pais.es_euskadi,
-                    "poblacion": pais.poblacion,
-                }
-            )
+    for variante, conjunto in (
+        ("completo", resultados),
+        ("tamano_parecido", resultados_tamano_parecido),
+    ):
+        for universo, resultado in conjunto.items():
+            posiciones = _posiciones(resultado)
+            for pais in resultado.paises:
+                filas.append(
+                    {
+                        "variante": variante,
+                        "universo": universo,
+                        "iso3": pais.iso3,
+                        "valor": pais.valor,
+                        "anio": pais.anio,
+                        "anio_sustituto": pais.anio_sustituto,
+                        "puesto": posiciones[pais.iso3],
+                        "es_euskadi": pais.es_euskadi,
+                        "poblacion": pais.poblacion,
+                    }
+                )
     return filas
 
 
@@ -394,6 +487,7 @@ def _escribir_json(destino: Path, datos: BaseModel) -> None:
 def _escribir_csv(destino: Path, filas: list[dict[str, object]]) -> None:
     destino.parent.mkdir(parents=True, exist_ok=True)
     campos = [
+        "variante",
         "universo",
         "iso3",
         "valor",
@@ -412,17 +506,112 @@ def _escribir_csv(destino: Path, filas: list[dict[str, object]]) -> None:
 def exportar_indicador(
     indicador: Mapping[str, Any],
     resultados: Mapping[str, ResultadoUniverso],
-    serie: Iterable[PuntoSerie] = (),
+    resultados_tamano_parecido: Mapping[str, ResultadoUniverso],
+    series: Mapping[str, Iterable[PuntoSerie]],
     *,
     directorio: Path | None = None,
     actualizado: str | None = None,
 ) -> IndicadorModel:
     """Valida y escribe el JSON y el CSV de un indicador."""
-    modelo = construir_indicador(indicador, resultados, serie, actualizado=actualizado)
+    modelo = construir_indicador(
+        indicador,
+        resultados,
+        resultados_tamano_parecido,
+        series,
+        actualizado=actualizado,
+    )
     raiz = directorio or DIR_PUBLICO
     _escribir_json(raiz / "indicadores" / f"{modelo.id}.json", modelo)
-    _escribir_csv(raiz / "indicadores" / f"{modelo.id}.csv", filas_csv(resultados))
+    _escribir_csv(
+        raiz / "indicadores" / f"{modelo.id}.csv",
+        filas_csv(resultados, resultados_tamano_parecido),
+    )
     return modelo
+
+
+def _resumen_universo(valor_euskadi: float, resultado: ResultadoUniverso) -> dict[str, Any]:
+    return {
+        "anio": resultado.anio,
+        "valor": valor_euskadi,
+        "puesto": resultado.puesto,
+        "total": resultado.total,
+        "anterior": (
+            {"iso3": resultado.anterior.iso3, "valor": resultado.anterior.valor}
+            if resultado.anterior
+            else None
+        ),
+        "siguiente": (
+            {"iso3": resultado.siguiente.iso3, "valor": resultado.siguiente.valor}
+            if resultado.siguiente
+            else None
+        ),
+        "empatados": [
+            {"iso3": vecino.iso3, "valor": vecino.valor} for vecino in resultado.empatados
+        ],
+    }
+
+
+def construir_resumen(
+    indicadores: Iterable[IndicadorModel],
+    *,
+    actualizado: str | None = None,
+) -> ResumenModel:
+    """Construye el resumen compacto que consume la portada."""
+    actualizado = actualizado or _hoy()
+    entradas = []
+    for modelo in indicadores:
+        entradas.append(
+            {
+                "id": modelo.id,
+                "nombre": modelo.nombre.model_dump(),
+                "unidad": modelo.unidad.model_dump(),
+                "sentido": modelo.sentido,
+                "decimales": modelo.decimales,
+                "universos": {
+                    universo: {
+                        "completo": _resumen_universo(modelo.euskadi.valor, variantes.completo),
+                        "tamano_parecido": _resumen_universo(
+                            modelo.euskadi.valor, variantes.tamano_parecido
+                        ),
+                    }
+                    for universo, variantes in modelo.universos.items()
+                },
+            }
+        )
+    return ResumenModel.model_validate(
+        {
+            "version_metodo": VERSION_METODO,
+            "actualizado": actualizado,
+            "indicadores": entradas,
+        }
+    )
+
+
+def exportar_resumen(
+    indicadores: Iterable[IndicadorModel],
+    *,
+    directorio: Path | None = None,
+    actualizado: str | None = None,
+) -> ResumenModel:
+    """Escribe `resumen.json` para las tarjetas de la portada."""
+    resumen = construir_resumen(indicadores, actualizado=actualizado)
+    raiz = directorio or DIR_PUBLICO
+    _escribir_json(raiz / "resumen.json", resumen)
+    return resumen
+
+
+def exportar_paises(
+    paises: Mapping[str, Mapping[str, str]],
+    *,
+    directorio: Path | None = None,
+) -> dict[str, dict[str, str]]:
+    """Escribe `paises.json` con ISO2 y nombre de la fuente para la web."""
+    datos = {iso3: dict(valores) for iso3, valores in sorted(paises.items())}
+    raiz = directorio or DIR_PUBLICO
+    destino = raiz / "paises.json"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return datos
 
 
 def exportar_manifest(
@@ -439,6 +628,7 @@ def exportar_manifest(
             "nombre": modelo.nombre.model_dump(),
             "unidad": modelo.unidad.model_dump(),
             "sentido": modelo.sentido,
+            "decimales": modelo.decimales,
             "universos": list(modelo.universos),
             "archivo": f"indicadores/{modelo.id}.json",
             "csv": f"indicadores/{modelo.id}.csv",
@@ -448,6 +638,8 @@ def exportar_manifest(
     manifiesto = ManifestModel(
         version_metodo=VERSION_METODO,
         actualizado=actualizado,
+        resumen="resumen.json",
+        paises="paises.json",
         indicadores=entradas,
     )
     raiz = directorio or DIR_PUBLICO

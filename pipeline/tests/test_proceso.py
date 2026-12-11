@@ -91,10 +91,13 @@ def test_actualizar_exporta_json_csv_y_manifiesto(entorno: None, tmp_path: Path)
     assert (tmp_path / "indicadores" / "prueba.csv").exists()
     datos = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
     assert datos["indicadores"][0]["id"] == "prueba"
+    assert (tmp_path / "resumen.json").exists()
+    assert (tmp_path / "paises.json").exists()
     modelo = resultado.exportados[0].modelo
     assert modelo is not None
-    assert modelo.universos["mundo"].puesto == 2
-    assert len(modelo.serie_puesto) == 5
+    assert modelo.universos["mundo"].completo.puesto == 2
+    assert len(modelo.serie_puesto.completo) == 5
+    assert len(modelo.serie_puesto.tamano_parecido) == 5
 
 
 def test_actualizar_bloquea_sin_exportar(

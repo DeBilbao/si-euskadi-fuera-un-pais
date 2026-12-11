@@ -106,7 +106,9 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
 ```
 
 - `data/raw/` y `data/interim/` **no** se versionan (están en `.gitignore`); `data/public/` **sí**, para poder revisar los cambios de datos en cada *pull request*.
-- `data/public/manifest.json`: lista de indicadores, fecha de actualización, versión del método.
+- `data/public/manifest.json`: lista de indicadores, fecha de actualización, versión del método y rutas a `resumen.json` y `paises.json`.
+- `data/public/resumen.json`: datos compactos de las tarjetas de la portada, con rankings completos y de tamaño parecido.
+- `data/public/paises.json`: `{iso3: {nombre, iso2}}` para los nombres de país y el respaldo de la web.
 - `data/public/indicadores/<id>.json`: esquema en §5.5.
 
 ### 5.5 Esquema de `data/public/indicadores/<id>.json`
@@ -117,22 +119,29 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
   "nombre": { "es": "Esperanza de vida al nacer", "eu": "Jaiotzean bizi-itxaropena" },
   "unidad": { "es": "años", "eu": "urte" },
   "sentido": "mas_es_mejor",
+  "decimales": 1,
   "metodo_ajuste": "ninguno",
   "actualizado": "2027-01-05",
   "euskadi": { "anio": 2023, "valor": 84.1, "valor_original": 84.1, "fuente": "eurostat:demo_r_mlifexp" },
   "control_coherencia": { "anio": 2023, "espana_fuente_regional": 83.8, "espana_fuente_mundial": 83.7, "diferencia_pct": 0.1, "estado": "ok", "bloquea": false, "detalle": null },
   "universos": {
     "mundo": {
-      "anio": 2023,
-      "total": 190,
-      "puesto": 4,
-      "anterior": { "iso3": "CHE", "valor": 84.2 },
-      "siguiente": { "iso3": "ESP", "valor": 83.7 },
-      "empatados": [ { "iso3": "FRA", "valor": 84.1 } ],
-      "paises": [ { "iso3": "JPN", "valor": 84.7, "anio": 2023, "anio_sustituto": false, "es_euskadi": false, "poblacion": 125000000 } ]
+      "completo": {
+        "anio": 2023,
+        "total": 190,
+        "puesto": 4,
+        "anterior": { "iso3": "CHE", "valor": 84.2 },
+        "siguiente": { "iso3": "ESP", "valor": 83.7 },
+        "empatados": [ { "iso3": "FRA", "valor": 84.1 } ],
+        "paises": [ { "iso3": "JPN", "valor": 84.7, "anio": 2023, "anio_sustituto": false, "es_euskadi": false, "poblacion": 125000000 } ]
+      },
+      "tamano_parecido": { "anio": 2023, "total": 60, "puesto": 4, "anterior": null, "siguiente": null, "empatados": [], "paises": [] }
     }
   },
-  "serie_puesto": [ { "anio": 2015, "universo": "mundo", "puesto": 6, "total": 189 } ],
+  "serie_puesto": {
+    "completo": [ { "anio": 2015, "universo": "mundo", "puesto": 6, "total": 189 } ],
+    "tamano_parecido": [ { "anio": 2015, "universo": "mundo", "puesto": 5, "total": 60 } ]
+  },
   "advertencias": [ { "es": "texto", "eu": "testua" } ],
   "contrastes": [],
   "fuentes": [ { "nombre": "Eurostat demo_r_mlifexp", "url": "https://...", "consultado": "2027-01-05" } ]
@@ -141,7 +150,7 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
 
 (Los valores del ejemplo son ilustrativos, no datos reales.)
 
-`advertencias` es una lista de pares `es`/`eu`. Cada país de `paises` incluye su `poblacion` del año de referencia para que la web aplique el filtro de tamaño parecido; Euskadi puede llevarla a `null` porque se muestra siempre. `contrastes` (opcional) recoge valores de otras fuentes oficiales para el mismo indicador y año, con su enlace. Son informativos: no se usan en el cálculo ni en el ranking. Cada entrada tiene `fuente`, `anio`, `valor`, `puesto` (opcional), `publicado`, `consultado`, `url` y `nota` en `es`/`eu`.
+`decimales` fija la precisión publicada. Cada universo tiene dos variantes ya calculadas: `completo` y `tamano_parecido` (1–10 millones de habitantes, con España y Euskadi siempre incluidas). La web no filtra ni recalcula: elige una variante. `serie_puesto` contiene la evolución de las dos variantes. `advertencias` es una lista de pares `es`/`eu`. Cada país de `paises` incluye su `poblacion` del año de referencia para mostrarla; Euskadi puede llevarla a `null`. `contrastes` (opcional) recoge valores de otras fuentes oficiales para el mismo indicador y año, con su enlace. Son informativos: no se usan en el cálculo ni en el ranking. Cada entrada tiene `fuente`, `anio`, `valor`, `puesto` (opcional), `publicado`, `consultado`, `url` y `nota` en `es`/`eu`.
 
 ## 6. Arquitectura técnica
 

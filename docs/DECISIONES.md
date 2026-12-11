@@ -3,6 +3,21 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Nombres de país: CLDR empaquetado, no `Intl.DisplayNames`
+
+- **Comprobado**: `Intl.DisplayNames` está soportado en Chrome 81+, Firefox 86+ y Safari 14.1+ (MDN). En V8/Deno, `supportedLocalesOf(["eu"])` devuelve `[]` y los nombres caen al español; `XK` sí devuelve «Kosovo», pero `XKX` y `CHI` lanzan `RangeError` porque la API solo acepta ISO2. CLDR sí tiene nombres en euskera (`ES` = «Espainia», `FR` = «Frantzia», `XK` = «Kosovo»).
+- **Decisión**: la web usará un mapa CLDR empaquetado con `nombre_es` y `nombre_eu`; `data/public/paises.json` aporta `iso2` y el nombre de la fuente como respaldo para códigos no ISO o desconocidos. No se dependerá de `Intl.DisplayNames`.
+- **Motivo**: garantizar el euskera en todos los navegadores y evitar diferencias de datos ICU entre Chrome, Firefox y Safari.
+- **Afecta a**: capa de datos de la web y `paises.json`.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Datos precalculados para la web
+
+- **Decisión**: `exportar.py` genera `decimales`, rankings y series en dos variantes (`completo` y `tamano_parecido`) para cada universo, un `resumen.json` compacto para las tarjetas y un `paises.json` con ISO2 y nombre de la fuente. La web solo elige la variante; no filtra ni recalcula.
+- **Motivo**: el filtro de tamaño debe aplicar exactamente las reglas de METODOLOGIA y la portada no debe cargar los 10 JSON completos.
+- **Afecta a**: `exportar.py`, `proceso.py`, SPECS §5.5 y `data/public/`.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Comprobación manual de la ejecución real (fase 2)
 
 - **PIB per cápita PPA**: comprobados en Eurostat `nama_10r_2gdp` (2024) Euskadi **45.800** PPS/hab y España **36.400** PPS/hab, y en el Banco Mundial `NY.GDP.PCAP.PP.CD` España **58.064** USD PPA. El ratio da **73.058** USD PPA para Euskadi. Cuadra.

@@ -331,12 +331,9 @@ def serie_puesto(
     paises_mundo: Mapping[str, Any],
     config_universos: Mapping[str, Any],
     poblacion: Poblacion,
+    tamano_parecido: bool = False,
 ) -> list[PuntoSerie]:
-    """Evolución del puesto de Euskadi, si hay al menos cinco años comparables.
-
-    Se calcula sobre el universo completo: el filtro de tamaño parecido es una
-    vista del ranking actual y no cambia la serie histórica.
-    """
+    """Evolución del puesto de Euskadi, si hay al menos cinco años comparables."""
     anios = anios_comparables(indicador, tabla)
     if len(anios) < 5:
         return []
@@ -351,7 +348,7 @@ def serie_puesto(
                 paises_mundo=paises_mundo,
                 config_universos=config_universos,
                 poblacion=poblacion,
-                tamano_parecido=False,
+                tamano_parecido=tamano_parecido,
                 anio=anio,
             )
             puntos.append(
