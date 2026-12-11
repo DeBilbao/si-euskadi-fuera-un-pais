@@ -146,10 +146,6 @@ function escalaPosicion(
         <span class="escala__punto" style="left: ${posicion}%" aria-hidden="true"><span>${datos.puesto}</span></span>
       </div>
       ${texto}
-      <p class="escala__leyenda" aria-hidden="true">
-        <span class="escala__clave escala__clave--euskadi"></span>${escapar(t.inicio.euskadi)}
-        <span class="escala__clave escala__clave--espana"></span>${escapar(t.inicio.espana)}
-      </p>
     </div>
   `;
 }
@@ -304,6 +300,10 @@ export function htmlInicio(
       </label>
       ${selectorComparacion}
     </div>
+    <p class="escala-global-leyenda" aria-hidden="true">
+      <span class="escala__clave escala__clave--euskadi"></span>${escapar(t.inicio.euskadi)}
+      <span class="escala__clave escala__clave--espana"></span>${escapar(t.inicio.espana)}
+    </p>
     <div id="rejilla" class="rejilla">${tarjetas}</div>
   `;
 }
