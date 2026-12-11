@@ -493,9 +493,9 @@ button[data-accion="compartir"] {
 
 .escala__espana {
   position: absolute;
-  top: -0.2rem;
-  bottom: -0.2rem;
+  top: -0.55rem;
   width: 2px;
+  height: 0.6rem;
   border-radius: 2px;
   background: var(--secundario);
   transform: translateX(-1px);
@@ -503,15 +503,15 @@ button[data-accion="compartir"] {
 
 .escala__comparado {
   position: absolute;
-  top: 50%;
+  top: calc(100% + 0.15rem);
   z-index: 1;
-  width: 1.05rem;
-  height: 1.05rem;
+  width: 0.9rem;
+  height: 0.9rem;
   border: 2px solid var(--texto);
   border-radius: 999px;
   background: var(--fondo);
   box-shadow: 0 0 0 2px var(--fondo);
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
 }
 
 .escala__punto {
@@ -539,6 +539,10 @@ button[data-accion="compartir"] {
   margin: 0.4rem 0 0;
   color: var(--tenue);
   font-size: 0.8125rem;
+}
+
+.escala--comparada .escala__texto {
+  margin-top: 1.15rem;
 }
 
 .tarjeta__etiquetas {

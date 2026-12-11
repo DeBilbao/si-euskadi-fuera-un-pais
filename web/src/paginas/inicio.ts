@@ -223,7 +223,9 @@ function escalaPosicion(
         formatear(t.inicio.porDelantePct, { pct: datos.porcentaje_por_detras }),
       )}</p>`;
   return `
-    <div class="escala${neutral ? " escala--neutral" : ""}" role="img" aria-label="${escapar(etiqueta)}">
+    <div class="escala${neutral ? " escala--neutral" : ""}${
+      comparado ? " escala--comparada" : ""
+    }" role="img" aria-label="${escapar(etiqueta)}">
       <div class="escala__barra" style="--posicion: ${posicion}%; --total: ${datos.total}">
         <span class="escala__relleno" aria-hidden="true"></span>
         <span class="escala__marcas" aria-hidden="true"></span>

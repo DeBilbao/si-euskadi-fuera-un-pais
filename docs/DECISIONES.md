@@ -3,6 +3,12 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Marcas de España y del país comparado fuera de la barra
+
+- **Decisión**: la marca de España se dibuja encima de la barra y la del país comparado debajo, en lugar de atravesarla o compartir el centro con el punto de Euskadi. Así las tres marcas se ven siempre, incluso cuando los tres valores están muy próximos (por ejemplo, la tasa de paro con Estonia).
+- **Afecta a**: `inicio.ts` y `styles.css`.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Evolución y escalera sincronizadas
 
 - **Decisión**: el gráfico de evolución del puesto se dibuja junto a la escalera (a la izquierda en escritorio y encima en móvil) con el puesto 1 arriba. Comparten un único estado: reproducir avanza el cursor del gráfico y la escalera; pulsar o activar con teclado un año del gráfico salta la escalera a ese año. El gráfico se dibuja como SVG propio para controlar el cursor, el foco y el clic sin recalcular la escala en el navegador.
