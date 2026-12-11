@@ -70,7 +70,8 @@
 ## Fase 4 — Publicación y automatización
 
 - [x] Workflow `desplegar.yml`: en cada *push* a `main`, compila la web y publica en GitHub Pages.
-- [ ] Workflow `actualizar-datos.yml`: el día 5 de cada mes (y manual), ejecuta `sieuskadi actualizar`; si `data/public/` cambia, abre una *pull request* con el resumen de cambios de puesto.
+- [x] Workflow `actualizar-datos.yml`: el día 5 de cada mes (y manual), ejecuta `sieuskadi actualizar`; si `data/public/` cambia, abre una *pull request* con el resumen de cambios de puesto.
+- [x] `sieuskadi actualizar` omite el IDH si falta el CSV del SHDI, conserva su JSON publicado y lo avisa en el cuerpo de la PR sin hacer fallar el workflow.
 - [ ] Imágenes Open Graph por indicador generadas en el *build*.
 - [ ] Lighthouse ≥ 90 en rendimiento y accesibilidad (anotar resultado en DECISIONES).
 - [ ] Ejecutar manualmente el workflow de datos una vez y comprobar el resultado.

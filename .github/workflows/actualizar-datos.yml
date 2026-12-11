@@ -1,0 +1,65 @@
+name: Actualizar datos
+
+on:
+  schedule:
+    - cron: "0 6 5 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: actualizar-datos
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    name: Descargar, exportar y abrir la PR
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Instalar dependencias
+        working-directory: pipeline
+        run: uv sync --locked
+      - name: Guardar los datos publicados
+        run: cp -R data/public "$RUNNER_TEMP/public-antes"
+      - name: Actualizar datos
+        working-directory: pipeline
+        shell: bash
+        run: |
+          uv run sieuskadi actualizar \
+            --informe "$RUNNER_TEMP/ejecucion.json" \
+            | tee "$RUNNER_TEMP/actualizar.log"
+      - name: Generar el informe de la pull request
+        working-directory: pipeline
+        run: |
+          uv run sieuskadi informe \
+            --antes "$RUNNER_TEMP/public-antes" \
+            --despues ../data/public \
+            --ejecucion "$RUNNER_TEMP/ejecucion.json" \
+            --salida "$RUNNER_TEMP/cuerpo-pr.md"
+      - name: Añadir el informe al resumen del workflow
+        run: cat "$RUNNER_TEMP/cuerpo-pr.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Comprobar si hay cambios
+        id: cambios
+        run: |
+          if git diff --quiet -- data/public; then
+            echo "hay=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "hay=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Crear pull request
+        if: steps.cambios.outputs.hay == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: actualizacion-datos
+          delete-branch: true
+          add-paths: data/public
+          title: "data: actualización mensual de datos"
+          commit-message: "data: actualización mensual de datos"
+          body-path: ${{ runner.temp }}/cuerpo-pr.md

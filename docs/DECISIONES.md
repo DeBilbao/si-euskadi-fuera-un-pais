@@ -3,6 +3,16 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-12 · Workflow mensual de datos y omisión del SHDI
+
+- **Decisión**: `actualizar-datos.yml` se ejecuta el día 5 de cada mes a las 06:00 UTC y manualmente. Guarda una copia de `data/public`, ejecuta `sieuskadi actualizar --informe`, genera un Markdown con los cambios de puesto y las incidencias, y abre o actualiza una PR en la rama `actualizacion-datos` solo si hay cambios. Usa `GITHUB_TOKEN` con permisos `contents: write` y `pull-requests: write`.
+- **SHDI**: si falta el CSV de Global Data Lab, `sieuskadi actualizar` marca el indicador como `omitido`, conserva su JSON y su CSV publicados, y sigue con el resto. El comando termina con éxito; el cuerpo de la PR explica que el IDH no se ha actualizado. Así el workflow no falla porque los CSV del SHDI no se versionan y no existen en GitHub Actions.
+- **Informe**: `sieuskadi informe` compara los `manifest.json` y los JSON de indicadores antes y después. Solo lee datos publicados; no calcula puestos ni valores nuevos.
+- **Comprobado en local** con `SIEUSKADI_GDL_DIR` apuntando a un directorio vacío: 9 exportados, 1 omitido, 0 errores, salida 0, `idh.json` byte a byte intacto y PR con la incidencia del SHDI.
+- **Ajustes manuales en GitHub**: (1) Pages debe usar **GitHub Actions** como fuente; (2) hay que permitir que GitHub Actions cree *pull requests*.
+- **Afecta a**: `.github/workflows/actualizar-datos.yml`, `pipeline/src/sieuskadi/{proceso,cli,informe}.py`, `pipeline/src/sieuskadi/fuentes/gdl.py`, `exportar.py`, pruebas y `TAREAS.md`.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Renombrado del repositorio a `si-euskadi-fuera-un-pais`
 
 - **Decisión**: el repositorio pasa de `si-euskadi-opencode` a `DeBilbao/si-euskadi-fuera-un-pais`. Se actualizan las referencias del README y del script `scripts/crear-repo.sh` (nombre por defecto) y se fija `base: "/si-euskadi-fuera-un-pais/"` en `web/vite.config.ts`, porque la web se publicará en `https://debilbao.github.io/si-euskadi-fuera-un-pais/`.

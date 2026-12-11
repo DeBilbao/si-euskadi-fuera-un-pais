@@ -7,10 +7,11 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 from sieuskadi import config, exportar, ranking, transformar
-from sieuskadi.fuentes import worldbank
+from sieuskadi.fuentes import gdl, worldbank
 
 EXPORTADO = "exportado"
 BLOQUEADO = "bloqueado"
+OMITIDO = "omitido"
 ERROR = "error"
 
 
@@ -41,8 +42,34 @@ class ResultadoActualizacion:
         return [estado for estado in self.indicadores if estado.estado == BLOQUEADO]
 
     @property
+    def omitidos(self) -> list[EstadoIndicador]:
+        return [estado for estado in self.indicadores if estado.estado == OMITIDO]
+
+    @property
     def errores(self) -> list[EstadoIndicador]:
         return [estado for estado in self.indicadores if estado.estado == ERROR]
+
+    def informe(self) -> dict[str, object]:
+        """Resumen de la ejecución para la PR y el resumen del workflow."""
+        return {
+            "actualizado": self.actualizado,
+            "version_metodo": (
+                self.manifiesto.version_metodo if self.manifiesto is not None else None
+            ),
+            "indicadores": [
+                {"id": estado.id, "estado": estado.estado, "detalle": estado.detalle}
+                for estado in self.indicadores
+            ],
+        }
+
+
+def _usa_gdl(indicador: dict[str, object]) -> bool:
+    """Indica si alguna de las fuentes del indicador es el SHDI de GDL."""
+    for clave in ("regional", "mundial"):
+        fuente = indicador.get(clave)
+        if isinstance(fuente, dict) and fuente.get("fuente") in {"gdl", "globaldatalab_shdi"}:
+            return True
+    return False
 
 
 def cargar_poblacion(*, refrescar: bool = False) -> dict[int, dict[str, float]]:
@@ -90,6 +117,24 @@ def actualizar(
     estados: list[EstadoIndicador] = []
     modelos: list[exportar.IndicadorModel] = []
     for indicador in indicadores:
+        if _usa_gdl(indicador) and not gdl.disponible():
+            detalle = (
+                "falta el CSV del SHDI en data/raw/gdl; se conserva el JSON publicado "
+                "y el resto de indicadores se actualiza con normalidad"
+            )
+            estados.append(EstadoIndicador(indicador["id"], OMITIDO, detalle))
+            if solo is None:
+                previo = exportar.leer_indicador(indicador["id"], directorio=directorio)
+                if previo is not None:
+                    modelos.append(previo)
+                else:
+                    estados[-1] = EstadoIndicador(
+                        indicador["id"],
+                        OMITIDO,
+                        f"{detalle}; no hay JSON previo que conservar",
+                    )
+            continue
+
         try:
             tabla = transformar.transformar_indicador(indicador, refrescar=refrescar)
             resultados = ranking.construir_universos(
@@ -175,7 +220,7 @@ def formatear(resultado: ResultadoActualizacion) -> str:
     lineas.append("")
     lineas.append(
         f"{len(resultado.exportados)} exportados, {len(resultado.bloqueados)} bloqueados, "
-        f"{len(resultado.errores)} errores."
+        f"{len(resultado.omitidos)} omitidos, {len(resultado.errores)} errores."
     )
     if resultado.manifiesto is not None:
         lineas.append(

@@ -1,10 +1,12 @@
 """Interfaz de línea de comandos del proceso de datos."""
 
+import json
 from pathlib import Path
 from typing import Annotated
 
 import typer
 
+from sieuskadi import informe as modulo_informe
 from sieuskadi import proceso
 from sieuskadi import verificar as comprobacion
 
@@ -63,6 +65,13 @@ def actualizar(
         str | None,
         typer.Option("--fecha", help="Fecha de actualización en formato AAAA-MM-DD."),
     ] = None,
+    informe: Annotated[
+        Path | None,
+        typer.Option(
+            "--informe",
+            help="Escribe un JSON con el estado de cada indicador (para la PR).",
+        ),
+    ] = None,
 ) -> None:
     """Descarga, transforma, rankea y exporta los datos públicos."""
     try:
@@ -77,6 +86,40 @@ def actualizar(
         raise typer.Exit(code=2) from error
 
     typer.echo(proceso.formatear(resultado))
+    if informe is not None:
+        informe.parent.mkdir(parents=True, exist_ok=True)
+        informe.write_text(
+            json.dumps(resultado.informe(), ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
 
-    if resultado.errores or not resultado.exportados:
+    if resultado.errores or (not resultado.exportados and not resultado.omitidos):
         raise typer.Exit(code=1)
+
+
+@app.command()
+def informe(
+    antes: Annotated[
+        Path,
+        typer.Option("--antes", help="Copia de data/public anterior a la actualización."),
+    ],
+    despues: Annotated[
+        Path,
+        typer.Option("--despues", help="Directorio de datos publicados después."),
+    ] = Path("data/public"),
+    ejecucion: Annotated[
+        Path | None,
+        typer.Option("--ejecucion", help="JSON de estado generado con --informe."),
+    ] = None,
+    salida: Annotated[
+        Path | None,
+        typer.Option("--salida", help="Fichero Markdown de salida (por defecto, stdout)."),
+    ] = None,
+) -> None:
+    """Genera el resumen de cambios de puesto para la pull request."""
+    texto = modulo_informe.comparar(antes=antes, despues=despues, ejecucion=ejecucion)
+    if salida is None:
+        typer.echo(texto)
+    else:
+        salida.parent.mkdir(parents=True, exist_ok=True)
+        salida.write_text(texto, encoding="utf-8")
