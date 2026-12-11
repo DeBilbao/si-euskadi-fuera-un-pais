@@ -46,7 +46,7 @@
 - [x] Página de inicio: titular, selector de universo, rejilla de tarjetas (SPECS §4.1).
 - [x] Componente de frase resumen generada con la plantilla.
 - [x] Gráfico de ranking (tira de puntos) con Euskadi y España resaltadas, tooltip y tabla equivalente accesible.
-- [ ] Página de indicador completa (SPECS §4.2): vecinos, evolución, ficha técnica, descargas, compartir.
+- [x] Página de indicador completa (SPECS §4.2): vecinos, evolución, ficha técnica, descargas, compartir.
 - [ ] Página "Cómo lo calculamos" a partir de `docs/METODOLOGIA.md` en lenguaje llano.
 - [ ] Diseño móvil primero; revisar a 360 px, 768 px y 1280 px.
 - [ ] Accesibilidad: teclado, contraste, `lang` correcto por página.

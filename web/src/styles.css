@@ -104,6 +104,69 @@ nav {
   border: 0;
 }
 
+h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.vecinos {
+  overflow-x: auto;
+}
+
+.vecinos table,
+.ficha table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+th,
+td {
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, var(--texto) 12%, transparent);
+}
+
+.fila-euskadi {
+  background: color-mix(in srgb, var(--acento) 12%, transparent);
+  font-weight: 600;
+}
+
+.ficha {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--texto) 15%, transparent);
+}
+
+.ficha dl {
+  display: grid;
+  grid-template-columns: minmax(8rem, max-content) 1fr;
+  gap: 0.35rem 1rem;
+}
+
+.ficha dt {
+  font-weight: 600;
+}
+
+.ficha dd {
+  margin: 0;
+}
+
+.ficha h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+button[data-accion="compartir"] {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--acento);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--acento);
+  font: inherit;
+  cursor: pointer;
+}
+
 .controles {
   display: flex;
   flex-wrap: wrap;

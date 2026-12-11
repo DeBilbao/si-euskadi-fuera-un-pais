@@ -1,5 +1,5 @@
 import "./styles.css";
-import { fraseResumen } from "./componentes/frase";
+import { montarEvolucion } from "./componentes/evolucion";
 import { montarGrafico } from "./componentes/grafico";
 import {
   cargarIndicador,
@@ -11,6 +11,7 @@ import {
 } from "./datos";
 import { escapar } from "./html";
 import { formatear, type Locale, locales, textos } from "./i18n";
+import { conectarIndicador, consumirFocoIndicador, htmlIndicador } from "./paginas/indicador";
 import { conectarInicio, htmlInicio, leerEstadoInicio } from "./paginas/inicio";
 import { iniciarRouter, parsearRuta, rutaEnIdioma, type Ruta, urlRuta } from "./router";
 
@@ -113,55 +114,51 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
         ? estado.universo
         : undefined;
       const disponible = universo && indicador.universos[universo] ? universo : undefined;
-      const elegido = disponible ?? (Object.keys(indicador.universos)[0] as UniversoId | undefined);
+      const elegido =
+        disponible ?? (Object.keys(indicador.universos)[0] as UniversoId | undefined) ?? "mundo";
       const variante = estado.tamano ? "tamano_parecido" : "completo";
-      const datos = elegido ? indicador.universos[elegido]?.[variante] : undefined;
-      const frase =
-        elegido && datos
-          ? fraseResumen(
-              ruta.locale,
-              { unidad: indicador.unidad, decimales: indicador.decimales },
-              {
-                valor: indicador.euskadi.valor,
-                anio: indicador.euskadi.anio,
-                puesto: datos.puesto,
-                total: datos.total,
-                anterior: datos.anterior,
-                siguiente: datos.siguiente,
-                empatados: datos.empatados,
-              },
-              elegido,
-              paises,
-            )
-          : "";
+      const datos = indicador.universos[elegido]?.[variante];
+      const puntos = indicador.serie_puesto[variante].filter((punto) => punto.universo === elegido);
       return {
         titulo: `${nombre} · ${t.comun.titulo}`,
         descripcion: formatear(t.indicador.metaDescripcion, { nombre }),
         tipo: "article",
-        html: `
-          <p><a href="${escapar(urlRuta({ tipo: "inicio", locale: ruta.locale }))}">← ${escapar(t.indicador.volver)}</a></p>
-          <h1>${escapar(nombre)}</h1>
-          <p class="subtitulo">${escapar(indicador.unidad[ruta.locale])}</p>
-          ${frase ? `<p class="frase">${escapar(frase)}</p>` : ""}
-          <div id="grafico-ranking"><p class="estado">${escapar(t.comun.cargando)}</p></div>
-          <p class="estado">${escapar(t.indicador.enConstruccion)}</p>
-        `,
+        html: htmlIndicador(ruta, indicador, paises, estado),
         montar: async (contenedor) => {
-          const div = contenedor.querySelector<HTMLElement>("#grafico-ranking");
-          if (!div || !elegido || !datos) return;
-          return montarGrafico(
-            div,
-            {
-              paises: datos.paises,
-              anio: datos.anio,
-              total: datos.total,
-              unidad: indicador.unidad[ruta.locale],
-              decimales: indicador.decimales,
-              locale: ruta.locale,
-              universo: elegido,
-            },
-            paises,
-          );
+          const divGrafico = contenedor.querySelector<HTMLElement>("#grafico-ranking");
+          const divEvolucion = contenedor.querySelector<HTMLElement>("#grafico-evolucion");
+          const limpiarGrafico =
+            divGrafico && datos
+              ? await montarGrafico(
+                  divGrafico,
+                  {
+                    paises: datos.paises,
+                    anio: datos.anio,
+                    total: datos.total,
+                    unidad: indicador.unidad[ruta.locale],
+                    decimales: indicador.decimales,
+                    locale: ruta.locale,
+                    universo: elegido,
+                  },
+                  paises,
+                )
+              : undefined;
+          const limpiarEvolucion =
+            divEvolucion && puntos.length > 0
+              ? await montarEvolucion(divEvolucion, {
+                  puntos,
+                  locale: ruta.locale,
+                  universo: elegido,
+                })
+              : undefined;
+          const limpiarControles = conectarIndicador(ruta, () => {
+            void render();
+          });
+          return () => {
+            limpiarGrafico?.();
+            limpiarEvolucion?.();
+            limpiarControles();
+          };
         },
       };
     } catch {
@@ -235,6 +232,8 @@ async function render(): Promise<void> {
     if (actual !== token) return;
     actualizarMeta(ruta.locale, pagina.titulo, pagina.descripcion, pagina.tipo);
     pintar(ruta, pagina.html);
+    const foco = consumirFocoIndicador();
+    if (foco) document.querySelector<HTMLElement>(foco)?.focus();
     try {
       const resultado = await pagina.montar?.(raiz);
       if (actual !== token) return;

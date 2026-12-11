@@ -180,6 +180,10 @@ function cargarJson<T>(ruta: string): Promise<T> {
   return promesa;
 }
 
+export function urlDato(ruta: string): string {
+  return `${RAIZ}/${ruta}`;
+}
+
 export function cargarManifest(): Promise<Manifest> {
   return cargarJson<Manifest>("manifest.json");
 }

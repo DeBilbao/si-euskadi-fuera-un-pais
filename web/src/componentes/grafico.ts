@@ -1,6 +1,7 @@
 import { formatearValor, nombrePais, type Pais, type Paises, type UniversoId } from "../datos";
 import { escapar } from "../html";
 import { formatear, textos, type Locale } from "../i18n";
+import { posiciones } from "../posiciones";
 
 export interface DatosGrafico {
   paises: Pais[];
@@ -10,21 +11,6 @@ export interface DatosGrafico {
   decimales: number;
   locale: Locale;
   universo: UniversoId;
-}
-
-function posiciones(paises: Pais[]): Map<string, number> {
-  const resultado = new Map<string, number>();
-  let posicion = 1;
-  for (let indice = 0; indice < paises.length; indice += 1) {
-    const pais = paises[indice];
-    if (!pais) continue;
-    const anterior = paises[indice - 1];
-    if (indice === 0 || !anterior || pais.valor !== anterior.valor) {
-      posicion = indice + 1;
-    }
-    resultado.set(pais.iso3, posicion);
-  }
-  return resultado;
 }
 
 function tablaEquivalente(datos: DatosGrafico, paises: Paises | undefined): string {

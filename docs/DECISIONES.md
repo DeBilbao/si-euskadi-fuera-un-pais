@@ -3,6 +3,13 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Página de indicador y estado en la URL
+
+- **Decisión**: la página de indicador reutiliza `?universo` y `?tamano` de la URL, muestra el ranking, los vecinos, la evolución, la ficha técnica (método, valor original/comparable, control con su año, advertencias, contrastes y fuentes), las descargas y un botón para copiar el enlace. Al cambiar de universo o filtro se vuelve a renderizar la página y se conserva el foco en el control usado.
+- **Motivo**: coherencia con la portada y enlaces compartibles; la ficha reúne toda la trazabilidad que exige SPECS §4.2.
+- **Afecta a**: `web/src/paginas/indicador.ts`, `main.ts`, `componentes/evolucion.ts` y `posiciones.ts`.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Gráfico de ranking con Observable Plot
 
 - **Decisión**: el gráfico de ranking se carga solo en la página de indicador, con `import()` dinámico de Observable Plot. Es una tira horizontal de puntos con jitter determinista, Euskadi y España resaltadas, tooltip y una tabla equivalente oculta para lectores de pantalla.
