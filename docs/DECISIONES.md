@@ -3,6 +3,17 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Correcciones de revisión de la fase 3b
+
+- **Portada**: tarjetas compactas con el puesto como dato principal («12.º de 189»), valor y unidad debajo; una fila de tres tarjetas cabe en 1280 × 800. Leyenda Euskadi/España una sola vez sobre la rejilla.
+- **Barra**: relleno verde firme, parte vacía muy clara, marcas de país sutiles y punto de Euskadi más grande. Sigue siendo un solo color.
+- **Nombres**: se usa `alt-short` de CLDR para Hong Kong, Macao y Palestina; para el resto se mantiene el nombre completo (evita siglas como «RU»).
+- **Frase**: el catálogo añade `nombre_valor` y `unidad_frase`; la frase queda «Con un IDH de 0,947 en 2023, Euskadi estaría en el puesto 8 de los 27 países de la UE con datos, entre Finlandia y Eslovenia».
+- **Parecido**: formato «Finlandia: 0,948 en 2023», sin paréntesis anidados.
+- **Escalera**: cada fila exporta su `valor` y dibuja una barra normalizada entre el mínimo y el máximo de la serie, para que la animación sea una carrera visible. Se quita la etiqueta «Euskadi» de la derecha.
+- **Ranking**: puntos en una sola línea, sin dispersión vertical; etiquetas de Euskadi, España y país comparado en carriles distintos.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Comprobaciones de la fase 3b
 
 - **Accesibilidad**: `axe-core` da **0 violaciones** en portada ES/EU, IDH UE-27 con comparación, gasto y metodología a 360 px. `lang` correcto en cada página.

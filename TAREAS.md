@@ -65,6 +65,7 @@
 - [x] Movimiento reducido: estado final sin animaciones.
 - [x] i18n ES/EU, `DECISIONES.md` y `SPECS.md` actualizados.
 - [x] Accesibilidad AA, capturas a 360/768/1280 y Lighthouse ≥90.
+- [x] Correcciones de revisión: tarjetas compactas, puesto principal, barra, leyenda única, nombres cortos, frase con nombre del valor, parecido simple, barras en la escalera y ranking en una línea.
 
 ## Fase 4 — Publicación y automatización
 
