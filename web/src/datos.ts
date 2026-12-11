@@ -44,6 +44,7 @@ export interface Parecido {
 export interface Escalon {
   iso3: string;
   puesto: number;
+  valor: number;
   es_euskadi: boolean;
 }
 

@@ -142,6 +142,7 @@ class EscalonModel(BaseModel):
 
     iso3: str
     puesto: int
+    valor: float
     es_euskadi: bool
 
 
@@ -473,6 +474,7 @@ def _serie(puntos: Iterable[PuntoSerie]) -> list[dict[str, object]]:
                 {
                     "iso3": escalon.iso3,
                     "puesto": escalon.puesto,
+                    "valor": escalon.valor,
                     "es_euskadi": escalon.es_euskadi,
                 }
                 for escalon in punto.escalera

@@ -331,9 +331,9 @@ def test_exportar_escribe_json_csv_manifiesto_resumen_y_paises(
 def test_serie_puesto_se_exporta() -> None:
     inicio = ranking.InicioSerie(anio=2022, total=10, total_reciente=10, umbral_pct=50)
     escalera = [
-        ranking.Escalon(iso3="FRA", puesto=1, es_euskadi=False),
-        ranking.Escalon(iso3="ES21", puesto=2, es_euskadi=True),
-        ranking.Escalon(iso3="ESP", puesto=3, es_euskadi=False),
+        ranking.Escalon(iso3="FRA", puesto=1, valor=85.0, es_euskadi=False),
+        ranking.Escalon(iso3="ES21", puesto=2, valor=84.7, es_euskadi=True),
+        ranking.Escalon(iso3="ESP", puesto=3, valor=84.0, es_euskadi=False),
     ]
     serie = [
         ranking.PuntoSerie(

@@ -214,6 +214,9 @@ def test_escalera_cinco_por_encima_y_cinco_por_debajo() -> None:
     escalera = ranking._escalera(elementos, 7)
 
     assert [escalon.puesto for escalon in escalera] == list(range(3, 14))
+    assert [escalon.valor for escalon in escalera] == [
+        float(100 - indice) for indice in range(2, 13)
+    ]
     assert sum(escalon.es_euskadi for escalon in escalera) == 1
 
 

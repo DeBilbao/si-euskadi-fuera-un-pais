@@ -550,7 +550,7 @@ button[data-accion="compartir"] {
 
 .escalon {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 2.5rem minmax(0, 1fr) minmax(4rem, 1.4fr);
   gap: 0.5rem;
   align-items: center;
   padding: 0.3rem 0.5rem;
@@ -579,11 +579,19 @@ button[data-accion="compartir"] {
   color: var(--texto);
 }
 
-.escalon__marca {
-  justify-self: end;
-  color: var(--acento);
-  font-size: 0.75rem;
-  font-weight: 600;
+.escalon__barra {
+  display: block;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--texto) 5%, transparent);
+}
+
+.escalon__barra > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--acento);
 }
 
 .escalera__controles {

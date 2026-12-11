@@ -67,6 +67,7 @@ class Escalon:
 
     iso3: str
     puesto: int
+    valor: float
     es_euskadi: bool
 
 
@@ -290,7 +291,12 @@ def _escalera(elementos: list[Pais], indice_euskadi: int) -> list[Escalon]:
     desde = max(0, indice_euskadi - 5)
     hasta = min(len(elementos), indice_euskadi + 6)
     return [
-        Escalon(iso3=pais.iso3, puesto=pais.puesto, es_euskadi=pais.es_euskadi)
+        Escalon(
+            iso3=pais.iso3,
+            puesto=pais.puesto,
+            valor=pais.valor,
+            es_euskadi=pais.es_euskadi,
+        )
         for pais in elementos[desde:hasta]
     ]
 

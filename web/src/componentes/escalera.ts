@@ -12,19 +12,36 @@ export interface DatosEscalera {
 
 const INTERVALO_MS = 220;
 
-function filas(punto: PuntoSerie, datos: DatosEscalera): string {
-  const t = textos(datos.locale);
+interface Rango {
+  minimo: number;
+  maximo: number;
+}
+
+function rangoValores(puntos: PuntoSerie[]): Rango {
+  let minimo = Number.POSITIVE_INFINITY;
+  let maximo = Number.NEGATIVE_INFINITY;
+  for (const punto of puntos) {
+    for (const escalon of punto.escalera) {
+      if (escalon.valor < minimo) minimo = escalon.valor;
+      if (escalon.valor > maximo) maximo = escalon.valor;
+    }
+  }
+  return Number.isFinite(minimo) ? { minimo, maximo } : { minimo: 0, maximo: 0 };
+}
+
+function filas(punto: PuntoSerie, datos: DatosEscalera, rango: Rango): string {
+  const amplitud = rango.maximo - rango.minimo;
   return punto.escalera
     .map((escalon) => {
       const nombre = nombrePais(escalon.iso3, datos.locale, datos.paises);
+      const ancho =
+        amplitud > 0
+          ? Math.max(0, Math.min(100, ((escalon.valor - rango.minimo) / amplitud) * 100))
+          : 0;
       return `<li class="escalon${escalon.es_euskadi ? " escalon--euskadi" : ""}">
         <span class="escalon__puesto">${escalon.puesto}</span>
         <span class="escalon__pais">${bandera(escalon.iso3, datos.paises)}${escapar(nombre)}</span>
-        ${
-          escalon.es_euskadi
-            ? `<span class="escalon__marca">${escapar(t.indicador.euskadi)}</span>`
-            : ""
-        }
+        <span class="escalon__barra" aria-hidden="true"><span style="width: ${ancho}%"></span></span>
       </li>`;
     })
     .join("");
@@ -57,6 +74,7 @@ export function htmlEscalera(datos: DatosEscalera): string {
   const primero = datos.puntos[0];
   const ultimo = datos.puntos[datos.puntos.length - 1];
   if (!primero || !ultimo) return "";
+  const rango = rangoValores(datos.puntos);
   const indiceInicial = datos.puntos.length - 1;
   return `
     <section class="escalera-indicador" data-escalera>
@@ -65,7 +83,7 @@ export function htmlEscalera(datos: DatosEscalera): string {
       <div class="escalera__panel">
         <p class="escalera__anio" data-escalera-anio>${ultimo.anio}</p>
         <p class="escalera__resumen" data-escalera-resumen>${escapar(resumen(ultimo, datos))}</p>
-        <ol class="escalera__filas" data-escalera-filas>${filas(ultimo, datos)}</ol>
+        <ol class="escalera__filas" data-escalera-filas>${filas(ultimo, datos, rango)}</ol>
       </div>
       <div class="escalera__controles">
         <button type="button" class="escalera__boton" data-escalera-play aria-pressed="false">${escapar(t.indicador.escaleraReproducir)}</button>
@@ -85,10 +103,11 @@ export function montarEscalera(contenedor: HTMLElement, datos: DatosEscalera): (
   const resumenEl = seccion.querySelector<HTMLElement>("[data-escalera-resumen]");
   const filasEl = seccion.querySelector<HTMLElement>("[data-escalera-filas]");
   const boton = seccion.querySelector<HTMLButtonElement>("[data-escalera-play]");
-  const rango = seccion.querySelector<HTMLInputElement>("[data-escalera-rango]");
-  if (!anioEl || !resumenEl || !filasEl || !boton || !rango) return () => undefined;
+  const controlRango = seccion.querySelector<HTMLInputElement>("[data-escalera-rango]");
+  if (!anioEl || !resumenEl || !filasEl || !boton || !controlRango) return () => undefined;
 
   const t = textos(datos.locale);
+  const rango = rangoValores(datos.puntos);
   const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let indice = reducido ? datos.puntos.length - 1 : 0;
   let temporizador: number | undefined;
@@ -100,8 +119,8 @@ export function montarEscalera(contenedor: HTMLElement, datos: DatosEscalera): (
     if (!punto) return;
     anioEl.textContent = String(punto.anio);
     resumenEl.textContent = resumen(punto, datos);
-    filasEl.innerHTML = filas(punto, datos);
-    rango.value = String(indice);
+    filasEl.innerHTML = filas(punto, datos, rango);
+    controlRango.value = String(indice);
   };
 
   const parar = (): void => {
@@ -137,9 +156,9 @@ export function montarEscalera(contenedor: HTMLElement, datos: DatosEscalera): (
     }
   });
 
-  rango.addEventListener("input", () => {
+  controlRango.addEventListener("input", () => {
     parar();
-    pintar(Number(rango.value));
+    pintar(Number(controlRango.value));
   });
 
   if (!reducido) {
