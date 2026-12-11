@@ -1,9 +1,11 @@
 """Interfaz de línea de comandos del proceso de datos."""
 
+from pathlib import Path
 from typing import Annotated
 
 import typer
 
+from sieuskadi import proceso
 from sieuskadi import verificar as comprobacion
 
 app = typer.Typer(
@@ -12,8 +14,6 @@ app = typer.Typer(
     no_args_is_help=True,
     add_completion=False,
 )
-
-PENDIENTE = "pendiente de implementar ({fase})"
 
 
 @app.command()
@@ -46,7 +46,37 @@ def verificar(
 
 
 @app.command()
-def actualizar() -> None:
-    """Descarga, transforma y exporta los datos públicos."""
-    typer.echo(PENDIENTE.format(fase="fase 2"))
-    raise typer.Exit(code=1)
+def actualizar(
+    fase: Annotated[int, typer.Option(help="Fase del catálogo que se actualiza.")] = 1,
+    refrescar: Annotated[
+        bool,
+        typer.Option("--refrescar", help="Ignora la caché y vuelve a descargar."),
+    ] = False,
+    directorio: Annotated[
+        Path | None,
+        typer.Option(
+            "--directorio",
+            help="Directorio de salida (por defecto, data/public).",
+        ),
+    ] = None,
+    fecha: Annotated[
+        str | None,
+        typer.Option("--fecha", help="Fecha de actualización en formato AAAA-MM-DD."),
+    ] = None,
+) -> None:
+    """Descarga, transforma, rankea y exporta los datos públicos."""
+    try:
+        resultado = proceso.actualizar(
+            fase=fase,
+            refrescar=refrescar,
+            directorio=directorio,
+            actualizado=fecha,
+        )
+    except ValueError as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(code=2) from error
+
+    typer.echo(proceso.formatear(resultado))
+
+    if resultado.errores or not resultado.exportados:
+        raise typer.Exit(code=1)
