@@ -3,6 +3,14 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Rutas con HTML estático por ruta
+
+- **Decisión**: el build genera un HTML por ruta (`/es/`, `/eu/`, metodología y cada indicador) mediante `web/scripts/rutas-html.ts`, con `lang`, título, descripción y metadatos Open Graph. La navegación interna sigue siendo JavaScript con History API y el router propio.
+- **Motivo**: cada URL responde 200 en GitHub Pages sin depender de un `404.html`, y los metadatos se sirven sin ejecutar JavaScript. Se evita además un SPA con redirecciones.
+- **Afecta a**: `vite.config.ts`, `web/scripts/rutas-html.ts`, `web/src/router.ts`, `web/src/main.ts` y `web/src/i18n/`.
+- **Pendiente (fase 4)**: `og:url`, imagen Open Graph y `base` definitivo de GitHub Pages.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Node 24 para la web
 
 - **Decisión**: el proyecto pasa a **Node 24**. `web/.nvmrc` fija `24`, `web/package.json` declara `engines.node = "24.x"` y la CI usa `node-version: "24"`. El README pide Node.js 24.

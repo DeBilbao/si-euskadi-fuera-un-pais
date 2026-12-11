@@ -45,11 +45,25 @@ body {
 .marca {
   margin: 0;
   font-weight: 600;
+  color: var(--texto);
+  text-decoration: none;
 }
 
 nav {
   display: flex;
   gap: 0.75rem;
+}
+
+.pie {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 2rem;
+  color: var(--tenue);
+  font-size: 0.875rem;
+}
+
+.estado {
+  color: var(--tenue);
 }
 
 a {

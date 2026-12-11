@@ -40,7 +40,8 @@
 
 - [x] Datos para la web: `decimales`, rankings y series `completo`/`tamano_parecido`, `resumen.json` y `paises.json`.
 - [x] Mapa de nombres de país desde CLDR, con script versionado y respaldo.
-- [ ] Sistema de idiomas (`es`, `eu`) con rutas `/es/...` y `/eu/...` y selector visible.
+- [x] Sistema de idiomas (`es`, `eu`) con rutas `/es/...` y `/eu/...` y selector visible.
+- [x] Generar en el build un HTML por ruta, con título y Open Graph, para que cada URL responda 200.
 - [ ] Carga de `manifest.json` y de cada indicador bajo demanda.
 - [ ] Página de inicio: titular, selector de universo, rejilla de tarjetas (SPECS §4.1).
 - [ ] Componente de frase resumen generada con la plantilla.

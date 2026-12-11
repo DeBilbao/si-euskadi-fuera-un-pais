@@ -17,6 +17,7 @@
     "@observablehq/plot": "^0.6.17"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
     "prettier": "^3.6.2",
     "typescript": "^5.9.3",
     "vite": "^7.1.7"

@@ -1,9 +1,52 @@
 {
   "_revisar": true,
-  "titulo": "Euskadi herrialde bat balitz",
-  "subtitulo": "Euskadi munduko herrialdeekin alderatuta, datu ofizialekin.",
-  "hola": "Kaixo. Webgune hau eraikitzen ari gara.",
-  "estado": "0. fasea: proiektuaren hezurdura.",
-  "idioma": "Hizkuntza",
-  "idiomas": { "es": "Gaztelania", "eu": "Euskara" }
+  "comun": {
+    "titulo": "Euskadi herrialde bat balitz",
+    "subtitulo": "Euskadi munduko herrialdeekin alderatuta, datu ofizialekin.",
+    "idioma": "Hizkuntza",
+    "idiomas": { "es": "Gaztelania", "eu": "Euskara" },
+    "inicio": "Hasiera",
+    "navegacion": "Nabigazioa",
+    "metodologia": "Nola kalkulatzen dugun",
+    "cargando": "Kargatzen…",
+    "error": "Ezin izan dira datuak kargatu.",
+    "reintentar": "Saiatu berriro",
+    "pie": "Datu ofizialak, iturria, urtea eta metodoa adierazita."
+  },
+  "inicio": {
+    "titular": "Euskadi herrialde bat balitz…",
+    "descripcion": "Euskadi munduko herrialdeekin alderatuta, datu ofizialekin.",
+    "selectorUniverso": "Unibertsoa",
+    "universos": { "mundo": "Mundua", "ue27": "EB-27", "ocde": "ELGA" },
+    "filtroTamano": "Antzeko tamainako herrialdeak (1–10 milioi)",
+    "disponibleSolo": "{universo} unibertsoan bakarrik eskuragarri",
+    "verIndicador": "Adierazlea ikusi",
+    "puesto": "{puesto}. postua {total}tik",
+    "entre": "{anterior} eta {siguiente} artean",
+    "empatada": "{paises} herrialdeekin berdinduta",
+    "sinDatos": "Daturik ez"
+  },
+  "indicador": {
+    "volver": "Hasierara itzuli",
+    "enConstruccion": "Adierazlearen orria eraikitzen ari da.",
+    "vecinos": "Alboko herrialdeak",
+    "evolucion": "Postuaren bilakaera",
+    "ficha": "Fitxa teknikoa",
+    "descargas": "Datuak deskargatu",
+    "csv": "CSV",
+    "json": "JSON",
+    "compartir": "Partekatu",
+    "copiar": "Esteka kopiatu",
+    "copiado": "Esteka kopiatuta",
+    "metaDescripcion": "{nombre}: Euskadi munduko herrialdeekin alderatuta, datu ofizialekin."
+  },
+  "metodologia": {
+    "titulo": "Nola kalkulatzen dugun",
+    "descripcion": "Metodoa, iturriak eta konparazioaren mugak.",
+    "enConstruccion": "Metodologiaren orria eraikitzen ari da."
+  },
+  "errores": {
+    "noEncontrado": "Ez dugu orri hau aurkitu.",
+    "volver": "Hasierara itzuli"
+  }
 }

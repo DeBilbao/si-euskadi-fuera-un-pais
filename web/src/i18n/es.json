@@ -1,8 +1,52 @@
 {
-  "titulo": "Si Euskadi fuera un país",
-  "subtitulo": "Euskadi comparada con los países del mundo con datos oficiales.",
-  "hola": "Hola. Estamos construyendo esta web.",
-  "estado": "Fase 0: esqueleto del proyecto.",
-  "idioma": "Idioma",
-  "idiomas": { "es": "Castellano", "eu": "Euskera" }
+  "_revisar": false,
+  "comun": {
+    "titulo": "Si Euskadi fuera un país",
+    "subtitulo": "Euskadi comparada con los países del mundo con datos oficiales.",
+    "idioma": "Idioma",
+    "idiomas": { "es": "Castellano", "eu": "Euskera" },
+    "inicio": "Inicio",
+    "navegacion": "Navegación",
+    "metodologia": "Cómo lo calculamos",
+    "cargando": "Cargando…",
+    "error": "No se han podido cargar los datos.",
+    "reintentar": "Reintentar",
+    "pie": "Datos oficiales con fuente, año y método."
+  },
+  "inicio": {
+    "titular": "Si Euskadi fuera un país…",
+    "descripcion": "Euskadi comparada con los países del mundo con datos oficiales.",
+    "selectorUniverso": "Universo",
+    "universos": { "mundo": "Mundo", "ue27": "UE-27", "ocde": "OCDE" },
+    "filtroTamano": "Países de tamaño parecido (1–10 millones)",
+    "disponibleSolo": "Disponible solo en {universo}",
+    "verIndicador": "Ver indicador",
+    "puesto": "Puesto {puesto} de {total}",
+    "entre": "Entre {anterior} y {siguiente}",
+    "empatada": "Empatada con {paises}",
+    "sinDatos": "Sin datos"
+  },
+  "indicador": {
+    "volver": "Volver al inicio",
+    "enConstruccion": "Página del indicador en construcción.",
+    "vecinos": "Países vecinos",
+    "evolucion": "Evolución del puesto",
+    "ficha": "Ficha técnica",
+    "descargas": "Descargar datos",
+    "csv": "CSV",
+    "json": "JSON",
+    "compartir": "Compartir",
+    "copiar": "Copiar enlace",
+    "copiado": "Enlace copiado",
+    "metaDescripcion": "{nombre}: Euskadi comparada con los países con datos oficiales."
+  },
+  "metodologia": {
+    "titulo": "Cómo lo calculamos",
+    "descripcion": "Método, fuentes y límites de la comparación.",
+    "enConstruccion": "Página de metodología en construcción."
+  },
+  "errores": {
+    "noEncontrado": "No hemos encontrado esta página.",
+    "volver": "Volver al inicio"
+  }
 }
