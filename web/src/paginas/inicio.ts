@@ -170,6 +170,11 @@ function tablaTarjeta(
       filas.push({ iso3: estado.compara, puesto: dato.puesto, valor: dato.valor });
     }
   }
+  filas.sort((a, b) =>
+    indicador.sentido === "neutral"
+      ? b.valor - a.valor || a.puesto - b.puesto || a.iso3.localeCompare(b.iso3)
+      : a.puesto - b.puesto || b.valor - a.valor || a.iso3.localeCompare(b.iso3),
+  );
   const cuerpo = filas
     .map(
       (fila) => `<tr${fila.iso3 === "ES21" ? ' class="fila-euskadi"' : ""}>
