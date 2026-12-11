@@ -157,7 +157,7 @@ indicadores:
     nombre: { es: "Hijos por mujer", eu: "Seme-alabak emakumeko" }
     unidad: { es: "hijos por mujer", eu: "seme-alaba emakumeko" }
     sentido: neutral
-    decimales: 2
+    decimales: 1
     regional:
       fuente: eurostat
       dataset: demo_r_find2

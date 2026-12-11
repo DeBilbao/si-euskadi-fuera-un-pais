@@ -3,6 +3,19 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Esperanza de vida 2023: la caché da 83,8 para España
+
+- **Comprobado**: `demo_r_mlifexp` (`sex=T`, `age=Y_LT1`, `unit=YR`), con datos actualizados el **2026-12-10**, da para 2023 **ES = 83,8** y **ES21 = 84,5**; para 2024, **ES = 84,0** y **ES21 = 84,7**. La misma consulta en SDMX-CSV devuelve exactamente lo mismo, y la tabla nacional `demo_mlexpec` (`sex=T`, `age=Y_LT1`) también da España **83,8 en 2023** y **84,0 en 2024**.
+- **Conclusión**: no hay revisión ni diferencia entre la tabla regional y la nacional. El **84,0** corresponde a **2024** (el dato que confirmamos juntos), no a 2023. Por tanto se mantiene la explicación del orden invertido: los 83,8 y 84,5 del sondeo inicial eran España y Euskadi en 2023, asignados al revés.
+- **Si en el navegador aparece 84,0 para 2023**: sería otra combinación de edad o sexo, u otra vintage del dataset; conviene anotar la URL exacta para compararla. Con la API actual no se reproduce.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Fecundidad: un decimal
+
+- **Decisión**: `fecundidad` publica **1 decimal** (antes 2), porque Eurostat y el Banco Mundial dan 2024 con un solo decimal (`1.1`). Publicar 1,10 sugeriría una precisión que la fuente no tiene.
+- **Efecto en el ranking**: los valores se redondean a 1 decimal antes de ordenar (METODOLOGIA §6), así que Euskadi, España y los países empatados a 1,1 comparten puesto.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Confirmación visual de los valores y origen del desajuste inicial
 
 - **Confirmado por la persona responsable** en el navegador de datos de Eurostat: esperanza de vida 2024 **ES21 = 84,7** y **ES = 84,0**; tasa de paro 2025 **ES21 = 7,3** y **ES = 10,5**. Coincide con el lector y con la respuesta SDMX-CSV.
