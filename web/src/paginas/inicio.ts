@@ -2,7 +2,6 @@ import {
   cargarPaises,
   cargarResumen,
   esUniverso,
-  formatearFecha,
   formatearValor,
   nombrePais,
   UNIVERSOS,
@@ -12,6 +11,7 @@ import {
   type ResumenUniverso,
   type UniversoId,
 } from "../datos";
+import { formatearFecha } from "../fechas";
 import { escapar } from "../html";
 import { formatear, textos, type Locale } from "../i18n";
 import { type Ruta, urlRuta } from "../router";

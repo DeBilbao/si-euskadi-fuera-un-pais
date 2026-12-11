@@ -1,4 +1,5 @@
-import { formatearFecha, type Manifest } from "../datos";
+import type { Manifest } from "../datos";
+import { formatearFecha } from "../fechas";
 import { escapar } from "../html";
 import { formatear, textos, type Locale } from "../i18n";
 

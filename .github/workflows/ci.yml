@@ -46,5 +46,7 @@ jobs:
         run: npm ci
       - name: Comprobaciones
         run: npm run check
+      - name: Pruebas
+        run: npm test
       - name: Compilar
         run: npm run build

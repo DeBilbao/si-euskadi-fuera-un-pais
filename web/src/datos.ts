@@ -229,12 +229,3 @@ export function formatearValor(valor: number, decimales: number, locale: Locale)
     maximumFractionDigits: decimales,
   }).format(valor);
 }
-
-export function formatearFecha(iso: string, locale: Locale): string {
-  return new Intl.DateTimeFormat(locale, {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${iso}T00:00:00Z`));
-}

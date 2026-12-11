@@ -1,7 +1,6 @@
 import { fraseResumen } from "../componentes/frase";
 import {
   esUniverso,
-  formatearFecha,
   formatearValor,
   nombrePais,
   urlDato,
@@ -10,6 +9,7 @@ import {
   type Universo,
   type UniversoId,
 } from "../datos";
+import { formatearFecha } from "../fechas";
 import { escapar } from "../html";
 import { formatear, textos, type Locale } from "../i18n";
 import { posiciones } from "../posiciones";

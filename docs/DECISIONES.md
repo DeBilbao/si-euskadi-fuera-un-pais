@@ -3,6 +3,15 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Fechas en euskera con regla propia
+
+- **Decisión**: no se usa `Intl` para las fechas en euskera, porque devuelve la plantilla genérica «2026(e)ko abenduaren 11(a)». `formatearFechaEuskera` produce «2026ko abenduaren 11»: sufijo **`-eko`** cuando el año termina en 1 o 5, o en 10, 30, 50, 70 o 90 (2021eko, 2025eko, 2030eko); **`-ko`** en el resto (2020ko, 2024ko, 2026ko); el día va sin sufijo.
+- **Aplicado en**: portada, ficha, metodología y fechas de consulta de fuentes.
+- **Pruebas**: se añade **Vitest** como dependencia de desarrollo, `npm test` a la CI y 16 casos para 2000, 2010, 2020, 2021, 2024, 2025, 2026 y 2030, además de fechas completas.
+- **Motivo**: evitar una forma agramatical y dejar una regla reproducible y comprobada.
+- **Afecta a**: `web/src/fechas.ts`, `inicio.ts`, `indicador.ts`, `metodologia.ts`, `package.json` y CI.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Valores ajustados y años sustitutos visibles
 
 - **Decisión**: el resumen de tarjetas incluye `metodo_ajuste`, `valor_original`, `unidad_original`, `anio_paises` y `sustitutos_paises`. Las tarjetas marcan «Valor ajustado» con una explicación breve cuando el método es `ratio` o `diferencia`, y muestran «Euskadi X · países Y» cuando el año de los países difiere del de Euskadi. La ficha enseña el valor original con su unidad original y las fechas en formato largo localizado.
