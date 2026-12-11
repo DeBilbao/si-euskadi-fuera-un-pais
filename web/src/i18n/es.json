@@ -61,6 +61,7 @@
     "escaleraRepetir": "Repetir",
     "escaleraBarra": "Año de la escalera",
     "parecidoTitulo": "Euskadi se parece a…",
+    "parecidoEn": "en {anio}",
     "parecidoNota": "Por valor más cercano, no por un índice compuesto.",
     "euskadi": "Euskadi",
     "evolucion": "Evolución del puesto",

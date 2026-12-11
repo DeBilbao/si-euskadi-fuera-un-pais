@@ -310,8 +310,10 @@ function bloqueParecido(
   return `
     <p class="parecido">
       <strong>${escapar(t.indicador.parecidoTitulo)}</strong>
-      <span class="pais-con-bandera">${bandera(parecido.iso3, paises)}${escapar(nombre)}</span>
-      (${escapar(valor)} ${escapar(indicador.unidad[ruta.locale])}, ${parecido.anio}${parecido.anio_sustituto ? "*" : ""})
+      <span class="pais-con-bandera">${bandera(parecido.iso3, paises)}${escapar(nombre)}</span>:
+      <strong>${escapar(valor)}</strong> ${escapar(
+        formatear(t.indicador.parecidoEn, { anio: parecido.anio }),
+      )}${parecido.anio_sustituto ? "*" : ""}
       <span class="nota">${escapar(t.indicador.parecidoNota)}</span>
       ${parecido.anio_sustituto ? `<span class="nota">${escapar(t.grafico.notaSustituto)}</span>` : ""}
     </p>
