@@ -27,7 +27,7 @@
 ## Fase 2 — Proceso de datos
 
 - [x] `transformar.py`: todo a tabla larga `geo_iso3 | anio | valor | estado | fuente`.
-- [ ] `ajustar.py`: métodos `ninguno`, `ratio`, `diferencia` (METODOLOGIA §2), con pruebas de cada uno usando cifras inventadas.
+- [x] `ajustar.py`: métodos `ninguno`, `ratio`, `diferencia` (METODOLOGIA §2), con pruebas de cada uno usando cifras inventadas.
 - [ ] Control de coherencia (METODOLOGIA §4) con estados `ok`, `aviso`, `bloqueo`, `no_aplica`.
 - [ ] `ranking.py`: universos, filtro de tamaño parecido, año de referencia y año sustituto, sentido, empates y vecinos (METODOLOGIA §3, §5, §6). Pruebas de cada regla.
 - [ ] Serie histórica del puesto de Euskadi (si hay al menos 5 años comparables).
