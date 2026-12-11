@@ -117,6 +117,7 @@ function escalaPosicion(
   indicador: ResumenIndicador,
   datos: ResumenUniverso,
   t: ReturnType<typeof textos>,
+  comparado: { posicion_pct: number } | null,
 ): string {
   const neutral = indicador.sentido === "neutral";
   const posicion = datos.posicion_pct;
@@ -142,6 +143,11 @@ function escalaPosicion(
           espana === null
             ? ""
             : `<span class="escala__espana" style="left: ${espana}%" aria-hidden="true"></span>`
+        }
+        ${
+          comparado
+            ? `<span class="escala__comparado" style="left: ${comparado.posicion_pct}%" aria-hidden="true"></span>`
+            : ""
         }
         <span class="escala__punto" style="left: ${posicion}%" aria-hidden="true"><span>${datos.puesto}</span></span>
       </div>
@@ -182,6 +188,10 @@ function tarjeta(
   }
 
   const valores = datos[variante];
+  const comparado =
+    estado.compara && estado.compara !== "ESP" && estado.compara !== "ES21"
+      ? (comparacion?.[indicador.id]?.[estado.universo]?.[variante] ?? null)
+      : null;
   const valor = formatearValor(valores.valor, indicador.decimales, ruta.locale);
   const ordinal = formatear(t.inicio.ordinal, { n: valores.puesto });
   const deTotal = formatear(t.inicio.deTotal, { total: valores.total });
@@ -227,7 +237,7 @@ function tarjeta(
         </p>
         <p class="valor">${escapar(valor)} <span class="unidad">${unidad}</span></p>
       </div>
-      ${escalaPosicion(indicador, valores, t)}
+      ${escalaPosicion(indicador, valores, t, comparado)}
       ${lineaComparacion(indicador, estado, valores, ruta.locale, paises, comparacion, t)}
       <div class="tarjeta__detalle">
         ${vecinos ? `<p class="vecinos">${vecinos}</p>` : ""}
@@ -300,9 +310,17 @@ export function htmlInicio(
       </label>
       ${selectorComparacion}
     </div>
-    <p class="escala-global-leyenda" aria-hidden="true">
+    <p class="escala-global-leyenda">
       <span class="escala__clave escala__clave--euskadi"></span>${escapar(t.inicio.euskadi)}
       <span class="escala__clave escala__clave--espana"></span>${escapar(t.inicio.espana)}
+      ${
+        estado.compara && estado.compara !== "ESP"
+          ? `<span class="escala__clave escala__clave--comparado"></span><span class="pais-con-bandera">${bandera(
+              estado.compara,
+              paises,
+            )}${escapar(nombrePais(estado.compara, ruta.locale, paises))}</span>`
+          : ""
+      }
     </p>
     <div id="rejilla" class="rejilla">${tarjetas}</div>
   `;

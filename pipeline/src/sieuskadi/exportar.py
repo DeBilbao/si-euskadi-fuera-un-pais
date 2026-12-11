@@ -59,6 +59,7 @@ class PaisModel(BaseModel):
     es_euskadi: bool = False
     poblacion: float | None = None
     puesto: int
+    posicion_pct: float
 
 
 class ParecidoModel(BaseModel):
@@ -440,6 +441,7 @@ def _universo(resultado: ResultadoUniverso) -> dict[str, Any]:
                 "es_euskadi": pais.es_euskadi,
                 "poblacion": pais.poblacion,
                 "puesto": pais.puesto,
+                "posicion_pct": pais.posicion_pct,
             }
             for pais in resultado.paises
         ],

@@ -62,7 +62,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 10002200.0,
-            "puesto": 1
+            "puesto": 1,
+            "posicion_pct": 100.0
           },
           {
             "iso3": "LIE",
@@ -71,7 +72,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 40450.0,
-            "puesto": 2
+            "puesto": 2,
+            "posicion_pct": 98.98
           },
           {
             "iso3": "KOR",
@@ -80,7 +82,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 51751065.0,
-            "puesto": 3
+            "puesto": 3,
+            "posicion_pct": 97.96
           },
           {
             "iso3": "SWE",
@@ -89,7 +92,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 10569709.0,
-            "puesto": 4
+            "puesto": 4,
+            "posicion_pct": 96.94
           },
           {
             "iso3": "USA",
@@ -98,7 +102,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 340003797.0,
-            "puesto": 5
+            "puesto": 5,
+            "posicion_pct": 95.92
           },
           {
             "iso3": "JPN",
@@ -107,7 +112,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 123975371.0,
-            "puesto": 6
+            "puesto": 6,
+            "posicion_pct": 94.9
           },
           {
             "iso3": "BEL",
@@ -116,7 +122,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 11858610.0,
-            "puesto": 7
+            "puesto": 7,
+            "posicion_pct": 93.88
           },
           {
             "iso3": "AUT",
@@ -125,7 +132,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9177982.0,
-            "puesto": 8
+            "puesto": 8,
+            "posicion_pct": 92.86
           },
           {
             "iso3": "CHE",
@@ -134,7 +142,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9005582.0,
-            "puesto": 9
+            "puesto": 9,
+            "posicion_pct": 91.84
           },
           {
             "iso3": "DEU",
@@ -143,7 +152,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 83516593.0,
-            "puesto": 10
+            "puesto": 10,
+            "posicion_pct": 90.82
           },
           {
             "iso3": "FIN",
@@ -152,7 +162,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5619911.0,
-            "puesto": 11
+            "puesto": 11,
+            "posicion_pct": 89.8
           },
           {
             "iso3": "DNK",
@@ -161,7 +172,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5976992.0,
-            "puesto": 12
+            "puesto": 12,
+            "posicion_pct": 88.78
           },
           {
             "iso3": "GBR",
@@ -170,7 +182,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 69281000.0,
-            "puesto": 13
+            "puesto": 13,
+            "posicion_pct": 87.76
           },
           {
             "iso3": "ISL",
@@ -179,7 +192,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 386506.0,
-            "puesto": 14
+            "puesto": 14,
+            "posicion_pct": 86.73
           },
           {
             "iso3": "CHN",
@@ -188,7 +202,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1408975000.0,
-            "puesto": 15
+            "puesto": 15,
+            "posicion_pct": 85.71
           },
           {
             "iso3": "ES21",
@@ -197,7 +212,8 @@
             "anio_sustituto": false,
             "es_euskadi": true,
             "poblacion": null,
-            "puesto": 16
+            "puesto": 16,
+            "posicion_pct": 84.69
           },
           {
             "iso3": "NLD",
@@ -206,7 +222,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 17993485.0,
-            "puesto": 17
+            "puesto": 17,
+            "posicion_pct": 83.67
           },
           {
             "iso3": "FRA",
@@ -215,7 +232,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 68551653.0,
-            "puesto": 18
+            "puesto": 18,
+            "posicion_pct": 82.65
           },
           {
             "iso3": "SVN",
@@ -224,7 +242,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2127400.0,
-            "puesto": 19
+            "puesto": 19,
+            "posicion_pct": 81.63
           },
           {
             "iso3": "NOR",
@@ -233,7 +252,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5572279.0,
-            "puesto": 20
+            "puesto": 20,
+            "posicion_pct": 80.61
           },
           {
             "iso3": "EST",
@@ -242,7 +262,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1372341.0,
-            "puesto": 21
+            "puesto": 21,
+            "posicion_pct": 79.59
           },
           {
             "iso3": "CZE",
@@ -251,7 +272,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 10905028.0,
-            "puesto": 22
+            "puesto": 22,
+            "posicion_pct": 78.57
           },
           {
             "iso3": "SGP",
@@ -260,7 +282,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 6036860.0,
-            "puesto": 23
+            "puesto": 23,
+            "posicion_pct": 77.55
           },
           {
             "iso3": "CAN",
@@ -269,7 +292,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 41262329.0,
-            "puesto": 24
+            "puesto": 24,
+            "posicion_pct": 76.53
           },
           {
             "iso3": "PRT",
@@ -278,7 +302,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 10694681.0,
-            "puesto": 25
+            "puesto": 25,
+            "posicion_pct": 75.51
           },
           {
             "iso3": "IRL",
@@ -287,7 +312,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5395790.0,
-            "puesto": 26
+            "puesto": 26,
+            "posicion_pct": 74.49
           },
           {
             "iso3": "POL",
@@ -296,7 +322,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 36559233.0,
-            "puesto": 27
+            "puesto": 27,
+            "posicion_pct": 73.47
           },
           {
             "iso3": "NZL",
@@ -305,7 +332,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5290000.0,
-            "puesto": 28
+            "puesto": 28,
+            "posicion_pct": 72.45
           },
           {
             "iso3": "ESP",
@@ -314,7 +342,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 48848840.0,
-            "puesto": 29
+            "puesto": 29,
+            "posicion_pct": 70.41
           },
           {
             "iso3": "GRC",
@@ -323,7 +352,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 10405134.0,
-            "puesto": 29
+            "puesto": 29,
+            "posicion_pct": 70.41
           },
           {
             "iso3": "TUR",
@@ -332,7 +362,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 85518661.0,
-            "puesto": 31
+            "puesto": 31,
+            "posicion_pct": 69.39
           },
           {
             "iso3": "HRV",
@@ -341,7 +372,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 3866200.0,
-            "puesto": 32
+            "puesto": 32,
+            "posicion_pct": 68.37
           },
           {
             "iso3": "HUN",
@@ -350,7 +382,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9562065.0,
-            "puesto": 33
+            "puesto": 33,
+            "posicion_pct": 66.33
           },
           {
             "iso3": "ITA",
@@ -359,7 +392,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 58952704.0,
-            "puesto": 33
+            "puesto": 33,
+            "posicion_pct": 66.33
           },
           {
             "iso3": "BRA",
@@ -368,7 +402,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 211998573.0,
-            "puesto": 35
+            "puesto": 35,
+            "posicion_pct": 65.31
           },
           {
             "iso3": "HKG",
@@ -377,7 +412,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 7524100.0,
-            "puesto": 36
+            "puesto": 36,
+            "posicion_pct": 64.29
           },
           {
             "iso3": "LUX",
@@ -386,7 +422,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 677012.0,
-            "puesto": 37
+            "puesto": 37,
+            "posicion_pct": 63.27
           },
           {
             "iso3": "LTU",
@@ -395,7 +432,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2888278.0,
-            "puesto": 38
+            "puesto": 38,
+            "posicion_pct": 62.24
           },
           {
             "iso3": "SVK",
@@ -404,7 +442,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5422069.0,
-            "puesto": 39
+            "puesto": 39,
+            "posicion_pct": 61.22
           },
           {
             "iso3": "EGY",
@@ -413,7 +452,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 116538258.0,
-            "puesto": 40
+            "puesto": 40,
+            "posicion_pct": 60.2
           },
           {
             "iso3": "MYS",
@@ -422,7 +462,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 35557673.0,
-            "puesto": 41
+            "puesto": 41,
+            "posicion_pct": 59.18
           },
           {
             "iso3": "RUS",
@@ -431,7 +472,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 143669648.0,
-            "puesto": 42
+            "puesto": 42,
+            "posicion_pct": 56.12
           },
           {
             "iso3": "SRB",
@@ -440,7 +482,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 6586476.0,
-            "puesto": 42
+            "puesto": 42,
+            "posicion_pct": 56.12
           },
           {
             "iso3": "THA",
@@ -449,7 +492,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 71668011.0,
-            "puesto": 42
+            "puesto": 42,
+            "posicion_pct": 56.12
           },
           {
             "iso3": "LVA",
@@ -458,7 +502,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1866124.0,
-            "puesto": 45
+            "puesto": 45,
+            "posicion_pct": 55.1
           },
           {
             "iso3": "KEN",
@@ -467,7 +512,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 56432944.0,
-            "puesto": 46
+            "puesto": 46,
+            "posicion_pct": 54.08
           },
           {
             "iso3": "BGR",
@@ -476,7 +522,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 6441421.0,
-            "puesto": 47
+            "puesto": 47,
+            "posicion_pct": 53.06
           },
           {
             "iso3": "RWA",
@@ -485,7 +532,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 14256567.0,
-            "puesto": 48
+            "puesto": 48,
+            "posicion_pct": 52.04
           },
           {
             "iso3": "URY",
@@ -494,7 +542,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 3386588.0,
-            "puesto": 49
+            "puesto": 49,
+            "posicion_pct": 51.02
           },
           {
             "iso3": "CYP",
@@ -503,7 +552,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1358282.0,
-            "puesto": 50
+            "puesto": 50,
+            "posicion_pct": 50.0
           },
           {
             "iso3": "MLT",
@@ -512,7 +562,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 568847.0,
-            "puesto": 51
+            "puesto": 51,
+            "posicion_pct": 47.96
           },
           {
             "iso3": "NAM",
@@ -521,7 +572,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 3030131.0,
-            "puesto": 51
+            "puesto": 51,
+            "posicion_pct": 47.96
           },
           {
             "iso3": "SAU",
@@ -530,7 +582,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 35300280.0,
-            "puesto": 53
+            "puesto": 53,
+            "posicion_pct": 46.94
           },
           {
             "iso3": "ZAF",
@@ -539,7 +592,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 64007187.0,
-            "puesto": 54
+            "puesto": 54,
+            "posicion_pct": 45.92
           },
           {
             "iso3": "ARG",
@@ -548,7 +602,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 45696159.0,
-            "puesto": 55
+            "puesto": 55,
+            "posicion_pct": 44.9
           },
           {
             "iso3": "BLR",
@@ -557,7 +612,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 9132629.0,
-            "puesto": 56
+            "puesto": 56,
+            "posicion_pct": 43.88
           },
           {
             "iso3": "ROU",
@@ -566,7 +622,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 19051804.0,
-            "puesto": 57
+            "puesto": 57,
+            "posicion_pct": 42.86
           },
           {
             "iso3": "CUB",
@@ -575,7 +632,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 10979783.0,
-            "puesto": 58
+            "puesto": 58,
+            "posicion_pct": 39.8
           },
           {
             "iso3": "DZA",
@@ -584,7 +642,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 46814308.0,
-            "puesto": 58
+            "puesto": 58,
+            "posicion_pct": 39.8
           },
           {
             "iso3": "UGA",
@@ -593,7 +652,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 50015092.0,
-            "puesto": 58
+            "puesto": 58,
+            "posicion_pct": 39.8
           },
           {
             "iso3": "VNM",
@@ -602,7 +662,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 100987686.0,
-            "puesto": 61
+            "puesto": 61,
+            "posicion_pct": 38.78
           },
           {
             "iso3": "CHL",
@@ -611,7 +672,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 19764771.0,
-            "puesto": 62
+            "puesto": 62,
+            "posicion_pct": 36.73
           },
           {
             "iso3": "OMN",
@@ -620,7 +682,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 5281538.0,
-            "puesto": 62
+            "puesto": 62,
+            "posicion_pct": 36.73
           },
           {
             "iso3": "COG",
@@ -629,7 +692,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 6332961.0,
-            "puesto": 64
+            "puesto": 64,
+            "posicion_pct": 35.71
           },
           {
             "iso3": "MKD",
@@ -638,7 +702,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 1824359.0,
-            "puesto": 65
+            "puesto": 65,
+            "posicion_pct": 33.67
           },
           {
             "iso3": "UKR",
@@ -647,7 +712,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 37860221.0,
-            "puesto": 65
+            "puesto": 65,
+            "posicion_pct": 33.67
           },
           {
             "iso3": "CRI",
@@ -656,7 +722,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5129910.0,
-            "puesto": 67
+            "puesto": 67,
+            "posicion_pct": 32.65
           },
           {
             "iso3": "MAC",
@@ -665,7 +732,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 687000.0,
-            "puesto": 68
+            "puesto": 68,
+            "posicion_pct": 31.63
           },
           {
             "iso3": "ARM",
@@ -674,7 +742,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 3033500.0,
-            "puesto": 69
+            "puesto": 69,
+            "posicion_pct": 30.61
           },
           {
             "iso3": "GEO",
@@ -683,7 +752,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 3812518.0,
-            "puesto": 70
+            "puesto": 70,
+            "posicion_pct": 28.57
           },
           {
             "iso3": "MUS",
@@ -692,7 +762,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 1245779.0,
-            "puesto": 70
+            "puesto": 70,
+            "posicion_pct": 28.57
           },
           {
             "iso3": "MEX",
@@ -701,7 +772,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 130861007.0,
-            "puesto": 72
+            "puesto": 72,
+            "posicion_pct": 27.55
           },
           {
             "iso3": "MDA",
@@ -710,7 +782,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 2402306.0,
-            "puesto": 73
+            "puesto": 73,
+            "posicion_pct": 25.51
           },
           {
             "iso3": "TGO",
@@ -719,7 +792,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 8406558.0,
-            "puesto": 73
+            "puesto": 73,
+            "posicion_pct": 25.51
           },
           {
             "iso3": "AZE",
@@ -728,7 +802,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 10202830.0,
-            "puesto": 75
+            "puesto": 75,
+            "posicion_pct": 23.47
           },
           {
             "iso3": "BIH",
@@ -737,7 +812,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 3164253.0,
-            "puesto": 75
+            "puesto": 75,
+            "posicion_pct": 23.47
           },
           {
             "iso3": "ALB",
@@ -746,7 +822,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2377128.0,
-            "puesto": 77
+            "puesto": 77,
+            "posicion_pct": 21.43
           },
           {
             "iso3": "PAN",
@@ -755,7 +832,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 4515577.0,
-            "puesto": 77
+            "puesto": 77,
+            "posicion_pct": 21.43
           },
           {
             "iso3": "BHR",
@@ -764,7 +842,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 1588670.0,
-            "puesto": 79
+            "puesto": 79,
+            "posicion_pct": 20.41
           },
           {
             "iso3": "PER",
@@ -773,7 +852,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 34217848.0,
-            "puesto": 80
+            "puesto": 80,
+            "posicion_pct": 19.39
           },
           {
             "iso3": "AND",
@@ -782,7 +862,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 81938.0,
-            "puesto": 81
+            "puesto": 81,
+            "posicion_pct": 16.33
           },
           {
             "iso3": "KAZ",
@@ -791,7 +872,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 20592571.0,
-            "puesto": 81
+            "puesto": 81,
+            "posicion_pct": 16.33
           },
           {
             "iso3": "PAK",
@@ -800,7 +882,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 251269164.0,
-            "puesto": 81
+            "puesto": 81,
+            "posicion_pct": 16.33
           },
           {
             "iso3": "MLI",
@@ -809,7 +892,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 24478595.0,
-            "puesto": 84
+            "puesto": 84,
+            "posicion_pct": 15.31
           },
           {
             "iso3": "PRY",
@@ -818,7 +902,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 6929153.0,
-            "puesto": 85
+            "puesto": 85,
+            "posicion_pct": 14.29
           },
           {
             "iso3": "LKA",
@@ -827,7 +912,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 21916000.0,
-            "puesto": 86
+            "puesto": 86,
+            "posicion_pct": 13.27
           },
           {
             "iso3": "BFA",
@@ -836,7 +922,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 23548781.0,
-            "puesto": 87
+            "puesto": 87,
+            "posicion_pct": 9.18
           },
           {
             "iso3": "BTN",
@@ -845,7 +932,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 791524.0,
-            "puesto": 87
+            "puesto": 87,
+            "posicion_pct": 9.18
           },
           {
             "iso3": "SLV",
@@ -854,7 +942,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 6338193.0,
-            "puesto": 87
+            "puesto": 87,
+            "posicion_pct": 9.18
           },
           {
             "iso3": "UZB",
@@ -863,7 +952,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 36361859.0,
-            "puesto": 87
+            "puesto": 87,
+            "posicion_pct": 9.18
           },
           {
             "iso3": "KWT",
@@ -872,7 +962,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 4897263.0,
-            "puesto": 91
+            "puesto": 91,
+            "posicion_pct": 6.12
           },
           {
             "iso3": "LSO",
@@ -881,7 +972,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2337423.0,
-            "puesto": 91
+            "puesto": 91,
+            "posicion_pct": 6.12
           },
           {
             "iso3": "TKM",
@@ -890,7 +982,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 7494498.0,
-            "puesto": 91
+            "puesto": 91,
+            "posicion_pct": 6.12
           },
           {
             "iso3": "MNG",
@@ -899,7 +992,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 3524788.0,
-            "puesto": 94
+            "puesto": 94,
+            "posicion_pct": 5.1
           },
           {
             "iso3": "KGZ",
@@ -908,7 +1002,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 7221868.0,
-            "puesto": 95
+            "puesto": 95,
+            "posicion_pct": 3.06
           },
           {
             "iso3": "TTO",
@@ -917,7 +1012,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1368333.0,
-            "puesto": 95
+            "puesto": 95,
+            "posicion_pct": 3.06
           },
           {
             "iso3": "SYR",
@@ -926,7 +1022,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 24672760.0,
-            "puesto": 97
+            "puesto": 97,
+            "posicion_pct": 2.04
           },
           {
             "iso3": "MMR",
@@ -935,7 +1032,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 54500091.0,
-            "puesto": 98
+            "puesto": 98,
+            "posicion_pct": 1.02
           },
           {
             "iso3": "GTM",
@@ -944,7 +1042,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 18406359.0,
-            "puesto": 99
+            "puesto": 99,
+            "posicion_pct": 0.0
           }
         ],
         "faltantes": [
@@ -1426,8 +1525,8 @@
           }
         ],
         "porcentaje_por_detras": 85,
-        "posicion_pct": 85.0,
-        "posicion_espana_pct": 70.0,
+        "posicion_pct": 84.69,
+        "posicion_espana_pct": 70.41,
         "parecido": {
           "iso3": "NLD",
           "valor": 2.27,
@@ -1456,7 +1555,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9177982.0,
-            "puesto": 1
+            "puesto": 1,
+            "posicion_pct": 100.0
           },
           {
             "iso3": "CHE",
@@ -1465,7 +1565,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9005582.0,
-            "puesto": 2
+            "puesto": 2,
+            "posicion_pct": 97.73
           },
           {
             "iso3": "FIN",
@@ -1474,7 +1575,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5619911.0,
-            "puesto": 3
+            "puesto": 3,
+            "posicion_pct": 95.45
           },
           {
             "iso3": "DNK",
@@ -1483,7 +1585,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5976992.0,
-            "puesto": 4
+            "puesto": 4,
+            "posicion_pct": 93.18
           },
           {
             "iso3": "ES21",
@@ -1492,7 +1595,8 @@
             "anio_sustituto": false,
             "es_euskadi": true,
             "poblacion": null,
-            "puesto": 5
+            "puesto": 5,
+            "posicion_pct": 90.91
           },
           {
             "iso3": "SVN",
@@ -1501,7 +1605,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2127400.0,
-            "puesto": 6
+            "puesto": 6,
+            "posicion_pct": 88.64
           },
           {
             "iso3": "NOR",
@@ -1510,7 +1615,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5572279.0,
-            "puesto": 7
+            "puesto": 7,
+            "posicion_pct": 86.36
           },
           {
             "iso3": "EST",
@@ -1519,7 +1625,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1372341.0,
-            "puesto": 8
+            "puesto": 8,
+            "posicion_pct": 84.09
           },
           {
             "iso3": "SGP",
@@ -1528,7 +1635,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 6036860.0,
-            "puesto": 9
+            "puesto": 9,
+            "posicion_pct": 81.82
           },
           {
             "iso3": "IRL",
@@ -1537,7 +1645,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5395790.0,
-            "puesto": 10
+            "puesto": 10,
+            "posicion_pct": 79.55
           },
           {
             "iso3": "NZL",
@@ -1546,7 +1655,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5290000.0,
-            "puesto": 11
+            "puesto": 11,
+            "posicion_pct": 77.27
           },
           {
             "iso3": "ESP",
@@ -1555,7 +1665,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 48848840.0,
-            "puesto": 12
+            "puesto": 12,
+            "posicion_pct": 75.0
           },
           {
             "iso3": "HRV",
@@ -1564,7 +1675,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 3866200.0,
-            "puesto": 13
+            "puesto": 13,
+            "posicion_pct": 72.73
           },
           {
             "iso3": "HUN",
@@ -1573,7 +1685,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9562065.0,
-            "puesto": 14
+            "puesto": 14,
+            "posicion_pct": 70.45
           },
           {
             "iso3": "HKG",
@@ -1582,7 +1695,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 7524100.0,
-            "puesto": 15
+            "puesto": 15,
+            "posicion_pct": 68.18
           },
           {
             "iso3": "LTU",
@@ -1591,7 +1705,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2888278.0,
-            "puesto": 16
+            "puesto": 16,
+            "posicion_pct": 65.91
           },
           {
             "iso3": "SVK",
@@ -1600,7 +1715,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5422069.0,
-            "puesto": 17
+            "puesto": 17,
+            "posicion_pct": 63.64
           },
           {
             "iso3": "SRB",
@@ -1609,7 +1725,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 6586476.0,
-            "puesto": 18
+            "puesto": 18,
+            "posicion_pct": 61.36
           },
           {
             "iso3": "LVA",
@@ -1618,7 +1735,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1866124.0,
-            "puesto": 19
+            "puesto": 19,
+            "posicion_pct": 59.09
           },
           {
             "iso3": "BGR",
@@ -1627,7 +1745,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 6441421.0,
-            "puesto": 20
+            "puesto": 20,
+            "posicion_pct": 56.82
           },
           {
             "iso3": "URY",
@@ -1636,7 +1755,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 3386588.0,
-            "puesto": 21
+            "puesto": 21,
+            "posicion_pct": 54.55
           },
           {
             "iso3": "CYP",
@@ -1645,7 +1765,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1358282.0,
-            "puesto": 22
+            "puesto": 22,
+            "posicion_pct": 52.27
           },
           {
             "iso3": "NAM",
@@ -1654,7 +1775,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 3030131.0,
-            "puesto": 23
+            "puesto": 23,
+            "posicion_pct": 50.0
           },
           {
             "iso3": "BLR",
@@ -1663,7 +1785,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 9132629.0,
-            "puesto": 24
+            "puesto": 24,
+            "posicion_pct": 47.73
           },
           {
             "iso3": "OMN",
@@ -1672,7 +1795,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 5281538.0,
-            "puesto": 25
+            "puesto": 25,
+            "posicion_pct": 45.45
           },
           {
             "iso3": "COG",
@@ -1681,7 +1805,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 6332961.0,
-            "puesto": 26
+            "puesto": 26,
+            "posicion_pct": 43.18
           },
           {
             "iso3": "MKD",
@@ -1690,7 +1815,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 1824359.0,
-            "puesto": 27
+            "puesto": 27,
+            "posicion_pct": 40.91
           },
           {
             "iso3": "CRI",
@@ -1699,7 +1825,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5129910.0,
-            "puesto": 28
+            "puesto": 28,
+            "posicion_pct": 38.64
           },
           {
             "iso3": "ARM",
@@ -1708,7 +1835,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 3033500.0,
-            "puesto": 29
+            "puesto": 29,
+            "posicion_pct": 36.36
           },
           {
             "iso3": "GEO",
@@ -1717,7 +1845,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 3812518.0,
-            "puesto": 30
+            "puesto": 30,
+            "posicion_pct": 31.82
           },
           {
             "iso3": "MUS",
@@ -1726,7 +1855,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 1245779.0,
-            "puesto": 30
+            "puesto": 30,
+            "posicion_pct": 31.82
           },
           {
             "iso3": "MDA",
@@ -1735,7 +1865,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 2402306.0,
-            "puesto": 32
+            "puesto": 32,
+            "posicion_pct": 27.27
           },
           {
             "iso3": "TGO",
@@ -1744,7 +1875,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 8406558.0,
-            "puesto": 32
+            "puesto": 32,
+            "posicion_pct": 27.27
           },
           {
             "iso3": "BIH",
@@ -1753,7 +1885,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 3164253.0,
-            "puesto": 34
+            "puesto": 34,
+            "posicion_pct": 25.0
           },
           {
             "iso3": "ALB",
@@ -1762,7 +1895,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2377128.0,
-            "puesto": 35
+            "puesto": 35,
+            "posicion_pct": 20.45
           },
           {
             "iso3": "PAN",
@@ -1771,7 +1905,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 4515577.0,
-            "puesto": 35
+            "puesto": 35,
+            "posicion_pct": 20.45
           },
           {
             "iso3": "BHR",
@@ -1780,7 +1915,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 1588670.0,
-            "puesto": 37
+            "puesto": 37,
+            "posicion_pct": 18.18
           },
           {
             "iso3": "PRY",
@@ -1789,7 +1925,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 6929153.0,
-            "puesto": 38
+            "puesto": 38,
+            "posicion_pct": 15.91
           },
           {
             "iso3": "SLV",
@@ -1798,7 +1935,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 6338193.0,
-            "puesto": 39
+            "puesto": 39,
+            "posicion_pct": 13.64
           },
           {
             "iso3": "KWT",
@@ -1807,7 +1945,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 4897263.0,
-            "puesto": 40
+            "puesto": 40,
+            "posicion_pct": 6.82
           },
           {
             "iso3": "LSO",
@@ -1816,7 +1955,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2337423.0,
-            "puesto": 40
+            "puesto": 40,
+            "posicion_pct": 6.82
           },
           {
             "iso3": "TKM",
@@ -1825,7 +1965,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 7494498.0,
-            "puesto": 40
+            "puesto": 40,
+            "posicion_pct": 6.82
           },
           {
             "iso3": "MNG",
@@ -1834,7 +1975,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 3524788.0,
-            "puesto": 43
+            "puesto": 43,
+            "posicion_pct": 4.55
           },
           {
             "iso3": "KGZ",
@@ -1843,7 +1985,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 7221868.0,
-            "puesto": 44
+            "puesto": 44,
+            "posicion_pct": 0.0
           },
           {
             "iso3": "TTO",
@@ -1852,7 +1995,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1368333.0,
-            "puesto": 44
+            "puesto": 44,
+            "posicion_pct": 0.0
           }
         ],
         "faltantes": [
@@ -1946,7 +2090,7 @@
           }
         ],
         "porcentaje_por_detras": 91,
-        "posicion_pct": 91.0,
+        "posicion_pct": 90.91,
         "posicion_espana_pct": 75.0,
         "parecido": {
           "iso3": "SVN",
@@ -1978,7 +2122,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 10569709.0,
-            "puesto": 1
+            "puesto": 1,
+            "posicion_pct": 100.0
           },
           {
             "iso3": "BEL",
@@ -1987,7 +2132,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 11858610.0,
-            "puesto": 2
+            "puesto": 2,
+            "posicion_pct": 96.3
           },
           {
             "iso3": "AUT",
@@ -1996,7 +2142,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9177982.0,
-            "puesto": 3
+            "puesto": 3,
+            "posicion_pct": 92.59
           },
           {
             "iso3": "DEU",
@@ -2005,7 +2152,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 83516593.0,
-            "puesto": 4
+            "puesto": 4,
+            "posicion_pct": 88.89
           },
           {
             "iso3": "FIN",
@@ -2014,7 +2162,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5619911.0,
-            "puesto": 5
+            "puesto": 5,
+            "posicion_pct": 85.19
           },
           {
             "iso3": "DNK",
@@ -2023,7 +2172,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5976992.0,
-            "puesto": 6
+            "puesto": 6,
+            "posicion_pct": 81.48
           },
           {
             "iso3": "ES21",
@@ -2032,7 +2182,8 @@
             "anio_sustituto": false,
             "es_euskadi": true,
             "poblacion": null,
-            "puesto": 7
+            "puesto": 7,
+            "posicion_pct": 77.78
           },
           {
             "iso3": "NLD",
@@ -2041,7 +2192,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 17993485.0,
-            "puesto": 8
+            "puesto": 8,
+            "posicion_pct": 74.07
           },
           {
             "iso3": "FRA",
@@ -2050,7 +2202,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 68551653.0,
-            "puesto": 9
+            "puesto": 9,
+            "posicion_pct": 70.37
           },
           {
             "iso3": "SVN",
@@ -2059,7 +2212,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2127400.0,
-            "puesto": 10
+            "puesto": 10,
+            "posicion_pct": 66.67
           },
           {
             "iso3": "EST",
@@ -2068,7 +2222,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1372341.0,
-            "puesto": 11
+            "puesto": 11,
+            "posicion_pct": 62.96
           },
           {
             "iso3": "CZE",
@@ -2077,7 +2232,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 10905028.0,
-            "puesto": 12
+            "puesto": 12,
+            "posicion_pct": 59.26
           },
           {
             "iso3": "PRT",
@@ -2086,7 +2242,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 10694681.0,
-            "puesto": 13
+            "puesto": 13,
+            "posicion_pct": 55.56
           },
           {
             "iso3": "IRL",
@@ -2095,7 +2252,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5395790.0,
-            "puesto": 14
+            "puesto": 14,
+            "posicion_pct": 51.85
           },
           {
             "iso3": "POL",
@@ -2104,7 +2262,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 36559233.0,
-            "puesto": 15
+            "puesto": 15,
+            "posicion_pct": 48.15
           },
           {
             "iso3": "ESP",
@@ -2113,7 +2272,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 48848840.0,
-            "puesto": 16
+            "puesto": 16,
+            "posicion_pct": 40.74
           },
           {
             "iso3": "GRC",
@@ -2122,7 +2282,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 10405134.0,
-            "puesto": 16
+            "puesto": 16,
+            "posicion_pct": 40.74
           },
           {
             "iso3": "HRV",
@@ -2131,7 +2292,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 3866200.0,
-            "puesto": 18
+            "puesto": 18,
+            "posicion_pct": 37.04
           },
           {
             "iso3": "HUN",
@@ -2140,7 +2302,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9562065.0,
-            "puesto": 19
+            "puesto": 19,
+            "posicion_pct": 29.63
           },
           {
             "iso3": "ITA",
@@ -2149,7 +2312,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 58952704.0,
-            "puesto": 19
+            "puesto": 19,
+            "posicion_pct": 29.63
           },
           {
             "iso3": "LUX",
@@ -2158,7 +2322,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 677012.0,
-            "puesto": 21
+            "puesto": 21,
+            "posicion_pct": 25.93
           },
           {
             "iso3": "LTU",
@@ -2167,7 +2332,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2888278.0,
-            "puesto": 22
+            "puesto": 22,
+            "posicion_pct": 22.22
           },
           {
             "iso3": "SVK",
@@ -2176,7 +2342,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5422069.0,
-            "puesto": 23
+            "puesto": 23,
+            "posicion_pct": 18.52
           },
           {
             "iso3": "LVA",
@@ -2185,7 +2352,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1866124.0,
-            "puesto": 24
+            "puesto": 24,
+            "posicion_pct": 14.81
           },
           {
             "iso3": "BGR",
@@ -2194,7 +2362,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 6441421.0,
-            "puesto": 25
+            "puesto": 25,
+            "posicion_pct": 11.11
           },
           {
             "iso3": "CYP",
@@ -2203,7 +2372,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1358282.0,
-            "puesto": 26
+            "puesto": 26,
+            "posicion_pct": 7.41
           },
           {
             "iso3": "MLT",
@@ -2212,7 +2382,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 568847.0,
-            "puesto": 27
+            "puesto": 27,
+            "posicion_pct": 3.7
           },
           {
             "iso3": "ROU",
@@ -2221,13 +2392,14 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 19051804.0,
-            "puesto": 28
+            "puesto": 28,
+            "posicion_pct": 0.0
           }
         ],
         "faltantes": [],
         "porcentaje_por_detras": 78,
-        "posicion_pct": 78.0,
-        "posicion_espana_pct": 41.0,
+        "posicion_pct": 77.78,
+        "posicion_espana_pct": 40.74,
         "parecido": {
           "iso3": "NLD",
           "valor": 2.27,
@@ -2256,7 +2428,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9177982.0,
-            "puesto": 1
+            "puesto": 1,
+            "posicion_pct": 100.0
           },
           {
             "iso3": "FIN",
@@ -2265,7 +2438,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5619911.0,
-            "puesto": 2
+            "puesto": 2,
+            "posicion_pct": 92.86
           },
           {
             "iso3": "DNK",
@@ -2274,7 +2448,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5976992.0,
-            "puesto": 3
+            "puesto": 3,
+            "posicion_pct": 85.71
           },
           {
             "iso3": "ES21",
@@ -2283,7 +2458,8 @@
             "anio_sustituto": false,
             "es_euskadi": true,
             "poblacion": null,
-            "puesto": 4
+            "puesto": 4,
+            "posicion_pct": 78.57
           },
           {
             "iso3": "SVN",
@@ -2292,7 +2468,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2127400.0,
-            "puesto": 5
+            "puesto": 5,
+            "posicion_pct": 71.43
           },
           {
             "iso3": "EST",
@@ -2301,7 +2478,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1372341.0,
-            "puesto": 6
+            "puesto": 6,
+            "posicion_pct": 64.29
           },
           {
             "iso3": "IRL",
@@ -2310,7 +2488,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5395790.0,
-            "puesto": 7
+            "puesto": 7,
+            "posicion_pct": 57.14
           },
           {
             "iso3": "ESP",
@@ -2319,7 +2498,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 48848840.0,
-            "puesto": 8
+            "puesto": 8,
+            "posicion_pct": 50.0
           },
           {
             "iso3": "HRV",
@@ -2328,7 +2508,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 3866200.0,
-            "puesto": 9
+            "puesto": 9,
+            "posicion_pct": 42.86
           },
           {
             "iso3": "HUN",
@@ -2337,7 +2518,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9562065.0,
-            "puesto": 10
+            "puesto": 10,
+            "posicion_pct": 35.71
           },
           {
             "iso3": "LTU",
@@ -2346,7 +2528,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2888278.0,
-            "puesto": 11
+            "puesto": 11,
+            "posicion_pct": 28.57
           },
           {
             "iso3": "SVK",
@@ -2355,7 +2538,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5422069.0,
-            "puesto": 12
+            "puesto": 12,
+            "posicion_pct": 21.43
           },
           {
             "iso3": "LVA",
@@ -2364,7 +2548,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1866124.0,
-            "puesto": 13
+            "puesto": 13,
+            "posicion_pct": 14.29
           },
           {
             "iso3": "BGR",
@@ -2373,7 +2558,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 6441421.0,
-            "puesto": 14
+            "puesto": 14,
+            "posicion_pct": 7.14
           },
           {
             "iso3": "CYP",
@@ -2382,12 +2568,13 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1358282.0,
-            "puesto": 15
+            "puesto": 15,
+            "posicion_pct": 0.0
           }
         ],
         "faltantes": [],
         "porcentaje_por_detras": 79,
-        "posicion_pct": 79.0,
+        "posicion_pct": 78.57,
         "posicion_espana_pct": 50.0,
         "parecido": {
           "iso3": "SVN",
@@ -2419,7 +2606,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 10002200.0,
-            "puesto": 1
+            "puesto": 1,
+            "posicion_pct": 100.0
           },
           {
             "iso3": "KOR",
@@ -2428,7 +2616,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 51751065.0,
-            "puesto": 2
+            "puesto": 2,
+            "posicion_pct": 97.22
           },
           {
             "iso3": "SWE",
@@ -2437,7 +2626,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 10569709.0,
-            "puesto": 3
+            "puesto": 3,
+            "posicion_pct": 94.44
           },
           {
             "iso3": "USA",
@@ -2446,7 +2636,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 340003797.0,
-            "puesto": 4
+            "puesto": 4,
+            "posicion_pct": 91.67
           },
           {
             "iso3": "JPN",
@@ -2455,7 +2646,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 123975371.0,
-            "puesto": 5
+            "puesto": 5,
+            "posicion_pct": 88.89
           },
           {
             "iso3": "BEL",
@@ -2464,7 +2656,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 11858610.0,
-            "puesto": 6
+            "puesto": 6,
+            "posicion_pct": 86.11
           },
           {
             "iso3": "AUT",
@@ -2473,7 +2666,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9177982.0,
-            "puesto": 7
+            "puesto": 7,
+            "posicion_pct": 83.33
           },
           {
             "iso3": "CHE",
@@ -2482,7 +2676,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9005582.0,
-            "puesto": 8
+            "puesto": 8,
+            "posicion_pct": 80.56
           },
           {
             "iso3": "DEU",
@@ -2491,7 +2686,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 83516593.0,
-            "puesto": 9
+            "puesto": 9,
+            "posicion_pct": 77.78
           },
           {
             "iso3": "FIN",
@@ -2500,7 +2696,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5619911.0,
-            "puesto": 10
+            "puesto": 10,
+            "posicion_pct": 75.0
           },
           {
             "iso3": "DNK",
@@ -2509,7 +2706,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5976992.0,
-            "puesto": 11
+            "puesto": 11,
+            "posicion_pct": 72.22
           },
           {
             "iso3": "GBR",
@@ -2518,7 +2716,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 69281000.0,
-            "puesto": 12
+            "puesto": 12,
+            "posicion_pct": 69.44
           },
           {
             "iso3": "ISL",
@@ -2527,7 +2726,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 386506.0,
-            "puesto": 13
+            "puesto": 13,
+            "posicion_pct": 66.67
           },
           {
             "iso3": "ES21",
@@ -2536,7 +2736,8 @@
             "anio_sustituto": false,
             "es_euskadi": true,
             "poblacion": null,
-            "puesto": 14
+            "puesto": 14,
+            "posicion_pct": 63.89
           },
           {
             "iso3": "NLD",
@@ -2545,7 +2746,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 17993485.0,
-            "puesto": 15
+            "puesto": 15,
+            "posicion_pct": 61.11
           },
           {
             "iso3": "FRA",
@@ -2554,7 +2756,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 68551653.0,
-            "puesto": 16
+            "puesto": 16,
+            "posicion_pct": 58.33
           },
           {
             "iso3": "SVN",
@@ -2563,7 +2766,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2127400.0,
-            "puesto": 17
+            "puesto": 17,
+            "posicion_pct": 55.56
           },
           {
             "iso3": "NOR",
@@ -2572,7 +2776,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5572279.0,
-            "puesto": 18
+            "puesto": 18,
+            "posicion_pct": 52.78
           },
           {
             "iso3": "EST",
@@ -2581,7 +2786,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1372341.0,
-            "puesto": 19
+            "puesto": 19,
+            "posicion_pct": 50.0
           },
           {
             "iso3": "CZE",
@@ -2590,7 +2796,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 10905028.0,
-            "puesto": 20
+            "puesto": 20,
+            "posicion_pct": 47.22
           },
           {
             "iso3": "CAN",
@@ -2599,7 +2806,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 41262329.0,
-            "puesto": 21
+            "puesto": 21,
+            "posicion_pct": 44.44
           },
           {
             "iso3": "PRT",
@@ -2608,7 +2816,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 10694681.0,
-            "puesto": 22
+            "puesto": 22,
+            "posicion_pct": 41.67
           },
           {
             "iso3": "IRL",
@@ -2617,7 +2826,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5395790.0,
-            "puesto": 23
+            "puesto": 23,
+            "posicion_pct": 38.89
           },
           {
             "iso3": "POL",
@@ -2626,7 +2836,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 36559233.0,
-            "puesto": 24
+            "puesto": 24,
+            "posicion_pct": 36.11
           },
           {
             "iso3": "NZL",
@@ -2635,7 +2846,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5290000.0,
-            "puesto": 25
+            "puesto": 25,
+            "posicion_pct": 33.33
           },
           {
             "iso3": "ESP",
@@ -2644,7 +2856,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 48848840.0,
-            "puesto": 26
+            "puesto": 26,
+            "posicion_pct": 27.78
           },
           {
             "iso3": "GRC",
@@ -2653,7 +2866,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 10405134.0,
-            "puesto": 26
+            "puesto": 26,
+            "posicion_pct": 27.78
           },
           {
             "iso3": "TUR",
@@ -2662,7 +2876,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 85518661.0,
-            "puesto": 28
+            "puesto": 28,
+            "posicion_pct": 25.0
           },
           {
             "iso3": "HUN",
@@ -2671,7 +2886,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9562065.0,
-            "puesto": 29
+            "puesto": 29,
+            "posicion_pct": 19.44
           },
           {
             "iso3": "ITA",
@@ -2680,7 +2896,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 58952704.0,
-            "puesto": 29
+            "puesto": 29,
+            "posicion_pct": 19.44
           },
           {
             "iso3": "LUX",
@@ -2689,7 +2906,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 677012.0,
-            "puesto": 31
+            "puesto": 31,
+            "posicion_pct": 16.67
           },
           {
             "iso3": "LTU",
@@ -2698,7 +2916,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2888278.0,
-            "puesto": 32
+            "puesto": 32,
+            "posicion_pct": 13.89
           },
           {
             "iso3": "SVK",
@@ -2707,7 +2926,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5422069.0,
-            "puesto": 33
+            "puesto": 33,
+            "posicion_pct": 11.11
           },
           {
             "iso3": "LVA",
@@ -2716,7 +2936,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1866124.0,
-            "puesto": 34
+            "puesto": 34,
+            "posicion_pct": 8.33
           },
           {
             "iso3": "CHL",
@@ -2725,7 +2946,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 19764771.0,
-            "puesto": 35
+            "puesto": 35,
+            "posicion_pct": 5.56
           },
           {
             "iso3": "CRI",
@@ -2734,7 +2956,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5129910.0,
-            "puesto": 36
+            "puesto": 36,
+            "posicion_pct": 2.78
           },
           {
             "iso3": "MEX",
@@ -2743,7 +2966,8 @@
             "anio_sustituto": false,
             "es_euskadi": false,
             "poblacion": 130861007.0,
-            "puesto": 37
+            "puesto": 37,
+            "posicion_pct": 0.0
           }
         ],
         "faltantes": [
@@ -2757,8 +2981,8 @@
           }
         ],
         "porcentaje_por_detras": 64,
-        "posicion_pct": 64.0,
-        "posicion_espana_pct": 28.0,
+        "posicion_pct": 63.89,
+        "posicion_espana_pct": 27.78,
         "parecido": {
           "iso3": "NLD",
           "valor": 2.27,
@@ -2787,7 +3011,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9177982.0,
-            "puesto": 1
+            "puesto": 1,
+            "posicion_pct": 100.0
           },
           {
             "iso3": "CHE",
@@ -2796,7 +3021,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9005582.0,
-            "puesto": 2
+            "puesto": 2,
+            "posicion_pct": 93.33
           },
           {
             "iso3": "FIN",
@@ -2805,7 +3031,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5619911.0,
-            "puesto": 3
+            "puesto": 3,
+            "posicion_pct": 86.67
           },
           {
             "iso3": "DNK",
@@ -2814,7 +3041,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5976992.0,
-            "puesto": 4
+            "puesto": 4,
+            "posicion_pct": 80.0
           },
           {
             "iso3": "ES21",
@@ -2823,7 +3051,8 @@
             "anio_sustituto": false,
             "es_euskadi": true,
             "poblacion": null,
-            "puesto": 5
+            "puesto": 5,
+            "posicion_pct": 73.33
           },
           {
             "iso3": "SVN",
@@ -2832,7 +3061,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2127400.0,
-            "puesto": 6
+            "puesto": 6,
+            "posicion_pct": 66.67
           },
           {
             "iso3": "NOR",
@@ -2841,7 +3071,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5572279.0,
-            "puesto": 7
+            "puesto": 7,
+            "posicion_pct": 60.0
           },
           {
             "iso3": "EST",
@@ -2850,7 +3081,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1372341.0,
-            "puesto": 8
+            "puesto": 8,
+            "posicion_pct": 53.33
           },
           {
             "iso3": "IRL",
@@ -2859,7 +3091,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5395790.0,
-            "puesto": 9
+            "puesto": 9,
+            "posicion_pct": 46.67
           },
           {
             "iso3": "NZL",
@@ -2868,7 +3101,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5290000.0,
-            "puesto": 10
+            "puesto": 10,
+            "posicion_pct": 40.0
           },
           {
             "iso3": "ESP",
@@ -2877,7 +3111,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 48848840.0,
-            "puesto": 11
+            "puesto": 11,
+            "posicion_pct": 33.33
           },
           {
             "iso3": "HUN",
@@ -2886,7 +3121,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 9562065.0,
-            "puesto": 12
+            "puesto": 12,
+            "posicion_pct": 26.67
           },
           {
             "iso3": "LTU",
@@ -2895,7 +3131,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 2888278.0,
-            "puesto": 13
+            "puesto": 13,
+            "posicion_pct": 20.0
           },
           {
             "iso3": "SVK",
@@ -2904,7 +3141,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5422069.0,
-            "puesto": 14
+            "puesto": 14,
+            "posicion_pct": 13.33
           },
           {
             "iso3": "LVA",
@@ -2913,7 +3151,8 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 1866124.0,
-            "puesto": 15
+            "puesto": 15,
+            "posicion_pct": 6.67
           },
           {
             "iso3": "CRI",
@@ -2922,13 +3161,14 @@
             "anio_sustituto": true,
             "es_euskadi": false,
             "poblacion": 5129910.0,
-            "puesto": 16
+            "puesto": 16,
+            "posicion_pct": 0.0
           }
         ],
         "faltantes": [],
         "porcentaje_por_detras": 73,
-        "posicion_pct": 73.0,
-        "posicion_espana_pct": 33.0,
+        "posicion_pct": 73.33,
+        "posicion_espana_pct": 33.33,
         "parecido": {
           "iso3": "SVN",
           "valor": 2.13,

@@ -32,6 +32,7 @@ export interface Pais {
   es_euskadi: boolean;
   poblacion: number | null;
   puesto: number;
+  posicion_pct: number;
 }
 
 export interface Parecido {
@@ -205,6 +206,7 @@ export interface Resumen {
 export interface DatoComparacion {
   valor: number;
   puesto: number;
+  posicion_pct: number;
   anio: number;
   anio_sustituto: boolean;
 }
@@ -289,6 +291,7 @@ export function cargarComparacion(iso3: string): Promise<Comparacion> {
             ? {
                 valor: pais.valor,
                 puesto: pais.puesto,
+                posicion_pct: pais.posicion_pct,
                 anio: pais.anio,
                 anio_sustituto: pais.anio_sustituto,
               }

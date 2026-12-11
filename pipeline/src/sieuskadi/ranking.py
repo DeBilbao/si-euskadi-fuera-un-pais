@@ -41,6 +41,7 @@ class Pais:
     es_euskadi: bool = False
     poblacion: float | None = None
     puesto: int = 0
+    posicion_pct: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -253,25 +254,6 @@ def _vecino(
     return Vecino(iso3=elegido.iso3, valor=elegido.valor)
 
 
-def _porcentaje_por_detras(elementos: list[Pais], objetivo: Pais, descendente: bool) -> int:
-    """Porcentaje de países estrictamente peor situados que el objetivo.
-
-    Los empatados no cuentan como países por detrás. Se excluye al propio
-    objetivo del denominador (`total - 1`). Redondeo al entero más cercano.
-    """
-    if len(elementos) <= 1:
-        return 0
-    if descendente:
-        detras = sum(
-            1 for pais in elementos if pais.iso3 != objetivo.iso3 and pais.valor < objetivo.valor
-        )
-    else:
-        detras = sum(
-            1 for pais in elementos if pais.iso3 != objetivo.iso3 and pais.valor > objetivo.valor
-        )
-    return int(round(100 * detras / (len(elementos) - 1)))
-
-
 def _parecido(elementos: list[Pais], euskadi: Pais) -> Parecido | None:
     """País con menor diferencia absoluta de valor; empate resuelto por ISO3."""
     candidatos = [pais for pais in elementos if not pais.es_euskadi]
@@ -367,15 +349,26 @@ def construir_universo(
     descendente = sentido != "menos_es_mejor"
     elementos.sort(key=lambda pais: (-pais.valor if descendente else pais.valor, pais.iso3))
 
-    posicion_actual = 1
-    for indice, pais in enumerate(elementos):
-        if indice == 0 or pais.valor != elementos[indice - 1].valor:
-            posicion_actual = indice + 1
-        elementos[indice] = replace(pais, puesto=posicion_actual)
+    total = len(elementos)
+    indice = 0
+    while indice < total:
+        fin = indice
+        while fin + 1 < total and elementos[fin + 1].valor == elementos[indice].valor:
+            fin += 1
+        puesto = indice + 1
+        detras = total - fin - 1
+        posicion_pct = round(100 * detras / (total - 1), 2) if total > 1 else 0.0
+        for posicion in range(indice, fin + 1):
+            elementos[posicion] = replace(
+                elementos[posicion],
+                puesto=puesto,
+                posicion_pct=posicion_pct,
+            )
+        indice = fin + 1
 
     euskadi = next(pais for pais in elementos if pais.es_euskadi)
     espana = next((pais for pais in elementos if pais.iso3 == GEO_ESPANA), None)
-    porcentaje = _porcentaje_por_detras(elementos, euskadi, descendente)
+    porcentaje = int(round(euskadi.posicion_pct))
 
     empatados = [
         Vecino(iso3=pais.iso3, valor=pais.valor)
@@ -403,10 +396,8 @@ def construir_universo(
         control_coherencia=coherencia.evaluar_indicador_tabla(indicador, tabla, anio),
         faltantes=faltantes,
         porcentaje_por_detras=porcentaje,
-        posicion_pct=float(porcentaje),
-        posicion_espana_pct=(
-            float(_porcentaje_por_detras(elementos, espana, descendente)) if espana else None
-        ),
+        posicion_pct=euskadi.posicion_pct,
+        posicion_espana_pct=espana.posicion_pct if espana else None,
         parecido=_parecido(elementos, euskadi),
     )
 

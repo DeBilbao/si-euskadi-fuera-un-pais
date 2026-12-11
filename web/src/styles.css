@@ -264,7 +264,7 @@ button[data-accion="compartir"] {
 .comparacion-carta {
   margin: 0.35rem 0 0;
   padding-left: 0.5rem;
-  border-left: 2px solid var(--secundario);
+  border-left: 2px solid var(--texto);
   color: var(--tenue);
   font-size: 0.8125rem;
 }
@@ -440,6 +440,19 @@ button[data-accion="compartir"] {
   transform: translateX(-1px);
 }
 
+.escala__comparado {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 2px solid var(--texto);
+  border-radius: 999px;
+  background: var(--fondo);
+  box-shadow: 0 0 0 2px var(--fondo);
+  transform: translate(-50%, -50%);
+}
+
 .escala__punto {
   position: absolute;
   top: 50%;
@@ -497,6 +510,13 @@ button[data-accion="compartir"] {
   height: 0.65rem;
   border-radius: 2px;
   background: var(--secundario);
+}
+
+.escala__clave--comparado {
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 2px solid var(--texto);
+  background: var(--fondo);
 }
 
 .escala--neutral .escala__relleno {
