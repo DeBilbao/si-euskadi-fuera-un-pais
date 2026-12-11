@@ -3,12 +3,19 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Población en el JSON para el filtro de tamaño
+
+- **Decisión**: cada entrada de `paises` incluye `poblacion`, la población del país en el año de referencia según el Banco Mundial. Euskadi lleva `null` porque el filtro de tamaño no la excluye nunca.
+- **Motivo**: el filtro de 1 a 10 millones de SPECS §4.1 se aplica en la web y necesita la población; sin este campo, el JSON no basta para reproducirlo.
+- **Afecta a**: `ranking.py`, `exportar.py`, SPECS §5.5 y el CSV público.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Formato de los ficheros públicos
 
 - **Decisión**:
   - `advertencias` se exporta como lista de pares `{es, eu}`.
   - Cada entrada de `paises` incluye `es_euskadi` para que la web destaque a Euskadi sin depender del código.
-  - El CSV de cada indicador es una tabla larga por universo y país, con columnas `universo, iso3, valor, anio, anio_sustituto, puesto, es_euskadi`.
+  - El CSV de cada indicador es una tabla larga por universo y país, con columnas `universo, iso3, valor, anio, anio_sustituto, puesto, es_euskadi, poblacion`.
   - `manifest.json` incluye `version_metodo`, `actualizado` y, por indicador, `id`, `nombre`, `unidad`, `sentido`, `universos`, `archivo` y `csv`.
   - Las fuentes citan URL y fecha de consulta; la fecha sale de `data/raw/manifest.json` y, para el SHDI manual, de la fecha de ejecución.
 - **Motivo**: SPECS §5.5 no fijaba la forma de las advertencias ni del CSV; el manifiesto necesita rutas explícitas para que la web cargue cada indicador.

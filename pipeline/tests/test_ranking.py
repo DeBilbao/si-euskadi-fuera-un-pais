@@ -256,6 +256,9 @@ def test_filtro_tamano_parecido_mantiene_espana_y_euskadi() -> None:
     )
 
     assert {pais.iso3 for pais in resultado.paises} == {"ESP", "IRL", "SVN", "ES21"}
+    por_pais = {pais.iso3: pais for pais in resultado.paises}
+    assert por_pais["IRL"].poblacion == 5_300_000
+    assert por_pais["ES21"].poblacion is None
 
 
 def test_ajuste_ratio_en_el_ranking() -> None:

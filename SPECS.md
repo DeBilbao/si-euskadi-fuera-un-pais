@@ -129,7 +129,7 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
       "anterior": { "iso3": "CHE", "valor": 84.2 },
       "siguiente": { "iso3": "ESP", "valor": 83.7 },
       "empatados": [ { "iso3": "FRA", "valor": 84.1 } ],
-      "paises": [ { "iso3": "JPN", "valor": 84.7, "anio": 2023, "anio_sustituto": false, "es_euskadi": false } ]
+      "paises": [ { "iso3": "JPN", "valor": 84.7, "anio": 2023, "anio_sustituto": false, "es_euskadi": false, "poblacion": 125000000 } ]
     }
   },
   "serie_puesto": [ { "anio": 2015, "universo": "mundo", "puesto": 6, "total": 189 } ],
@@ -141,7 +141,7 @@ fuentes (APIs) ──▶ data/raw/        (respuestas tal cual + manifest con UR
 
 (Los valores del ejemplo son ilustrativos, no datos reales.)
 
-`advertencias` es una lista de pares `es`/`eu`. `contrastes` (opcional) recoge valores de otras fuentes oficiales para el mismo indicador y año, con su enlace. Son informativos: no se usan en el cálculo ni en el ranking. Cada entrada tiene `fuente`, `anio`, `valor`, `puesto` (opcional), `publicado`, `consultado`, `url` y `nota` en `es`/`eu`.
+`advertencias` es una lista de pares `es`/`eu`. Cada país de `paises` incluye su `poblacion` del año de referencia para que la web aplique el filtro de tamaño parecido; Euskadi puede llevarla a `null` porque se muestra siempre. `contrastes` (opcional) recoge valores de otras fuentes oficiales para el mismo indicador y año, con su enlace. Son informativos: no se usan en el cálculo ni en el ranking. Cada entrada tiene `fuente`, `anio`, `valor`, `puesto` (opcional), `publicado`, `consultado`, `url` y `nota` en `es`/`eu`.
 
 ## 6. Arquitectura técnica
 

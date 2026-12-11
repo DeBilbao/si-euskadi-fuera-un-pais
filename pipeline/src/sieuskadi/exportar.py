@@ -58,6 +58,7 @@ class PaisModel(BaseModel):
     anio: int
     anio_sustituto: bool
     es_euskadi: bool = False
+    poblacion: float | None = None
 
 
 class UniversoModel(BaseModel):
@@ -302,6 +303,7 @@ def _universo(resultado: ResultadoUniverso) -> dict[str, Any]:
                 "anio": pais.anio,
                 "anio_sustituto": pais.anio_sustituto,
                 "es_euskadi": pais.es_euskadi,
+                "poblacion": pais.poblacion,
             }
             for pais in resultado.paises
         ],
@@ -382,6 +384,7 @@ def filas_csv(
                     "anio_sustituto": pais.anio_sustituto,
                     "puesto": posiciones[pais.iso3],
                     "es_euskadi": pais.es_euskadi,
+                    "poblacion": pais.poblacion,
                 }
             )
     return filas
@@ -395,7 +398,16 @@ def _escribir_json(destino: Path, datos: BaseModel) -> None:
 
 def _escribir_csv(destino: Path, filas: list[dict[str, object]]) -> None:
     destino.parent.mkdir(parents=True, exist_ok=True)
-    campos = ["universo", "iso3", "valor", "anio", "anio_sustituto", "puesto", "es_euskadi"]
+    campos = [
+        "universo",
+        "iso3",
+        "valor",
+        "anio",
+        "anio_sustituto",
+        "puesto",
+        "es_euskadi",
+        "poblacion",
+    ]
     with destino.open("w", encoding="utf-8", newline="") as fichero:
         escritor = csv.DictWriter(fichero, fieldnames=campos, lineterminator="\n")
         escritor.writeheader()

@@ -38,6 +38,7 @@ class Pais:
     anio: int
     anio_sustituto: bool
     es_euskadi: bool = False
+    poblacion: float | None = None
 
 
 @dataclass(frozen=True)
@@ -240,6 +241,7 @@ def construir_universo(
                 valor=_redondear(valor, decimales),
                 anio=anio_dato,
                 anio_sustituto=sustituto,
+                poblacion=poblacion.get(anio, {}).get(iso3),
             )
         )
 

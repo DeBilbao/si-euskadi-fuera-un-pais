@@ -211,6 +211,7 @@ def test_exportar_escribe_json_csv_y_manifiesto(tmp_path: Path) -> None:
         "anio_sustituto",
         "puesto",
         "es_euskadi",
+        "poblacion",
     ]
     assert len(filas) == 5
     por_pais = {fila["iso3"]: fila for fila in filas}
