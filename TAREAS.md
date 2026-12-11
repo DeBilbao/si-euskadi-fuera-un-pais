@@ -22,7 +22,7 @@
 - [x] Corregir en `config/indicadores.yaml` los códigos o filtros que no funcionen y marcar `verificado: true`. Anotar cada cambio en DECISIONES.
 - [x] Verificar `config/universos.yaml` (UE-27 y OCDE actuales) y marcar fecha.
 - [x] Guardar respuestas reales recortadas como *fixtures* en `pipeline/tests/fixtures/`.
-- [ ] Entregar a la persona una tabla resumen: indicador · fuente regional · fuente mundial · último año común · estado.
+- [x] Entregar a la persona una tabla resumen: indicador · fuente regional · fuente mundial · último año común · estado.
 
 ## Fase 2 — Proceso de datos
 
