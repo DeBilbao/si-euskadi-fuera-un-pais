@@ -13,6 +13,7 @@ export interface DatosEscalera {
   puntos: PuntoSerie[];
   inicio: InicioSerie | undefined;
   locale: Locale;
+  universo: string;
   paises: Paises | undefined;
   decimales: number;
   unidad: string;
@@ -105,6 +106,202 @@ function nota(datos: DatosEscalera, primero: PuntoSerie): string {
   });
 }
 
+function tablaEvolucion(puntos: PuntoSerie[], locale: Locale): string {
+  const t = textos(locale);
+  const filas = puntos
+    .map(
+      (punto) => `<tr>
+        <td>${punto.anio}</td>
+        <td>${punto.puesto}</td>
+        <td>${punto.total}</td>
+      </tr>`,
+    )
+    .join("");
+  return `
+    <table class="solo-lectores">
+      <caption>${escapar(t.indicador.evolucion)}</caption>
+      <thead>
+        <tr>
+          <th scope="col">${escapar(t.grafico.anio)}</th>
+          <th scope="col">${escapar(t.grafico.puesto)}</th>
+          <th scope="col">${escapar(t.grafico.total)}</th>
+        </tr>
+      </thead>
+      <tbody>${filas}</tbody>
+    </table>
+  `;
+}
+
+function pasoBonito(maximo: number): number {
+  if (maximo <= 5) return 1;
+  const bruto = maximo / 5;
+  const potencia = 10 ** Math.floor(Math.log10(bruto));
+  const normalizado = bruto / potencia;
+  const paso = normalizado <= 1 ? 1 : normalizado <= 2 ? 2 : normalizado <= 5 ? 5 : 10;
+  return paso * potencia;
+}
+
+interface GraficoEvolucion {
+  actualizar: (indice: number) => void;
+  destruir: () => void;
+}
+
+function montarEvolucion(
+  contenedor: HTMLElement,
+  datos: DatosEscalera,
+  alElegir: (indice: number) => void,
+): GraficoEvolucion {
+  const t = textos(datos.locale);
+  let cursor: SVGLineElement | null = null;
+  let cursorPunto: SVGCircleElement | null = null;
+  let indiceActual = Math.max(0, datos.puntos.length - 1);
+  let dibujar: () => void = () => undefined;
+
+  const actualizar = (indice: number): void => {
+    indiceActual = indice;
+    const punto = datos.puntos[indice];
+    if (!punto || !cursor || !cursorPunto) return;
+    const svg = cursor.ownerSVGElement;
+    if (!svg) return;
+    const ancho = Number(svg.dataset.ancho ?? 0);
+    const alto = Number(svg.dataset.alto ?? 0);
+    const margen = { arriba: 22, derecha: 16, abajo: 30, izquierda: 42 };
+    const maxPuesto = Math.max(1, ...datos.puntos.map((elemento) => elemento.total));
+    const minAnio = datos.puntos[0]?.anio ?? punto.anio;
+    const maxAnio = datos.puntos[datos.puntos.length - 1]?.anio ?? punto.anio;
+    const anchoUtil = Math.max(1, ancho - margen.izquierda - margen.derecha);
+    const altoUtil = Math.max(1, alto - margen.arriba - margen.abajo);
+    const x =
+      maxAnio === minAnio
+        ? margen.izquierda + anchoUtil / 2
+        : margen.izquierda + ((punto.anio - minAnio) / (maxAnio - minAnio)) * anchoUtil;
+    const y = margen.arriba + ((punto.puesto - 1) / Math.max(1, maxPuesto - 1)) * altoUtil;
+    cursor.setAttribute("x1", String(x));
+    cursor.setAttribute("x2", String(x));
+    cursor.setAttribute("y1", String(margen.arriba));
+    cursor.setAttribute("y2", String(alto - margen.abajo));
+    cursor.setAttribute("visibility", "visible");
+    cursorPunto.setAttribute("cx", String(x));
+    cursorPunto.setAttribute("cy", String(y));
+    cursorPunto.setAttribute("visibility", "visible");
+  };
+
+  dibujar = (): void => {
+    const ancho = Math.max(260, contenedor.clientWidth || 520);
+    const alto = 300;
+    const margen = { arriba: 22, derecha: 16, abajo: 30, izquierda: 42 };
+    const maxPuesto = Math.max(1, ...datos.puntos.map((elemento) => elemento.total));
+    const minAnio = datos.puntos[0]?.anio ?? 0;
+    const maxAnio = datos.puntos[datos.puntos.length - 1]?.anio ?? 0;
+    const anchoUtil = Math.max(1, ancho - margen.izquierda - margen.derecha);
+    const altoUtil = Math.max(1, alto - margen.arriba - margen.abajo);
+    const x = (anio: number): number =>
+      maxAnio === minAnio
+        ? margen.izquierda + anchoUtil / 2
+        : margen.izquierda + ((anio - minAnio) / (maxAnio - minAnio)) * anchoUtil;
+    const y = (puesto: number): number =>
+      margen.arriba + ((puesto - 1) / Math.max(1, maxPuesto - 1)) * altoUtil;
+
+    const paso = pasoBonito(maxPuesto);
+    const lineas: string[] = [];
+    for (let puesto = 1; puesto <= maxPuesto; puesto += paso) {
+      const posicion = y(puesto);
+      lineas.push(
+        `<line x1="${margen.izquierda}" x2="${ancho - margen.derecha}" y1="${posicion}" y2="${posicion}" class="evolucion__rejilla" />`,
+      );
+      lineas.push(
+        `<text x="${margen.izquierda - 8}" y="${posicion}" text-anchor="end" dominant-baseline="middle" class="evolucion__eje">${puesto}</text>`,
+      );
+    }
+
+    const maxEtiquetas = ancho < 380 ? 4 : 7;
+    const pasoAnios = Math.max(1, Math.ceil((datos.puntos.length - 1) / (maxEtiquetas - 1)));
+    const indicesEtiqueta: number[] = [];
+    for (let indice = 0; indice < datos.puntos.length; indice += pasoAnios) {
+      indicesEtiqueta.push(indice);
+    }
+    const ultimoIndice = datos.puntos.length - 1;
+    const anterior = indicesEtiqueta[indicesEtiqueta.length - 1];
+    if (anterior !== ultimoIndice) {
+      if (ultimoIndice - (anterior ?? 0) < pasoAnios) indicesEtiqueta.pop();
+      indicesEtiqueta.push(ultimoIndice);
+    }
+    const etiquetasAnio = indicesEtiqueta
+      .map((indice) => ({ indice, punto: datos.puntos[indice] }))
+      .filter(
+        (entrada): entrada is { indice: number; punto: PuntoSerie } => entrada.punto !== undefined,
+      )
+      .map(({ indice, punto }) => {
+        const ancla = indice === 0 ? "start" : indice === ultimoIndice ? "end" : "middle";
+        return `<text x="${x(punto.anio)}" y="${alto - margen.abajo + 18}" text-anchor="${ancla}" class="evolucion__eje">${punto.anio}</text>`;
+      })
+      .join("");
+
+    const camino = datos.puntos
+      .map(
+        (punto, indice) =>
+          `${indice === 0 ? "M" : "L"} ${x(punto.anio).toFixed(2)} ${y(punto.puesto).toFixed(2)}`,
+      )
+      .join(" ");
+    const puntos = datos.puntos
+      .map((punto, indice) => {
+        const etiqueta = `${punto.anio}: ${formatear(t.inicio.puesto, {
+          puesto: punto.puesto,
+          total: punto.total,
+        })}`;
+        return `<g class="evolucion__punto" data-indice="${indice}" tabindex="0" role="button" aria-label="${escapar(
+          etiqueta,
+        )}">
+          <circle cx="${x(punto.anio)}" cy="${y(punto.puesto)}" r="9" class="evolucion__toque" />
+          <circle cx="${x(punto.anio)}" cy="${y(punto.puesto)}" r="3.5" class="evolucion__marca" />
+        </g>`;
+      })
+      .join("");
+
+    const descripcion = formatear(t.indicador.evolucionDescripcion, {
+      universo:
+        t.inicio.universos[datos.universo as keyof typeof t.inicio.universos] ?? datos.universo,
+      total: datos.puntos.length,
+    });
+
+    contenedor.innerHTML = `
+      <svg class="evolucion__svg" viewBox="0 0 ${ancho} ${alto}" data-ancho="${ancho}" data-alto="${alto}" role="group" aria-label="${escapar(
+        descripcion,
+      )}">
+        ${lineas.join("")}
+        ${etiquetasAnio}
+        <path d="${camino}" class="evolucion__linea" />
+        ${puntos}
+        <line class="evolucion__cursor" visibility="hidden" />
+        <circle class="evolucion__cursor-punto" r="6" visibility="hidden" />
+      </svg>
+    `;
+    const svg = contenedor.querySelector<SVGSVGElement>(".evolucion__svg");
+    cursor = contenedor.querySelector<SVGLineElement>(".evolucion__cursor");
+    cursorPunto = contenedor.querySelector<SVGCircleElement>(".evolucion__cursor-punto");
+    svg?.addEventListener("click", (evento) => {
+      const grupo = (evento.target as Element | null)?.closest<SVGGElement>("[data-indice]");
+      if (grupo) alElegir(Number(grupo.dataset.indice));
+    });
+    svg?.addEventListener("keydown", (evento) => {
+      if (evento.key !== "Enter" && evento.key !== " ") return;
+      const grupo = (evento.target as Element | null)?.closest<SVGGElement>("[data-indice]");
+      if (!grupo) return;
+      evento.preventDefault();
+      alElegir(Number(grupo.dataset.indice));
+    });
+    actualizar(indiceActual);
+  };
+
+  dibujar();
+  const observador = new ResizeObserver(() => dibujar());
+  observador.observe(contenedor);
+  return {
+    actualizar,
+    destruir: () => observador.disconnect(),
+  };
+}
+
 export function htmlEscalera(datos: DatosEscalera): string {
   const t = textos(datos.locale);
   const primero = datos.puntos[0];
@@ -122,10 +319,17 @@ export function htmlEscalera(datos: DatosEscalera): string {
           unidad: datos.unidad,
         }),
       )}</p>
-      <div class="escalera__panel">
-        <p class="escalera__anio" data-escalera-anio>${ultimo.anio}</p>
-        <p class="escalera__resumen" data-escalera-resumen>${escapar(resumen(ultimo, datos))}</p>
-        <ol class="escalera__filas" data-escalera-filas>${filas(ultimo, datos, rango)}</ol>
+      <div class="escalera-evolucion">
+        <div class="evolucion-panel">
+          <h3 class="evolucion__titulo">${escapar(t.indicador.evolucion)}</h3>
+          <div class="evolucion-svg" data-evolucion></div>
+          ${tablaEvolucion(datos.puntos, datos.locale)}
+        </div>
+        <div class="escalera__panel">
+          <p class="escalera__anio" data-escalera-anio>${ultimo.anio}</p>
+          <p class="escalera__resumen" data-escalera-resumen>${escapar(resumen(ultimo, datos))}</p>
+          <ol class="escalera__filas" data-escalera-filas>${filas(ultimo, datos, rango)}</ol>
+        </div>
       </div>
       <div class="escalera__controles">
         <button type="button" class="escalera__boton" data-escalera-play aria-pressed="false">${escapar(t.indicador.escaleraReproducir)}</button>
@@ -146,6 +350,7 @@ export function montarEscalera(contenedor: HTMLElement, datos: DatosEscalera): (
   const filasEl = seccion.querySelector<HTMLElement>("[data-escalera-filas]");
   const boton = seccion.querySelector<HTMLButtonElement>("[data-escalera-play]");
   const controlRango = seccion.querySelector<HTMLInputElement>("[data-escalera-rango]");
+  const lienzoEvolucion = seccion.querySelector<HTMLElement>("[data-evolucion]");
   if (!anioEl || !resumenEl || !filasEl || !boton || !controlRango) return () => undefined;
 
   const t = textos(datos.locale);
@@ -154,6 +359,17 @@ export function montarEscalera(contenedor: HTMLElement, datos: DatosEscalera): (
   let indice = reducido ? datos.puntos.length - 1 : 0;
   let temporizador: number | undefined;
   let reproducido = false;
+  let actualizarGrafico: ((indice: number) => void) | undefined;
+  let destruirGrafico: (() => void) | undefined;
+
+  if (lienzoEvolucion) {
+    const grafico = montarEvolucion(lienzoEvolucion, datos, (elegido) => {
+      parar();
+      pintar(elegido);
+    });
+    actualizarGrafico = grafico.actualizar;
+    destruirGrafico = grafico.destruir;
+  }
 
   const pintar = (nuevo: number): void => {
     indice = Math.max(0, Math.min(datos.puntos.length - 1, nuevo));
@@ -179,6 +395,7 @@ export function montarEscalera(contenedor: HTMLElement, datos: DatosEscalera): (
       }
     }
     controlRango.value = String(indice);
+    actualizarGrafico?.(indice);
   };
 
   const parar = (): void => {
@@ -232,10 +449,14 @@ export function montarEscalera(contenedor: HTMLElement, datos: DatosEscalera): (
     pintar(indice);
     return () => {
       observador.disconnect();
+      destruirGrafico?.();
       parar();
     };
   }
 
   pintar(indice);
-  return parar;
+  return () => {
+    destruirGrafico?.();
+    parar();
+  };
 }

@@ -1,7 +1,6 @@
 import "./styles.css";
 import logoMarcaCabecera from "./marca/logo-marca-cabecera.svg";
 import { montarEscalera } from "./componentes/escalera";
-import { montarEvolucion } from "./componentes/evolucion";
 import { montarGrafico } from "./componentes/grafico";
 import {
   cargarComparacion,
@@ -144,7 +143,6 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
         html: htmlIndicador(ruta, indicador, paises, estado),
         montar: async (contenedor) => {
           const divGrafico = contenedor.querySelector<HTMLElement>("#grafico-ranking");
-          const divEvolucion = contenedor.querySelector<HTMLElement>("#grafico-evolucion");
           const limpiarGrafico =
             divGrafico && datos
               ? await montarGrafico(
@@ -162,14 +160,6 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
                   paises,
                 )
               : undefined;
-          const limpiarEvolucion =
-            divEvolucion && puntos.length > 0
-              ? await montarEvolucion(divEvolucion, {
-                  puntos,
-                  locale: ruta.locale,
-                  universo: elegido,
-                })
-              : undefined;
           const inicio = indicador.serie_puesto.inicio[variante]?.[elegido];
           const limpiarEscalera =
             puntos.length > 0
@@ -177,6 +167,7 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
                   puntos,
                   inicio,
                   locale: ruta.locale,
+                  universo: elegido,
                   paises,
                   decimales: indicador.decimales,
                   unidad: indicador.unidad[ruta.locale],
@@ -187,7 +178,6 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
           });
           return () => {
             limpiarGrafico?.();
-            limpiarEvolucion?.();
             limpiarEscalera?.();
             limpiarControles();
           };

@@ -397,15 +397,10 @@ export function htmlIndicador(
       <p class="frase">${escapar(frase)}</p>
       ${bloqueParecido(ruta, indicador, datos, paises)}
       ${lineaAnios ? `<p class="anios">${escapar(lineaAnios)}</p>` : ""}
-      ${puntos.length > 0 ? htmlEscalera({ puntos, inicio, locale: ruta.locale, paises, decimales: indicador.decimales, unidad: indicador.unidad[ruta.locale] }) : ""}
+      ${puntos.length > 0 ? htmlEscalera({ puntos, inicio, locale: ruta.locale, universo, paises, decimales: indicador.decimales, unidad: indicador.unidad[ruta.locale] }) : ""}
       <div id="grafico-ranking"><p class="estado">${escapar(t.comun.cargando)}</p></div>
       ${datos ? tablaVecinos(datos, indicador.decimales, ruta.locale, paises) : ""}
       ${bloqueComparacion(ruta, indicador, datos, paises, estado)}
-      ${
-        puntos.length > 0
-          ? `<section><h2>${escapar(t.indicador.evolucion)}</h2><div id="grafico-evolucion"><p class="estado">${escapar(t.comun.cargando)}</p></div></section>`
-          : ""
-      }
       ${ficha(ruta, indicador, datos, paises)}
       <section>
         <h2>${escapar(t.indicador.descargas)}</h2>

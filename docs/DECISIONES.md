@@ -3,6 +3,13 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Evolución y escalera sincronizadas
+
+- **Decisión**: el gráfico de evolución del puesto se dibuja junto a la escalera (a la izquierda en escritorio y encima en móvil) con el puesto 1 arriba. Comparten un único estado: reproducir avanza el cursor del gráfico y la escalera; pulsar o activar con teclado un año del gráfico salta la escalera a ese año. El gráfico se dibuja como SVG propio para controlar el cursor, el foco y el clic sin recalcular la escala en el navegador.
+- **Movimiento**: la escalera mantiene fija la franja de puestos y anima el desplazamiento de los países con una transición breve; con `prefers-reduced-motion` no hay animación ni reproducción automática.
+- **Afecta a**: `escalera.ts` (sustituye a `evolucion.ts`), `indicador.ts`, `main.ts` y `styles.css`.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Portada por temas e iconos Lucide
 
 - **Decisión**: la portada agrupa las tarjetas por tema y el catálogo (`config/indicadores.yaml`) guarda para cada indicador el `tema` con su nombre en castellano y euskera. El orden del catálogo fija el orden de los grupos y de las tarjetas.
