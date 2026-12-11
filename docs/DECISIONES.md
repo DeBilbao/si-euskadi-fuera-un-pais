@@ -3,6 +3,32 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Verificación de los 10 indicadores de fase 1
+
+- **Decisión**: los códigos y filtros candidatos del catálogo se confirman contra las APIs y se marcan `verificado: true` (solo los de fase 1; el de PISA sigue en `false`). Ningún código hubo que cambiarlo.
+- **Resultado** (`uv run sieuskadi verificar`, 10 de 10 en `ok`; último año con dato):
+
+| Indicador | Regional | Mundial | ES21 | España reg. | España mund. | Año común |
+| --- | --- | --- | --- | --- | --- | --- |
+| idh | SHDI `ESPr104` | SHDI nacional | 2023 | 2023 | 2023 | 2023 |
+| pib_pc_ppa | `nama_10r_2gdp` | `NY.GDP.PCAP.PP.CD` | 2024 | 2024 | 2025 | 2024 |
+| esperanza_vida | `demo_r_mlifexp` | `SP.DYN.LE00.IN` | 2024 | 2024 | 2024 | 2024 |
+| tasa_paro | `lfst_r_lfu3rt` | `SL.UEM.TOTL.ZS` | 2025 | 2025 | 2025 | 2025 |
+| gasto_id | `rd_e_gerdreg` | `GB.XPD.RSDV.GD.ZS` | 2024 | 2025 | 2023 | 2023 |
+| estudios_superiores | `edat_lfse_04` | `edat_lfse_04` | 2025 | 2025 | 2025 | 2025 |
+| riesgo_pobreza | `ilc_peps11n` | `ilc_peps01n` | 2025 | 2025 | 2025 | 2025 |
+| fecundidad | `demo_r_find2` | `SP.DYN.TFRT.IN` | 2024 | 2024 | 2024 | 2024 |
+| poblacion | `demo_r_d2jan` | `SP.POP.TOTL` | 2025 | 2025 | 2025 | 2025 |
+| tasa_empleo | `lfst_r_lfe2emprt` | `lfsi_emp_a` | 2025 | 2025 | 2025 | 2025 |
+
+- **Etiquetas comprobadas**: los títulos de cada dataset de Eurostat coinciden con el indicador pedido (renta, esperanza de vida, paro por nivel educativo, I+D por sector, población por nivel educativo, AROPE, fecundidad, población y empleo), y cada filtro resuelve a la categoría prevista (`Total`, `From 15 to 74 years`, `Tertiary education (levels 5-8)`…).
+- **Observaciones para la fase 2**:
+  - `pib_pc_ppa`: la fuente regional está en PPS por habitante y la mundial en dólares internacionales; el control de coherencia será `no_aplica` (METODOLOGIA §4) y el ajuste por ratio cancela las unidades.
+  - `gasto_id`: España regional llega a 2025 pero la serie mundial solo a 2023; el año de referencia será 2023 (METODOLOGIA §3.5).
+  - `riesgo_pobreza`: los dos datasets existen para `ES21` y `ES`; al ser distintos, el control de coherencia se aplica.
+  - `fecundidad`: confirmado `demo_r_find2` con `indic_de=TOTFERRT`.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Global Data Lab: descarga manual y código de Euskadi
 
 - **Decisión**: el SHDI se descarga **a mano** desde la web de Global Data Lab (la descarga anónima devuelve HTTP 403) y se deja en `data/raw/gdl/`. El pipeline no lo descarga ni usa rutas alternativas. Versión usada: **10.2** (13 de mayo de 2026), DOI `https://doi.org/10.34973/qbpx-by38`.

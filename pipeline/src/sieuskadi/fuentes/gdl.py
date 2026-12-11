@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import os
 import re
+from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
@@ -70,8 +71,17 @@ def version(directorio: Path | None = None) -> str:
 
 
 def cargar(directorio: Path | None = None) -> pd.DataFrame:
-    """Carga el SHDI con los tipos correctos y solo las columnas que usamos."""
-    ruta = fichero_datos(directorio)
+    """Carga el SHDI con los tipos correctos y solo las columnas que usamos.
+
+    El fichero pesa unos 13 MB y se usa para varios indicadores, así que el
+    resultado se guarda en memoria mientras dure el proceso.
+    """
+    return _cargar(str(directorio or DIR_GDL))
+
+
+@lru_cache(maxsize=4)
+def _cargar(directorio: str) -> pd.DataFrame:
+    ruta = fichero_datos(Path(directorio))
     datos = pd.read_csv(ruta, dtype={"isocode3": str, "gdlcode": str}, usecols=COLUMNAS)
     datos["year"] = datos["year"].astype(int)
     return datos.sort_values(["isocode3", "gdlcode", "year"], ignore_index=True)

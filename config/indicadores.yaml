@@ -37,7 +37,7 @@ indicadores:
     ajuste: ninguno
     universos: [mundo, ue27, ocde]
     fase: 1
-    verificado: false
+    verificado: true
     advertencias:
       es: "El IDH regional se calcula con el mismo método que el oficial del PNUD para los países."
       eu: "PENDIENTE DE TRADUCCIÓN"
@@ -57,7 +57,7 @@ indicadores:
     ajuste: ratio
     universos: [mundo, ue27, ocde]
     fase: 1
-    verificado: false
+    verificado: true
     advertencias:
       es: "Valor de Euskadi estimado con el método de ancla nacional: su distancia con España en Eurostat aplicada al dato de España del Banco Mundial."
       eu: "PENDIENTE DE TRADUCCIÓN"
@@ -77,7 +77,7 @@ indicadores:
     ajuste: ninguno
     universos: [mundo, ue27, ocde]
     fase: 1
-    verificado: false
+    verificado: true
 
   - id: tasa_paro
     nombre: { es: "Tasa de paro", eu: "Langabezia-tasa" }
@@ -95,7 +95,7 @@ indicadores:
     ajuste: diferencia
     universos: [mundo, ue27, ocde]
     fase: 1
-    verificado: false
+    verificado: true
 
   - id: gasto_id
     nombre: { es: "Gasto en I+D sobre el PIB", eu: "I+G gastua BPGaren gainean" }
@@ -112,7 +112,7 @@ indicadores:
     ajuste: ninguno
     universos: [mundo, ue27, ocde]
     fase: 1
-    verificado: false
+    verificado: true
 
   - id: estudios_superiores
     nombre: { es: "Población de 25 a 64 años con estudios superiores", eu: "Goi-mailako ikasketak dituzten 25-64 urteko biztanleak" }
@@ -130,7 +130,7 @@ indicadores:
     ajuste: ninguno
     universos: [ue27]
     fase: 1
-    verificado: false
+    verificado: true
 
   - id: riesgo_pobreza
     nombre: { es: "Población en riesgo de pobreza o exclusión social (AROPE)", eu: "Pobrezia edo gizarte-bazterketa arriskuan dauden biztanleak (AROPE)" }
@@ -149,7 +149,7 @@ indicadores:
     ajuste: ninguno
     universos: [ue27]
     fase: 1
-    verificado: false
+    verificado: true
 
   - id: fecundidad
     nombre: { es: "Hijos por mujer", eu: "Seme-alabak emakumeko" }
@@ -160,14 +160,14 @@ indicadores:
       fuente: eurostat
       dataset: demo_r_find2
       filtros: { indic_de: TOTFERRT }
-      nota: "Comprobar el dataset regional correcto de indicadores de fecundidad NUTS 2."
+      nota: "Verificado el 2026-12-11: demo_r_find2 con indic_de=TOTFERRT da dato para ES21 y ES."
     mundial:
       fuente: worldbank
       indicador: SP.DYN.TFRT.IN
     ajuste: ninguno
     universos: [mundo, ue27, ocde]
     fase: 1
-    verificado: false
+    verificado: true
 
   - id: poblacion
     nombre: { es: "Población", eu: "Biztanleria" }
@@ -184,7 +184,7 @@ indicadores:
     ajuste: ninguno
     universos: [mundo, ue27, ocde]
     fase: 1
-    verificado: false
+    verificado: true
     coherencia: { aviso: 2, bloqueo: 5 }
 
   - id: tasa_empleo
@@ -204,7 +204,7 @@ indicadores:
     ajuste: ninguno
     universos: [ue27]
     fase: 1
-    verificado: false
+    verificado: true
 
   # ---------- Fase 2 (no implementar en la v1) ----------
 

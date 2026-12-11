@@ -1,11 +1,10 @@
-"""Interfaz de línea de comandos del proceso de datos.
+"""Interfaz de línea de comandos del proceso de datos."""
 
-En la fase 0 los comandos existen pero todavía no hacen nada: `verificar` se
-implementa en la fase 1 y `actualizar` en la fase 2. Ambos salen con código 1
-para que nadie confunda un esqueleto con una ejecución correcta.
-"""
+from typing import Annotated
 
 import typer
+
+from sieuskadi import verificar as comprobacion
 
 app = typer.Typer(
     name="sieuskadi",
@@ -18,10 +17,32 @@ PENDIENTE = "pendiente de implementar ({fase})"
 
 
 @app.command()
-def verificar() -> None:
+def verificar(
+    solo: Annotated[
+        str | None,
+        typer.Option("--solo", help="Verifica solo el indicador con este id."),
+    ] = None,
+    fase: Annotated[int, typer.Option(help="Fase del catálogo que se verifica.")] = 1,
+    refrescar: Annotated[
+        bool,
+        typer.Option("--refrescar", help="Ignora la caché y vuelve a descargar."),
+    ] = False,
+) -> None:
     """Comprueba datasets, filtros y datos disponibles en las fuentes."""
-    typer.echo(PENDIENTE.format(fase="fase 1"))
-    raise typer.Exit(code=1)
+    try:
+        resultados = comprobacion.verificar(solo=solo, refrescar=refrescar, fase=fase)
+    except ValueError as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(code=2) from error
+
+    typer.echo(comprobacion.formatear(resultados))
+
+    fallos = [resultado for resultado in resultados if resultado.estado != comprobacion.OK]
+    typer.echo()
+    typer.echo(f"{len(resultados) - len(fallos)} de {len(resultados)} indicadores en estado ok.")
+    if fallos:
+        typer.echo("Revisa: " + ", ".join(resultado.id for resultado in fallos))
+        raise typer.Exit(code=1)
 
 
 @app.command()
