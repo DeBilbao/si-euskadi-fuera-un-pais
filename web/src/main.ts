@@ -167,6 +167,8 @@ async function contenido(ruta: Ruta): Promise<Pagina> {
                   inicio,
                   locale: ruta.locale,
                   paises,
+                  decimales: indicador.decimales,
+                  unidad: indicador.unidad[ruta.locale],
                 })
               : undefined;
           const limpiarControles = conectarIndicador(ruta, () => {

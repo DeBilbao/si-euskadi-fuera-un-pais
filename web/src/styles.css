@@ -550,8 +550,8 @@ button[data-accion="compartir"] {
 
 .escalon {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) minmax(4rem, 1.4fr);
-  gap: 0.5rem;
+  grid-template-columns: 2.4rem minmax(0, 1fr) minmax(3rem, 1.2fr) auto;
+  gap: 0.4rem;
   align-items: center;
   padding: 0.3rem 0.5rem;
   border-radius: 0.4rem;
@@ -568,6 +568,14 @@ button[data-accion="compartir"] {
   gap: 0.4rem;
   align-items: center;
   min-width: 0;
+  overflow: hidden;
+}
+
+.escalon__nombre {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .escalon--euskadi {
@@ -592,6 +600,40 @@ button[data-accion="compartir"] {
   height: 100%;
   border-radius: inherit;
   background: var(--acento);
+}
+
+.escalon__valor {
+  min-width: 3.2rem;
+  color: var(--tenue);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (max-width: 480px) {
+  .escalon {
+    grid-template-areas:
+      "puesto pais valor"
+      ". barra barra";
+    grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+    row-gap: 0.25rem;
+  }
+
+  .escalon__puesto {
+    grid-area: puesto;
+  }
+
+  .escalon__pais {
+    grid-area: pais;
+  }
+
+  .escalon__valor {
+    grid-area: valor;
+  }
+
+  .escalon__barra {
+    grid-area: barra;
+  }
 }
 
 .escalera__controles {

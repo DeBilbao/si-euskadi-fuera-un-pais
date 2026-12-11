@@ -60,6 +60,7 @@
     "escaleraPausa": "Pausa",
     "escaleraRepetir": "Repetir",
     "escaleraBarra": "Año de la escalera",
+    "escaleraEscala": "Barras desde {valor} {unidad}",
     "parecidoTitulo": "Euskadi se parece a…",
     "parecidoEn": "en {anio}",
     "parecidoNota": "Por valor más cercano, no por un índice compuesto.",

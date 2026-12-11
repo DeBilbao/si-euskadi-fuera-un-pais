@@ -397,7 +397,7 @@ export function htmlIndicador(
       <p class="frase">${escapar(frase)}</p>
       ${bloqueParecido(ruta, indicador, datos, paises)}
       ${lineaAnios ? `<p class="anios">${escapar(lineaAnios)}</p>` : ""}
-      ${puntos.length > 0 ? htmlEscalera({ puntos, inicio, locale: ruta.locale, paises }) : ""}
+      ${puntos.length > 0 ? htmlEscalera({ puntos, inicio, locale: ruta.locale, paises, decimales: indicador.decimales, unidad: indicador.unidad[ruta.locale] }) : ""}
       <div id="grafico-ranking"><p class="estado">${escapar(t.comun.cargando)}</p></div>
       ${datos ? tablaVecinos(datos, indicador.decimales, ruta.locale, paises) : ""}
       ${bloqueComparacion(ruta, indicador, datos, paises, estado)}

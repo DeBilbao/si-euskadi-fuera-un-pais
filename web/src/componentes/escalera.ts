@@ -1,5 +1,11 @@
 import { bandera } from "../banderas";
-import { nombrePais, type Paises, type PuntoSerie, type InicioSerie } from "../datos";
+import {
+  formatearValor,
+  nombrePais,
+  type Paises,
+  type PuntoSerie,
+  type InicioSerie,
+} from "../datos";
 import { escapar } from "../html";
 import { formatear, textos, type Locale } from "../i18n";
 
@@ -8,6 +14,8 @@ export interface DatosEscalera {
   inicio: InicioSerie | undefined;
   locale: Locale;
   paises: Paises | undefined;
+  decimales: number;
+  unidad: string;
 }
 
 const INTERVALO_MS = 220;
@@ -38,10 +46,12 @@ function filas(punto: PuntoSerie, datos: DatosEscalera, rango: Rango): string {
         amplitud > 0
           ? Math.max(0, Math.min(100, ((escalon.valor - rango.minimo) / amplitud) * 100))
           : 0;
+      const valor = formatearValor(escalon.valor, datos.decimales, datos.locale);
       return `<li class="escalon${escalon.es_euskadi ? " escalon--euskadi" : ""}">
         <span class="escalon__puesto">${escalon.puesto}</span>
-        <span class="escalon__pais">${bandera(escalon.iso3, datos.paises)}${escapar(nombre)}</span>
+        <span class="escalon__pais">${bandera(escalon.iso3, datos.paises)}<span class="escalon__nombre" title="${escapar(nombre)}">${escapar(nombre)}</span></span>
         <span class="escalon__barra" aria-hidden="true"><span style="width: ${ancho}%"></span></span>
+        <span class="escalon__valor">${escapar(valor)}</span>
       </li>`;
     })
     .join("");
@@ -80,6 +90,12 @@ export function htmlEscalera(datos: DatosEscalera): string {
     <section class="escalera-indicador" data-escalera>
       <h2>${escapar(t.indicador.escalera)}</h2>
       <p class="nota">${escapar(nota(datos, primero))}</p>
+      <p class="nota">${escapar(
+        formatear(t.indicador.escaleraEscala, {
+          valor: formatearValor(rango.minimo, datos.decimales, datos.locale),
+          unidad: datos.unidad,
+        }),
+      )}</p>
       <div class="escalera__panel">
         <p class="escalera__anio" data-escalera-anio>${ultimo.anio}</p>
         <p class="escalera__resumen" data-escalera-resumen>${escapar(resumen(ultimo, datos))}</p>
@@ -168,7 +184,7 @@ export function montarEscalera(contenedor: HTMLElement, datos: DatosEscalera): (
         reproducido = true;
         reproducir();
       },
-      { threshold: 0.35 },
+      { threshold: 0.15 },
     );
     observador.observe(seccion);
     pintar(indice);

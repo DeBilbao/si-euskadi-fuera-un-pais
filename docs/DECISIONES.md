@@ -3,6 +3,13 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Escala de barras de la escalera
+
+- **Decisión**: las barras de la escalera se normalizan entre el mínimo y el máximo de toda la serie, no desde cero, para que las diferencias se vean también en indicadores con valores muy próximos (IDH). Cada barra muestra su valor al final y una nota visible indica el valor en que empieza la escala («Barras desde 0,766 índice (0–1)»).
+- **Motivo**: una escala desde cero deja todas las barras casi llenas en el IDH y no permite leer la carrera anual.
+- **Afecta a**: `escalera.ts`, `styles.css`, `data/public/indicadores` (`valor` por escalón) y `DECISIONES.md`.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Correcciones de revisión de la fase 3b
 
 - **Portada**: tarjetas compactas con el puesto como dato principal («12.º de 189»), valor y unidad debajo; una fila de tres tarjetas cabe en 1280 × 800. Leyenda Euskadi/España una sola vez sobre la rejilla.

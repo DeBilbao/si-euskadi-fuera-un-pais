@@ -60,6 +60,7 @@
     "escaleraPausa": "Pausa",
     "escaleraRepetir": "Errepikatu",
     "escaleraBarra": "Eskaileraren urtea",
+    "escaleraEscala": "Barrak {valor} {unidad}etik hasita",
     "parecidoTitulo": "Euskadi honen antzekoa da…",
     "parecidoEn": "{anio}an",
     "parecidoNota": "Balio hurbilena, ez indize konposatua.",
