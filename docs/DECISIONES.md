@@ -3,6 +3,15 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-12 · Bloqueo de indexación hasta cerrar la fase 5
+
+- **Decisión**: mientras no estén revisados el euskera y la metodología, todas las páginas llevan `<meta name="robots" content="noindex">` y el *build* genera un `robots.txt` con `Disallow: /`. El único interruptor es `NOINDEX` en `web/src/config-publicacion.ts`: al ponerlo en `false` se retiran la meta y el bloqueo del `robots.txt` a la vez.
+- **Motivo**: evitar que los buscadores indexen una versión provisional con textos en euskera pendientes de revisión.
+- **Comprobado**: el HTML generado para la portada, la metodología y cada indicador contiene la meta; `dist/robots.txt` contiene `Disallow: /`.
+- **Pendiente (fase 5)**: cambiar `NOINDEX` a `false` tras las dos revisiones y comprobar que desaparecen la meta y el bloqueo.
+- **Afecta a**: `web/src/config-publicacion.ts`, `web/scripts/rutas-html.ts` y `TAREAS.md`.
+- **Decide**: José Ramón.
+
 ## 2026-12-12 · Workflow mensual de datos y omisión del SHDI
 
 - **Decisión**: `actualizar-datos.yml` se ejecuta el día 5 de cada mes a las 06:00 UTC y manualmente. Guarda una copia de `data/public`, ejecuta `sieuskadi actualizar --informe`, genera un Markdown con los cambios de puesto y las incidencias, y abre o actualiza una PR en la rama `actualizacion-datos` solo si hay cambios. Usa `GITHUB_TOKEN` con permisos `contents: write` y `pull-requests: write`.

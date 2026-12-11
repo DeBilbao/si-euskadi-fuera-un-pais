@@ -3,6 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 
+import { NOINDEX } from "../src/config-publicacion";
+
 type Locale = "es" | "eu";
 
 interface Manifest {
@@ -36,6 +38,17 @@ function escapar(valor: string): string {
 
 function formatear(plantilla: string, valores: Record<string, string>): string {
   return plantilla.replace(/\{(\w+)\}/g, (_coincidencia, clave: string) => valores[clave] ?? "");
+}
+
+const META_ROBOTS = '<meta name="robots" content="noindex" />';
+
+function conNoindex(html: string): string {
+  if (!NOINDEX || html.includes('name="robots"')) return html;
+  return html.replace("</head>", `    ${META_ROBOTS}\n  </head>`);
+}
+
+function robotsTxt(): string {
+  return NOINDEX ? "User-agent: *\nDisallow: /\n" : "User-agent: *\nAllow: /\n";
 }
 
 function rutaRelativa(
@@ -82,6 +95,9 @@ export function rutasHtml(): Plugin {
     configResolved(config) {
       outDir = config.build.outDir;
       base = config.base.endsWith("/") ? config.base : `${config.base}/`;
+    },
+    transformIndexHtml(html) {
+      return conNoindex(html);
     },
     closeBundle() {
       const dist = path.resolve(raizWeb, outDir);
@@ -146,6 +162,7 @@ export function rutasHtml(): Plugin {
         fs.mkdirSync(path.dirname(destino), { recursive: true });
         fs.writeFileSync(destino, html);
       }
+      fs.writeFileSync(path.join(dist, "robots.txt"), robotsTxt());
     },
   };
 }
