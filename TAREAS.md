@@ -7,7 +7,7 @@
 
 - [x] Añadir a `docs/DECISIONES.md` una entrada con la pila técnica concreta (versiones de Python, Node y librerías principales).
 - [x] Crear `pipeline/` con `pyproject.toml` (paquete `sieuskadi`, Python 3.12, dependencias: httpx, pandas, pydantic, pyyaml, typer; desarrollo: pytest, ruff) y un CLI vacío con los comandos `verificar` y `actualizar`.
-- [ ] Crear `web/` con Vite + TypeScript estricto, Observable Plot y Prettier; página "Hola" en `/es/` y `/eu/`.
+- [x] Crear `web/` con Vite + TypeScript estricto, Observable Plot y Prettier; página "Hola" en `/es/` y `/eu/`.
 - [ ] Crear `data/public/.gitkeep`, `data/raw/` y `data/interim/` (estas dos ignoradas por git).
 - [ ] Workflow `.github/workflows/ci.yml`: `ruff`, `pytest`, `npm run check`, `npm run build` en cada *push* y *pull request*.
 - [ ] Comprobar que todo pasa en local y en CI.
