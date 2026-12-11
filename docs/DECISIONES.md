@@ -3,6 +3,13 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Lector JSON-stat 2.0 propio
+
+- **Decisión**: el pipeline lee JSON-stat 2.0 con un módulo propio (`pipeline/src/sieuskadi/fuentes/eurostat.py`) en vez de añadir `pyjstat`. Convierte el vector plano a tabla larga, conserva las marcas de estado (`p`, `e`, `b`) y trata los huecos como ausencia de dato.
+- **Motivo**: evita una dependencia y permite controlar explícitamente el orden de dimensiones, los valores dispersos y las marcas. Cubierto con pruebas sobre una respuesta sintética y, en la casilla de *fixtures*, sobre respuestas reales.
+- **Verificación manual pendiente**: para al menos dos indicadores se comparará el valor del lector con el que muestra el navegador de datos de Eurostat para `ES21` y `ES`; la URL y el valor visto se anotarán aquí.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Pila técnica de la v1
 
 - **Decisión**: Python 3.12 gestionado con `uv`; Node 20; dependencias fijadas en `pipeline/pyproject.toml`:
