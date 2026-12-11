@@ -3,6 +3,21 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Contraste del lector JSON-stat con Eurostat
+
+- **Decisión**: además de las pruebas sintéticas, el lector se contrasta con la misma consulta servida en **SDMX-CSV** (otra serialización de la misma fuente) para dos indicadores, y el contraste queda como prueba permanente con los dos ficheros guardados en `pipeline/tests/fixtures/eurostat/`.
+- **Esperanza de vida** (`demo_r_mlifexp`, `sex=T`, `age=Y_LT1`, `unit=YR`):
+  - Consulta SDMX-CSV: `https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_r_mlifexp/A.YR.T.Y_LT1.ES21+ES?startPeriod=2015&format=SDMX-CSV`
+  - Navegador de datos: `https://ec.europa.eu/eurostat/databrowser/view/demo_r_mlifexp/default/table?lang=en`
+  - Valores: **ES21 84,7** y **ES 84,0** en 2024. El lector JSON-stat da exactamente lo mismo en las 20 celdas desde 2015.
+- **Tasa de paro** (`lfst_r_lfu3rt`, `sex=T`, `age=Y15-74`, `isced11=TOTAL`, `unit=PC`):
+  - Consulta SDMX-CSV: `https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/lfst_r_lfu3rt/A.TOTAL.T.Y15-74.PC.ES21+ES?startPeriod=2015&format=SDMX-CSV`
+  - Navegador de datos: `https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfu3rt/default/table?lang=en`
+  - Valores: **ES21 7,3** y **ES 10,5** en 2025 (ambos con marca `d`). Coinciden en las 22 celdas desde 2015, incluida la marca de estado.
+- **Resultado**: cero discrepancias en las 42 celdas comparadas. Los dos ficheros de cada indicador (JSON-stat y SDMX-CSV) están en `pipeline/tests/fixtures/eurostat/` y una prueba falla si el lector deja de coincidir.
+- **Pendiente**: confirmación visual de esos cuatro valores en el navegador de datos por parte de la persona responsable (el navegador es una aplicación JavaScript y no se puede leer desde el pipeline).
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Universos verificados (UE-27 y OCDE)
 
 - **Decisión**: se confirman las listas de `config/universos.yaml` y se marcan `verificado: true` con fecha 2026-12-11. No hubo cambios.

@@ -21,7 +21,7 @@
 - [x] Comando `sieuskadi verificar`: para cada indicador de fase 1, comprueba dataset, filtros y existencia de dato para `ES21` y `ES` (o `ESP`), e informa del último año disponible en cada fuente.
 - [x] Corregir en `config/indicadores.yaml` los códigos o filtros que no funcionen y marcar `verificado: true`. Anotar cada cambio en DECISIONES.
 - [x] Verificar `config/universos.yaml` (UE-27 y OCDE actuales) y marcar fecha.
-- [ ] Guardar respuestas reales recortadas como *fixtures* en `pipeline/tests/fixtures/`.
+- [x] Guardar respuestas reales recortadas como *fixtures* en `pipeline/tests/fixtures/`.
 - [ ] Entregar a la persona una tabla resumen: indicador · fuente regional · fuente mundial · último año común · estado.
 
 ## Fase 2 — Proceso de datos
