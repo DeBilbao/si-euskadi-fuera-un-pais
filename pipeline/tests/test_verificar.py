@@ -12,6 +12,33 @@ INDICADOR = {
     "mundial": {"fuente": "worldbank", "indicador": "SP.DYN.LE00.IN"},
 }
 
+AVISOS_REALES = comprobacion._avisos_dimensiones
+
+
+@pytest.fixture(autouse=True)
+def sin_avisos_de_dimensiones(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Aísla las pruebas de red: el aviso de dimensiones se prueba aparte."""
+    monkeypatch.setattr(comprobacion, "_avisos_dimensiones", lambda *args, **kwargs: None)
+
+
+def test_aviso_de_dimension_sin_fijar(monkeypatch: pytest.MonkeyPatch) -> None:
+    datos = {
+        "id": ["unit", "geo", "time"],
+        "size": [2, 2, 1],
+        "dimension": {
+            "unit": {"category": {"index": {"NR": 0, "YR": 1}, "label": {}}},
+            "geo": {"category": {"index": {"ES": 0, "ES21": 1}, "label": {}}},
+            "time": {"category": {"index": {"2024": 0}, "label": {}}},
+        },
+        "value": {"0": 1.1, "1": 1.1, "2": 1.1, "3": 1.1},
+    }
+    monkeypatch.setattr(
+        comprobacion.eurostat, "consulta", lambda dataset, filtros, refrescar=False: datos
+    )
+    resultado = Resultado(id="x", regional="a", mundial="b")
+    AVISOS_REALES(INDICADOR, resultado)
+    assert any("unit(2)" in aviso for aviso in resultado.avisos)
+
 
 def test_anio_comun_es_el_minimo_de_las_tres_series() -> None:
     resultado = Resultado(

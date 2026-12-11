@@ -3,6 +3,22 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-11 · Confirmación visual de los valores y origen del desajuste inicial
+
+- **Confirmado por la persona responsable** en el navegador de datos de Eurostat: esperanza de vida 2024 **ES21 = 84,7** y **ES = 84,0**; tasa de paro 2025 **ES21 = 7,3** y **ES = 10,5**. Coincide con el lector y con la respuesta SDMX-CSV.
+- **Qué falló en la comprobación inicial**: el primer sondeo leyó el vector plano suponiendo que el orden de los valores seguía el de la URL (`geo=ES21&geo=ES`). Eurostat ordena las categorías por código, así que `ES` ocupa la posición 0 y `ES21` la 1: los valores de 2023 estaban **intercambiados** en el informe (83,8 era España y 84,5 Euskadi). No había ningún error en los datos, sino en la lectura del sondeo.
+- **Por qué no afecta al pipeline**: el lector no usa el orden de la petición, sino `dimension.<dim>.category.index`, que dice qué posición ocupa cada código. El *fixture* real de `demo_r_mlifexp` tiene `ES: 0, ES21: 1` y las pruebas fijan ES21 = 84,7 y ES = 84,0.
+- **Cobertura nueva**: prueba `test_el_orden_de_las_categorias_manda_sobre_el_de_la_peticion`, con un dataset cuyo índice de `geo` va al revés que la URL.
+- **Decide**: José Ramón.
+
+## 2026-12-11 · Fecundidad: filtro de unidad y dimensiones abiertas
+
+- **Decisión**: `fecundidad` fija `unit: NR` (número). El dataset `demo_r_find2` tiene dos unidades (`NR` y `YR`) y solo `NR` trae datos para `TOTFERRT`; sin filtro, Eurostat decidía por nosotros.
+- **Valores 2024** (dos decimales del catálogo): Euskadi **1,10**, España regional **1,10**, España mundial **1,10**. Coinciden porque cada fuente publica 2024 con un decimal: Eurostat devuelve `1.1` para `ES21` y `ES`, y el Banco Mundial `1.1` para `ESP` (campo `decimal: 1`). En 2023 las series se separan —Eurostat `ES21 = 1,15` y `ES = 1,12`—, lo que confirma que son tres series independientes que redondean al mismo valor en 2024, no una copia.
+- **Fuentes**: Euskadi y España regional de `demo_r_find2` (`indic_de=TOTFERRT`, `unit=NR`, NUTS 2); España mundial de `SP.DYN.TFRT.IN` (Banco Mundial, estimación de población).
+- **Cobertura nueva**: `verificar` avisa si algún filtro deja una dimensión con más de una categoría (`eurostat.dimensiones_abiertas`). Se auditaron los 12 usos de datasets de Eurostat del catálogo y, tras añadir `unit: NR`, ninguno queda con dimensiones abiertas.
+- **Decide**: José Ramón.
+
 ## 2026-12-11 · Filtros ausentes y aviso de coherencia en `verificar`
 
 - **Decisión 1**: la fuente mundial de `estudios_superiores` no declaraba filtros y Eurostat devolvía la primera categoría de cada dimensión (España 14,9 % en vez de 42,4 %). Se copian los filtros de la fuente regional (`sex=T`, `age=Y25-64`, `isced11=ED5-8`, `unit=PC`). Además, `pib_pc_ppa` declara `coherencia: { no_aplica: true }` porque la fuente regional está en PPS y la mundial en dólares internacionales.

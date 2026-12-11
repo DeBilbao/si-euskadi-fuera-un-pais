@@ -102,6 +102,25 @@ def filas(datos: Mapping[str, Any]) -> list[dict[str, object]]:
     return tabla
 
 
+def dimensiones_abiertas(
+    datos: Mapping[str, Any],
+    filtros: Mapping[str, str | Sequence[str]],
+    ignorar: Sequence[str] = ("geo", "time"),
+) -> dict[str, list[str]]:
+    """Dimensiones con más de una categoría que el filtro no fija.
+
+    Una dimensión abierta deja que Eurostat elija por nosotros (normalmente la
+    primera categoría), que es una fuente silenciosa de errores: el dataset
+    puede devolver «Total» o «Hombres» sin que nadie lo haya decidido.
+    """
+    abiertas: dict[str, list[str]] = {}
+    for dimension, tamano in zip(datos["id"], datos["size"], strict=True):
+        if dimension in ignorar or dimension in filtros or tamano <= 1:
+            continue
+        abiertas[dimension] = list(categorias(datos, dimension))
+    return abiertas
+
+
 def anios(datos: Mapping[str, Any]) -> list[int]:
     """Años disponibles en el dataset, de menor a mayor."""
     return sorted(int(codigo) for codigo in _indices(datos, "time"))

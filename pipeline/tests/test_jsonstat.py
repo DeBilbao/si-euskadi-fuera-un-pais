@@ -8,6 +8,7 @@ from sieuskadi.fuentes.eurostat import (
     _coordenadas,
     anios,
     categorias,
+    dimensiones_abiertas,
     filas,
     ultimo_anio,
     valor,
@@ -59,6 +60,37 @@ def test_ultimo_anio_ignora_huecos() -> None:
     assert ultimo_anio(datos, "ES21") == 2022  # 2023 no tiene dato
     assert ultimo_anio(datos, "ES") == 2023
     assert ultimo_anio(datos, "FR") is None
+
+
+def test_el_orden_de_las_categorias_manda_sobre_el_de_la_peticion() -> None:
+    """Eurostat ordena las categorías por código, no por el orden de la URL.
+
+    Es el error que se coló en la comprobación inicial de la fase 1: `ES` va
+    antes que `ES21`, así que el primer valor del vector es España y no Euskadi.
+    """
+    datos = {
+        "id": ["geo", "time"],
+        "size": [2, 1],
+        "dimension": {
+            "geo": {"category": {"index": {"ES": 0, "ES21": 1}, "label": {}}},
+            "time": {"category": {"index": {"2024": 0}, "label": {}}},
+        },
+        "value": {"0": 84.0, "1": 84.7},
+    }
+    assert valor(datos, "ES", 2024)["valor"] == 84.0  # type: ignore[index]
+    assert valor(datos, "ES21", 2024)["valor"] == 84.7  # type: ignore[index]
+
+
+def test_dimensiones_abiertas_detecta_filtros_incompletos() -> None:
+    datos = dataset_sintetico()
+    datos["id"] = ["unit", "geo", "time"]
+    datos["size"] = [2, 2, 3]
+    datos["dimension"]["unit"] = {
+        "category": {"index": {"NR": 0, "YR": 1}, "label": {"NR": "Number", "YR": "Year"}}
+    }
+    abiertas = dimensiones_abiertas(datos, {"geo": ["ES21", "ES"]})
+    assert abiertas == {"unit": ["NR", "YR"]}
+    assert dimensiones_abiertas(datos, {"geo": ["ES21"], "unit": "NR"}) == {}
 
 
 def test_anios_y_categorias() -> None:

@@ -75,6 +75,22 @@ def _gdl_anios(refrescar: bool) -> tuple[int | None, int | None]:
     return euskadi, espana
 
 
+def _avisos_dimensiones(indicador: dict[str, Any], resultado: Resultado) -> None:
+    """Avisa si algún filtro deja una dimensión abierta (Eurostat elegiría por nosotros)."""
+    for etiqueta in ("regional", "mundial"):
+        fuente = indicador[etiqueta]
+        if fuente.get("fuente") != "eurostat":
+            continue
+        filtros: dict[str, Any] = dict(fuente.get("filtros") or {})
+        datos = eurostat.consulta(fuente["dataset"], {**filtros, "geo": ["ES21", "ES"]})
+        abiertas = eurostat.dimensiones_abiertas(datos, filtros)
+        if abiertas:
+            detalle = ", ".join(
+                f"{dimension}({len(valores)})" for dimension, valores in abiertas.items()
+            )
+            resultado.avisos.append(f"dimensión sin fijar en la fuente {etiqueta}: {detalle}")
+
+
 def _verificar_eurostat(indicador: dict[str, Any], resultado: Resultado, refrescar: bool) -> None:
     regional = indicador["regional"]
     anios = _eurostat_serie(regional, ["ES21", "ES"], refrescar)
@@ -111,6 +127,8 @@ def _verificar_eurostat(indicador: dict[str, Any], resultado: Resultado, refresc
     elif resultado.anio_espana_mundial is None:
         resultado.estado = SIN_ESPANA
         resultado.detalle = "sin dato para España en la fuente mundial"
+
+    _avisos_dimensiones(indicador, resultado)
 
 
 def _verificar_gdl(indicador: dict[str, Any], resultado: Resultado, refrescar: bool) -> None:

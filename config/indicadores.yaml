@@ -161,7 +161,7 @@ indicadores:
     regional:
       fuente: eurostat
       dataset: demo_r_find2
-      filtros: { indic_de: TOTFERRT }
+      filtros: { indic_de: TOTFERRT, unit: NR }
       nota: "Verificado el 2026-12-11: demo_r_find2 con indic_de=TOTFERRT da dato para ES21 y ES."
     mundial:
       fuente: worldbank
