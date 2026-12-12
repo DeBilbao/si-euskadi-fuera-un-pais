@@ -7,7 +7,8 @@
 
 - **Ejecución**: run `48897908015` de «Actualizar datos», lanzada manualmente sobre `main`.
 - **Resultado**: terminó correctamente y no encontró cambios en `data/public`, así que no abrió ninguna *pull request*, como estaba previsto. El despliegue en GitHub Pages funciona.
-- **Acciones**: se actualizan todas las usadas por los workflows a versiones mayores con Node 24: `actions/checkout@v7`, `astral-sh/setup-uv@v10`, `actions/setup-node@v7`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5`, `actions/deploy-pages@v5` y `peter-evans/create-pull-request@v8`. Comprobado en el `action.yml` de cada versión.
+- **Acciones**: se actualizan todas las usadas por los workflows a versiones con Node 24: `actions/checkout@v7`, `astral-sh/setup-uv@v10.4.2`, `actions/setup-node@v7`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5`, `actions/deploy-pages@v5` y `peter-evans/create-pull-request@v8`. Comprobado en el `action.yml` de cada versión.
+- **Corrección**: `astral-sh/setup-uv` no publica el tag móvil `v10`, aunque la última release sea `v10.4.2`; se fija la versión exacta. El resto de acciones sí tienen tag móvil de su versión mayor.
 - **Cierre**: con esta ejecución, las cinco tareas de la fase 4 quedan completas.
 - **Decide**: José Ramón.
 
