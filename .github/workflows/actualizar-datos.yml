@@ -18,8 +18,8 @@ jobs:
     name: Descargar, exportar y abrir la PR
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
           enable-cache: true
       - name: Instalar dependencias
@@ -54,7 +54,7 @@ jobs:
           fi
       - name: Crear pull request
         if: steps.cambios.outputs.hay == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: actualizacion-datos

@@ -3,6 +3,14 @@
 > Una entrada por decisión no prevista en SPECS o METODOLOGIA. La más reciente arriba.
 > Formato: fecha · decisión · motivo · quién decide.
 
+## 2026-12-12 · Primera ejecución manual del workflow de datos
+
+- **Ejecución**: run `48897908015` de «Actualizar datos», lanzada manualmente sobre `main`.
+- **Resultado**: terminó correctamente y no encontró cambios en `data/public`, así que no abrió ninguna *pull request*, como estaba previsto. El despliegue en GitHub Pages funciona.
+- **Acciones**: se actualizan todas las usadas por los workflows a versiones mayores con Node 24: `actions/checkout@v7`, `astral-sh/setup-uv@v10`, `actions/setup-node@v7`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5`, `actions/deploy-pages@v5` y `peter-evans/create-pull-request@v8`. Comprobado en el `action.yml` de cada versión.
+- **Cierre**: con esta ejecución, las cinco tareas de la fase 4 quedan completas.
+- **Decide**: José Ramón.
+
 ## 2026-12-12 · Comprobación de Lighthouse de la fase 4
 
 - **Entorno**: `npm run preview -- --port 4173` con la base `/si-euskadi-fuera-un-pais/`, Chromium de Playwright en modo headless y Lighthouse en su configuración móvil por defecto.

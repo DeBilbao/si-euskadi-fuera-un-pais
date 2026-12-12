@@ -74,7 +74,7 @@
 - [x] `sieuskadi actualizar` omite el IDH si falta el CSV del SHDI, conserva su JSON publicado y lo avisa en el cuerpo de la PR sin hacer fallar el workflow.
 - [x] Imágenes Open Graph por indicador generadas en el *build*.
 - [x] Lighthouse ≥ 90 en rendimiento y accesibilidad (anotar resultado en DECISIONES).
-- [ ] Ejecutar manualmente el workflow de datos una vez y comprobar el resultado.
+- [x] Ejecutar manualmente el workflow de datos una vez y comprobar el resultado (run 48897908015: sin cambios, sin PR; despliegue en Pages correcto).
 
 ## Fase 5 — Revisión y lanzamiento
 
