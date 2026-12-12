@@ -27,7 +27,7 @@
   "sentido": "neutral",
   "decimales": 0,
   "metodo_ajuste": "ninguno",
-  "actualizado": "2026-12-11",
+  "actualizado": "2026-12-12",
   "euskadi": {
     "anio": 2025,
     "valor": 2242343.0,
@@ -19911,12 +19911,12 @@
     {
       "nombre": "Eurostat demo_r_d2jan",
       "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_d2jan/default/table?lang=en",
-      "consultado": "2026-12-11"
+      "consultado": "2026-12-12"
     },
     {
       "nombre": "Banco Mundial SP.POP.TOTL",
       "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
-      "consultado": "2026-12-11"
+      "consultado": "2026-12-12"
     }
   ]
 }

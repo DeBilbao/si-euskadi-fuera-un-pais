@@ -27,7 +27,7 @@
   "sentido": "mas_es_mejor",
   "decimales": 2,
   "metodo_ajuste": "ninguno",
-  "actualizado": "2026-12-11",
+  "actualizado": "2026-12-12",
   "euskadi": {
     "anio": 2024,
     "valor": 2.3,
@@ -16031,12 +16031,12 @@
     {
       "nombre": "Eurostat rd_e_gerdreg",
       "url": "https://ec.europa.eu/eurostat/databrowser/view/rd_e_gerdreg/default/table?lang=en",
-      "consultado": "2026-12-11"
+      "consultado": "2026-12-12"
     },
     {
       "nombre": "Banco Mundial GB.XPD.RSDV.GD.ZS",
       "url": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS",
-      "consultado": "2026-12-11"
+      "consultado": "2026-12-12"
     }
   ]
 }

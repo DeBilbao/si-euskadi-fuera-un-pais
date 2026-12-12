@@ -27,7 +27,7 @@
   "sentido": "menos_es_mejor",
   "decimales": 1,
   "metodo_ajuste": "diferencia",
-  "actualizado": "2026-12-11",
+  "actualizado": "2026-12-12",
   "euskadi": {
     "anio": 2025,
     "valor": 7.2,
@@ -19354,12 +19354,12 @@
     {
       "nombre": "Eurostat lfst_r_lfu3rt",
       "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfu3rt/default/table?lang=en",
-      "consultado": "2026-12-11"
+      "consultado": "2026-12-12"
     },
     {
       "nombre": "Banco Mundial SL.UEM.TOTL.ZS",
       "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
-      "consultado": "2026-12-11"
+      "consultado": "2026-12-12"
     }
   ]
 }
