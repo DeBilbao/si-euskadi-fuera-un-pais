@@ -27,7 +27,7 @@
   "sentido": "mas_es_mejor",
   "decimales": 0,
   "metodo_ajuste": "ratio",
-  "actualizado": "2026-12-11",
+  "actualizado": "2026-12-12",
   "euskadi": {
     "anio": 2024,
     "valor": 73058.0,
@@ -17038,12 +17038,12 @@
     {
       "nombre": "Eurostat nama_10r_2gdp",
       "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2gdp/default/table?lang=en",
-      "consultado": "2026-12-11"
+      "consultado": "2026-12-12"
     },
     {
       "nombre": "Banco Mundial NY.GDP.PCAP.PP.CD",
       "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD",
-      "consultado": "2026-12-11"
+      "consultado": "2026-12-12"
     }
   ]
 }

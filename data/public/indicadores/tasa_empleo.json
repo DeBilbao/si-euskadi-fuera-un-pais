@@ -27,7 +27,7 @@
   "sentido": "mas_es_mejor",
   "decimales": 1,
   "metodo_ajuste": "ninguno",
-  "actualizado": "2026-12-11",
+  "actualizado": "2026-12-12",
   "euskadi": {
     "anio": 2025,
     "valor": 74.7,
@@ -3715,12 +3715,12 @@
     {
       "nombre": "Eurostat lfst_r_lfe2emprt",
       "url": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table?lang=en",
-      "consultado": "2026-12-11"
+      "consultado": "2026-12-12"
     },
     {
       "nombre": "Eurostat lfsi_emp_a",
       "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsi_emp_a/default/table?lang=en",
-      "consultado": "2026-12-11"
+      "consultado": "2026-12-12"
     }
   ]
 }

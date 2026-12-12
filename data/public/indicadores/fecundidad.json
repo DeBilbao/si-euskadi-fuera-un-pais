@@ -27,7 +27,7 @@
   "sentido": "neutral",
   "decimales": 1,
   "metodo_ajuste": "ninguno",
-  "actualizado": "2026-12-11",
+  "actualizado": "2026-12-12",
   "euskadi": {
     "anio": 2024,
     "valor": 1.1,
@@ -19689,12 +19689,12 @@
     {
       "nombre": "Eurostat demo_r_find2",
       "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_r_find2/default/table?lang=en",
-      "consultado": "2026-12-11"
+      "consultado": "2026-12-12"
     },
     {
       "nombre": "Banco Mundial SP.DYN.TFRT.IN",
       "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN",
-      "consultado": "2026-12-11"
+      "consultado": "2026-12-12"
     }
   ]
 }

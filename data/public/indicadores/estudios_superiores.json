@@ -27,7 +27,7 @@
   "sentido": "mas_es_mejor",
   "decimales": 1,
   "metodo_ajuste": "ninguno",
-  "actualizado": "2026-12-11",
+  "actualizado": "2026-12-12",
   "euskadi": {
     "anio": 2025,
     "valor": 58.2,
@@ -3031,7 +3031,7 @@
     {
       "nombre": "Eurostat edat_lfse_04",
       "url": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_04/default/table?lang=en",
-      "consultado": "2026-12-11"
+      "consultado": "2026-12-12"
     }
   ]
 }
